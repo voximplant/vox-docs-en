@@ -2,7 +2,7 @@
 
 Delivering clear communication is essential for a great voice experience. Voximplant provides built-in tools to evaluate call streams in real time, allowing you to identify the audio tier of an active connection.
 
-Capturing audio quality data enables dynamic UI and business logic adaptations—such as displaying an "HD Audio" badge to reassure users of a premium connection, routing calls differently, or logging quality tiers for internal QoS analytics.
+Capturing audio quality data enables dynamic UI and business logic adaptations — such as displaying an "HD Audio" badge to reassure users of a premium connection, routing calls differently, or logging quality tiers for internal QoS analytics.
 
 ---
 

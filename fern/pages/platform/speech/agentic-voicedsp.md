@@ -72,7 +72,7 @@ Pass the same STT instance to which you send call media:
 
 ### User turn stop watchdog
 
-`userTurnStopTimeout` (default **5.0** s, mirroring Pipecat `user_turn_stop_timeout`) forces turn finalization when a turn remains active without a stop strategy firing. It emits `TurnStopTimeout` with `reason: controller_timeout`, followed by `TurnStopped`. The inference and stop events reuse the pending strategy label (or the configured fallback if none is pending)—never `turn_detector` unless that strategy is explicitly configured.
+`userTurnStopTimeout` (default **5.0** s, mirroring Pipecat `user_turn_stop_timeout`) forces turn finalization when a turn remains active without a stop strategy firing. It emits `TurnStopTimeout` with `reason: controller_timeout`, followed by `TurnStopped`. The inference and stop events reuse the pending strategy label (or the configured fallback if none is pending) — never `turn_detector` unless that strategy is explicitly configured.
 
 ### User idle
 
@@ -91,7 +91,7 @@ Pass `noiseSuppressionParameters` to [Agentic.createVoiceDSP](/reference/voxengi
 
 * **Opt-in only**: Omit `noiseSuppressionParameters` to leave noise suppression disabled.
 * Parameter structure matches [Hush.NoiseSuppressionParameters](/reference/voxengine/hush#noisesuppressionparameters) (`attenLimDb`).
-* Do not call `require(Modules.Hush)` for this path—Hush runs as an integrated component of VoiceDSP server-side processing rather than as an independent media unit. Standalone Hush remains available when you require an explicit duplex noise suppression unit.
+* Do not call `require(Modules.Hush)` for this path — Hush runs as an integrated component of VoiceDSP server-side processing rather than as an independent media unit. Standalone Hush remains available when you require an explicit duplex noise suppression unit.
 * Scenarios send call media exclusively to `Agentic.VoiceDSP`; denoised audio is processed internally before reaching VAD and turn detection.
 
 ---

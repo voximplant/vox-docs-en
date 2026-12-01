@@ -28,7 +28,7 @@ Telephony and real-time streaming issues are almost impossible to diagnose witho
 
 ## Explore self-service guides
 
-Before waiting for a ticket response, check the resources in this section. Most common issues—from silent audio to promise rejections in scenarios—can be diagnosed in minutes:
+Before waiting for a ticket response, check the resources in this section. Most common issues — from silent audio to promise rejections in scenarios — can be diagnosed in minutes:
 
 ### Troubleshooting
 A practical playbook for diagnosing issues across every layer of the stack:

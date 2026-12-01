@@ -2,7 +2,7 @@
 
 Telecom used to mean metal boxes in basements, obscure protocols, and six-month carrier contracts. Voximplant turns all of that into clean, serverless JavaScript.
 
-Voximplant is an enterprise-grade Communications Platform as a Service (CPaaS) that lets you control calls, video streams, messaging, and audio pipelines purely through code. With our serverless execution environment ([VoxEngine]()), your application logic runs directly alongside live audio streams in 15 global data centers—processing over 5 billion calls a year with sub-second latency.
+Voximplant is an enterprise-grade Communications Platform as a Service (CPaaS) that lets you control calls, video streams, messaging, and audio pipelines purely through code. With our serverless execution environment ([VoxEngine]()), your application logic runs directly alongside live audio streams in 15 global data centers — processing over 5 billion calls a year with sub-second latency.
 
 ## What's in the box
 

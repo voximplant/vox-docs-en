@@ -43,7 +43,7 @@ Business-initiated WhatsApp calling is available in all regions supported by the
 3. Complete the Business Profile form with your company details.
 4. On the **Profile** tab, click **Send verification code**.
 5. Choose your delivery method (SMS or Voice Call) and receive the 6-digit code.
-6. Enter the verification code. Save this code securely—it is required during API registration in Step 2.
+6. Enter the verification code. Save this code securely — it is required during API registration in Step 2.
 7. Switch to the **Certificate** tab in WhatsApp Manager. Under **Display Name**, ensure your certificate review status is **Approved**.
 
 ### Step 2: Register the number via Meta Graph API

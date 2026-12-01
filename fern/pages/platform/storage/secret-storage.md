@@ -1,6 +1,6 @@
 # Secret storage
 
-Voximplant provides a secure secret storage vault to protect sensitive credentials—such as third-party API keys, database passwords, and private tokens—allowing you to access them inside your scenarios without hardcoding sensitive strings in source code.
+Voximplant provides a secure secret storage vault to protect sensitive credentials — such as third-party API keys, database passwords, and private tokens — allowing you to access them inside your scenarios without hardcoding sensitive strings in source code.
 
 ---
 

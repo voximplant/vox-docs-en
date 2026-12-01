@@ -116,7 +116,7 @@ menuState.settings.nextStates["0"] = menuState;
 
 ### 3. Fixed-length input (`inputfixed`)
 
-Collects an exact number of digits—ideal for entering extensions, PINs, or account codes:
+Collects an exact number of digits — ideal for entering extensions, PINs, or account codes:
 
 ```javascript title="Fixed-length input"
 function onInputFinished(data) {

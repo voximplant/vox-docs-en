@@ -79,7 +79,7 @@ The maximum number of active media player instances per JavaScript session is 10
 
 Using standalone [TTS players]() or [URL players]() is sufficient when playing one or two standalone tracks.
 
-However, if you want to play multiple tracks sequentially—such as a text-to-speech greeting followed by a pre-recorded audio file—you must manually chain player events, listening for `PlaybackFinished` before creating and starting the next player:
+However, if you want to play multiple tracks sequentially — such as a text-to-speech greeting followed by a pre-recorded audio file — you must manually chain player events, listening for `PlaybackFinished` before creating and starting the next player:
 
 ```javascript title="Chaining multiple players manually"
 // Create first player

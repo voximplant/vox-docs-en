@@ -2,7 +2,7 @@
 
 The **Management API** is an OpenAPI-compliant REST API that gives your backend servers programmatic control over your Voximplant resources. 
 
-Anything you can manage manually inside the [control panel](https://manage.voximplant.com)—from provisioning phone numbers and deploying scenarios to initiating outbound calls and fetching call logs—can be automated via Management API endpoints.
+Anything you can manage manually inside the [control panel](https://manage.voximplant.com) — from provisioning phone numbers and deploying scenarios to initiating outbound calls and fetching call logs — can be automated via Management API endpoints.
 
 ---
 

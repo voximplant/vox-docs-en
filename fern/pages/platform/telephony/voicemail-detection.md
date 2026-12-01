@@ -11,7 +11,7 @@ Voximplant enables developers to detect voicemails and automated prompts on outg
 
 ## Voicemail and answering machine detection
 
-The AMD module uses machine learning to determine whether an outgoing call was answered by a live human, an automated voicemail greeting, or an interactive bot. Depending on the detection result, your scenario can adjust its flow dynamically—such as waiting for the tone to leave a pre-recorded message or hanging up immediately to save call costs.
+The AMD module uses machine learning to determine whether an outgoing call was answered by a live human, an automated voicemail greeting, or an interactive bot. Depending on the detection result, your scenario can adjust its flow dynamically — such as waiting for the tone to leave a pre-recorded message or hanging up immediately to save call costs.
 
 <Info title="Supported countries">
 The machine learning voicemail detection model is currently optimized for Brazil, Colombia, Kazakhstan, Mexico, and Russia. If you require answering machine detection for another country, contact [support](/help/support) to request model activation.
@@ -190,7 +190,7 @@ call.addEventListener(CallEvents.AudioStarted, async () => {
 
 ## Beep detection
 
-The beep detector allows scenarios to listen for audio tones at specific frequencies—commonly used to detect the exact moment a voicemail system finishes playing its greeting and begins recording.
+The beep detector allows scenarios to listen for audio tones at specific frequencies — commonly used to detect the exact moment a voicemail system finishes playing its greeting and begins recording.
 
 ### Methods
 

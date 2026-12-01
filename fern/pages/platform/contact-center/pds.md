@@ -200,7 +200,7 @@ You can configure buffer thresholds in your initialization payload:
 }
 ```
 
-Alternatively, you can configure a **dynamic buffer** that scales automatically based on the number of active agents—ideal for smaller teams with fluctuating agent counts:
+Alternatively, you can configure a **dynamic buffer** that scales automatically based on the number of active agents — ideal for smaller teams with fluctuating agent counts:
 
 ```json title="Dynamic buffer configuration"
 "buffer": {

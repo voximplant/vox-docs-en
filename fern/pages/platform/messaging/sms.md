@@ -158,7 +158,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SendSmsMessage" \
 
 ## Receiving incoming SMS (Webhooks)
 
-When an incoming SMS arrives at an enabled number, the Voximplant Cloud sends an asynchronous HTTP callback—[IncomingSmsCallback]()—to your configured webhook endpoint.
+When an incoming SMS arrives at an enabled number, the Voximplant Cloud sends an asynchronous HTTP callback — [IncomingSmsCallback]() — to your configured webhook endpoint.
 
 The callback payload contains an `IncomingSmsCallbackItem` with the following details:
 * Source phone number (sender)

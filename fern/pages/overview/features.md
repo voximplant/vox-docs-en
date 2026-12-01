@@ -8,7 +8,7 @@ Voximplant acts as the central control plane for your voice AI workflows, orches
 
 * **[LLMs & generative AI]()**: Connect directly to **OpenAI**, **Google Gemini**, **xAI**, **Ultravox**, and other frontier models. Embed conversational assistants into IVRs and contact center queues.
 * **[Text-to-speech (TTS)]()**: Deliver natural audio using **ElevenLabs**, **Cartesia**, **Inworld**, **Amazon Polly**, and other providers.
-* **[Speech-to-text (STT)]()**: Transcribe customer speech in real time with **Deepgram**, **Microsoft**, **Google**, and more—featuring intermediate partial results, emotion detection, and gender identification.
+* **[Speech-to-text (STT)]()**: Transcribe customer speech in real time with **Deepgram**, **Microsoft**, **Google**, and more — featuring intermediate partial results, emotion detection, and gender identification.
 * **Flexible pipeline customization**: Mix and match STT, LLM, and TTS providers to achieve the optimal language coverage, voice quality, and latency budget for your use case.
 
 ## Global CPaaS & client SDKs
@@ -60,7 +60,7 @@ VoxEngine allows developers to write event-driven JavaScript scenarios that exec
 
 Automate platform operations and manage account infrastructure at scale.
 
-* **[Management API](/overview/how-voximplant-works/management-api)**: An OpenAPI-compliant REST API to automate everything available in the control panel—from provisioning numbers to triggering outbound calls.
+* **[Management API](/overview/how-voximplant-works/management-api)**: An OpenAPI-compliant REST API to automate everything available in the control panel — from provisioning numbers to triggering outbound calls.
 * **[Control panel](https://manage.voximplant.com)**: A web interface for manual scenario editing, routing rule configuration, user permissions, and billing management.
 
 ## Ecosystem integrations

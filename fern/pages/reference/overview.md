@@ -2,7 +2,7 @@
 
 Everything in Voximplant is programmable. If you can click it in the control panel, hear it over a phone line, or render it on a screen, there is an API or SDK built to control it.
 
-This reference section is your technical source of truth across the entire Voximplant ecosystem—spanning cloud backend runtimes, infrastructure REST APIs, and client-side communication SDKs.
+This reference section is your technical source of truth across the entire Voximplant ecosystem — spanning cloud backend runtimes, infrastructure REST APIs, and client-side communication SDKs.
 
 ---
 

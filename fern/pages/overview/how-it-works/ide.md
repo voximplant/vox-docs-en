@@ -1,6 +1,6 @@
 # Cloud IDE
 
-Voximplant includes a full-featured, browser-based Cloud IDE built directly into the Control Panel. It allows you to write, test, and debug VoxEngine JavaScript scenarios immediately—without installing local runtimes, configuring bundlers, or setting up deployment pipelines.
+Voximplant includes a full-featured, browser-based Cloud IDE built directly into the Control Panel. It allows you to write, test, and debug VoxEngine JavaScript scenarios immediately — without installing local runtimes, configuring bundlers, or setting up deployment pipelines.
 
 ---
 

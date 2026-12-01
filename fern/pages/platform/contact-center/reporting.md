@@ -26,7 +26,7 @@ These metrics can be ingested by supervisor dashboards, agent desktop status dis
 
 ### Current queue state
 
-To inspect the real-time state of a SmartQueue—including all assigned agents, active statuses, and time spent in status—use the [GetSQState](/reference/management-api/reference/smartqueue/get-sq-state) method:
+To inspect the real-time state of a SmartQueue — including all assigned agents, active statuses, and time spent in status — use the [GetSQState](/reference/management-api/reference/smartqueue/get-sq-state) method:
 
 ```bash title="Get current queue state"
 curl -X POST "https://api.voximplant.com/platform_api/GetSQState" \
