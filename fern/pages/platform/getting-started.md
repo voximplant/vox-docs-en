@@ -4,9 +4,18 @@ To start building voice, video, or messaging solutions on Voximplant, you need t
 
 This guide walks you through setting up your entire environment from scratch and explains how all five components work together.
 
+## Contents
+
+- [Create an application](#create-an-application)
+- [Create a scenario](#create-a-scenario)
+- [Create a routing rule](#create-a-routing-rule)
+- [Buy a phone number](#buy-a-phone-number)
+- [Create users](#create-users)
+- [Frequently asked questions](#frequently-asked-questions)
+
 ---
 
-## Applications
+## Create an application
 
 An application is the top-level container for your project. Similar to a project workspace in other developer platforms, an application isolates your scenarios, routing rules, phone numbers, users, credentials, and integrations from other projects in your account.
 
@@ -31,7 +40,7 @@ Before you write code, rent numbers, or place a call, you must create an applica
 
 ---
 
-## Scenarios
+## Create a scenario
 
 A scenario contains the business logic for your application. Scenarios are serverless JavaScript files executed directly inside Voximplant's global media runtime (VoxEngine).
 
@@ -104,7 +113,7 @@ Because all scenarios assigned to a single routing rule share the same global sc
 
 ---
 
-## Routing rules
+## Create a routing rule
 
 Routing rules act as the switchboard for your Voximplant application. Whenever an incoming phone call, SIP connection, or SDK session reaches the platform, routing rules evaluate the destination and decide which scenario or scenarios to execute.
 
@@ -157,7 +166,7 @@ When launching scenarios via the Management API, use the `script_custom_data` pa
 
 ---
 
-## Phone numbers
+## Buy a phone number
 
 Phone numbers connect your cloud applications directly to the public switched telephone network (PSTN), enabling communication with mobile and landline phones worldwide.
 
@@ -227,7 +236,7 @@ Purchasing a number reserves it on your account, but it will not accept calls un
 
 ---
 
-## Users
+## Create users
 
 Users represent identity and authorization credentials within an application. They provide the credentials that client applications (Web, iOS, Android, React Native, and Flutter) or SIP endpoints use to authenticate, place calls, receive calls, and send messages.
 
