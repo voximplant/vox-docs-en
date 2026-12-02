@@ -15,6 +15,7 @@ You can synthesize speech and send it to your interlocutor before and during an 
   - [Cartesia](#cartesia)
   - [Inworld](#inworld)
   - [xAI](#xai)
+  - [Sarvam](#sarvam)
 
 ---
 
@@ -723,4 +724,82 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
   call.addEventListener(CallEvents.Disconnected, VoxEngine.terminate);
 });
 
+```
+
+### Sarvam
+
+Voximplant supports realtime text-to-speech with the Sarvam provider.
+
+For reference, see the Sarvam's documentation:
+
+- [Streaming guide](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/streaming-api/web-socket)
+- [API reference](https://docs.sarvam.ai/api-reference/text-to-speech/stream)
+
+To use Sarvam's realtime speech syntesis:
+
+- Require `Modules.Sarvam` in your scenario
+- Create a `Sarvam.RealtimeTTSPlayer` with `Sarvam.createRealtimeTTSPlayer`
+- Send media between `Call` and the player (`sendMediaTo` or `VoxEngine.sendMediaBetween`)
+- Call `flush()` when the utterance is complete. `PlayerEvents.PlaybackFinished` is delivered once per `flush`, including an empty flush, and is not delivered when text is sent without `flush`
+- Call `clearBuffer()` to drop local playback. Sarvam has no in-band cancel. Call `stop()` to close the player
+
+See the complete scenario for reference:
+
+```js
+/*
+ * Description:
+ * Sarvam createRealtimeTTSPlayer setup, flush, and sendText.
+ */
+
+require(Modules.Sarvam);
+
+let call, playerUrl;
+
+VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {
+  e.call.answer();
+  call = e.call;
+  e.call.addEventListener(CallEvents.Connected, function () {
+    const text =
+      'I used to be an adventurer like you, then I took an arrow in the knee.';
+    const sarvamRealtimeTTSPlayerParameters = {
+      configParameters: {
+        model: 'bulbul:v3',
+        language_code: 'en-IN',
+        speaker: 'shubh',
+        // pace: 1,
+        // temperature: 0.6,
+        // min_buffer_size: 50,
+        // max_chunk_length: 150,
+      },
+      // apiKey: 'YOUR_SARVAM_API_KEY',
+      trace: true,
+    };
+    const player = Sarvam.createRealtimeTTSPlayer(text, sarvamRealtimeTTSPlayerParameters);
+    player.sendMediaTo(call);
+
+    player.flush();
+
+    setTimeout(() => {
+      player.sendText('Finish append');
+      player.flush();
+    }, 10000);
+
+    const expectedFlushCount = 2;
+    let playbackFinishedCount = 0;
+
+    player.addEventListener(PlayerEvents.PlaybackFinished, () => {
+      playbackFinishedCount += 1;
+      if (playbackFinishedCount < expectedFlushCount) {
+        return;
+      }
+      playerUrl = VoxEngine.createURLPlayer(
+        { url: 'https://cdn.voximplant.com/yodl.mp3' },
+        { loop: true }
+      );
+      playerUrl.sendMediaTo(call);
+      setTimeout(VoxEngine.terminate, 10000);
+    });
+  });
+  e.call.addEventListener(CallEvents.Disconnected, VoxEngine.terminate);
+});
 ```

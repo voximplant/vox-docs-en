@@ -19,3 +19,13 @@ Welcome to the next generation of Voximplant docs! We are currently migrating ou
 * **SDKs:** Native tools for web, mobile, and server-side integration.
 
 *Stay tuned — proper contribution guidelines and shiny new docs are incoming soon!*
+
+---
+
+## Commit naming
+
+This repository commits should comply to **conventional commits** format, used in the previous version of the docs, for example:
+
+```
+docs(section): [TASK-123] do something
+```

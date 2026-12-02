@@ -662,6 +662,113 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 ```
 
+### Sarvam
+
+Sarvam real-time speech recognition over WebSocket. For API details, see Sarvam's documentation
+
+- [Real-time STT](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe/realtime/ws).
+
+To use Sarvam realtime speech-to-text in your application:
+
+1. Import the ASR module into your [scenario]() via `require(Modules.ASR)` (see [Speech-to-text usage]()).
+2. Create an STT object with [VoxEngine.createASR]() and set [profile]() to `profile: ASRProfileList.Sarvam.en_IN` (or another language profile, or `ASRProfileList.Sarvam.auto`).
+3. Optionally set the [model](). The default model is **saaras:v3-realtime**.
+4. Send call audio to the STT object with [Call.sendMediaTo]().
+
+> :info: Custom `api_key` values are not supported. MediaServer authenticates with the platform Sarvam key.
+
+#### Scenario flags
+
+- `interimResults` is ignored. Partial transcripts are controlled by `stream_type` in the provider `request` (MediaServer defaults to **balanced** when omitted).
+- `singleUtterance` is ignored. The session continues after each `ASR.Result`.
+
+MediaServer fixes `encoding=linear16`, `sample_rate=16000`, and `endpointing=vad`. Do not pass these in `request`; they are stripped if present.
+
+#### Usage
+
+Refer to the complete scenario to learn how to use Sarvam's real-time STT:
+
+```js
+/*
+ * Description:
+ * Sarvam ASR profile recognition on an answered call.
+ */
+
+require(Modules.ASR);
+
+VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
+  let call = e.call;
+
+  call.answer();
+
+  const asr = VoxEngine.createASR({
+    profile: ASRProfileList.Sarvam.en_IN,
+    model: ASRModelList.Sarvam.saaras_v3_realtime,
+    // request: { stream_type: 'balanced', mode: 'transcribe', keyterms: ['Voximplant', 'Sarvam'] },
+    // statistics: true,
+    // traceConfig: true,
+  });
+
+  call.sendMediaTo(asr);
+
+  asr.addEventListener(ASREvents.SpeechCaptured, () => {
+    call.stopMediaTo(asr);
+  });
+  asr.addEventListener(ASREvents.ASRError, (e) => {
+    Logger.write(JSON.stringify(e));
+    VoxEngine.terminate();
+  });
+  asr.addEventListener(ASREvents.Result, (e) => {
+    Logger.write(JSON.stringify(e));
+    VoxEngine.terminate();
+  });
+});
+```
+
+In case you want to use the `request` parameter, here is the usage example:
+
+```js
+/*
+ * Description:
+ * Sarvam ASR with provider request object.
+ */
+
+require(Modules.ASR);
+
+VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
+  let call = e.call;
+
+  call.answer();
+
+  const asr = VoxEngine.createASR({
+    profile: ASRProfileList.Sarvam.en_IN,
+    model: ASRModelList.Sarvam.saaras_v4,
+    request: {
+      language_code: 'hi-IN',
+      stream_type: 'fast',
+      mode: 'transcribe',
+      keyterms: ['Voximplant', 'Sarvam'],
+    },
+    // statistics: true, // looks like private
+    // traceConfig: true, // looks like private
+  });
+
+  call.sendMediaTo(asr);
+
+  asr.addEventListener(ASREvents.SpeechCaptured, () => {
+    call.stopMediaTo(asr);
+  });
+  asr.addEventListener(ASREvents.ASRError, (e) => {
+    Logger.write(JSON.stringify(e));
+    VoxEngine.terminate();
+  });
+  asr.addEventListener(ASREvents.Result, (e) => {
+    Logger.write(JSON.stringify(e));
+    VoxEngine.terminate();
+  });
+});
+```
+
 ---
 
 ## See also
