@@ -1,0 +1,49 @@
+---
+title: "CallCallback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+Interface that the application implements to receive the result of call or mid-call operations.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/calls/callcallback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/calls/callcallback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(exception: `[`CallException`](/reference/androidsdk3/android/sdk/calls/callexception)`): Unit`
+
+</div>
+
+Reports that the requested operation is failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-exception" className="sdk-reference-anchor" />`exception` | [`CallException`](/reference/androidsdk3/android/sdk/calls/callexception) |  | with error details |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(): Unit`
+
+</div>
+
+Reports that the requested operation is completed successfully.
+
+**Returns:** Unit

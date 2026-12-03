@@ -13,7 +13,7 @@ Triggered when an incoming call arrives.
 <a id="terminating" />
 <ParamField path="Terminating" type="'Application.Terminating'">
 Triggered when a session is about to terminate. Triggers in two cases:
-1) when there are no calls and/or ACD requests in a call session. See the [session limits](/help/troubleshooting/limits-and-restrictions) for details;
+1) when there are no calls and/or ACD requests in a call session. See the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details;
 2) when the [VoxEngine.terminate](/reference/voxengine/voxengine#terminate) method is called. Timers and any other external resources are not available after this event is triggered,
 but you can perform one HTTP request inside the event handler (e.g. to notify an external system about the fact that the session is finished).
 When that request is finished (or no such request is made), the `AppEvents.Terminated` event is triggered.
@@ -40,7 +40,7 @@ Triggered when the Management API request is received by the session.
 If you [start a call session with the HTTP request](/reference/management-api/reference/scenarios/start-scenarios), you get an answer: an object with media\_session\_access\_url property.
 The property's value is the managing URL for the specified session, so it can be used in managing HTTP request that triggers `AppEvents.HttpRequest` event.
 
-You can find more information in the [Remote session management](/platform/telephony/calls) article.
+You can find more information in the [Remote session management](https://docs.voximplant.ai/platform/voxengine/remote-sessions) article.
 </ParamField>
 
 <a id="websocket" />

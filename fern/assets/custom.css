@@ -334,3 +334,207 @@ html.dark .theme-dark-asset {
     grid-template-columns: 1fr;
   }
 }
+
+/* Generated client SDK reference. */
+.sdk-reference-index,
+.sdk-reference-member-index {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--grayscale-a6, currentColor);
+  border-radius: 0.75rem;
+}
+
+.sdk-reference-index > :first-child,
+.sdk-reference-member-index > :first-child,
+.sdk-reference-field > :first-child {
+  margin-top: 0;
+}
+
+.sdk-reference-index > :last-child,
+.sdk-reference-member-index > :last-child,
+.sdk-reference-field > :last-child {
+  margin-bottom: 0;
+}
+
+.sdk-reference-member-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.sdk-reference-member-index li {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.sdk-reference-member-index li > p {
+  margin-block: 0;
+}
+
+.sdk-reference-member-heading {
+  padding-top: 1rem;
+  border-top: 1px solid var(--grayscale-a6, currentColor);
+}
+
+.sdk-reference-signature {
+  margin-block: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--grayscale-a3, rgba(125, 125, 125, 0.12));
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sdk-reference-signature p {
+  margin: 0;
+}
+
+.sdk-reference-signature code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.sdk-reference-signature a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.sdk-reference-field {
+  margin-block: 0.75rem;
+  padding: 0.125rem 0 0.125rem 0.875rem;
+  border-inline-start: 2px solid var(--grayscale-a6, currentColor);
+  overflow-wrap: anywhere;
+}
+
+.sdk-reference-field p + p {
+  margin-top: 0.25rem;
+}
+
+.sdk-reference-swift {
+  --sdk-token-keyword: #783a9b;
+  --sdk-token-attribute: #765617;
+  --sdk-token-type: #205a7c;
+  --sdk-field-type: #625e69;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+html.dark .sdk-reference-swift,
+html.dark .sdk-reference-swift-field {
+  --sdk-token-keyword: #d9a6f4;
+  --sdk-token-attribute: #dfc384;
+  --sdk-token-type: #98cfe8;
+  --sdk-field-type: #bbb6c3;
+}
+
+.sdk-reference-swift p {
+  min-width: fit-content;
+  white-space: pre;
+}
+
+.sdk-reference-token-keyword {
+  color: var(--sdk-token-keyword);
+}
+
+.sdk-reference-token-attribute {
+  color: var(--sdk-token-attribute);
+}
+
+.sdk-reference-token-type {
+  color: var(--sdk-token-type);
+}
+
+.sdk-reference-swift a {
+  color: var(--sdk-token-type);
+}
+
+.sdk-reference-signature-compact {
+  margin-block: 0.25rem 0.5rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sdk-reference-enum-case {
+  margin-block: 0;
+  padding-block: 0.625rem;
+  border-block-end: 1px solid var(--grayscale-a6, rgba(125, 125, 125, 0.2));
+}
+
+.sdk-reference-enum-case :is(h3, h4, h5, h6) {
+  margin-block: 0 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.sdk-reference-enum-case .sdk-reference-token-keyword {
+  color: var(--sdk-field-type);
+  font-weight: 400;
+}
+
+.sdk-reference-enum-case p {
+  min-width: 0;
+  margin-block: 0;
+  white-space: normal;
+}
+
+.sdk-reference-enum-case p + p {
+  margin-top: 0.25rem;
+}
+
+.sdk-reference-swift-field {
+  --sdk-field-type: #625e69;
+  margin-block: 0;
+  padding: 0.625rem 0;
+  border-inline-start: 0;
+  border-block-end: 1px solid var(--grayscale-a6, rgba(125, 125, 125, 0.2));
+}
+
+.sdk-reference-swift-field > p:first-child {
+  margin-block: 0;
+}
+
+.sdk-reference-swift-field p + p {
+  margin-block: 0.25rem 0;
+}
+
+.sdk-reference-field-type {
+  margin-inline-start: 0.5rem;
+  color: var(--sdk-field-type);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+.sdk-reference-field-type a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.sdk-reference-callout a {
+  color: inherit !important;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.sdk-reference-field[id],
+.sdk-reference-anchor {
+  scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
+}
+
+.sdk-reference-anchor {
+  display: block;
+}

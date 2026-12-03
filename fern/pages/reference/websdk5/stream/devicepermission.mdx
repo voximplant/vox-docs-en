@@ -1,0 +1,133 @@
+---
+title: "DevicePermission (class)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Class that represents permission states for the microphone, speaker, camera, and screen sharing.
+
+Firefox-specific behavior:
+  - Dismissing the permission popup is treated as a temporary denial
+
+Safari-specific behavior:
+  - Dismissing the permission popup is treated as a temporary denial
+  - Permission changes in the browser settings may not update the SDK watchable properties
+  - When a denied permission is changed in the browser settings, the SDK watchable property remains denied, but the permission can be requested
+  - Temporary denial sets the SDK watchable property to denied, but allows requesting the permission again
+  - Denying temporarily or dismissing the permission popup 3 times blocks permission requests (even after the page refresh). Open the page in a new tab to request the permission again
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [requestAudioPermission](/reference/websdk5/stream/devicepermission#requestaudiopermission)
+- [requestCameraPermission](/reference/websdk5/stream/devicepermission#requestcamerapermission)
+- [requestPermissions](/reference/websdk5/stream/devicepermission#requestpermissions)
+
+**Properties**
+
+- [camera](/reference/websdk5/stream/devicepermission#camera)
+- [microphone](/reference/websdk5/stream/devicepermission#microphone)
+- [screenSharing](/reference/websdk5/stream/devicepermission#screensharing)
+- [speaker](/reference/websdk5/stream/devicepermission#speaker)
+
+</div>
+
+## Methods
+
+<h3 id="requestaudiopermission" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestAudioPermission</h3>
+
+<div className="sdk-reference-signature">
+
+`requestAudioPermission(): Promise<`[`PermissionState`](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)`>`
+
+</div>
+
+Requests the audio permission.
+
+Returns a promise that resolves to a [PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state).
+
+**Returns:** Promise&lt;[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)>
+
+<h3 id="requestcamerapermission" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestCameraPermission</h3>
+
+<div className="sdk-reference-signature">
+
+`requestCameraPermission(): Promise<`[`PermissionState`](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)`>`
+
+</div>
+
+Requests the camera permission.
+
+Calling this method can affect [StreamManager.createVideoStream](/reference/websdk5/stream/streammanager#createvideostream) or [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
+
+Note: Repeated calls of this method may briefly activate the camera indicator, even when the permission is already granted.
+
+Returns a promise that resolves to a [PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state).
+
+**Returns:** Promise&lt;[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)>
+
+<h3 id="requestpermissions" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestPermissions</h3>
+
+<div className="sdk-reference-signature">
+
+`requestPermissions(options: `[`RequestPermissionsOptions`](/reference/websdk5/stream/requestpermissionsoptions)`): Promise<`[`DevicesPermissionState`](/reference/websdk5/stream/devicespermissionstate)`>`
+
+</div>
+
+Requests permissions for camera and audio devices.
+
+Returns a promise that resolves to a [DevicesPermissionState](/reference/websdk5/stream/devicespermissionstate) containing the permission states for camera, microphone, and speaker.
+
+If the initial request fails, automatically retries each requested permission separately
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="requestpermissions-parameter-options" className="sdk-reference-anchor" />`options` | [`RequestPermissionsOptions`](/reference/websdk5/stream/requestpermissionsoptions) | Required |  |
+
+**Returns:** Promise&lt;[DevicesPermissionState](/reference/websdk5/stream/devicespermissionstate)>
+
+## Properties
+
+<h3 id="camera" className="sdk-reference-member-heading">camera</h3>
+
+<div className="sdk-reference-signature">
+
+`camera: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`PermissionState`](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)`>`
+
+</div>
+
+Watchable property that allows getting the camera permission state.
+
+<h3 id="microphone" className="sdk-reference-member-heading">microphone</h3>
+
+<div className="sdk-reference-signature">
+
+`microphone: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`PermissionState`](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)`>`
+
+</div>
+
+Watchable property that allows getting the microphone permission state.
+
+<h3 id="screensharing" className="sdk-reference-member-heading">screenSharing</h3>
+
+<div className="sdk-reference-signature">
+
+`screenSharing: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`PermissionState`](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)`>`
+
+</div>
+
+Watchable property that allows getting the permission state for screen sharing.
+
+<h3 id="speaker" className="sdk-reference-member-heading">speaker</h3>
+
+<div className="sdk-reference-signature">
+
+`speaker: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`PermissionState`](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)`>`
+
+</div>
+
+Watchable property that allows getting the speaker permission state.

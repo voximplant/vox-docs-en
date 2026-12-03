@@ -1,0 +1,78 @@
+---
+title: "ConnectionStatsReport (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Statistics](/reference/websdk5/statistics/overview)
+
+Interface that represents the media connectivity statistics.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [availableOutgoingBitrate](/reference/websdk5/statistics/connectionstatsreport#availableoutgoingbitrate)
+- [localCandidateType](/reference/websdk5/statistics/connectionstatsreport#localcandidatetype)
+- [remoteCandidateType](/reference/websdk5/statistics/connectionstatsreport#remotecandidatetype)
+- [rtt](/reference/websdk5/statistics/connectionstatsreport#rtt)
+
+</div>
+
+## Properties
+
+<h3 id="availableoutgoingbitrate" className="sdk-reference-member-heading">availableOutgoingBitrate</h3>
+
+<div className="sdk-reference-signature">
+
+`availableOutgoingBitrate: null | number`
+
+</div>
+
+Available outgoing bitrate calculated by the underlying congestion control by combining the available bitrate
+for all the outgoing RTP streams with the current selected candidate pair.
+
+Not supported in the Firefox browser (the value is null).
+
+<h3 id="localcandidatetype" className="sdk-reference-member-heading">localCandidateType</h3>
+
+<div className="sdk-reference-signature">
+
+`localCandidateType: string`
+
+</div>
+
+Local ICE candidate type.
+
+Possible values:
+- "host" - A host candidate
+- "srflx" - A server reflexive candidate
+- "prflx" - A peer reflexive candidate
+- "relay" - A relay candidate
+
+<h3 id="remotecandidatetype" className="sdk-reference-member-heading">remoteCandidateType</h3>
+
+<div className="sdk-reference-signature">
+
+`remoteCandidateType: string`
+
+</div>
+
+Remote ICE candidate type.
+
+Possible values:
+- "host" - A host candidate
+- "srflx" - A server reflexive candidate
+- "prflx" - A peer reflexive candidate
+- "relay" - A relay candidate
+
+<h3 id="rtt" className="sdk-reference-member-heading">rtt</h3>
+
+<div className="sdk-reference-signature">
+
+`rtt: null | number`
+
+</div>
+
+Represents the latest round trip time measured in seconds.
+
+Not supported in the Firefox browser (the value is null).

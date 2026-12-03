@@ -29,7 +29,7 @@ allowWebSocketConnections(): void
 ### callConference
 
 Makes a call to a conference via Conference module. If there is no such conference, it is created in the first method's call. The method is designed to be called in a simple incoming scenario, then it can trigger another special scenario which contains logic of the conference.
-The method can trigger the Failed event in 60 sec, see the [session limits](/help/troubleshooting/limits-and-restrictions) for details.
+The method can trigger the Failed event in 60 sec, see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details.
 
 ```ts
 callConference(conferenceId: string, callerid: string, displayName: string, headers?: { [header: string]: string }, scheme?: Scheme): Call
@@ -50,7 +50,7 @@ callConference(conferenceId: string, callerid: string, displayName: string, head
 ### callPSTN
 
 Starts an outgoing call to the specified phone number. Calls that are more expensive than 20 cents per minute and calls to Africa are blocked by default for security reasons.
-The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](/help/troubleshooting/limits-and-restrictions) for details.
+The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details.
 
 ```ts
 callPSTN(number: string, callerid: string, parameters?: CallPSTNParameters): Call
@@ -66,7 +66,7 @@ callPSTN(number: string, callerid: string, parameters?: CallPSTNParameters): Cal
 
 ### callSIP
 
-Starts an outgoing call to the external SIP system or to another user of the same application. Supported codecs are: [G.729](https://www.itu.int/rec/T-REC-G.729), [G.722](https://www.itu.int/rec/T-REC-G.722), [G.711 (u-law and a-law)](https://www.itu.int/rec/T-REC-G.711), [Opus](https://opus-codec.org/), [ILBC](https://webrtc.github.io/webrtc-org/license/ilbc-freeware/), [H.264](https://www.itu.int/rec/T-REC-H.264), [VP8](https://tools.ietf.org/html/rfc6386). The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](/help/troubleshooting/limits-and-restrictions) for details.
+Starts an outgoing call to the external SIP system or to another user of the same application. Supported codecs are: [G.729](https://www.itu.int/rec/T-REC-G.729), [G.722](https://www.itu.int/rec/T-REC-G.722), [G.711 (u-law and a-law)](https://www.itu.int/rec/T-REC-G.711), [Opus](https://opus-codec.org/), [ILBC](https://webrtc.github.io/webrtc-org/license/ilbc-freeware/), [H.264](https://www.itu.int/rec/T-REC-H.264), [VP8](https://tools.ietf.org/html/rfc6386). The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details.
 
 ```ts
 callSIP(to: string, parameters?: CallSIPParameters): Call
@@ -81,7 +81,7 @@ callSIP(to: string, parameters?: CallSIPParameters): Call
 ### callUser
 
 Starts an outgoing call to the specified Voximplant user. The JavaScript scenario that uses this method and user being called should be both associated with the same Voximplant application.
-The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](/help/troubleshooting/limits-and-restrictions) for details.
+The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details.
 
 ```ts
 callUser(parameters: CallUserParameters): Call
@@ -96,7 +96,7 @@ callUser(parameters: CallUserParameters): Call
 Start an outgoing call to the specified Voximplant user in peer-to-peer mode.
 The JavaScript scenario with this method and the destination user should be both within the same Voximplant application.
 Audio playback and recording does not work. P2P mode is available only for calls between SDKs.
-The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](/help/troubleshooting/limits-and-restrictions) for details. **IMPORTANT**: calling this method makes impossible to use the non-P2P mode for a new call and specified incomingCall.
+The method can trigger the `CallEvents.Failed` event in 60 sec, see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details. **IMPORTANT**: calling this method makes impossible to use the non-P2P mode for a new call and specified incomingCall.
 So the following methods cannot be used: `Call.say`, `Call.sendDigits`, `Call.sendMediaTo`, `Call.stopMediaTo`.
 
 ```ts
@@ -114,7 +114,7 @@ callUserDirect(incomingCall: Call, username: string, parameters: CallUserDirectP
 ### callWhatsappUser
 
 Starts an outgoing call to the specified WhatsApp user.
-This method requires a WhatsApp Business account. Read more in the [WhatsApp Business-initiated calls](/voice-ai/network-options/whatsapp) article.
+This method requires a WhatsApp Business account. Read more in the [WhatsApp Business-initiated calls](https://docs.voximplant.ai/getting-started/network-options/whatsapp) article.
 
 ```ts
 callWhatsappUser(parameters: CallWhatsappUserParameters): Call

@@ -1,0 +1,89 @@
+---
+title: Sarvam
+subtitle: 'Sarvam streaming text-to-speech integration. Add the following line to your scenario code to use the namespace: ``` require(Modules.Sarvam); ```'
+---
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Sarvam realtime STT" icon="fa-duotone fa-microphone" href="https://docs.voximplant.ai/feature-guides/speech/sarvam-stt">
+    Transcribe a live call with Sarvam speech recognition.
+  </Card>
+  <Card title="Sarvam realtime TTS" icon="fa-duotone fa-volume-high" href="https://docs.voximplant.ai/feature-guides/speech/sarvam-tts">
+    Stream text into a call with the Sarvam TTS player.
+  </Card>
+</CardGroup>
+
+## Classes
+
+- [RealtimeTTSPlayer](/reference/voxengine/sarvam/realtime-tts-player)
+## Functions
+
+### createRealtimeTTSPlayer
+
+Creates a new [Sarvam.RealtimeTTSPlayer](/reference/voxengine/sarvam/realtime-tts-player) instance with the specified text (TTS is used to play the text). You can attach media streams later via the `Sarvam.RealtimeTTSPlayer.sendMediaTo` or `VoxEngine.sendMediaBetween` methods.
+
+The player opens with a config message. The text is sent next, as a separate text message. Call `Sarvam.RealtimeTTSPlayer.flush` to finish the utterance.
+
+```ts
+createRealtimeTTSPlayer(text: string, parameters?: RealtimeTTSPlayerParameters): RealtimeTTSPlayer
+```
+
+**Parameters**
+
+<ParamField path="text" type="string" required />
+
+<ParamField path="parameters" type="RealtimeTTSPlayerParameters" />
+
+## Types
+
+### RealtimeTTSPlayerParameters
+
+*Extends:* `_WebSocketBasedClientParameters`
+
+[Sarvam.RealtimeTTSPlayer](/reference/voxengine/sarvam/realtime-tts-player) parameters. Can be passed as arguments to the `Sarvam.createRealtimeTTSPlayer` method.
+
+<a id="realtimettsplayerparameters-apikey" />
+<ParamField path="apiKey" type="string">
+_optional_
+
+Optional. Sarvam API key (`api-subscription-key`). Use your Sarvam API key if you have your own Sarvam account.
+</ParamField>
+
+<a id="realtimettsplayerparameters-configparameters" />
+<ParamField path="configParameters" type="Object">
+_optional_
+
+Optional. Object to provide parameters directly to the Sarvam provider Configure Connection message. Find more information in the [documentation](https://docs.sarvam.ai/api-reference/text-to-speech/stream#send.Configure-Connection).
+</ParamField>
+
+#### Inherited fields
+
+<a id="realtimettsplayerparameters-privacy" />
+<ParamField path="privacy" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Whether to enable the privacy functionality.
+
+If privacy is enabled, the logging for the WebSocket connection is disabled.
+
+NOTE: the default value is **false**.
+</ParamField>
+
+<a id="realtimettsplayerparameters-statistics" />
+<ParamField path="statistics" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Enables statistics functionality.
+</ParamField>
+
+<a id="realtimettsplayerparameters-trace" />
+<ParamField path="trace" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Whether to enable the tracing functionality.
+
+If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage.
+
+NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues.
+</ParamField>

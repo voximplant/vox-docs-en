@@ -1,0 +1,70 @@
+---
+title: "RemoteVideoStream (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+Class that represents a video stream from other participant(s) in a call or a conference.
+
+Inherits from [VideoStream](/reference/androidsdk3/android/sdk/calls/videostream) class.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addVideoRenderer](/reference/androidsdk3/android/sdk/calls/remotevideostream#addvideorenderer)
+- [removeVideoRenderer](/reference/androidsdk3/android/sdk/calls/remotevideostream#removevideorenderer)
+- [toString](/reference/androidsdk3/android/sdk/calls/remotevideostream#tostring)
+
+</div>
+
+## Methods
+
+<h3 id="addvideorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addVideoRenderer</h3>
+
+<div className="sdk-reference-signature">
+
+`fun addVideoRenderer(videoSink: VideoSink, scaleType: `[`RenderScaleType`](/reference/androidsdk3/android/sdk/calls/renderscaletype)`, callback: `[`RendererCallback`](/reference/androidsdk3/android/sdk/calls/videostream/renderercallback)`): Unit`
+
+</div>
+
+Adds a video renderer.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addvideorenderer-parameter-videosink" className="sdk-reference-anchor" />`videoSink` | `VideoSink` |  | `SurfaceViewRenderer` or `TextureViewRenderer` |
+| <a id="addvideorenderer-parameter-scaletype" className="sdk-reference-anchor" />`scaleType` | [`RenderScaleType`](/reference/androidsdk3/android/sdk/calls/renderscaletype) |  | Scale type for the video renderer |
+| <a id="addvideorenderer-parameter-callback" className="sdk-reference-anchor" />`callback` | [`RendererCallback`](/reference/androidsdk3/android/sdk/calls/videostream/renderercallback) |  | Callback invoked once the video renderer starts or fails to start |
+
+**Returns:** Unit
+
+<h3 id="removevideorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeVideoRenderer</h3>
+
+<div className="sdk-reference-signature">
+
+`fun removeVideoRenderer(videoSink: VideoSink): Unit`
+
+</div>
+
+Removes a previously added video renderer.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removevideorenderer-parameter-videosink" className="sdk-reference-anchor" />`videoSink` | `VideoSink` |  | `SurfaceViewRenderer` or `TextureViewRenderer` |
+
+**Returns:** Unit
+
+<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
+
+<div className="sdk-reference-signature">
+
+`fun toString(): String`
+
+</div>
+
+**Returns:** String

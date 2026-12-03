@@ -1,0 +1,179 @@
+---
+title: "Core (class)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Core](/reference/websdk5/core/overview)
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [getModule](/reference/websdk5/core/core#getmodule)
+- [getModuleAsync](/reference/websdk5/core/core#getmoduleasync)
+- [init](/reference/websdk5/core/core#init)
+- [registerModules](/reference/websdk5/core/core#registermodules)
+
+**Properties**
+
+- [client](/reference/websdk5/core/core#client)
+
+</div>
+
+## Methods
+
+<h3 id="getmodule" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getModule</h3>
+
+<div className="sdk-reference-signature">
+
+`getModule(token: Token): undefined | Module`
+
+</div>
+
+Returns a registered module by its token synchronously.
+
+If no module is registered with the specified token, returns undefined.
+
+
+**See:** [ConferenceManager](/reference/websdk5/conference/conferencemanager), [CallManager](/reference/websdk5/call/callmanager), [SmartQueue](/reference/websdk5/smartqueue/smartqueue),
+[StreamModule](/reference/websdk5/stream/streammodule), [NoiseSuppressionBalanced](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+**Parameters**
+
+<div className="sdk-reference-field" id="getmodule-parameter-token">
+
+`token` · Required
+
+**Type:** Token
+
+Module token
+
+
+**See:** [Conference.conferenceToken](/reference/websdk5/conference/conferencetoken), [Call.callToken](/reference/websdk5/call/calltoken), [SmartQueue.smartQueueToken](/reference/websdk5/smartqueue/smartqueuetoken),
+[Stream.streamToken](/reference/websdk5/stream/streamtoken), [NoiseSuppressionBalanced.noiseSuppressionBalancedToken](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedtoken), [NoiseSuppressionAggressive.noiseSuppressionAggressiveToken](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressivetoken)
+
+</div>
+
+**Returns:** undefined | Module
+
+**See also**
+
+[ConferenceManager](/reference/websdk5/conference/conferencemanager), [CallManager](/reference/websdk5/call/callmanager), [SmartQueue](/reference/websdk5/smartqueue/smartqueue),
+[StreamModule](/reference/websdk5/stream/streammodule), [NoiseSuppressionBalanced](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+<h3 id="getmoduleasync" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getModuleAsync</h3>
+
+<div className="sdk-reference-signature">
+
+`getModuleAsync(token: Token): Promise<Module>`
+
+</div>
+
+Returns a registered module by its token.
+
+If a module with the specified token is registered, returns it immediately.
+
+If a module with the specified token is not registered, returns a promise that is resolved/rejected only after
+the module registration is complete.
+
+
+**See:** [ConferenceManager](/reference/websdk5/conference/conferencemanager), [CallManager](/reference/websdk5/call/callmanager), [SmartQueue](/reference/websdk5/smartqueue/smartqueue), [StreamModule](/reference/websdk5/stream/streammodule),
+[NoiseSuppressionBalanced](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+**Parameters**
+
+<div className="sdk-reference-field" id="getmoduleasync-parameter-token">
+
+`token` · Required
+
+**Type:** Token
+
+Module token
+
+
+**See:** [Conference.conferenceToken](/reference/websdk5/conference/conferencetoken), [Call.callToken](/reference/websdk5/call/calltoken), [SmartQueue.smartQueueToken](/reference/websdk5/smartqueue/smartqueuetoken),
+[Stream.streamToken](/reference/websdk5/stream/streamtoken), [NoiseSuppressionBalanced.noiseSuppressionBalancedToken](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedtoken), [NoiseSuppressionAggressive.noiseSuppressionAggressiveToken](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressivetoken)
+
+</div>
+
+**Returns:** Promise&lt;Module>
+
+**Throws**
+
+[CoreInternalError](/reference/websdk5/core/errors/coreinternalerror) if a module registration has failed after this method call
+
+**See also**
+
+[ConferenceManager](/reference/websdk5/conference/conferencemanager), [CallManager](/reference/websdk5/call/callmanager), [SmartQueue](/reference/websdk5/smartqueue/smartqueue), [StreamModule](/reference/websdk5/stream/streammodule),
+[NoiseSuppressionBalanced](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+<h3 id="init" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> init</h3>
+
+<div className="sdk-reference-signature">
+
+`init(options?: `[`CoreInitOptions`](/reference/websdk5/core/coreinitoptions)`): `[`Core`](/reference/websdk5/core/core)
+
+</div>
+
+Initializes the SDK and returns an instance.
+
+If the SDK is already initialized, returns the previously created instance without applying the new options.
+
+**Static.**
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="init-parameter-options" className="sdk-reference-anchor" />`options` | [`CoreInitOptions`](/reference/websdk5/core/coreinitoptions) | Optional | Initialization options |
+
+**Returns:** [Core](/reference/websdk5/core/core)
+
+<h3 id="registermodules" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> registerModules</h3>
+
+<div className="sdk-reference-signature">
+
+`registerModules(modules: ModuleLoader[]): void`
+
+</div>
+
+Registers the SDK modules in the WebSDK container.
+
+It is allowed to call this method multiple times and register the modules as needed.
+
+Modules cannot be obtained and used until they are successfully registered.
+
+After calling this method, all specified modules are initialized and available via [Core.getModule](/reference/websdk5/core/core#getmodule) or [Core.getModuleAsync](/reference/websdk5/core/core#getmoduleasync).
+
+
+**See:** [ConferenceLoader](/reference/websdk5/conference/conferenceloader), [CallLoader](/reference/websdk5/call/callloader), [SmartQueueLoader](/reference/websdk5/smartqueue/smartqueueloader),
+[StreamLoader](/reference/websdk5/stream/streamloader), [NoiseSuppressionBalancedLoader](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedloader), [NoiseSuppressionAggressiveLoader](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressiveloader)
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="registermodules-parameter-modules" className="sdk-reference-anchor" />`modules` | `ModuleLoader[]` | Required |  |
+
+**Returns:** void
+
+**Throws**
+
+[DependencyMissingError](/reference/websdk5/core/sharederrors/dependencymissingerror)
+
+**See also**
+
+[ConferenceLoader](/reference/websdk5/conference/conferenceloader), [CallLoader](/reference/websdk5/call/callloader), [SmartQueueLoader](/reference/websdk5/smartqueue/smartqueueloader),
+[StreamLoader](/reference/websdk5/stream/streamloader), [NoiseSuppressionBalancedLoader](/reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedloader), [NoiseSuppressionAggressiveLoader](/reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressiveloader)
+
+## Properties
+
+<h3 id="client" className="sdk-reference-member-heading">client</h3>
+
+<div className="sdk-reference-signature">
+
+`client: `[`Client`](/reference/websdk5/core/client)
+
+</div>
+
+Client instance.

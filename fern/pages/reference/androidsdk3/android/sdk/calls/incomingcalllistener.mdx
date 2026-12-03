@@ -1,0 +1,30 @@
+---
+title: "IncomingCallListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+Interface that handles incoming calls.
+
+## Methods
+
+<h3 id="onincomingcall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onIncomingCall</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onIncomingCall(call: `[`Call`](/reference/androidsdk3/android/sdk/calls/call)`, hasIncomingVideo: Boolean, headers: Map<String, String>?): Unit`
+
+</div>
+
+Triggered when there is a new incoming call to current user.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onincomingcall-parameter-call" className="sdk-reference-anchor" />`call` | [`Call`](/reference/androidsdk3/android/sdk/calls/call) |  | Incoming call instance |
+| <a id="onincomingcall-parameter-hasincomingvideo" className="sdk-reference-anchor" />`hasIncomingVideo` | `Boolean` |  | Whether the caller is the video call initiator |
+| <a id="onincomingcall-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional SIP headers received with the message |
+
+**Returns:** Unit

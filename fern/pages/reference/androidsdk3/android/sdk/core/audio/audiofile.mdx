@@ -1,0 +1,149 @@
+---
+title: "AudioFile (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[audio](/reference/androidsdk3/android/sdk/core/audio/overview)
+
+<div className="sdk-reference-member-index">
+
+**Constructors**
+
+- [AudioFile](/reference/androidsdk3/android/sdk/core/audio/audiofile#ctor)
+
+**Methods**
+
+- [play](/reference/androidsdk3/android/sdk/core/audio/audiofile#play)
+- [release](/reference/androidsdk3/android/sdk/core/audio/audiofile#release)
+- [stop](/reference/androidsdk3/android/sdk/core/audio/audiofile#stop)
+
+**Properties**
+
+- [listener](/reference/androidsdk3/android/sdk/core/audio/audiofile#listener)
+
+</div>
+
+## Constructors
+
+<h3 id="ctor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> AudioFile overloads</h3>
+
+- [`AudioFile(uri: Uri, audioFileUsage: AudioFileUsage)`](/reference/androidsdk3/android/sdk/core/audio/audiofile#ctor-a416337f6c)
+- [`AudioFile(url: String, audioFileUsage: AudioFileUsage)`](/reference/androidsdk3/android/sdk/core/audio/audiofile#ctor-50e1c6bee6)
+- [`AudioFile(resId: Int, audioFileUsage: AudioFileUsage)`](/reference/androidsdk3/android/sdk/core/audio/audiofile#ctor-d9419848da)
+
+<h4 id="ctor-a416337f6c" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> AudioFile (1)</h4>
+
+<div className="sdk-reference-signature">
+
+`AudioFile(uri: Uri, audioFileUsage: `[`AudioFileUsage`](/reference/androidsdk3/android/sdk/core/audio/audiofileusage)`)`
+
+</div>
+
+Creates [AudioFile](/reference/androidsdk3/android/sdk/core/audio/audiofile) instance to play audio file from Uri.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="ctor-a416337f6c-parameter-uri" className="sdk-reference-anchor" />`uri` | `Uri` |  | Location of the audio file to play |
+| <a id="ctor-a416337f6c-parameter-audiofileusage" className="sdk-reference-anchor" />`audioFileUsage` | [`AudioFileUsage`](/reference/androidsdk3/android/sdk/core/audio/audiofileusage) |  | Usage mode for playback |
+
+<h4 id="ctor-50e1c6bee6" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> AudioFile (2)</h4>
+
+<div className="sdk-reference-signature">
+
+`AudioFile(url: String, audioFileUsage: `[`AudioFileUsage`](/reference/androidsdk3/android/sdk/core/audio/audiofileusage)`)`
+
+</div>
+
+Creates [AudioFile](/reference/androidsdk3/android/sdk/core/audio/audiofile) instance to play audio file from URL.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="ctor-50e1c6bee6-parameter-url" className="sdk-reference-anchor" />`url` | `String` |  | HTTP URL of the stream to play |
+| <a id="ctor-50e1c6bee6-parameter-audiofileusage" className="sdk-reference-anchor" />`audioFileUsage` | [`AudioFileUsage`](/reference/androidsdk3/android/sdk/core/audio/audiofileusage) |  | Usage mode for playback |
+
+<h4 id="ctor-d9419848da" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> AudioFile (3)</h4>
+
+<div className="sdk-reference-signature">
+
+`AudioFile(resId: Int, audioFileUsage: `[`AudioFileUsage`](/reference/androidsdk3/android/sdk/core/audio/audiofileusage)`)`
+
+</div>
+
+Creates [AudioFile](/reference/androidsdk3/android/sdk/core/audio/audiofile) instance to play audio file from the application resources.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="ctor-d9419848da-parameter-resid" className="sdk-reference-anchor" />`resId` | `Int` |  | Raw resource ID of the audio file to play (`R.raw.something`) |
+| <a id="ctor-d9419848da-parameter-audiofileusage" className="sdk-reference-anchor" />`audioFileUsage` | [`AudioFileUsage`](/reference/androidsdk3/android/sdk/core/audio/audiofileusage) |  | Usage mode for playback |
+
+## Methods
+
+<h3 id="play" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> play</h3>
+
+<div className="sdk-reference-signature">
+
+`fun play(loop: Boolean): Unit`
+
+</div>
+
+Starts playing an audio file.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="play-parameter-loop" className="sdk-reference-anchor" />`loop` | `Boolean` | Optional | Whether to loop the audio file |
+
+**Returns:** Unit
+
+<h3 id="release" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> release</h3>
+
+<div className="sdk-reference-signature">
+
+`fun release(): Unit`
+
+</div>
+
+Releases all resources allocated for playing audio file.
+
+Must be called even if the file is not played.
+
+**Returns:** Unit
+
+<h3 id="stop" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stop</h3>
+
+<div className="sdk-reference-signature">
+
+`fun stop(pause: Boolean): Unit`
+
+</div>
+
+Stops or pauses playing an audio file.
+
+If the file is paused, it is possible to continue to play it by calling [AudioFile.play](/reference/androidsdk3/android/sdk/core/audio/audiofile#play) from the position it has been stopped.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="stop-parameter-pause" className="sdk-reference-anchor" />`pause` | `Boolean` |  | Whether to pause the audio file |
+
+**Returns:** Unit
+
+## Properties
+
+<h3 id="listener" className="sdk-reference-member-heading">listener</h3>
+
+<div className="sdk-reference-signature">
+
+`var listener: `[`AudioFileListener`](/reference/androidsdk3/android/sdk/core/audio/audiofilelistener)`?`
+
+</div>
+
+Registers a listener to be notified about events regarding audio file playing status.

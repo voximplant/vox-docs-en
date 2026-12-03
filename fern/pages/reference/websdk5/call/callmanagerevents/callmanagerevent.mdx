@@ -1,0 +1,28 @@
+---
+title: "CallManagerEvent (enum)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[CallManagerEvents](/reference/websdk5/call/callmanagerevents/overview)
+
+## Values
+
+<h3 id="incomingcall" className="sdk-reference-member-heading">IncomingCall</h3>
+
+<div className="sdk-reference-signature">
+
+`IncomingCall: "IncomingCall"`
+
+</div>
+
+Triggered when an incoming call arrives to the current user.
+
+Listener is called with [CallManagerIncomingCall](/reference/websdk5/call/callmanagerevents/callmanagerincomingcall) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="incomingcall-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
+| <a id="incomingcall-parameter-hasincomingvideo" className="sdk-reference-anchor" />`hasIncomingVideo` | `boolean` | Required | Whether the incoming call has video |
+| <a id="incomingcall-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |

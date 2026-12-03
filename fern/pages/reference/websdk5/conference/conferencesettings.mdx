@@ -1,0 +1,141 @@
+---
+title: "ConferenceSettings (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Conference](/reference/websdk5/conference/overview)
+
+Conference settings with additional conference parameters, such as the preferred video codec, custom data, extra headers, etc.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [conferenceName](/reference/websdk5/conference/conferencesettings#conferencename)
+- [customData](/reference/websdk5/conference/conferencesettings#customdata)
+- [extraHeaders](/reference/websdk5/conference/conferencesettings#extraheaders)
+- [muteAudio](/reference/websdk5/conference/conferencesettings#muteaudio)
+- [preferredVideoCodec](/reference/websdk5/conference/conferencesettings#preferredvideocodec)
+- [reportStats](/reference/websdk5/conference/conferencesettings#reportstats)
+- [simulcast](/reference/websdk5/conference/conferencesettings#simulcast)
+- [statsReportInterval](/reference/websdk5/conference/conferencesettings#statsreportinterval)
+
+</div>
+
+## Properties
+
+<h3 id="conferencename" className="sdk-reference-member-heading">conferenceName</h3>
+
+<div className="sdk-reference-signature">
+
+`conferenceName: string`
+
+</div>
+
+Сonference name. For SIP compatibility reasons it should be a non-empty string.
+
+<h3 id="customdata" className="sdk-reference-member-heading">customData</h3>
+
+<div className="sdk-reference-signature">
+
+`customData?: string`
+
+</div>
+
+Custom string associated with a call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting)
+event or [Call History](https://voximplant.com/docs/references/httpapi/history#getcallhistory) via Management API.
+
+Maximum size is 200 bytes.
+
+Use the [Call.sendMessage](/reference/websdk5/call/call#sendmessage) method to pass a string over the limit; in order to pass a large data use
+[media_session_access_url](https://voximplant.com/docs/references/httpapi/scenarios#startscenarios) on your backend.
+
+**Optional.**
+
+<h3 id="extraheaders" className="sdk-reference-member-heading">extraHeaders</h3>
+
+<div className="sdk-reference-signature">
+
+`extraHeaders?: Record<string, string>`
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with “X-” to be processed by SDK.
+
+**Optional.**
+
+<h3 id="muteaudio" className="sdk-reference-member-heading">muteAudio</h3>
+
+<div className="sdk-reference-signature">
+
+`muteAudio?: boolean`
+
+</div>
+
+Whether the audio should be muted when the user joins a conference.
+
+**Optional.**
+
+<h3 id="preferredvideocodec" className="sdk-reference-member-heading">preferredVideoCodec</h3>
+
+<div className="sdk-reference-signature">
+
+`preferredVideoCodec?: `[`VideoCodec`](/reference/websdk5/core/videocodec)
+
+</div>
+
+Preferred video codec for a particular call that these settings are applied to.
+
+The default value is [VideoCodec.Auto](/reference/websdk5/core/videocodec#auto).
+
+**Optional.**
+
+<h3 id="reportstats" className="sdk-reference-member-heading">reportStats</h3>
+
+<div className="sdk-reference-signature">
+
+`reportStats?: boolean`
+
+</div>
+
+Whether the [ConferenceStatsReport](/reference/websdk5/conference/events/conferencestatsreport) event should be triggered for a call.
+
+The default value is false.
+
+**Optional.**
+
+<h3 id="simulcast" className="sdk-reference-member-heading">simulcast</h3>
+
+<div className="sdk-reference-signature">
+
+`simulcast?: boolean`
+
+</div>
+
+Whether the simulcast feature is enabled in a conference call.
+
+Applicable only for video conferences.
+
+The default value is true.
+
+**Optional.**
+
+<h3 id="statsreportinterval" className="sdk-reference-member-heading">statsReportInterval</h3>
+
+<div className="sdk-reference-signature">
+
+`statsReportInterval?: number`
+
+</div>
+
+Conference statistics collection interval in milliseconds.
+
+The default value is 1000.
+
+The interval value should be multiple of 500, otherwise the provided value is rounded to a less value that is multiple of 500.
+
+To receive the [ConferenceEvent.StatsReport](/reference/websdk5/conference/events/conferenceevent#statsreport) event, [ConferenceSettings.reportStats](/reference/websdk5/conference/conferencesettings#reportstats) should be set to true.
+
+**Optional.**

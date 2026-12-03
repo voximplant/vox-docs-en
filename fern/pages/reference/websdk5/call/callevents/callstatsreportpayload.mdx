@@ -1,0 +1,83 @@
+---
+title: "CallStatsReportPayload (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[CallEvents](/reference/websdk5/call/callevents/overview)
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [connection](/reference/websdk5/call/callevents/callstatsreportpayload#connection)
+- [localAudio](/reference/websdk5/call/callevents/callstatsreportpayload#localaudio)
+- [localVideo](/reference/websdk5/call/callevents/callstatsreportpayload#localvideo)
+- [mos](/reference/websdk5/call/callevents/callstatsreportpayload#mos)
+- [remote](/reference/websdk5/call/callevents/callstatsreportpayload#remote)
+- [timestamp](/reference/websdk5/call/callevents/callstatsreportpayload#timestamp)
+
+</div>
+
+## Properties
+
+<h3 id="connection" className="sdk-reference-member-heading">connection</h3>
+
+<div className="sdk-reference-signature">
+
+`connection: `[`ConnectionStatsReport`](/reference/websdk5/statistics/connectionstatsreport)
+
+</div>
+
+Media connectivity statistics.
+
+<h3 id="localaudio" className="sdk-reference-member-heading">localAudio</h3>
+
+<div className="sdk-reference-signature">
+
+`localAudio: `[`LocalAudioStreamStatsReport`](/reference/websdk5/statistics/localaudiostreamstatsreport)
+
+</div>
+
+Statistics for all active outgoing audio streams in a call at the moment of the statistics collection.
+
+<h3 id="localvideo" className="sdk-reference-member-heading">localVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`localVideo: `[`LocalVideoStreamStatsReport`](/reference/websdk5/statistics/localvideostreamstatsreport)
+
+</div>
+
+Statistics for all active outgoing video streams in a call at the moment of the statistics collection.
+
+<h3 id="mos" className="sdk-reference-member-heading">mos</h3>
+
+<div className="sdk-reference-signature">
+
+`mos: MOSReport`
+
+</div>
+
+Mean opinion score metrics for the call audio.
+
+**Since:** 5.4.0
+
+<h3 id="remote" className="sdk-reference-member-heading">remote</h3>
+
+<div className="sdk-reference-signature">
+
+`remote: { audio: `[`RemoteAudioStreamStatsReport`](/reference/websdk5/statistics/remoteaudiostreamstatsreport)`, video: `[`RemoteVideoStreamStatsReport`](/reference/websdk5/statistics/remotevideostreamstatsreport)` }`
+
+</div>
+
+Statistics for all incoming audio and video streams of a call at the moment of the statistics collection.
+
+<h3 id="timestamp" className="sdk-reference-member-heading">timestamp</h3>
+
+<div className="sdk-reference-signature">
+
+`timestamp: number`
+
+</div>
+
+Time at which the call statistics are collected, relative to the UNIX epoch (Jan 1, 1970, UTC), in microseconds.

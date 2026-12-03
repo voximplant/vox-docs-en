@@ -1,0 +1,53 @@
+---
+title: "ConferenceManager (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Conference](/reference/websdk5/conference/overview)
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [createConference](/reference/websdk5/conference/conferencemanager#createconference)
+- [getConferences](/reference/websdk5/conference/conferencemanager#getconferences)
+
+</div>
+
+## Methods
+
+<h3 id="createconference" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createConference</h3>
+
+<div className="sdk-reference-signature">
+
+`createConference(settings: `[`ConferenceSettings`](/reference/websdk5/conference/conferencesettings)`): `[`Conference`](/reference/websdk5/conference/conference)
+
+</div>
+
+Creates a conference instance.
+
+The conference should be than started via the [Conference.join](/reference/websdk5/conference/conference#join) method.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="createconference-parameter-settings" className="sdk-reference-anchor" />`settings` | [`ConferenceSettings`](/reference/websdk5/conference/conferencesettings) | Required | Conference settings with additional conference parameters, such as preferred video codec, custom data, extra headers, etc. |
+
+**Returns:** [Conference](/reference/websdk5/conference/conference)
+
+**Throws**
+
+[RequiredParameterError](/reference/websdk5/core/sharederrors/requiredparametererror) if the conference name is undefined or an empty string
+
+<h3 id="getconferences" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getConferences</h3>
+
+<div className="sdk-reference-signature">
+
+`getConferences(): Map<string, `[`Conference`](/reference/websdk5/conference/conference)`>`
+
+</div>
+
+Returns a map of actual conferences with their ids.
+
+**Returns:** Map&lt;string, [Conference](/reference/websdk5/conference/conference)>

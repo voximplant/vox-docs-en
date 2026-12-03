@@ -1,0 +1,123 @@
+---
+title: "SmartQueue (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[SmartQueue](/reference/websdk5/smartqueue/overview)
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addEventListener](/reference/websdk5/smartqueue/smartqueue#addeventlistener)
+- [removeEventListener](/reference/websdk5/smartqueue/smartqueue#removeeventlistener)
+- [setCallStatus](/reference/websdk5/smartqueue/smartqueue#setcallstatus)
+- [setMessagingStatus](/reference/websdk5/smartqueue/smartqueue#setmessagingstatus)
+
+**Properties**
+
+- [callStatus](/reference/websdk5/smartqueue/smartqueue#callstatus)
+- [messagingStatus](/reference/websdk5/smartqueue/smartqueue#messagingstatus)
+
+</div>
+
+## Methods
+
+<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`addEventListener(eventName: `[`SmartQueueEvent`](/reference/websdk5/smartqueue/events/smartqueueevent)`, listener: (event: `[`AnySmartQueueEvent`](/reference/websdk5/smartqueue/events/anysmartqueueevent)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`SmartQueueEvent`](/reference/websdk5/smartqueue/events/smartqueueevent) | Required | Event name |
+| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnySmartQueueEvent`](/reference/websdk5/smartqueue/events/anysmartqueueevent)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
+| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+
+**Returns:** void
+
+<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`removeEventListener(eventName: `[`SmartQueueEvent`](/reference/websdk5/smartqueue/events/smartqueueevent)`, listener: (event: `[`AnySmartQueueEvent`](/reference/websdk5/smartqueue/events/anysmartqueueevent)`) => void | Promise<void>): void`
+
+</div>
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`SmartQueueEvent`](/reference/websdk5/smartqueue/events/smartqueueevent) | Required | Event name |
+| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnySmartQueueEvent`](/reference/websdk5/smartqueue/events/anysmartqueueevent)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+
+**Returns:** void
+
+<h3 id="setcallstatus" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setCallStatus</h3>
+
+<div className="sdk-reference-signature">
+
+`setCallStatus(nextStatus: `[`SmartQueueAgentStatus`](/reference/websdk5/smartqueue/smartqueueagentstatus)`  |  `[`SmartQueueCustomStatus`](/reference/websdk5/smartqueue/smartqueuecustomstatus)`, options?: `[`SetSmartQueueStatusOptions`](/reference/websdk5/smartqueue/setsmartqueuestatusoptions)`): void`
+
+</div>
+
+Sets the agent's status for SmartQueue contact center.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setcallstatus-parameter-nextstatus" className="sdk-reference-anchor" />`nextStatus` | [`SmartQueueAgentStatus`](/reference/websdk5/smartqueue/smartqueueagentstatus)`  \|  `[`SmartQueueCustomStatus`](/reference/websdk5/smartqueue/smartqueuecustomstatus) | Required | SmartQueue call status |
+| <a id="setcallstatus-parameter-options" className="sdk-reference-anchor" />`options` | [`SetSmartQueueStatusOptions`](/reference/websdk5/smartqueue/setsmartqueuestatusoptions) | Optional | Options for setting a status |
+
+**Returns:** void
+
+<h3 id="setmessagingstatus" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setMessagingStatus</h3>
+
+<div className="sdk-reference-signature">
+
+`setMessagingStatus(nextStatus: `[`SmartQueueAgentStatus`](/reference/websdk5/smartqueue/smartqueueagentstatus)`  |  `[`SmartQueueCustomStatus`](/reference/websdk5/smartqueue/smartqueuecustomstatus)`, options?: `[`SetSmartQueueStatusOptions`](/reference/websdk5/smartqueue/setsmartqueuestatusoptions)`): void`
+
+</div>
+
+Sets the SmartQueue messaging status.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setmessagingstatus-parameter-nextstatus" className="sdk-reference-anchor" />`nextStatus` | [`SmartQueueAgentStatus`](/reference/websdk5/smartqueue/smartqueueagentstatus)`  \|  `[`SmartQueueCustomStatus`](/reference/websdk5/smartqueue/smartqueuecustomstatus) | Required | SmartQueue messaging status |
+| <a id="setmessagingstatus-parameter-options" className="sdk-reference-anchor" />`options` | [`SetSmartQueueStatusOptions`](/reference/websdk5/smartqueue/setsmartqueuestatusoptions) | Optional | Options for setting a status |
+
+**Returns:** void
+
+## Properties
+
+<h3 id="callstatus" className="sdk-reference-member-heading">callStatus</h3>
+
+<div className="sdk-reference-signature">
+
+`callStatus: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`SmartQueueStatus`](/reference/websdk5/smartqueue/smartqueuestatus)`>`
+
+</div>
+
+Watchable property that allows getting the current SmartQueue call status and observing its changes.
+
+<h3 id="messagingstatus" className="sdk-reference-member-heading">messagingStatus</h3>
+
+<div className="sdk-reference-signature">
+
+`messagingStatus: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`SmartQueueStatus`](/reference/websdk5/smartqueue/smartqueuestatus)`>`
+
+</div>
+
+Watchable property that allows getting the current SmartQueue messaging status and observing its changes.

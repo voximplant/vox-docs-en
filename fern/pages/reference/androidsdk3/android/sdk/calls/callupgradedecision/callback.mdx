@@ -1,0 +1,53 @@
+---
+title: "Callback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[CallUpgradeDecision](/reference/androidsdk3/android/sdk/calls/callupgradedecision)
+
+Interface to receive the result of [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend).
+
+Methods are invoked on [VICore.callbackExecutor](/reference/androidsdk3/android/sdk/core/vicore#callbackexecutor).
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(exception: `[`CallUpgradeDecisionException`](/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception)`): Unit`
+
+</div>
+
+Reports that [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) has failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-exception" className="sdk-reference-anchor" />`exception` | [`CallUpgradeDecisionException`](/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception) |  | Exception with [CallUpgradeDecisionException.error](/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception#error) details |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(): Unit`
+
+</div>
+
+Reports that [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) has been completed successfully.
+
+After this callback, the [CallListener.onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/calllistener#onremotevideostreamadded) event may be triggered to provide the remote video. The local video may also become available via [Call.localVideoStream](/reference/androidsdk3/android/sdk/calls/call#localvideostream).
+
+**Returns:** Unit

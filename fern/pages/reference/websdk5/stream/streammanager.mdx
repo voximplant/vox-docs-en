@@ -1,0 +1,167 @@
+---
+title: "StreamManager (class)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Class that provides API for creating and managing audio and video streams.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [createAudioStream](/reference/websdk5/stream/streammanager#createaudiostream)
+- [createScreenSharingStream](/reference/websdk5/stream/streammanager#createscreensharingstream)
+- [createVideoStream](/reference/websdk5/stream/streammanager#createvideostream)
+- [getStream](/reference/websdk5/stream/streammanager#getstream)
+- [stopStream](/reference/websdk5/stream/streammanager#stopstream)
+- [wrapAudioStream](/reference/websdk5/stream/streammanager#wrapaudiostream)
+- [wrapVideoStream](/reference/websdk5/stream/streammanager#wrapvideostream)
+
+</div>
+
+## Methods
+
+<h3 id="createaudiostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createAudioStream</h3>
+
+<div className="sdk-reference-signature">
+
+`createAudioStream(config: `[`AudioConfig`](/reference/websdk5/stream/audioconfig)`, deviceId?: string): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Creates an audio stream.
+
+Returns a promise that resolves to a [LocalStream](/reference/websdk5/stream/localstream) object.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="createaudiostream-parameter-config" className="sdk-reference-anchor" />`config` | [`AudioConfig`](/reference/websdk5/stream/audioconfig) | Required | Audio stream configuration |
+| <a id="createaudiostream-parameter-deviceid" className="sdk-reference-anchor" />`deviceId` | `string` | Optional | Preferred audio device id |
+
+**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+
+<h3 id="createscreensharingstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createScreenSharingStream</h3>
+
+<div className="sdk-reference-signature">
+
+`createScreenSharingStream(config?: `[`ScreenSharingConfig`](/reference/websdk5/stream/screensharingconfig)`): Promise<`[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]>`
+
+</div>
+
+Creates a screen sharing stream.
+
+Returns a promise that resolves to a [LocalScreenSharingStream](/reference/websdk5/stream/localscreensharingstream) object.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="createscreensharingstream-parameter-config" className="sdk-reference-anchor" />`config` | [`ScreenSharingConfig`](/reference/websdk5/stream/screensharingconfig) | Optional | Screen sharing configuration |
+
+**Returns:** Promise&lt;[LocalScreenSharingStream](/reference/websdk5/stream/localscreensharingstream)[]>
+
+<h3 id="createvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`createVideoStream(config: `[`VideoConfig`](/reference/websdk5/stream/videoconfig)`, deviceId?: string): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Creates a video stream.
+
+The specified quality in the video configuration can be lowered if the device cannot provided, or if the stream capture has already begun.
+
+Please avoid concurrent calls of this method with [DevicePermission.requestCameraPermission](/reference/websdk5/stream/devicepermission#requestcamerapermission) and [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
+
+Returns a promise that resolves to a [LocalStream](/reference/websdk5/stream/localstream) object.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="createvideostream-parameter-config" className="sdk-reference-anchor" />`config` | [`VideoConfig`](/reference/websdk5/stream/videoconfig) | Required | Video stream configuration |
+| <a id="createvideostream-parameter-deviceid" className="sdk-reference-anchor" />`deviceId` | `string` | Optional | Preferred video device id |
+
+**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+
+<h3 id="getstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getStream</h3>
+
+<div className="sdk-reference-signature">
+
+`getStream(id: string): null | `[`LocalStream`](/reference/websdk5/stream/localstream)`  |  `[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)
+
+</div>
+
+Returns a local audio or video stream by its id or null if there is no stream with the provided id.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="getstream-parameter-id" className="sdk-reference-anchor" />`id` | `string` | Required | Stream id |
+
+**Returns:** null | [LocalStream](/reference/websdk5/stream/localstream) | [LocalScreenSharingStream](/reference/websdk5/stream/localscreensharingstream)
+
+<h3 id="stopstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopStream</h3>
+
+<div className="sdk-reference-signature">
+
+`stopStream(id: string): void`
+
+</div>
+
+Stops and removes a stream by its id.
+
+Stream stop results in closing all [MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)
+associated with the stream and releasing its source (microphone, camera, or display)
+
+After calling this method, the stream cannot be obtained by the [StreamManager.getStream](/reference/websdk5/stream/streammanager#getstream) method.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="stopstream-parameter-id" className="sdk-reference-anchor" />`id` | `string` | Required | Stream id |
+
+**Returns:** void
+
+<h3 id="wrapaudiostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> wrapAudioStream</h3>
+
+<div className="sdk-reference-signature">
+
+`wrapAudioStream(stream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)`): `[`LocalStream`](/reference/websdk5/stream/localstream)
+
+</div>
+
+Creates a local audio stream with a provided [MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="wrapaudiostream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) | Required | MediaStream object |
+
+**Returns:** [LocalStream](/reference/websdk5/stream/localstream)
+
+<h3 id="wrapvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> wrapVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`wrapVideoStream(stream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)`): `[`LocalStream`](/reference/websdk5/stream/localstream)
+
+</div>
+
+Creates a local video stream with a provided [MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="wrapvideostream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) | Required | MediaStream object |
+
+**Returns:** [LocalStream](/reference/websdk5/stream/localstream)

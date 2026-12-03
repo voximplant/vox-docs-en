@@ -1,0 +1,158 @@
+---
+title: "LocalScreenSharingStream (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Interface that represents a local screen sharing stream.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addEventListener](/reference/websdk5/stream/localscreensharingstream#addeventlistener)
+- [close](/reference/websdk5/stream/localscreensharingstream#close)
+- [removeEventListener](/reference/websdk5/stream/localscreensharingstream#removeeventlistener)
+
+**Properties**
+
+- [config](/reference/websdk5/stream/localscreensharingstream#config)
+- [id](/reference/websdk5/stream/localscreensharingstream#id)
+- [source](/reference/websdk5/stream/localscreensharingstream#source)
+- [sourceDeviceId](/reference/websdk5/stream/localscreensharingstream#sourcedeviceid)
+- [sourceStream](/reference/websdk5/stream/localscreensharingstream#sourcestream)
+- [track](/reference/websdk5/stream/localscreensharingstream#track)
+- [type](/reference/websdk5/stream/localscreensharingstream#type)
+
+</div>
+
+## Methods
+
+<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`addEventListener(eventName: `[`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended)`, listener: (event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended) | Required | Event name |
+| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
+| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+
+**Returns:** void
+
+<h3 id="close" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> close</h3>
+
+<div className="sdk-reference-signature">
+
+`close(): void`
+
+</div>
+
+Stops capturing media and releases all resources.
+
+**Returns:** void
+
+<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`removeEventListener(eventName: `[`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended)`, listener: (event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended) | Required | Event name |
+| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
+| <a id="removeeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+
+**Returns:** void
+
+## Properties
+
+<h3 id="config" className="sdk-reference-member-heading">config</h3>
+
+<div className="sdk-reference-signature">
+
+`config?: `[`ScreenSharingConfig`](/reference/websdk5/stream/screensharingconfig)
+
+</div>
+
+**Optional.**
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`id: string`
+
+</div>
+
+Stream id.
+
+<h3 id="source" className="sdk-reference-member-heading">source</h3>
+
+<div className="sdk-reference-signature">
+
+`source: "local"`
+
+</div>
+
+Stream source type (local).
+
+<h3 id="sourcedeviceid" className="sdk-reference-member-heading">sourceDeviceId</h3>
+
+<div className="sdk-reference-signature">
+
+`sourceDeviceId: null | string`
+
+</div>
+
+Media device id that produces media data for the local stream.
+
+<h3 id="sourcestream" className="sdk-reference-member-heading">sourceStream</h3>
+
+<div className="sdk-reference-signature">
+
+`sourceStream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+
+</div>
+
+[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object.
+
+<h3 id="track" className="sdk-reference-member-heading">track</h3>
+
+<div className="sdk-reference-signature">
+
+`track: `[`MediaStreamTrack`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)
+
+</div>
+
+[MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) object.
+
+<h3 id="type" className="sdk-reference-member-heading">type</h3>
+
+<div className="sdk-reference-signature">
+
+`type: `[`StreamType.ScreenVideo`](/reference/websdk5/stream/streamtype#screenvideo)`  |  `[`StreamType.ScreenAudio`](/reference/websdk5/stream/streamtype#screenaudio)
+
+</div>
+
+Stream type.

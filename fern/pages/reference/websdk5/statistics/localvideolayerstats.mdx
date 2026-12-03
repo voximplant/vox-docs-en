@@ -1,0 +1,117 @@
+---
+title: "LocalVideoLayerStats (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Statistics](/reference/websdk5/statistics/overview)
+
+Statistics for the video stream layers.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [bytesSent](/reference/websdk5/statistics/localvideolayerstats#bytessent)
+- [fps](/reference/websdk5/statistics/localvideolayerstats#fps)
+- [frameHeight](/reference/websdk5/statistics/localvideolayerstats#frameheight)
+- [frameWidth](/reference/websdk5/statistics/localvideolayerstats#framewidth)
+- [packetsLost](/reference/websdk5/statistics/localvideolayerstats#packetslost)
+- [packetsSent](/reference/websdk5/statistics/localvideolayerstats#packetssent)
+- [qualityLimitationReason](/reference/websdk5/statistics/localvideolayerstats#qualitylimitationreason)
+- [rid](/reference/websdk5/statistics/localvideolayerstats#rid)
+
+</div>
+
+## Properties
+
+<h3 id="bytessent" className="sdk-reference-member-heading">bytesSent</h3>
+
+<div className="sdk-reference-signature">
+
+`bytesSent: number`
+
+</div>
+
+Total number of bytes sent within a video stream.
+
+<h3 id="fps" className="sdk-reference-member-heading">fps</h3>
+
+<div className="sdk-reference-signature">
+
+`fps: null | number`
+
+</div>
+
+The number of complete frames in the last second.
+
+<h3 id="frameheight" className="sdk-reference-member-heading">frameHeight</h3>
+
+<div className="sdk-reference-signature">
+
+`frameHeight: null | number`
+
+</div>
+
+Video frame height sent within a video stream at the moment of the statistics collection.
+
+<h3 id="framewidth" className="sdk-reference-member-heading">frameWidth</h3>
+
+<div className="sdk-reference-signature">
+
+`frameWidth: null | number`
+
+</div>
+
+Video frame width sent within a video stream at the moment of the statistics collection.
+
+<h3 id="packetslost" className="sdk-reference-member-heading">packetsLost</h3>
+
+<div className="sdk-reference-signature">
+
+`packetsLost: null | number`
+
+</div>
+
+Total number of packets lost for the outgoing video layer as reported by the remote peer.
+
+**Since:** 5.4.0
+
+<h3 id="packetssent" className="sdk-reference-member-heading">packetsSent</h3>
+
+<div className="sdk-reference-signature">
+
+`packetsSent: number`
+
+</div>
+
+Total number of packets sent within a video stream.
+
+<h3 id="qualitylimitationreason" className="sdk-reference-member-heading">qualityLimitationReason</h3>
+
+<div className="sdk-reference-signature">
+
+`qualityLimitationReason: null | `[`QualityLimitationReason`](/reference/websdk5/statistics/qualitylimitationreason)
+
+</div>
+
+The reason why video quality is limited.
+
+Returns
+`null`
+ if the property is not provided by the browser.
+
+**Since:** 5.3.0
+
+<h3 id="rid" className="sdk-reference-member-heading">rid</h3>
+
+<div className="sdk-reference-signature">
+
+`rid: null | `[`SimulcastLayerRid`](/reference/websdk5/statistics/simulcastlayerrid)
+
+</div>
+
+Encoding layer identifier.
+
+Not supported in the Firefox browser (the value is null).
+
+Returns null for calls and if the simulcast feature is disabled for a conference.

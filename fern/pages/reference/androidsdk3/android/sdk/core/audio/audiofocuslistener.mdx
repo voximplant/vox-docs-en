@@ -1,0 +1,42 @@
+---
+title: "AudioFocusListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[audio](/reference/androidsdk3/android/sdk/core/audio/overview)
+
+Interface may be used to monitor audio focus.
+
+## Methods
+
+<h3 id="onaudiofocuschanged" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onAudioFocusChanged</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onAudioFocusChanged(focus: Int): Unit`
+
+</div>
+
+Invoked on the main thread when the system audio focus is updated.
+
+**Parameters**
+
+<div className="sdk-reference-field" id="onaudiofocuschanged-parameter-focus">
+
+`focus`
+
+**Type:** Int
+
+Focus change type, one of the following:
+
+- AudioManager.AUDIOFOCUS_GAIN
+- AudioManager.AUDIOFOCUS_GAIN_TRANSIENT
+- AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE
+- AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK
+- AudioManager.AUDIOFOCUS_LOSS
+- AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+- AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK
+
+</div>
+
+**Returns:** Unit

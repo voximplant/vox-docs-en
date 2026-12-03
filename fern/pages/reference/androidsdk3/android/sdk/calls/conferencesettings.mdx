@@ -1,0 +1,130 @@
+---
+title: "ConferenceSettings (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+<div className="sdk-reference-member-index">
+
+**Constructors**
+
+- [ConferenceSettings](/reference/androidsdk3/android/sdk/calls/conferencesettings#ctor)
+
+**Methods**
+
+- [toString](/reference/androidsdk3/android/sdk/calls/conferencesettings#tostring)
+
+**Properties**
+
+- [customData](/reference/androidsdk3/android/sdk/calls/conferencesettings#customdata)
+- [enableSimulcast](/reference/androidsdk3/android/sdk/calls/conferencesettings#enablesimulcast)
+- [extraHeaders](/reference/androidsdk3/android/sdk/calls/conferencesettings#extraheaders)
+- [localVideoStream](/reference/androidsdk3/android/sdk/calls/conferencesettings#localvideostream)
+- [muteAudio](/reference/androidsdk3/android/sdk/calls/conferencesettings#muteaudio)
+- [preferredVideoCodec](/reference/androidsdk3/android/sdk/calls/conferencesettings#preferredvideocodec)
+- [statsCollectionInterval](/reference/androidsdk3/android/sdk/calls/conferencesettings#statscollectioninterval)
+
+</div>
+
+## Constructors
+
+<h3 id="ctor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> ConferenceSettings</h3>
+
+<div className="sdk-reference-signature">
+
+`ConferenceSettings()`
+
+</div>
+
+## Methods
+
+<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
+
+<div className="sdk-reference-signature">
+
+`fun toString(): String`
+
+</div>
+
+**Returns:** String
+
+## Properties
+
+<h3 id="customdata" className="sdk-reference-member-heading">customData</h3>
+
+<div className="sdk-reference-signature">
+
+`var customData: String?`
+
+</div>
+
+Custom string associated with the call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting) event or [Call History](https://voximplant.com/docs/references/httpapi/managing_history#getcallhistory) via HTTP API.
+
+Maximum size is 200 bytes. Use the [Call.sendMessage](/reference/androidsdk3/android/sdk/calls/call#sendmessage) method to pass a string over the limit; in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios) on your backend
+
+<h3 id="enablesimulcast" className="sdk-reference-member-heading">enableSimulcast</h3>
+
+<div className="sdk-reference-signature">
+
+`var enableSimulcast: Boolean`
+
+</div>
+
+Whether simulcast feature is enabled in a conference call.
+
+Applicable only for video conference calls.
+
+The default value is false.
+
+<h3 id="extraheaders" className="sdk-reference-member-heading">extraHeaders</h3>
+
+<div className="sdk-reference-signature">
+
+`var extraHeaders: Map<String, String>?`
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with "X-" to be processed by SDK.
+
+<h3 id="localvideostream" className="sdk-reference-member-heading">localVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`var localVideoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`?`
+
+</div>
+
+Local video stream to be sent on conference start.
+
+<h3 id="muteaudio" className="sdk-reference-member-heading">muteAudio</h3>
+
+<div className="sdk-reference-signature">
+
+`var muteAudio: Boolean`
+
+</div>
+
+Whether audio is muted at the conference start.
+
+<h3 id="preferredvideocodec" className="sdk-reference-member-heading">preferredVideoCodec</h3>
+
+<div className="sdk-reference-signature">
+
+`var preferredVideoCodec: `[`VideoCodec`](/reference/androidsdk3/android/sdk/calls/videocodec)
+
+</div>
+
+Preferred video codec for a particular call that this CallSettings are applied to. [VideoCodec.Auto](/reference/androidsdk3/android/sdk/calls/videocodec#auto) by default.
+
+<h3 id="statscollectioninterval" className="sdk-reference-member-heading">statsCollectionInterval</h3>
+
+<div className="sdk-reference-signature">
+
+`var statsCollectionInterval: Int`
+
+</div>
+
+Conference statistics collection interval in milliseconds. Default 5000. should be multiple of 500.

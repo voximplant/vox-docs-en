@@ -1,0 +1,152 @@
+---
+title: "AudioProcessor (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Interface that represents an audio processor.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [setProcessor](/reference/websdk5/stream/audioprocessor#setprocessor)
+- [startProcessing](/reference/websdk5/stream/audioprocessor#startprocessing)
+- [stop](/reference/websdk5/stream/audioprocessor#stop)
+- [updateSourceStream](/reference/websdk5/stream/audioprocessor#updatesourcestream)
+
+**Properties**
+
+- [bypass](/reference/websdk5/stream/audioprocessor#bypass)
+- [id](/reference/websdk5/stream/audioprocessor#id)
+- [originalStream](/reference/websdk5/stream/audioprocessor#originalstream)
+- [processedStream](/reference/websdk5/stream/audioprocessor#processedstream)
+- [state](/reference/websdk5/stream/audioprocessor#state)
+
+</div>
+
+## Methods
+
+<h3 id="setprocessor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setProcessor</h3>
+
+<div className="sdk-reference-signature">
+
+`setProcessor(processor: `[`WasmProcessor`](/reference/websdk5/stream/wasmprocessor)`): void`
+
+</div>
+
+Sets a WASM processor.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setprocessor-parameter-processor" className="sdk-reference-anchor" />`processor` | [`WasmProcessor`](/reference/websdk5/stream/wasmprocessor) | Required | WASM processor |
+
+**Returns:** void
+
+<h3 id="startprocessing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startProcessing</h3>
+
+<div className="sdk-reference-signature">
+
+`startProcessing(streamToProcess: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Starts processing audio in the provided local audio stream.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="startprocessing-parameter-streamtoprocess" className="sdk-reference-anchor" />`streamToProcess` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Local audio stream |
+
+**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+
+<h3 id="stop" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stop</h3>
+
+<div className="sdk-reference-signature">
+
+`stop(): Promise<void>`
+
+</div>
+
+Stops the audio processor.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="updatesourcestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateSourceStream</h3>
+
+<div className="sdk-reference-signature">
+
+`updateSourceStream(streamToProcess: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Updates the local audio stream.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="updatesourcestream-parameter-streamtoprocess" className="sdk-reference-anchor" />`streamToProcess` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Local audio stream |
+
+**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+
+**Throws**
+
+[AudioProcessorNotInitialized](/reference/websdk5/stream/errors/audioprocessornotinitialized)
+
+## Properties
+
+<h3 id="bypass" className="sdk-reference-member-heading">bypass</h3>
+
+<div className="sdk-reference-signature">
+
+`bypass: boolean`
+
+</div>
+
+Whether the audio processor should pass [AudioProcessor.originalStream](/reference/websdk5/stream/audioprocessor#originalstream) directy to
+[AudioProcessor.processedStream](/reference/websdk5/stream/audioprocessor#processedstream) without any processing.
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`id: string`
+
+</div>
+
+Audio processor id.
+
+<h3 id="originalstream" className="sdk-reference-member-heading">originalStream</h3>
+
+<div className="sdk-reference-signature">
+
+`originalStream: null | `[`LocalStream`](/reference/websdk5/stream/localstream)
+
+</div>
+
+Local audio stream with unprocessed audio.
+
+<h3 id="processedstream" className="sdk-reference-member-heading">processedStream</h3>
+
+<div className="sdk-reference-signature">
+
+`processedStream: null | `[`LocalStream`](/reference/websdk5/stream/localstream)
+
+</div>
+
+Local audio stream with processed audio.
+
+<h3 id="state" className="sdk-reference-member-heading">state</h3>
+
+<div className="sdk-reference-signature">
+
+`state: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`AudioProcessorState`](/reference/websdk5/stream/audioprocessorstate)`>`
+
+</div>
+
+Watchable property that allows getting the audio processor state.

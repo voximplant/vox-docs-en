@@ -1,0 +1,118 @@
+---
+title: "CallSettings (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Call](/reference/websdk5/call/overview)
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [customData](/reference/websdk5/call/callsettings#customdata)
+- [extraHeaders](/reference/websdk5/call/callsettings#extraheaders)
+- [preferredVideoCodec](/reference/websdk5/call/callsettings#preferredvideocodec)
+- [receiveVideo](/reference/websdk5/call/callsettings#receivevideo)
+- [reportStats](/reference/websdk5/call/callsettings#reportstats)
+- [statsReportInterval](/reference/websdk5/call/callsettings#statsreportinterval)
+
+</div>
+
+## Properties
+
+<h3 id="customdata" className="sdk-reference-member-heading">customData</h3>
+
+<div className="sdk-reference-signature">
+
+`customData?: string`
+
+</div>
+
+Custom string associated with a call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting)
+event or [Call History](https://voximplant.com/docs/references/httpapi/history#getcallhistory) via Management API.
+
+Maximum size is 200 bytes.
+
+Use the [Call.sendMessage](/reference/websdk5/call/call#sendmessage) method to pass a string over the limit; in order to pass a large data use
+[media_session_access_url](https://voximplant.com/docs/references/httpapi/scenarios#startscenarios) on your backend.
+
+**Optional.**
+
+<h3 id="extraheaders" className="sdk-reference-member-heading">extraHeaders</h3>
+
+<div className="sdk-reference-signature">
+
+`extraHeaders?: Record<string, string>`
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with “X-” to be processed by SDK.
+
+**Optional.**
+
+<h3 id="preferredvideocodec" className="sdk-reference-member-heading">preferredVideoCodec</h3>
+
+<div className="sdk-reference-signature">
+
+`preferredVideoCodec?: `[`VideoCodec`](/reference/websdk5/core/videocodec)
+
+</div>
+
+Preferred video codec for a particular call that these settings are applied to.
+
+The default value is [VideoCodec.Auto](/reference/websdk5/core/videocodec#auto).
+
+**Optional.**
+
+<h3 id="receivevideo" className="sdk-reference-member-heading">receiveVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`receiveVideo?: boolean`
+
+</div>
+
+Whether video receiving is enabled in a call.
+
+The default value is false.
+
+If the call is started without video and the user enables video in an active call
+via the [Call.addStream](/reference/websdk5/call/call#addstream) API, enables video receiving.
+
+**Optional.**
+
+<h3 id="reportstats" className="sdk-reference-member-heading">reportStats</h3>
+
+<div className="sdk-reference-signature">
+
+`reportStats?: boolean`
+
+</div>
+
+Whether the [CallStatsReport](/reference/websdk5/call/callevents/callstatsreport) event should be triggered for a call.
+
+The default value is false.
+
+**Optional.**
+
+<h3 id="statsreportinterval" className="sdk-reference-member-heading">statsReportInterval</h3>
+
+<div className="sdk-reference-signature">
+
+`statsReportInterval?: number`
+
+</div>
+
+Call statistics collection interval in milliseconds.
+
+The default value is 1000.
+
+The interval value should be multiple of 500, otherwise the provided value is rounded to a less value that is multiple of 500.
+
+To receive the [CallStatsReport](/reference/websdk5/call/callevents/callstatsreport) event, [CallSettings.reportStats](/reference/websdk5/call/callsettings#reportstats) should be set to true.
+
+**Optional.**

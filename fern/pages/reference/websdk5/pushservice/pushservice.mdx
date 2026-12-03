@@ -1,0 +1,127 @@
+---
+title: "PushService (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[PushService](/reference/websdk5/pushservice/overview)
+
+Interface for registering push tokens and handling push notifications for incoming calls.
+
+**Since:** 5.2.0
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [handlePushNotification](/reference/websdk5/pushservice/pushservice#handlepushnotification)
+- [registerPushToken](/reference/websdk5/pushservice/pushservice#registerpushtoken)
+- [unregisterPushToken](/reference/websdk5/pushservice/pushservice#unregisterpushtoken)
+
+</div>
+
+## Methods
+
+<h3 id="handlepushnotification" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> handlePushNotification</h3>
+
+<div className="sdk-reference-signature">
+
+`handlePushNotification(notificationData: `[`UnknownObject`](/reference/websdk5/core/unknownobject)`): Promise<void>`
+
+</div>
+
+Reports a received push notification back to the Voximplant Cloud.
+
+The notification data is sent as a JSON string within the notification data message,
+available at the
+`messagePayload.data.voximplant`
+ path. It should be parsed via
+`JSON.parse()`
+
+before being passed to this method.
+
+If the user is not yet logged in, the request is queued and the data is sent automatically
+once the login process completes.
+
+Returns a promise that resolves after the notification data is successfully sent to the cloud.
+
+**Since:** 5.2.0
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="handlepushnotification-parameter-notificationdata" className="sdk-reference-anchor" />`notificationData` | [`UnknownObject`](/reference/websdk5/core/unknownobject) | Required | Voximplant-specific payload from the push notification |
+
+**Returns:** Promise&lt;void>
+
+<h3 id="registerpushtoken" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> registerPushToken</h3>
+
+<div className="sdk-reference-signature">
+
+`registerPushToken(options: `[`PushTokenOptions`](/reference/websdk5/pushservice/pushtokenoptions)`): Promise<void>`
+
+</div>
+
+Registers a push token for the logged in user in the Voximplant cloud.
+
+If the user is not yet logged in, the request is queued and sent automatically
+once the login process completes.
+
+Returns a promise that resolves when the token is successfully registered.
+
+**Since:** 5.2.0
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="registerpushtoken-parameter-options" className="sdk-reference-anchor" />`options` | [`PushTokenOptions`](/reference/websdk5/pushservice/pushtokenoptions) | Required | Push token registration options |
+
+**Returns:** Promise&lt;void>
+
+**Throws**
+
+- [PushServiceInvalidTokenError](/reference/websdk5/pushservice/errors/pushserviceinvalidtokenerror) – if the push token is empty or consists entirely of whitespace characters
+- [PushServiceConnectionClosedError](/reference/websdk5/pushservice/errors/pushserviceconnectionclosederror) – if the connection to the Voximplant cloud is closed
+before the request can complete
+- [PushServiceTimeoutError](/reference/websdk5/pushservice/errors/pushservicetimeouterror) – if no response is received within the timeout period
+after the request is sent to the Voximplant cloud
+- [PushServiceCancelledError](/reference/websdk5/pushservice/errors/pushservicecancellederror) – if the pending request is canceled, typically when multiple
+registration or unregistration requests are made rapidly one after another
+- [PushServiceInternalError](/reference/websdk5/pushservice/errors/pushserviceinternalerror) – if an internal error occurs
+
+<h3 id="unregisterpushtoken" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> unregisterPushToken</h3>
+
+<div className="sdk-reference-signature">
+
+`unregisterPushToken(options: `[`PushTokenOptions`](/reference/websdk5/pushservice/pushtokenoptions)`): Promise<void>`
+
+</div>
+
+Unregisters a push token for the logged in user in the Voximplant cloud.
+
+If the user is not yet logged in, the request is queued and sent automatically
+once the login process completes.
+
+Returns a promise that resolves when the token is successfully unregistered.
+
+**Since:** 5.2.0
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="unregisterpushtoken-parameter-options" className="sdk-reference-anchor" />`options` | [`PushTokenOptions`](/reference/websdk5/pushservice/pushtokenoptions) | Required | Push token unregistration options |
+
+**Returns:** Promise&lt;void>
+
+**Throws**
+
+- [PushServiceInvalidTokenError](/reference/websdk5/pushservice/errors/pushserviceinvalidtokenerror) – if the push token is empty or consists entirely of whitespace characters
+- [PushServiceConnectionClosedError](/reference/websdk5/pushservice/errors/pushserviceconnectionclosederror) – if the connection to the Voximplant cloud is closed
+before the request can complete
+- [PushServiceTimeoutError](/reference/websdk5/pushservice/errors/pushservicetimeouterror) – if no response is received within the timeout period
+after the request is sent to the Voximplant cloud
+- [PushServiceCancelledError](/reference/websdk5/pushservice/errors/pushservicecancellederror) – if the pending request is canceled, typically when multiple
+registration or unregistration requests are made rapidly one after another
+- [PushServiceInternalError](/reference/websdk5/pushservice/errors/pushserviceinternalerror) – if an internal error occurs

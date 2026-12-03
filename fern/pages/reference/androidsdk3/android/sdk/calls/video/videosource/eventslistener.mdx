@@ -1,0 +1,68 @@
+---
+title: "EventsListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[VideoSource](/reference/androidsdk3/android/sdk/calls/video/videosource)
+
+Interface that monitors a video source events.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onError](/reference/androidsdk3/android/sdk/calls/video/videosource/eventslistener#onerror)
+- [onStart](/reference/androidsdk3/android/sdk/calls/video/videosource/eventslistener#onstart)
+- [onStop](/reference/androidsdk3/android/sdk/calls/video/videosource/eventslistener#onstop)
+
+</div>
+
+## Methods
+
+<h3 id="onerror" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onError</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onError(error: `[`Error`](/reference/androidsdk3/android/sdk/calls/video/videosource/error)`): Unit`
+
+</div>
+
+Triggered when the video source fails.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onerror-parameter-error" className="sdk-reference-anchor" />`error` | [`Error`](/reference/androidsdk3/android/sdk/calls/video/videosource/error) |  |  |
+
+**Returns:** Unit
+
+<h3 id="onstart" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onStart</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onStart(): Unit`
+
+</div>
+
+Triggered when the video source starts.
+
+**Returns:** Unit
+
+<h3 id="onstop" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onStop</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onStop(reason: `[`StopReason`](/reference/androidsdk3/android/sdk/calls/video/videosource/stopreason)`): Unit`
+
+</div>
+
+Triggered when the video source stops. Can also be triggered after the [onError](/reference/androidsdk3/android/sdk/calls/video/videosource/eventslistener#onerror) event.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onstop-parameter-reason" className="sdk-reference-anchor" />`reason` | [`StopReason`](/reference/androidsdk3/android/sdk/calls/video/videosource/stopreason) |  | Stop reason |
+
+**Returns:** Unit

@@ -8,16 +8,16 @@ The `Call` object represents one audio or video call leg in a VoxEngine scenario
 ## Related guides
 
 <CardGroup cols={2}>
-  <Card title="Calls and sessions" icon="fa-duotone fa-phone-volume" href="/platform/telephony/calls">
+  <Card title="Calls and sessions" icon="fa-duotone fa-phone-volume" href="https://docs.voximplant.ai/platform/voxengine/calls-and-sessions">
     Understand call legs, sessions, and media units in VoxEngine.
   </Card>
-  <Card title="Incoming calls" icon="fa-duotone fa-phone-arrow-down-left" href="/voice-ai/inbound-vs-outbound/inbound-calls">
-    Start from the standard incoming call pattern.
+  <Card title="Inbound calls" icon="fa-duotone fa-phone-arrow-down-left" href="https://docs.voximplant.ai/getting-started/inbound-vs-outbound/inbound-calls">
+    Start from the standard inbound call pattern.
   </Card>
-  <Card title="Outgoing calls" icon="fa-duotone fa-phone-arrow-up-right" href="/voice-ai/inbound-vs-outbound/outbound-calls">
-    Start from the standard outgoing call pattern.
+  <Card title="Outbound calls" icon="fa-duotone fa-phone-arrow-up-right" href="https://docs.voximplant.ai/getting-started/inbound-vs-outbound/outbound-calls">
+    Start from the standard outbound call pattern.
   </Card>
-  <Card title="SIP calling" icon="fa-duotone fa-signal-stream" href="/voice-ai/network-options/sip">
+  <Card title="SIP calling" icon="fa-duotone fa-signal-stream" href="https://docs.voximplant.ai/getting-started/network-options/sip">
     Route calls through SIP trunks, SIP users, and SIP registrations.
   </Card>
 </CardGroup>
@@ -141,7 +141,7 @@ This method does not accept parameters.
 Sets or gets a custom string associated with the particular call (the Call object). The **customData** value could be sent from WEB/iOS/Android SDKs, and then it becomes the **customData** value in the [Call](/reference/voxengine/call) instance. Note that if you receive a value from an SDK, you can always replace it manually.
 SDKs can pass customData in two ways:
 1) when SDK calls the Voximplant cloud
-2) when SDK answers the call from the Voximplant cloud. See the syntax and details in the corresponding references: [WEB SDK call()](/reference/web-sdk/overview) / [WEB SDK answer()](/reference/web-sdk/overview) / [iOS call:settings:](/reference/i-os-and-mac-os-sdk/overview) / [iOS answerWithSettings](/reference/i-os-and-mac-os-sdk/overview) / [Android call()](/reference/android-sdk/overview) / [Android answer()](/reference/android-sdk/overview)
+2) when SDK answers the call from the Voximplant cloud. See the syntax and details in the corresponding references: [WEB SDK call()](/reference/websdk5/overview) / [WEB SDK answer()](/reference/websdk5/overview) / [iOS call:settings:](/reference/iossdk/overview) / [iOS answerWithSettings](/reference/iossdk/overview) / [Android call()](https://docs.voximplant.ai/api-reference/androidsdk/overview) / [Android answer()](https://docs.voximplant.ai/api-reference/androidsdk/overview)
 
 ```ts
 customData(customData?: string): string
@@ -314,7 +314,7 @@ handleTones(doHandle: boolean, supportedDtmfTypes?: DTMFType): void
 Attempts finishing the current call. Triggers one of the following events:
 1. `CallEvents.Disconnected` if the call is active before hangup.
 2. `CallEvents.Failed` if it is an outgoing call that is not connected previously.
-If there are no other active calls and/or SmartQueue requests in the call session, the `AppEvents.Terminating` and `AppEvents.Terminated` events are triggered in 60 seconds (see the [session limits](/help/troubleshooting/limits-and-restrictions) for details).
+If there are no other active calls and/or SmartQueue requests in the call session, the `AppEvents.Terminating` and `AppEvents.Terminated` events are triggered in 60 seconds (see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details).
 
 ```ts
 hangup(extraHeaders?: { [header: string]: string }): void
@@ -673,7 +673,7 @@ sendMessage(text: string): void
 <a id="startearlymedia" />
 ### <Icon icon="fa-duotone fa-function" /> startEarlyMedia
 
-Informs the call endpoint that early media is sent before accepting the call. It allows playing voicemail prompt or music before establishing the connection. It does not allow to listen to call endpoint. Note that unanswered call can be in "early media" state only for 60 seconds, see the [session limits](/help/troubleshooting/limits-and-restrictions) for details.
+Informs the call endpoint that early media is sent before accepting the call. It allows playing voicemail prompt or music before establishing the connection. It does not allow to listen to call endpoint. Note that unanswered call can be in "early media" state only for 60 seconds, see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details.
 
 ```ts
 startEarlyMedia(extraHeaders?: { [header: string]: string }, scheme?: Scheme, maxVideoBitrate?: number, audioLevelExtension?: boolean, conferenceCall?: boolean, disableDtxForAudio?: boolean): void
@@ -1006,7 +1006,7 @@ Most frequent status codes (returned when a call is terminated before being answ
 You can find the complete list of rfc3261 response codes [on Wikipedia](https://en.wikipedia.org/wiki/List_of_SIP_response_codes).
 
 Note that this event does not mean the end of the JavaScript session.
-The session without calls and/or ACD requests are automatically terminated after some time (see the [session limits](/help/troubleshooting/limits-and-restrictions) for details).
+The session without calls and/or ACD requests are automatically terminated after some time (see the [session limits](https://docs.voximplant.ai/platform/voxengine/limits) for details).
 It is a good idea to explicitly terminate the session with [VoxEngine.terminate](/reference/voxengine/voxengine#terminate) after it is no longer needed.
 
 Event constant: `CallEvents.Disconnected`
@@ -1314,7 +1314,7 @@ Event constant: `CallEvents.RecordStopped`
 | `name` | `string` | ✓ | The name of the event |
 | `id` | `string` | ✓ | The call's ID |
 | `url` | `string` | ✓ | Link to the record file. |
-| `cost` | `string` | ✓ | Record cost (in the account's currency: USD, EUR or RUB) |
+| `cost` | `string` | ✓ | Record cost (in the account's currency: USD or EUR) |
 | `duration` | `number` | ✓ | Record duration (sec) |
 </Accordion>
 <a id="callevents-recorderror" />
@@ -1688,7 +1688,7 @@ The parameters can be passed as arguments to the `Call.say` method.
 | Property | Type | Req. | Description |
 | --- | --- | --- | --- |
 | <a id="callsayparameters-progressiveplayback" /> <code>progressive<wbr />Playback</code> | `boolean` | ✗ | Whether to use progressive playback. If true, the generated speech is delivered in chunks which reduces delay before a method call and playback. The default value is **false**. *Available for providers: Amazon, Google, IBM, Microsoft.* |
-| <a id="callsayparameters-request" /> `request` | `Object` | ✗ | Provide the TTS parameters directly to the provider in this parameter. Find more information in the [documentation](/voice-ai/speech/openai-tts). *Available for providers: Google.* |
+| <a id="callsayparameters-request" /> `request` | `Object` | ✗ | Provide the TTS parameters directly to the provider in this parameter. Find more information in the [documentation](https://docs.voximplant.ai/feature-guides/speech/openai-tts). *Available for providers: Google.* |
 | <a id="callsayparameters-ttsoptions" /> `ttsOptions` | `TTSOptions` | ✗ | Parameters for TTS. Note that support of the `TTSOptions.pitch` parameter depends on the language and dictionary used. For unsupported combinations the `CallEvents.PlaybackFinished` event is triggered with error 400. *Available for providers: Amazon, Google, IBM, Microsoft.* |
 | <a id="callsayparameters-voice" /> `voice` | `Voice` | ✗ | Voice for TTS. List of all supported voices: [VoiceList](/reference/voxengine/voice-list). The default value is **VoiceList.Amazon.en_US_Joanna**. *Available for providers: Amazon, Google, IBM, Microsoft, ElevenLabs.* |
 
@@ -1718,7 +1718,7 @@ The parameters can be passed as arguments to the `Call.transferTo` method.
 | Property | Type | Req. | Description |
 | --- | --- | --- | --- |
 | <a id="transfertoparameters-call" /> `call` | `Call` | ✓ | Call (for 'attendant transfer' only) |
-| <a id="transfertoparameters-headers" /> `headers` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with a call (INVITE) message. Custom header names have to begin with the 'X-' prefix except the 'VI-CallTimeout': '60' which hangs up if there is no answer after the timeout (in seconds, the default value is **60**, must not be less than **10** or greater than **400**). The "X-" headers can be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/reference/web-sdk/overview) event). Example: \{'X-header':'value'\}. |
+| <a id="transfertoparameters-headers" /> `headers` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with a call (INVITE) message. Custom header names have to begin with the 'X-' prefix except the 'VI-CallTimeout': '60' which hangs up if there is no answer after the timeout (in seconds, the default value is **60**, must not be less than **10** or greater than **400**). The "X-" headers can be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/reference/websdk5/overview) event). Example: \{'X-header':'value'\}. |
 | <a id="transfertoparameters-to" /> `to` | `string` | ✓ | SIP(S) URI to make a call to. Example of an external call: **sip:alice@example.org**. Examples with the usage of TLS: **sips:alice@example.org:5061** ; **alice@example.org:5061;transport=tls**. The format for calls to another user of the same Voximplant application: user-of-the-application@application-name.account-name.voximplant.com |
 
 <a id="monitormediastatisticsparameters" />

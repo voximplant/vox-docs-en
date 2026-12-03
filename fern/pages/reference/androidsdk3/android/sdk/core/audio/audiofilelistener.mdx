@@ -1,0 +1,76 @@
+---
+title: "AudioFileListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[audio](/reference/androidsdk3/android/sdk/core/audio/overview)
+
+Interface may be used to monitor audio file.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onPrepared](/reference/androidsdk3/android/sdk/core/audio/audiofilelistener#onprepared)
+- [onStart](/reference/androidsdk3/android/sdk/core/audio/audiofilelistener#onstart)
+- [onStop](/reference/androidsdk3/android/sdk/core/audio/audiofilelistener#onstop)
+
+</div>
+
+## Methods
+
+<h3 id="onprepared" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onPrepared</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onPrepared(audioFile: `[`AudioFile`](/reference/androidsdk3/android/sdk/core/audio/audiofile)`): Unit`
+
+</div>
+
+Reports that the audio file is ready for playback.
+
+If [AudioFile.play](/reference/androidsdk3/android/sdk/core/audio/audiofile#play) has already been called, the audio file starts playing automatically.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onprepared-parameter-audiofile" className="sdk-reference-anchor" />`audioFile` | [`AudioFile`](/reference/androidsdk3/android/sdk/core/audio/audiofile) |  | Audio file that is ready for playback |
+
+**Returns:** Unit
+
+<h3 id="onstart" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onStart</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onStart(audioFile: `[`AudioFile`](/reference/androidsdk3/android/sdk/core/audio/audiofile)`): Unit`
+
+</div>
+
+Reports that audio file playback has started.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onstart-parameter-audiofile" className="sdk-reference-anchor" />`audioFile` | [`AudioFile`](/reference/androidsdk3/android/sdk/core/audio/audiofile) |  | Audio file that has started |
+
+**Returns:** Unit
+
+<h3 id="onstop" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onStop</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onStop(audioFile: `[`AudioFile`](/reference/androidsdk3/android/sdk/core/audio/audiofile)`): Unit`
+
+</div>
+
+Reports that audio file playback has stopped.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onstop-parameter-audiofile" className="sdk-reference-anchor" />`audioFile` | [`AudioFile`](/reference/androidsdk3/android/sdk/core/audio/audiofile) |  | Audio file that has stopped |
+
+**Returns:** Unit

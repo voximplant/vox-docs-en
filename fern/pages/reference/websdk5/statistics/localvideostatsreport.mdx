@@ -1,0 +1,128 @@
+---
+title: "LocalVideoStatsReport (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Statistics](/reference/websdk5/statistics/overview)
+
+Interface that represents statistics for an outgoing local video stream.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [bytesSent](/reference/websdk5/statistics/localvideostatsreport#bytessent)
+- [codec](/reference/websdk5/statistics/localvideostatsreport#codec)
+- [layers](/reference/websdk5/statistics/localvideostatsreport#layers)
+- [packetsLost](/reference/websdk5/statistics/localvideostatsreport#packetslost)
+- [packetsSent](/reference/websdk5/statistics/localvideostatsreport#packetssent)
+- [sourceFps](/reference/websdk5/statistics/localvideostatsreport#sourcefps)
+- [sourceFrameHeight](/reference/websdk5/statistics/localvideostatsreport#sourceframeheight)
+- [sourceFrameWidth](/reference/websdk5/statistics/localvideostatsreport#sourceframewidth)
+- [streamType](/reference/websdk5/statistics/localvideostatsreport#streamtype)
+
+</div>
+
+## Properties
+
+<h3 id="bytessent" className="sdk-reference-member-heading">bytesSent</h3>
+
+<div className="sdk-reference-signature">
+
+`bytesSent: number`
+
+</div>
+
+Total number of bytes sent within a video stream.
+
+<h3 id="codec" className="sdk-reference-member-heading">codec</h3>
+
+<div className="sdk-reference-signature">
+
+`codec: null | string`
+
+</div>
+
+Video codec name for a video stream.
+
+<h3 id="layers" className="sdk-reference-member-heading">layers</h3>
+
+<div className="sdk-reference-signature">
+
+`layers: `[`LocalVideoLayerStats`](/reference/websdk5/statistics/localvideolayerstats)`[]`
+
+</div>
+
+Statistics for the video stream layers.
+
+<h3 id="packetslost" className="sdk-reference-member-heading">packetsLost</h3>
+
+<div className="sdk-reference-signature">
+
+`packetsLost: null | number`
+
+</div>
+
+Total number of packets lost for the outgoing video stream as reported by the remote peer.
+
+For simulcast, this is the sum of packet loss across all active encoding layers.
+
+**Since:** 5.4.0
+
+<h3 id="packetssent" className="sdk-reference-member-heading">packetsSent</h3>
+
+<div className="sdk-reference-signature">
+
+`packetsSent: number`
+
+</div>
+
+Total number of packets sent within a video stream.
+
+<h3 id="sourcefps" className="sdk-reference-member-heading">sourceFps</h3>
+
+<div className="sdk-reference-signature">
+
+`sourceFps: null | number`
+
+</div>
+
+Number of complete source frames in the last second.
+
+Not supported in the Safari browser below 17.4 and party supported in the Firefox browser.
+
+<h3 id="sourceframeheight" className="sdk-reference-member-heading">sourceFrameHeight</h3>
+
+<div className="sdk-reference-signature">
+
+`sourceFrameHeight: null | number`
+
+</div>
+
+Height of the video frame captured by a video source.
+
+Not supported in the Safari browser (the value is null).
+Partly supported in the Firefox browser.
+
+<h3 id="sourceframewidth" className="sdk-reference-member-heading">sourceFrameWidth</h3>
+
+<div className="sdk-reference-signature">
+
+`sourceFrameWidth: null | number`
+
+</div>
+
+Width of the video frame captured by a video source.
+
+Not supported in the Safari browser (the value is null).
+Partly supported in the Firefox browser.
+
+<h3 id="streamtype" className="sdk-reference-member-heading">streamType</h3>
+
+<div className="sdk-reference-signature">
+
+`streamType: `[`StreamType.Video`](/reference/websdk5/stream/streamtype#video)`  |  `[`StreamType.ScreenVideo`](/reference/websdk5/stream/streamtype#screenvideo)
+
+</div>
+
+Video stream type.

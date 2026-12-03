@@ -1,0 +1,223 @@
+---
+title: "ConferenceEvent (enum)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Events](/reference/websdk5/conference/events/overview)
+
+<div className="sdk-reference-member-index">
+
+**Values**
+
+- [Connected](/reference/websdk5/conference/events/conferenceevent#connected)
+- [Disconnected](/reference/websdk5/conference/events/conferenceevent#disconnected)
+- [EndpointAdded](/reference/websdk5/conference/events/conferenceevent#endpointadded)
+- [EndpointRemoved](/reference/websdk5/conference/events/conferenceevent#endpointremoved)
+- [Failed](/reference/websdk5/conference/events/conferenceevent#failed)
+- [InfoReceived](/reference/websdk5/conference/events/conferenceevent#inforeceived)
+- [MessageReceived](/reference/websdk5/conference/events/conferenceevent#messagereceived)
+- [ScreenSharingFailed](/reference/websdk5/conference/events/conferenceevent#screensharingfailed)
+- [ScreenSharingStarted](/reference/websdk5/conference/events/conferenceevent#screensharingstarted)
+- [StatsReport](/reference/websdk5/conference/events/conferenceevent#statsreport)
+
+</div>
+
+## Values
+
+<h3 id="connected" className="sdk-reference-member-heading">Connected</h3>
+
+<div className="sdk-reference-signature">
+
+`Connected: "Connected"`
+
+</div>
+
+Triggered after a conference has been successfully connected.
+
+Listener is called with [ConferenceConnected](/reference/websdk5/conference/events/conferenceconnected) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="connected-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="connected-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
+
+<h3 id="disconnected" className="sdk-reference-member-heading">Disconnected</h3>
+
+<div className="sdk-reference-signature">
+
+`Disconnected: "Disconnected"`
+
+</div>
+
+Triggered after a conference has been disconnected.
+
+Listener is called with [ConferenceDisconnected](/reference/websdk5/conference/events/conferencedisconnected) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="disconnected-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="disconnected-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
+| <a id="disconnected-parameter-reason" className="sdk-reference-anchor" />`reason` | [`ConferenceDisconnectReason`](/reference/websdk5/conference/events/conferencedisconnectreason) | Required | Reason that the conference ended with |
+
+<h3 id="endpointadded" className="sdk-reference-member-heading">EndpointAdded</h3>
+
+<div className="sdk-reference-signature">
+
+`EndpointAdded: "EndpointAdded"`
+
+</div>
+
+Triggered after an endpoint is added to a conference.
+
+Listener is called with [ConferenceEndpointAddedPayload](/reference/websdk5/conference/events/conferenceendpointaddedpayload) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="endpointadded-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="endpointadded-parameter-newendpointid" className="sdk-reference-anchor" />`newEndpointId` | `string` | Required | Endpoint id |
+
+<h3 id="endpointremoved" className="sdk-reference-member-heading">EndpointRemoved</h3>
+
+<div className="sdk-reference-signature">
+
+`EndpointRemoved: "EndpointRemoved"`
+
+</div>
+
+Triggered after the endpoint is removed from a conference.
+
+Listener is called with [ConferenceEndpointRemoved](/reference/websdk5/conference/events/conferenceendpointremoved) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="endpointremoved-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="endpointremoved-parameter-removedendpointid" className="sdk-reference-anchor" />`removedEndpointId` | `string` | Required | Endpoint id |
+
+<h3 id="failed" className="sdk-reference-member-heading">Failed</h3>
+
+<div className="sdk-reference-signature">
+
+`Failed: "Failed"`
+
+</div>
+
+Triggered if a conference has failed.
+
+Listener is called with [ConferenceFailed](/reference/websdk5/conference/events/conferencefailed) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="failed-parameter-code" className="sdk-reference-anchor" />`code` | `number` | Required | Conference status code |
+| <a id="failed-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="failed-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
+| <a id="failed-parameter-reason" className="sdk-reference-anchor" />`reason` | `string` | Required | Conference failure reason |
+
+<h3 id="inforeceived" className="sdk-reference-member-heading">InfoReceived</h3>
+
+<div className="sdk-reference-signature">
+
+`InfoReceived: "InfoReceived"`
+
+</div>
+
+Triggered when an INFO message is received within a conference.
+
+Listener is called with [ConferenceInfoReceived](/reference/websdk5/conference/events/conferenceinforeceived) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="inforeceived-parameter-body" className="sdk-reference-anchor" />`body` | `string` | Required | Body of an INFO message |
+| <a id="inforeceived-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="inforeceived-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
+| <a id="inforeceived-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `${string}/${string}` | Required | MIME type of an INFO message |
+
+<h3 id="messagereceived" className="sdk-reference-member-heading">MessageReceived</h3>
+
+<div className="sdk-reference-signature">
+
+`MessageReceived: "MessageReceived"`
+
+</div>
+
+Triggered when a message is received within a conference.
+
+Listener is called with [ConferenceMessageReceived](/reference/websdk5/conference/events/conferencemessagereceived) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="messagereceived-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+| <a id="messagereceived-parameter-text" className="sdk-reference-anchor" />`text` | `string` | Required | Content of the message |
+
+<h3 id="screensharingfailed" className="sdk-reference-member-heading">ScreenSharingFailed</h3>
+
+<div className="sdk-reference-signature">
+
+`ScreenSharingFailed: "ScreenSharingFailed"`
+
+</div>
+
+Triggered when screen sharing has failed to start in a conference.
+
+Listener is called with [ConferenceScreenSharingFailed](/reference/websdk5/conference/events/conferencescreensharingfailed) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="screensharingfailed-parameter-code" className="sdk-reference-anchor" />`code` | [`ScreenSharingFailedCode`](/reference/websdk5/conference/screensharingfailedcode) | Required | Conference screen sharing status code |
+| <a id="screensharingfailed-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required |  |
+| <a id="screensharingfailed-parameter-reason" className="sdk-reference-anchor" />`reason` | `string` | Required | Conference screen sharing failure reason |
+
+<h3 id="screensharingstarted" className="sdk-reference-member-heading">ScreenSharingStarted</h3>
+
+<div className="sdk-reference-signature">
+
+`ScreenSharingStarted: "ScreenSharingStarted"`
+
+</div>
+
+Triggered when screen sharing has started in a conference.
+
+Listener is called with [ConferenceScreenSharingStarted](/reference/websdk5/conference/events/conferencescreensharingstarted) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="screensharingstarted-parameter-conferenceid" className="sdk-reference-anchor" />`conferenceId` | `string` | Required | Conference id |
+
+<h3 id="statsreport" className="sdk-reference-member-heading">StatsReport</h3>
+
+<div className="sdk-reference-signature">
+
+`StatsReport: "StatsReport"`
+
+</div>
+
+Triggered when conference statistics are available for a conference.
+
+Listener is called with [ConferenceStatsReport](/reference/websdk5/conference/events/conferencestatsreport) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="statsreport-parameter-connection" className="sdk-reference-anchor" />`connection` | [`ConnectionStatsReport`](/reference/websdk5/statistics/connectionstatsreport) | Required | Media connectivity statistics |
+| <a id="statsreport-parameter-localaudio" className="sdk-reference-anchor" />`localAudio` | [`LocalAudioStreamStatsReport`](/reference/websdk5/statistics/localaudiostreamstatsreport) | Required | Statistics for all active outgoing audio streams in a conference at the moment of the statistics collection |
+| <a id="statsreport-parameter-localvideo" className="sdk-reference-anchor" />`localVideo` | [`LocalVideoStreamStatsReport`](/reference/websdk5/statistics/localvideostreamstatsreport) | Required | Statistics for all active outgoing video streams in a conference at the moment of the statistics collection |
+| <a id="statsreport-parameter-remote" className="sdk-reference-anchor" />`remote` | `Record<`[`Endpoint.id`](/reference/websdk5/conference/endpoint#id)`, { audio: `[`RemoteAudioStreamStatsReport`](/reference/websdk5/statistics/remoteaudiostreamstatsreport)`, video: `[`RemoteVideoStreamStatsReport`](/reference/websdk5/statistics/remotevideostreamstatsreport)` }>` | Required | Endpoint statistics |
+| <a id="statsreport-parameter-timestamp" className="sdk-reference-anchor" />`timestamp` | `number` | Required | Time at which the conference statistics are collected, relative to the UNIX epoch (Jan 1, 1970, UTC), in microseconds. |

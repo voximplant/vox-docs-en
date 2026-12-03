@@ -1,0 +1,102 @@
+---
+title: "WatchOptions (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Watchable](/reference/websdk5/core/watchable/overview)
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [guard](/reference/websdk5/core/watchable/watchoptions#guard)
+
+**Properties**
+
+- [clearable](/reference/websdk5/core/watchable/watchoptions#clearable)
+- [immediate](/reference/websdk5/core/watchable/watchoptions#immediate)
+- [once](/reference/websdk5/core/watchable/watchoptions#once)
+- [signal](/reference/websdk5/core/watchable/watchoptions#signal)
+
+</div>
+
+## Methods
+
+<h3 id="guard" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> guard</h3>
+
+<div className="sdk-reference-signature">
+
+`guard(newValue: T, oldValue: T): boolean`
+
+</div>
+
+A function that returns a boolean to determine if the callback should be called.
+The guard not set by default.
+
+**Optional.**
+
+**Since:** 5.1.0
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="guard-parameter-newvalue" className="sdk-reference-anchor" />`newValue` | `T` | Required |  |
+| <a id="guard-parameter-oldvalue" className="sdk-reference-anchor" />`oldValue` | `T` | Required |  |
+
+**Returns:** boolean
+
+## Properties
+
+<h3 id="clearable" className="sdk-reference-member-heading">clearable</h3>
+
+<div className="sdk-reference-signature">
+
+`clearable?: boolean`
+
+</div>
+
+Whether the callback should be removed after calling the clear method. The default value is true.
+
+**Optional.**
+
+<h3 id="immediate" className="sdk-reference-member-heading">immediate</h3>
+
+<div className="sdk-reference-signature">
+
+`immediate?: boolean`
+
+</div>
+
+Whether the callback should be called immediately after being added. The default value is false.
+
+**Optional.**
+
+**Since:** 5.1.0
+
+<h3 id="once" className="sdk-reference-member-heading">once</h3>
+
+<div className="sdk-reference-signature">
+
+`once?: boolean`
+
+</div>
+
+Whether the callback should be called only once. The default value is false.
+
+**Optional.**
+
+<h3 id="signal" className="sdk-reference-member-heading">signal</h3>
+
+<div className="sdk-reference-signature">
+
+`signal?: AbortSignal`
+
+</div>
+
+An AbortSignal. The watch callback will be removed when the abort() method of the AbortController which owns the AbortSignal is called.
+See [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) for details.
+
+**Optional.**
+
+**Since:** 5.1.0

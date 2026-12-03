@@ -1,0 +1,64 @@
+---
+title: "ClientSessionListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that handles events related to the connection with the Voximplant Cloud.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onConnectionClosed](/reference/androidsdk3/android/sdk/core/clientsessionlistener#onconnectionclosed)
+- [onReconnected](/reference/androidsdk3/android/sdk/core/clientsessionlistener#onreconnected)
+- [onReconnecting](/reference/androidsdk3/android/sdk/core/clientsessionlistener#onreconnecting)
+
+</div>
+
+## Methods
+
+<h3 id="onconnectionclosed" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConnectionClosed</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onConnectionClosed(reason: `[`DisconnectReason`](/reference/androidsdk3/android/sdk/core/disconnectreason)`): Unit`
+
+</div>
+
+Triggered when connection to the Voximplant Cloud is closed as a result of [Client.disconnect](/reference/androidsdk3/android/sdk/core/client#disconnect) method call or due to network issues.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onconnectionclosed-parameter-reason" className="sdk-reference-anchor" />`reason` | [`DisconnectReason`](/reference/androidsdk3/android/sdk/core/disconnectreason) |  | Specifies the reason why the connection to the Voximplant Cloud is closed |
+
+**Returns:** Unit
+
+<h3 id="onreconnected" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onReconnected</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onReconnected(): Unit`
+
+</div>
+
+Triggered when the connection to the Voximplant Cloud is restored during a call.
+
+After the client is reconnected, [Client.clientState](/reference/androidsdk3/android/sdk/core/client#clientstate) is changed to [ClientState.LoggedIn](/reference/androidsdk3/android/sdk/core/clientstate#loggedin).
+
+**Returns:** Unit
+
+<h3 id="onreconnecting" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onReconnecting</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onReconnecting(): Unit`
+
+</div>
+
+Triggered when the connection to the Voximplant Cloud is lost during a call and the client tries to restore it.
+
+**Returns:** Unit

@@ -6,7 +6,7 @@ For all new integrations, use Web SDK v5. Designed for modern web development, W
 
 ## API reference and migration
 
-- [Web SDK v5 API reference]()
+- [Web SDK v5 API reference](/reference/websdk5/overview)
 - [Web SDK v5 migration guide]() — for upgrading from Web SDK v4
 - [@voximplant/websdk on NPM]()
 - [Web SDK v5 demo repository]()
@@ -26,15 +26,15 @@ npm install @voximplant/websdk --save
 yarn add @voximplant/websdk
 ```
 
-Pin an exact SDK version in your `package.json` file. For available versions, refer to the [Web SDK v5 changelog]().
+Pin an exact SDK version in your `package.json` file. For available versions, refer to the [Web SDK v5 changelog](/reference/websdk5/changelog).
 
 Specifying an exact version across development and production environments helps prevent unexpected breaking changes when new major or minor versions are released.
 
 ## Initialize the SDK
 
-Web SDK v5 uses a modular architecture built around an IoC container. To get started, initialize the Core instance via [Core.init]().
+Web SDK v5 uses a modular architecture built around an IoC container. To get started, initialize the Core instance via [Core.init](/reference/websdk5/core/core#init).
 
-The Client module is built in and accessible directly via the [core.client]() property. To extend functionality (for example, to add voice and video calls or media stream management), register optional module loaders via [Core.registerModules]():
+The Client module is built in and accessible directly via the [core.client](/reference/websdk5/core/core#client) property. To extend functionality (for example, to add voice and video calls or media stream management), register optional module loaders via [Core.registerModules](/reference/websdk5/core/core#registermodules):
 
 ```javascript title="Initialize and register modules"
 import { Core } from '@voximplant/websdk';
@@ -70,16 +70,16 @@ const noiseSuppression = await core.getModuleAsync(noiseSuppressionBalancedToken
 
 To access Voximplant communication features, your application must establish a connection to the Voximplant Cloud and authenticate a user.
 
-The [Client]() interface provides API methods for connection and user authentication:
+The [Client](/reference/websdk5/core/client) interface provides API methods for connection and user authentication:
 
-1. [Client.connect()]() — Establishes a connection to the Voximplant Cloud using your account's assigned node.
-2. [Client.login()]() — Authenticates user credentials with the platform.
+1. [Client.connect()](/reference/websdk5/core/client#connect) — Establishes a connection to the Voximplant Cloud using your account's assigned node.
+2. [Client.login()](/reference/websdk5/core/client#login) — Authenticates user credentials with the platform.
 
 <Info title="Connection node notice">
 When initializing and connecting the SDK to the Voximplant Cloud, you need to specify the node to connect to. Your node is bound to your Voximplant account. To find which node your account belongs to, log in to your control panel and check the **Credentials for working with API, SDK, SIP** section on the main dashboard.
 </Info>
 
-Failed [Client.connect()]() and [Client.login()]() calls reject their promises with typed error objects derived from base error classes: [ConnectionError]() and [LoginError]().
+Failed [Client.connect()](/reference/websdk5/core/client#connect) and [Client.login()](/reference/websdk5/core/client#login) calls reject their promises with typed error objects derived from base error classes: [ConnectionError](/reference/websdk5/core/connectionerrors/connectionerror) and [LoginError](/reference/websdk5/core/loginerrors/loginerror).
 
 You can use standard `try...catch` blocks and `instanceof` checks to handle connection and authentication failures globally:
 
@@ -119,16 +119,16 @@ try {
 
 ### Connection events and state tracking
 
-While `try...catch` blocks handle immediate connection failures, monitoring the ongoing connection lifecycle—such as network drops or state changes—requires listening to Client events and watching the [Client.state]() property.
+While `try...catch` blocks handle immediate connection failures, monitoring the ongoing connection lifecycle—such as network drops or state changes—requires listening to Client events and watching the [Client.state](/reference/websdk5/core/client#state) property.
 
 Key mechanisms:
 
-- [ClientEvent.Disconnected]() — Triggered whenever the connection to the Voximplant Cloud closes. The event payload contains a [ClientDisconnectReason]():
-  - [ConnectionLost]() — Disconnected unexpectedly due to network issues.
-  - [UserInitiated]() — Disconnected intentionally via a [Client.disconnect()]() call.
-- [Client.state]() — A read-only watchable that reflects the current [ClientState](): `Connecting`, `Connected`, `LoggingIn`, `LoggedIn`, `Disconnecting`, `Disconnected`, or `Reconnecting`.
+- [ClientEvent.Disconnected](/reference/websdk5/core/events/clientevent#disconnected) — Triggered whenever the connection to the Voximplant Cloud closes. The event payload contains a [ClientDisconnectReason](/reference/websdk5/core/events/clientdisconnectreason):
+  - [ConnectionLost](/reference/websdk5/core/events/clientdisconnectreason#connectionlost) — Disconnected unexpectedly due to network issues.
+  - [UserInitiated](/reference/websdk5/core/events/clientdisconnectreason#userinitiated) — Disconnected intentionally via a [Client.disconnect()](/reference/websdk5/core/client#disconnect) call.
+- [Client.state](/reference/websdk5/core/client#state) — A read-only watchable that reflects the current [ClientState](/reference/websdk5/core/clientstate): `Connecting`, `Connected`, `LoggingIn`, `LoggedIn`, `Disconnecting`, `Disconnected`, or `Reconnecting`.
 
-Subscribe to events with [Client.addEventListener()](/reference/voxengine/mcp/client#addeventlistener) and to state changes with the [Watchable.watch()]() API:
+Subscribe to events with [Client.addEventListener()](/reference/websdk5/core/client#addeventlistener) and to state changes with the [Watchable.watch()](/reference/websdk5/core/watchable/watchable#watch) API:
 
 ```javascript title="Listen to connection events and state"
 import {

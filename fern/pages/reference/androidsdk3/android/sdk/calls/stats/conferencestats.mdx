@@ -1,0 +1,149 @@
+---
+title: "ConferenceStats (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[stats](/reference/androidsdk3/android/sdk/calls/stats/overview)
+
+Statistics for a [Conference](/reference/androidsdk3/android/sdk/calls/conference).
+
+Reported via [ConferenceListener.onConferenceStatsReceived](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencestatsreceived).
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [toString](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#tostring)
+
+**Properties**
+
+- [availableOutgoingBitrate](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#availableoutgoingbitrate)
+- [endpointStats](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#endpointstats)
+- [localAudioStats](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#localaudiostats)
+- [localCandidateType](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#localcandidatetype)
+- [localVideoStats](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#localvideostats)
+- [networkType](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#networktype)
+- [remoteCandidateType](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#remotecandidatetype)
+- [rtt](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#rtt)
+- [timestamp](/reference/androidsdk3/android/sdk/calls/stats/conferencestats#timestamp)
+
+</div>
+
+## Methods
+
+<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
+
+<div className="sdk-reference-signature">
+
+`fun toString(): String`
+
+</div>
+
+Returns a string representation of the object.
+
+**Returns:** String
+
+## Properties
+
+<h3 id="availableoutgoingbitrate" className="sdk-reference-member-heading">availableOutgoingBitrate</h3>
+
+<div className="sdk-reference-signature">
+
+`var availableOutgoingBitrate: Double`
+
+</div>
+
+Available outgoing bitrate in bits per second.
+
+Calculated by congestion control from the available bitrate of all outgoing RTP streams  on the selected ICE candidate pair, over a 1 second window.
+
+<h3 id="endpointstats" className="sdk-reference-member-heading">endpointStats</h3>
+
+<div className="sdk-reference-signature">
+
+`var endpointStats: Map<`[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, `[`EndpointStats`](/reference/androidsdk3/android/sdk/calls/stats/endpointstats)`>?`
+
+</div>
+
+Statistics for conference endpoints.
+
+<h3 id="localaudiostats" className="sdk-reference-member-heading">localAudioStats</h3>
+
+<div className="sdk-reference-signature">
+
+`var localAudioStats: Map<`[`LocalAudioStream`](/reference/androidsdk3/android/sdk/calls/localaudiostream)`, `[`OutboundAudioStats`](/reference/androidsdk3/android/sdk/calls/stats/outboundaudiostats)`>?`
+
+</div>
+
+Statistics for the active outgoing audio streams.
+
+<h3 id="localcandidatetype" className="sdk-reference-member-heading">localCandidateType</h3>
+
+<div className="sdk-reference-signature">
+
+`var localCandidateType: `[`CandidateType`](/reference/androidsdk3/android/sdk/calls/stats/candidatetype)`?`
+
+</div>
+
+Local ICE candidate type.
+
+<h3 id="localvideostats" className="sdk-reference-member-heading">localVideoStats</h3>
+
+<div className="sdk-reference-signature">
+
+`var localVideoStats: Map<`[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`, `[`OutboundVideoStats`](/reference/androidsdk3/android/sdk/calls/stats/outboundvideostats)`>?`
+
+</div>
+
+Statistics for the active outgoing video streams.
+
+<h3 id="networktype" className="sdk-reference-member-heading">networkType</h3>
+
+<div className="sdk-reference-signature">
+
+`var networkType: String?`
+
+</div>
+
+Network interface type of the local ICE candidate (the address the ICE agent sends from).
+
+This statistic reports the network interface of the first hop. A connection can still be bottlenecked by another network type. For example, when using Wi-Fi tethering, the networkType of the relevant candidate would be "wifi", even when the next hop is over a cellular connection.
+
+Possible values:
+
+- **cellular** - A cellular connection (e.g., EDGE, HSPA, LTE, etc.).
+- **ethernet** - An Ethernet connection.
+- **wifi** - A Wi-Fi connection.
+- **wimax** - A WiMAX connection.
+- **vpn** - The connection runs over a VPN. The underlying network type is not available.
+- **unknown** - The user agent is unable or unwilling to identify the underlying connection technology.
+
+<h3 id="remotecandidatetype" className="sdk-reference-member-heading">remoteCandidateType</h3>
+
+<div className="sdk-reference-signature">
+
+`var remoteCandidateType: `[`CandidateType`](/reference/androidsdk3/android/sdk/calls/stats/candidatetype)`?`
+
+</div>
+
+Remote ICE candidate type.
+
+<h3 id="rtt" className="sdk-reference-member-heading">rtt</h3>
+
+<div className="sdk-reference-signature">
+
+`var rtt: Double`
+
+</div>
+
+Latest round-trip time in seconds.
+
+<h3 id="timestamp" className="sdk-reference-member-heading">timestamp</h3>
+
+<div className="sdk-reference-signature">
+
+`var timestamp: Double`
+
+</div>
+
+Statistics collection time, as a UNIX timestamp in microseconds.

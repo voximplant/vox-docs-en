@@ -1,0 +1,49 @@
+---
+title: "RegisterPushTokenCallback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that the application implements to receive the result of push token registration.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/core/registerpushtokencallback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/core/registerpushtokencallback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(error: `[`PushTokenError`](/reference/androidsdk3/android/sdk/core/pushtokenerror)`): Unit`
+
+</div>
+
+Reports that the requested operation is failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`PushTokenError`](/reference/androidsdk3/android/sdk/core/pushtokenerror) |  | Error that caused the failure |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(): Unit`
+
+</div>
+
+Reports that the requested operation is completed successfully.
+
+**Returns:** Unit

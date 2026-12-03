@@ -1,0 +1,88 @@
+---
+title: "LocalAudioStatsReport (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Statistics](/reference/websdk5/statistics/overview)
+
+Interface that represents statistics for all active outgoing audio streams.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [audioLevel](/reference/websdk5/statistics/localaudiostatsreport#audiolevel)
+- [bytesSent](/reference/websdk5/statistics/localaudiostatsreport#bytessent)
+- [codec](/reference/websdk5/statistics/localaudiostatsreport#codec)
+- [packetsLost](/reference/websdk5/statistics/localaudiostatsreport#packetslost)
+- [packetsSent](/reference/websdk5/statistics/localaudiostatsreport#packetssent)
+- [streamType](/reference/websdk5/statistics/localaudiostatsreport#streamtype)
+
+</div>
+
+## Properties
+
+<h3 id="audiolevel" className="sdk-reference-member-heading">audioLevel</h3>
+
+<div className="sdk-reference-signature">
+
+`audioLevel: null | number`
+
+</div>
+
+Audio level value is in the 0..1 range (linear), where 1.0 represents 0 dBov, 0 represents silence, and
+0.5 represents approximately 6 dBSPL change in the sound pressure level from 0 dBov.
+
+Not supported in the Safari browser below 17.4 and the Firefox browser.
+
+<h3 id="bytessent" className="sdk-reference-member-heading">bytesSent</h3>
+
+<div className="sdk-reference-signature">
+
+`bytesSent: number`
+
+</div>
+
+Total number of bytes sent within an audio stream.
+
+<h3 id="codec" className="sdk-reference-member-heading">codec</h3>
+
+<div className="sdk-reference-signature">
+
+`codec: null | string`
+
+</div>
+
+Audio codec name for an audio stream.
+
+<h3 id="packetslost" className="sdk-reference-member-heading">packetsLost</h3>
+
+<div className="sdk-reference-signature">
+
+`packetsLost: null | number`
+
+</div>
+
+Total number of packets lost for the outgoing audio stream as reported by the remote peer.
+
+**Since:** 5.4.0
+
+<h3 id="packetssent" className="sdk-reference-member-heading">packetsSent</h3>
+
+<div className="sdk-reference-signature">
+
+`packetsSent: number`
+
+</div>
+
+Total number of packets sent within an audio stream.
+
+<h3 id="streamtype" className="sdk-reference-member-heading">streamType</h3>
+
+<div className="sdk-reference-signature">
+
+`streamType: `[`StreamType.Audio`](/reference/websdk5/stream/streamtype#audio)`  |  `[`StreamType.ScreenAudio`](/reference/websdk5/stream/streamtype#screenaudio)
+
+</div>
+
+Local audio stream type.
