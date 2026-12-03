@@ -1,0 +1,297 @@
+---
+title: "Client (object)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that connects, logs in, and manages push notifications tokens.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [connect](/reference/androidsdk3/android/sdk/core/client#connect)
+- [disconnect](/reference/androidsdk3/android/sdk/core/client#disconnect)
+- [handlePushNotification](/reference/androidsdk3/android/sdk/core/client#handlepushnotification)
+- [login](/reference/androidsdk3/android/sdk/core/client#login)
+- [loginWithAccessToken](/reference/androidsdk3/android/sdk/core/client#loginwithaccesstoken)
+- [loginWithOneTimeKey](/reference/androidsdk3/android/sdk/core/client#loginwithonetimekey)
+- [refreshToken](/reference/androidsdk3/android/sdk/core/client#refreshtoken)
+- [registerForPushNotifications](/reference/androidsdk3/android/sdk/core/client#registerforpushnotifications)
+- [requestOneTimeKey](/reference/androidsdk3/android/sdk/core/client#requestonetimekey)
+- [setClientSessionListener](/reference/androidsdk3/android/sdk/core/client#setclientsessionlistener)
+- [unregisterFromPushNotifications](/reference/androidsdk3/android/sdk/core/client#unregisterfrompushnotifications)
+
+**Properties**
+
+- [clientState](/reference/androidsdk3/android/sdk/core/client#clientstate)
+- [displayName](/reference/androidsdk3/android/sdk/core/client#displayname)
+
+</div>
+
+## Methods
+
+<h3 id="connect" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> connect</h3>
+
+<div className="sdk-reference-signature">
+
+`fun connect(options: `[`ConnectOptions`](/reference/androidsdk3/android/sdk/core/connectoptions)`, callback: `[`ConnectionCallback`](/reference/androidsdk3/android/sdk/core/connectioncallback)`): Unit`
+
+</div>
+
+Connects to the Voximplant cloud.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="connect-parameter-options" className="sdk-reference-anchor" />`options` | [`ConnectOptions`](/reference/androidsdk3/android/sdk/core/connectoptions) |  | Connect options |
+| <a id="connect-parameter-callback" className="sdk-reference-anchor" />`callback` | [`ConnectionCallback`](/reference/androidsdk3/android/sdk/core/connectioncallback) |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+<h3 id="disconnect" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> disconnect</h3>
+
+<div className="sdk-reference-signature">
+
+`fun disconnect(): Unit`
+
+</div>
+
+Closes the connection with the Voximplant Cloud.
+
+If this method is called while client is disconnected, [ClientSessionListener.onConnectionClosed](/reference/androidsdk3/android/sdk/core/clientsessionlistener#onconnectionclosed) is triggered with [DisconnectReason.AlreadyDisconnected](/reference/androidsdk3/android/sdk/core/disconnectreason#alreadydisconnected) reason.
+
+**Returns:** Unit
+
+<h3 id="handlepushnotification" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> handlePushNotification</h3>
+
+<div className="sdk-reference-signature">
+
+`fun handlePushNotification(notification: Map<String, String>): Unit`
+
+</div>
+
+Handles an incoming push notification.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="handlepushnotification-parameter-notification" className="sdk-reference-anchor" />`notification` | `Map<String, String>` |  | Incoming push notification that comes from FirebaseMessagingService.onMessageReceived(RemoteMessage remoteMessage) |
+
+**Returns:** Unit
+
+<h3 id="login" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> login</h3>
+
+<div className="sdk-reference-signature">
+
+`fun login(username: String, password: String, callback: `[`LoginCallback`](/reference/androidsdk3/android/sdk/core/logincallback)`): Unit`
+
+</div>
+
+Logs in to the specified Voximplant application with password.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="login-parameter-username" className="sdk-reference-anchor" />`username` | `String` |  | Full user name, including app and account name, like `someuser@someapp.youraccount.voximplant.com` |
+| <a id="login-parameter-password" className="sdk-reference-anchor" />`password` | `String` |  | User password |
+| <a id="login-parameter-callback" className="sdk-reference-anchor" />`callback` | [`LoginCallback`](/reference/androidsdk3/android/sdk/core/logincallback) |  |  |
+
+**Returns:** Unit
+
+<h3 id="loginwithaccesstoken" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> loginWithAccessToken</h3>
+
+<div className="sdk-reference-signature">
+
+`fun loginWithAccessToken(username: String, accessToken: String, callback: `[`LoginCallback`](/reference/androidsdk3/android/sdk/core/logincallback)`): Unit`
+
+</div>
+
+Performs login via the specified username and access token that has been obtained in [LoginCallback.onSuccess](/reference/androidsdk3/android/sdk/core/logincallback#onsuccess) callback before.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="loginwithaccesstoken-parameter-username" className="sdk-reference-anchor" />`username` | `String` |  | Full user name, including app and account name, like `someuser@someapp.youraccount.voximplant.com` |
+| <a id="loginwithaccesstoken-parameter-accesstoken" className="sdk-reference-anchor" />`accessToken` | `String` |  | Access token that is obtained in onLoginSuccessful callback |
+| <a id="loginwithaccesstoken-parameter-callback" className="sdk-reference-anchor" />`callback` | [`LoginCallback`](/reference/androidsdk3/android/sdk/core/logincallback) |  |  |
+
+**Returns:** Unit
+
+<h3 id="loginwithonetimekey" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> loginWithOneTimeKey</h3>
+
+<div className="sdk-reference-signature">
+
+`fun loginWithOneTimeKey(username: String, hash: String, callback: `[`LoginCallback`](/reference/androidsdk3/android/sdk/core/logincallback)`): Unit`
+
+</div>
+
+Performs login via one time key that has been generated before.
+
+Check [this article](https://voximplant.com/docs/guides/sdk/authorization-onetimekey) for details.
+
+**Parameters**
+
+<div className="sdk-reference-field" id="loginwithonetimekey-parameter-username">
+
+`username`
+
+**Type:** String
+
+Full user name, including app and account name, like `someuser@someapp.youraccount.voximplant.com`
+
+</div>
+
+<div className="sdk-reference-field" id="loginwithonetimekey-parameter-hash">
+
+`hash`
+
+**Type:** String
+
+Hash that is generated via the following formula: `MD5(oneTimeKey+"|"+MD5(user+":voximplant.com:"+password))`
+
+Please note that here user is just a user name, without app name, account name or anything else after "@".
+
+</div>
+
+<div className="sdk-reference-field" id="loginwithonetimekey-parameter-callback">
+
+`callback`
+
+**Type:** [LoginCallback](/reference/androidsdk3/android/sdk/core/logincallback)
+
+</div>
+
+**Returns:** Unit
+
+<h3 id="refreshtoken" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> refreshToken</h3>
+
+<div className="sdk-reference-signature">
+
+`fun refreshToken(username: String, refreshToken: String, callback: `[`RefreshTokenCallback`](/reference/androidsdk3/android/sdk/core/refreshtokencallback)`): Unit`
+
+</div>
+
+Performs refresh of login tokens required for login via access token.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="refreshtoken-parameter-username" className="sdk-reference-anchor" />`username` | `String` |  | Full user name, including app and account name, like `someuser@someapp.youraccount.voximplant.com` |
+| <a id="refreshtoken-parameter-refreshtoken" className="sdk-reference-anchor" />`refreshToken` | `String` |  | Refresh token that is obtained in onLoginSuccessful callback |
+| <a id="refreshtoken-parameter-callback" className="sdk-reference-anchor" />`callback` | [`RefreshTokenCallback`](/reference/androidsdk3/android/sdk/core/refreshtokencallback) |  |  |
+
+**Returns:** Unit
+
+<h3 id="registerforpushnotifications" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> registerForPushNotifications</h3>
+
+<div className="sdk-reference-signature">
+
+`fun registerForPushNotifications(pushConfig: `[`PushConfig`](/reference/androidsdk3/android/sdk/core/pushconfig)`, callback: `[`RegisterPushTokenCallback`](/reference/androidsdk3/android/sdk/core/registerpushtokencallback)`?): Unit`
+
+</div>
+
+Registers for push notifications. Application can receive push notifications from Voximplant Server after first log in.
+
+The API may be called in any client state, but the push token is registered only after login successful.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="registerforpushnotifications-parameter-pushconfig" className="sdk-reference-anchor" />`pushConfig` | [`PushConfig`](/reference/androidsdk3/android/sdk/core/pushconfig) |  | Push token configuration |
+| <a id="registerforpushnotifications-parameter-callback" className="sdk-reference-anchor" />`callback` | [`RegisterPushTokenCallback`](/reference/androidsdk3/android/sdk/core/registerpushtokencallback)`?` |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+<h3 id="requestonetimekey" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestOneTimeKey</h3>
+
+<div className="sdk-reference-signature">
+
+`fun requestOneTimeKey(username: String, callback: `[`GenerateOneTimeKeyCallback`](/reference/androidsdk3/android/sdk/core/generateonetimekeycallback)`): Unit`
+
+</div>
+
+Generates one time login key for automated login process.
+
+Check [this article](https://voximplant.com/docs/guides/sdk/authorization-onetimekey) for details.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="requestonetimekey-parameter-username" className="sdk-reference-anchor" />`username` | `String` |  | Full user name, including app and account name, like `someuser@someapp.youraccount.voximplant.com` |
+| <a id="requestonetimekey-parameter-callback" className="sdk-reference-anchor" />`callback` | [`GenerateOneTimeKeyCallback`](/reference/androidsdk3/android/sdk/core/generateonetimekeycallback) |  |  |
+
+**Returns:** Unit
+
+<h3 id="setclientsessionlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setClientSessionListener</h3>
+
+<div className="sdk-reference-signature">
+
+`fun setClientSessionListener(listener: `[`ClientSessionListener`](/reference/androidsdk3/android/sdk/core/clientsessionlistener)`?): Unit`
+
+</div>
+
+Sets the ClientSessionListener listener to handle events related to the connection with the Voximplant Cloud.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setclientsessionlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`ClientSessionListener`](/reference/androidsdk3/android/sdk/core/clientsessionlistener)`?` |  | [ClientSessionListener](/reference/androidsdk3/android/sdk/core/clientsessionlistener) listener or null. If null, any previously set listener is removed. |
+
+**Returns:** Unit
+
+<h3 id="unregisterfrompushnotifications" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> unregisterFromPushNotifications</h3>
+
+<div className="sdk-reference-signature">
+
+`fun unregisterFromPushNotifications(pushConfig: `[`PushConfig`](/reference/androidsdk3/android/sdk/core/pushconfig)`, callback: `[`RegisterPushTokenCallback`](/reference/androidsdk3/android/sdk/core/registerpushtokencallback)`?): Unit`
+
+</div>
+
+Unregisters from push notifications. Application can no longer receive push notifications from the Voximplant server.
+
+The API may be called in any Client state, but the push token is unregistered only after a successful login.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="unregisterfrompushnotifications-parameter-pushconfig" className="sdk-reference-anchor" />`pushConfig` | [`PushConfig`](/reference/androidsdk3/android/sdk/core/pushconfig) |  | Configuration for push notifications including push token and bundle id |
+| <a id="unregisterfrompushnotifications-parameter-callback" className="sdk-reference-anchor" />`callback` | [`RegisterPushTokenCallback`](/reference/androidsdk3/android/sdk/core/registerpushtokencallback)`?` |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+## Properties
+
+<h3 id="clientstate" className="sdk-reference-member-heading">clientState</h3>
+
+<div className="sdk-reference-signature">
+
+`val clientState: `[`ClientState`](/reference/androidsdk3/android/sdk/core/clientstate)
+
+</div>
+
+Gets the current client state.
+
+**Read-only.**
+
+<h3 id="displayname" className="sdk-reference-member-heading">displayName</h3>
+
+<div className="sdk-reference-signature">
+
+`val displayName: String?`
+
+</div>
+
+Gets the current user's display name. Display name is available only when the user is logged in, otherwise the property returns null.
+
+**Read-only.**

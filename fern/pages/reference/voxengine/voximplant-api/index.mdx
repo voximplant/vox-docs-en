@@ -413,13 +413,6 @@ _optional_
 Whether Bank invoices are allowed
 </ParamField>
 
-<a id="accountinfo-supportrobokassa" />
-<ParamField path="supportRobokassa" type="boolean">
-_optional_
-
-Whether Robokassa payments are allowed
-</ParamField>
-
 <a id="accountinfo-tariffchangingnotifications" />
 <ParamField path="tariffChangingNotifications" type="boolean">
 _optional_
@@ -489,7 +482,7 @@ Gets the exchange rate on selected date (per USD).
 <ParamField path="status" type="string">
 _optional_
 
-The operator [status string](/reference/web-sdk/overview)
+The operator [status string](/reference/websdk5/overview)
 </ParamField>
 
 <a id="acdafterserviceoperatorstate-userdisplayname" />
@@ -539,7 +532,7 @@ The operator locks
 <ParamField path="status" type="string">
 _optional_
 
-The operator [status string](/reference/web-sdk/overview). 'BANNED' string indicates temporarily [banned operators](/reference/voxengine/acd-request). The following values are possible: READY, BANNED
+The operator [status string](/reference/websdk5/overview). 'BANNED' string indicates temporarily [banned operators](/reference/voxengine/acd-request). The following values are possible: READY, BANNED
 </ParamField>
 
 <a id="acdlockedoperatorstate-unreached" />
@@ -1227,7 +1220,7 @@ Escape character for parsing csv
 
 <a id="appendtocalllistrequest-filecontent" />
 <ParamField path="fileContent" type="Buffer">
-Send as the request body or multiform. Refer to the [Call lists guide](/platform/solutions/automated-call-lists#csv-table-setup) to learn about file syntax
+Send as the request body or multiform. Refer to the [Call lists guide](https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup) to learn about file syntax
 </ParamField>
 
 <a id="appendtocalllistrequest-listid" />
@@ -1360,7 +1353,7 @@ Whether the subscription is cancelled
 
 <a id="attachedphoneinfo-categoryname" />
 <ParamField path="categoryName" type="string">
-The phone category name (MOBILE, GEOGRAPHIC, TOLLFREE, MOSCOW495)
+The phone category name (MOBILE, GEOGRAPHIC, TOLLFREE)
 </ParamField>
 
 <a id="attachedphoneinfo-deactivated" />
@@ -1561,13 +1554,6 @@ The bank card limits
 _optional_
 
 The invoice limits
-</ParamField>
-
-<a id="billinglimits-robokassa" />
-<ParamField path="robokassa" type="BillingLimitInfo">
-_optional_
-
-The Robokassa limits
 </ParamField>
 
 ### BindSipRegistrationRequest
@@ -1983,7 +1969,7 @@ Whether the first or repeated calls have priority.
 Appends a new task to the existing call list.
 This method accepts CSV files with custom delimiters, such a commas (,), semicolons (;) and other. To specify a delimiter, pass it to the **delimiter** parameter.
 
-You can specify a custom call schedule for every record. Refer to the [Call lists guide](/platform/solutions/automated-call-lists) for more information.
+You can specify a custom call schedule for every record. Refer to the [Call lists guide](https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists) for more information.
 </ParamField>
 
 <a id="calllistsinterface-cancelcalllistbatch" />
@@ -2002,7 +1988,7 @@ Adds a new CSV file for call list processing and starts the specified rule immed
 This method accepts CSV files with custom delimiters, such a commas (,), semicolons (;) and other. To specify a delimiter, pass it to the **delimiter** parameter.
 **IMPORTANT:** the account's balance should be equal or greater than 1 USD. If the balance is lower than 1 USD, the call list processing does not start, or it stops immediately if it is active.
 
-You can specify a custom call schedule for every record. Refer to the [Call lists guide](/platform/solutions/automated-call-lists) for more information.
+You can specify a custom call schedule for every record. Refer to the [Call lists guide](https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists) for more information.
 </ParamField>
 
 <a id="calllistsinterface-deletecalllist" />
@@ -2087,7 +2073,7 @@ Initiator's IP address
 
 <a id="callsessioninfo-logfileurl" />
 <ParamField path="logFileUrl" type="string">
-Link to the session log. The log retention policy is 1 month, after that time this field clears. If you have issues accessing the log file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to [authorize](/overview/how-voximplant-works/management-api).
+Link to the session log. The log retention policy is 1 month, after that time this field clears. If you have issues accessing the log file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to [authorize](https://docs.voximplant.ai/platform/management-api/secure-objects).
 </ParamField>
 
 <a id="callsessioninfo-mediaserveraddress" />
@@ -2337,7 +2323,7 @@ Escape character for parsing csv
 
 <a id="createcalllistrequest-filecontent" />
 <ParamField path="fileContent" type="Buffer">
-Send as the "body" part of the HTTP request or as multiform. The sending "file_content" via URL is at its own risk because the network devices tend to drop HTTP requests with large headers. Refer to the [Call lists guide](/platform/solutions/automated-call-lists#csv-table-setup) to learn about file syntax
+Send as the "body" part of the HTTP request or as multiform. The sending "file_content" via URL is at its own risk because the network devices tend to drop HTTP requests with large headers. Refer to the [Call lists guide](https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup) to learn about file syntax
 </ParamField>
 
 <a id="createcalllistrequest-intervalseconds" />
@@ -5627,7 +5613,7 @@ The transaction ID list separated by semicolons (;)
 <ParamField path="transactionType" type="string | string[]">
 _optional_
 
-The transaction type list separated by semicolons (;). The following values are possible: gift_revoke, resource_charge, money_distribution, subscription_charge, subscription_installation_charge, card_periodic_payment, card_overrun_payment, card_payment, rub_card_periodic_payment, rub_card_overrun_payment, rub_card_payment, robokassa_payment, gift, promo, adjustment, wire_transfer, us_wire_transfer, refund, discount, mgp_charge, mgp_startup, mgp_business, mgp_big_business, mgp_enterprise, mgp_large_enterprise, techsupport_charge, tax_charge, monthly_fee_charge, grace_credit_payment, grace_credit_provision, mau_charge, mau_overrun, im_charge, im_overrun, fmc_charge, sip_registration_charge, development_fee, money_transfer_to_child, money_transfer_to_parent, money_acceptance_from_child, money_acceptance_from_parent, phone_number_installation, phone_number_charge, toll_free_phone_number_installation, toll_free_phone_number_charge, services, user_money_transfer, paypal_payment, paypal_overrun_payment, paypal_periodic_payment
+The transaction type list separated by semicolons (;). The following values are possible: gift_revoke, resource_charge, money_distribution, subscription_charge, subscription_installation_charge, card_periodic_payment, card_overrun_payment, card_payment, gift, promo, adjustment, wire_transfer, us_wire_transfer, refund, discount, mgp_charge, mgp_startup, mgp_business, mgp_big_business, mgp_enterprise, mgp_large_enterprise, techsupport_charge, tax_charge, monthly_fee_charge, grace_credit_payment, grace_credit_provision, mau_charge, mau_overrun, im_charge, im_overrun, fmc_charge, sip_registration_charge, development_fee, money_transfer_to_child, money_transfer_to_parent, money_acceptance_from_child, money_acceptance_from_parent, phone_number_installation, phone_number_charge, toll_free_phone_number_installation, toll_free_phone_number_charge, services, user_money_transfer, paypal_payment, paypal_overrun_payment, paypal_periodic_payment
 </ParamField>
 
 <a id="gettransactionhistoryasyncrequest-useaccountingdates" />
@@ -5810,7 +5796,7 @@ The transaction ID list separated by semicolons (;)
 <ParamField path="transactionType" type="string | string[]">
 _optional_
 
-The transaction type list separated by semicolons (;). The following values are possible: gift_revoke, resource_charge, money_distribution, subscription_charge, subscription_installation_charge, card_periodic_payment, card_overrun_payment, card_payment, rub_card_periodic_payment, rub_card_overrun_payment, rub_card_payment, robokassa_payment, gift, promo, adjustment, wire_transfer, us_wire_transfer, refund, discount, mgp_charge, mgp_startup, mgp_business, mgp_big_business, mgp_enterprise, mgp_large_enterprise, techsupport_charge, tax_charge, monthly_fee_charge, grace_credit_payment, grace_credit_provision, mau_charge, mau_overrun, im_charge, im_overrun, fmc_charge, sip_registration_charge, development_fee, money_transfer_to_child, money_transfer_to_parent, money_acceptance_from_child, money_acceptance_from_parent, phone_number_installation, phone_number_charge, toll_free_phone_number_installation, toll_free_phone_number_charge, services, user_money_transfer, paypal_payment, paypal_overrun_payment, paypal_periodic_payment
+The transaction type list separated by semicolons (;). The following values are possible: gift_revoke, resource_charge, money_distribution, subscription_charge, subscription_installation_charge, card_periodic_payment, card_overrun_payment, card_payment, gift, promo, adjustment, wire_transfer, us_wire_transfer, refund, discount, mgp_charge, mgp_startup, mgp_business, mgp_big_business, mgp_enterprise, mgp_large_enterprise, techsupport_charge, tax_charge, monthly_fee_charge, grace_credit_payment, grace_credit_provision, mau_charge, mau_overrun, im_charge, im_overrun, fmc_charge, sip_registration_charge, development_fee, money_transfer_to_child, money_transfer_to_parent, money_acceptance_from_child, money_acceptance_from_parent, phone_number_installation, phone_number_charge, toll_free_phone_number_installation, toll_free_phone_number_charge, services, user_money_transfer, paypal_payment, paypal_overrun_payment, paypal_periodic_payment
 </ParamField>
 
 <a id="gettransactionhistoryrequest-useaccountingdates" />
@@ -6584,7 +6570,7 @@ The record name
 <ParamField path="recordUrl" type="string">
 _optional_
 
-The record URL.  If you have issues accessing the record file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to [authorize](/overview/how-voximplant-works/management-api).
+The record URL.  If you have issues accessing the record file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to [authorize](https://docs.voximplant.ai/platform/management-api/secure-objects).
 </ParamField>
 
 <a id="record-starttime" />
@@ -9246,7 +9232,7 @@ The transaction ID
 
 <a id="transactioninfo-transactiontype" />
 <ParamField path="transactionType" type="string">
-The transaction type. The following values are possible: gift_revoke, resource_charge, money_distribution, subscription_charge, subscription_installation_charge, card_periodic_payment, card_overrun_payment, card_payment, rub_card_periodic_payment, rub_card_overrun_payment, rub_card_payment, robokassa_payment, gift, promo, adjustment, wire_transfer, us_wire_transfer, refund, discount, mgp_charge, mgp_startup, mgp_business, mgp_big_business, mgp_enterprise, mgp_large_enterprise, techsupport_charge, tax_charge, monthly_fee_charge, grace_credit_payment, grace_credit_provision, mau_charge, mau_overrun, im_charge, im_overrun, fmc_charge, sip_registration_charge, development_fee, money_transfer_to_child, money_transfer_to_parent, money_acceptance_from_child, money_acceptance_from_parent, phone_number_installation, phone_number_charge, toll_free_phone_number_installation, toll_free_phone_number_charge, services, user_money_transfer, paypal_payment, paypal_overrun_payment, paypal_periodic_payment
+The transaction type. The following values are possible: gift_revoke, resource_charge, money_distribution, subscription_charge, subscription_installation_charge, card_periodic_payment, card_overrun_payment, card_payment, gift, promo, adjustment, wire_transfer, us_wire_transfer, refund, discount, mgp_charge, mgp_startup, mgp_business, mgp_big_business, mgp_enterprise, mgp_large_enterprise, techsupport_charge, tax_charge, monthly_fee_charge, grace_credit_payment, grace_credit_provision, mau_charge, mau_overrun, im_charge, im_overrun, fmc_charge, sip_registration_charge, development_fee, money_transfer_to_child, money_transfer_to_parent, money_acceptance_from_child, money_acceptance_from_parent, phone_number_installation, phone_number_charge, toll_free_phone_number_installation, toll_free_phone_number_charge, services, user_money_transfer, paypal_payment, paypal_overrun_payment, paypal_periodic_payment
 </ParamField>
 
 ### UserInfo

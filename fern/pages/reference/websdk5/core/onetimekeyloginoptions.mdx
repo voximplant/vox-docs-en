@@ -1,0 +1,57 @@
+---
+title: "OneTimeKeyLoginOptions (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Core](/reference/websdk5/core/overview)
+
+Options to log in with a one-time key.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [deviceToken](/reference/websdk5/core/onetimekeyloginoptions#devicetoken)
+- [hash](/reference/websdk5/core/onetimekeyloginoptions#hash)
+- [username](/reference/websdk5/core/onetimekeyloginoptions#username)
+
+</div>
+
+## Properties
+
+<h3 id="devicetoken" className="sdk-reference-member-heading">deviceToken</h3>
+
+<div className="sdk-reference-signature">
+
+`deviceToken?: string`
+
+</div>
+
+Optional device (browser) identifier.
+
+If a web application is going to authenticate with a renewable tokens via [Client.loginAccessToken](/reference/websdk5/core/client#loginaccesstoken),
+it is required to provide this identifier.
+
+**Optional.**
+
+<h3 id="hash" className="sdk-reference-member-heading">hash</h3>
+
+<div className="sdk-reference-signature">
+
+`hash: string`
+
+</div>
+
+Hash that has been generated via the following formula:
+`MD5(oneTimeKey+"|"+MD5(user+":voximplant.com:"+password))`
+.
+
+<h3 id="username" className="sdk-reference-member-heading">username</h3>
+
+<div className="sdk-reference-signature">
+
+`username: string`
+
+</div>
+
+Full user name, including app and account name, e.g., someuser@someapp.youraccount.voximplant.com.

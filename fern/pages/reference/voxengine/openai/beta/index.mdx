@@ -1,0 +1,83 @@
+---
+title: Beta
+subtitle: 'The Realtime API (Beta) enables you to build low-latency, multi-modal conversational experiences.'
+---
+
+## Classes
+
+- [RealtimeAPIClient](/reference/voxengine/openai/beta/realtime-api-client)
+## Enums
+
+- [Events](/reference/voxengine/openai/beta/events) — Add the following line to your scenario code to use the events: ``` require(Modules.OpenAI); ```
+- [RealtimeAPIEvents](/reference/voxengine/openai/beta/realtime-api-events) — Add the following line to your scenario code to use the events: ``` require(Modules.OpenAI); ```
+## Functions
+
+### createRealtimeAPIClient
+
+Creates a new [OpenAI.Beta.RealtimeAPIClient](/reference/voxengine/openai/beta/realtime-api-client) instance.
+
+```ts
+createRealtimeAPIClient(parameters: RealtimeAPIClientParameters): Promise<RealtimeAPIClient>
+```
+
+**Parameters**
+
+<ParamField path="parameters" type="RealtimeAPIClientParameters" required />
+
+## Types
+
+### RealtimeAPIClientParameters
+
+*Extends:* `_VoiceAIClientParameters`
+
+[OpenAI.Beta.RealtimeAPIClient](/reference/voxengine/openai/beta/realtime-api-client) parameters. Can be passed as arguments to the `OpenAI.Beta.createRealtimeAPIClient` method.
+
+<a id="realtimeapiclientparameters-apikey" />
+<ParamField path="apiKey" type="string">
+The API key for the OpenAI Realtime API.
+</ParamField>
+
+<a id="realtimeapiclientparameters-model" />
+<ParamField path="model" type="string">
+_optional_
+
+Optional. The model to use for OpenAI Realtime API processing. The default value is **gpt-4o-realtime-preview-2024-10-01**.
+</ParamField>
+
+#### Inherited fields
+
+<a id="realtimeapiclientparameters-onwebsocketclose" />
+<ParamField path="onWebSocketClose" type="(event: _WebSocketCloseEvent) => void">
+_optional, inherited from _VoiceAIClientParameters_
+
+Optional. A callback function that is called when the [WebSocket](/reference/voxengine/websocket) connection is closed.
+</ParamField>
+
+<a id="realtimeapiclientparameters-privacy" />
+<ParamField path="privacy" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Whether to enable the privacy functionality.
+
+If privacy is enabled, the logging for the WebSocket connection is disabled.
+
+NOTE: the default value is **false**.
+</ParamField>
+
+<a id="realtimeapiclientparameters-statistics" />
+<ParamField path="statistics" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Enables statistics functionality.
+</ParamField>
+
+<a id="realtimeapiclientparameters-trace" />
+<ParamField path="trace" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Whether to enable the tracing functionality.
+
+If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage.
+
+NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues.
+</ParamField>

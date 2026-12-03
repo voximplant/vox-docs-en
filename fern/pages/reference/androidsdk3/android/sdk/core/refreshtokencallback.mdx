@@ -1,0 +1,55 @@
+---
+title: "RefreshTokenCallback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that the application implements to receive the result of a token refresh.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/core/refreshtokencallback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/core/refreshtokencallback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(error: `[`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror)`): Unit`
+
+</div>
+
+Reports token refresh failure.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror) |  | Failure reason |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(authParams: `[`AuthParams`](/reference/androidsdk3/android/sdk/core/authparams)`): Unit`
+
+</div>
+
+Reports successful token refresh.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onsuccess-parameter-authparams" className="sdk-reference-anchor" />`authParams` | [`AuthParams`](/reference/androidsdk3/android/sdk/core/authparams) |  | that can be used to login via access token |
+
+**Returns:** Unit

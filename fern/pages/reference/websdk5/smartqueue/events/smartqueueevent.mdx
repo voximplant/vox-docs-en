@@ -1,0 +1,86 @@
+---
+title: "SmartQueueEvent (enum)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Events](/reference/websdk5/smartqueue/events/overview)
+
+<div className="sdk-reference-member-index">
+
+**Values**
+
+- [CallStatusUpdated](/reference/websdk5/smartqueue/events/smartqueueevent#callstatusupdated)
+- [CallStatusUpdateFailed](/reference/websdk5/smartqueue/events/smartqueueevent#callstatusupdatefailed)
+- [MessagingStatusUpdated](/reference/websdk5/smartqueue/events/smartqueueevent#messagingstatusupdated)
+- [MessagingStatusUpdateFailed](/reference/websdk5/smartqueue/events/smartqueueevent#messagingstatusupdatefailed)
+
+</div>
+
+## Values
+
+<h3 id="callstatusupdated" className="sdk-reference-member-heading">CallStatusUpdated</h3>
+
+<div className="sdk-reference-signature">
+
+`CallStatusUpdated: "CallStatusUpdated"`
+
+</div>
+
+Triggered when the contact center agent's call status changes via the SDK or within the contact center.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="callstatusupdated-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Optional | Additional information. |
+| <a id="callstatusupdated-parameter-status" className="sdk-reference-anchor" />`status` | [`SmartQueueStatus`](/reference/websdk5/smartqueue/smartqueuestatus) | Required | Current call status of the contact center agent. |
+
+<h3 id="callstatusupdatefailed" className="sdk-reference-member-heading">CallStatusUpdateFailed</h3>
+
+<div className="sdk-reference-signature">
+
+`CallStatusUpdateFailed: "CallStatusUpdateFailed"`
+
+</div>
+
+Triggered when a contact center agent's call status update has failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="callstatusupdatefailed-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Required | Reason why the call status update of a contact center agent has failed. |
+
+<h3 id="messagingstatusupdated" className="sdk-reference-member-heading">MessagingStatusUpdated</h3>
+
+<div className="sdk-reference-signature">
+
+`MessagingStatusUpdated: "MessagingStatusUpdated"`
+
+</div>
+
+Triggered when the contact center agent's messaging status changes via the SDK or via
+the SmartQueue messaging service inner logic.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="messagingstatusupdated-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Optional | Additional information. |
+| <a id="messagingstatusupdated-parameter-status" className="sdk-reference-anchor" />`status` | [`SmartQueueStatus`](/reference/websdk5/smartqueue/smartqueuestatus) | Required | Current messaging status of the contact center agent. |
+
+<h3 id="messagingstatusupdatefailed" className="sdk-reference-member-heading">MessagingStatusUpdateFailed</h3>
+
+<div className="sdk-reference-signature">
+
+`MessagingStatusUpdateFailed: "MessagingStatusUpdateFailed"`
+
+</div>
+
+Triggered when a contact center agent's messaging status update has failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="messagingstatusupdatefailed-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Required | Reason why the messaging status update of a contact center agent has failed. |

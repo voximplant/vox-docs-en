@@ -1,0 +1,50 @@
+---
+title: "CustomVideoSource (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[video](/reference/androidsdk3/android/sdk/calls/video/overview)
+
+Class that represents alternative video frame source for a call. The class may be used to send video frames from an alternative to camera video source.
+
+Inherits from  [VideoSource](/reference/androidsdk3/android/sdk/calls/video/videosource) interface.
+
+<div className="sdk-reference-member-index">
+
+**Constructors**
+
+- [CustomVideoSource](/reference/androidsdk3/android/sdk/calls/video/customvideosource#ctor)
+
+**Properties**
+
+- [surfaceTextureHelper](/reference/androidsdk3/android/sdk/calls/video/customvideosource#surfacetexturehelper)
+
+</div>
+
+## Constructors
+
+<h3 id="ctor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> CustomVideoSource</h3>
+
+<div className="sdk-reference-signature">
+
+`CustomVideoSource()`
+
+</div>
+
+## Properties
+
+<h3 id="surfacetexturehelper" className="sdk-reference-member-heading">surfaceTextureHelper</h3>
+
+<div className="sdk-reference-signature">
+
+`var surfaceTextureHelper: SurfaceTextureHelper?`
+
+</div>
+
+Sets WebRTC SurfaceTextureHelper created externally on the application side.
+
+SurfaceTextureHelper may be used to send video frames previously rendered to a surface, for example, from external implementation of android Camera and its preview.
+
+SurfaceTextureHelper should be created with shared [VICalls.eglBase](/reference/androidsdk3/android/sdk/calls/vicalls#eglbase) context.
+
+Use this context for video encoding/decoding and video rendering.

@@ -1,0 +1,247 @@
+---
+title: "AudioDeviceManager (object)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[audio](/reference/androidsdk3/android/sdk/core/audio/overview)
+
+Interface that manages audio input/output devices during calls.
+
+Initialization of [VICore](/reference/androidsdk3/android/sdk/core/vicore) is required before using this manager. Audio routing starts automatically when a call or conference is active.
+
+Supported device types are defined in [AudioDeviceType](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype):
+
+1. Earpiece
+1. Speaker
+1. Wired headset
+1. USB headset
+1. Bluetooth headset
+
+For self-managed ConnectionService integrations on Android 12 (API 31) and above, [AudioDeviceManager.setTelecomConnection](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#settelecomconnection) should be used to route audio through Telecom.
+
+Default audio device:
+
+The earpiece is the default audio device for devices that support telephony, such as Android phones. The speaker is the default audio device for Android tablets. The default audio device type can be changed via [AudioDeviceManager.setDefaultAudioDeviceType](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#setdefaultaudiodevicetype).
+
+Before a call:
+
+If the audio device is not selected via [AudioDeviceManager.selectAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectaudiodevice) and the default audio device type is not set via [AudioDeviceManager.setDefaultAudioDeviceType](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#setdefaultaudiodevicetype), the device is selected according to the following priority order:
+
+1. Bluetooth (if connected)
+1. USB or wired headset (if connected)
+1. Earpiece (if available)
+1. Speaker
+
+If an audio device is selected via [AudioDeviceManager.selectAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectaudiodevice) and then a higher-priority device is connected, the new device is used for the call. For example, if the speaker is selected and a Bluetooth headset is subsequently connected, the Bluetooth device is used.
+
+During a call:
+
+If a new audio device, such as a wired, USB, or Bluetooth headset, is connected, the active audio device is switched to the newly connected device.
+
+If the active audio device is disconnected, the active audio device is selected according to the priority order.
+
+If the active audio device is selected via [AudioDeviceManager.selectAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectaudiodevice), the active audio device is switched to the selected device.
+
+Device changes are reported via [AudioDeviceListener.onAudioDeviceChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicechanged) and [AudioDeviceListener.onAudioDeviceListChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicelistchanged).
+
+Permissions:
+
+Voximplant Android SDK does not require any additional permissions to manage audio devices.
+
+Limitations:
+
+1. On Android 11 and below, selecting the earpiece is not possible while a wired or USB headset is connected.
+1. Voximplant Android SDK does not currently support multiple Bluetooth audio devices.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addAudioDeviceListener](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#addaudiodevicelistener)
+- [getAudioDeviceOfType](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#getaudiodeviceoftype)
+- [removeAudioDeviceListener](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#removeaudiodevicelistener)
+- [selectAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectaudiodevice)
+- [setDefaultAudioDeviceType](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#setdefaultaudiodevicetype)
+- [setTelecomConnection](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#settelecomconnection)
+
+**Properties**
+
+- [audioDevices](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#audiodevices)
+- [audioFocusListener](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#audiofocuslistener)
+- [selectedAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectedaudiodevice)
+
+</div>
+
+## Methods
+
+<h3 id="addaudiodevicelistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addAudioDeviceListener</h3>
+
+<div className="sdk-reference-signature">
+
+`fun addAudioDeviceListener(listener: `[`AudioDeviceListener`](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener)`): Unit`
+
+</div>
+
+Adds a listener to receive audio device change notifications.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addaudiodevicelistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`AudioDeviceListener`](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener) |  | Listener to be notified of changes in audio devices |
+
+**Returns:** Unit
+
+<h3 id="getaudiodeviceoftype" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getAudioDeviceOfType</h3>
+
+<div className="sdk-reference-signature">
+
+`fun getAudioDeviceOfType(audioDeviceType: `[`AudioDeviceType`](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype)`): `[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`?`
+
+</div>
+
+Returns the first available audio device of the specified type, or null if no matching device is available.
+
+Useful to get a device before passing it to [AudioDeviceManager.selectAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectaudiodevice).
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="getaudiodeviceoftype-parameter-audiodevicetype" className="sdk-reference-anchor" />`audioDeviceType` | [`AudioDeviceType`](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype) |  | Requested [AudioDeviceType](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype) |
+
+**Returns:** [AudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevice)?
+
+<h3 id="removeaudiodevicelistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeAudioDeviceListener</h3>
+
+<div className="sdk-reference-signature">
+
+`fun removeAudioDeviceListener(listener: `[`AudioDeviceListener`](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener)`): Unit`
+
+</div>
+
+Removes the listener used to handle audio devices changes.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removeaudiodevicelistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`AudioDeviceListener`](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener) |  | Listener to remove |
+
+**Returns:** Unit
+
+<h3 id="selectaudiodevice" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> selectAudioDevice</h3>
+
+<div className="sdk-reference-signature">
+
+`fun selectAudioDevice(audioDevice: `[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`): Unit`
+
+</div>
+
+Selects the audio device to use before or during a call.
+
+Before a call: selects the device without activating it. The device is activated when the call starts.
+
+During a call: activates the specified device if it is available in [AudioDeviceManager.audioDevices](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#audiodevices).
+
+The selection may be overridden if a higher-priority device is connected later. In that case [AudioDeviceListener.onAudioDeviceChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicechanged) is triggered. When the call ends, the selection is reset according to the default priority order.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="selectaudiodevice-parameter-audiodevice" className="sdk-reference-anchor" />`audioDevice` | [`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice) |  | Audio device from [AudioDeviceManager.audioDevices](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#audiodevices) to select |
+
+**Returns:** Unit
+
+<h3 id="setdefaultaudiodevicetype" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setDefaultAudioDeviceType</h3>
+
+<div className="sdk-reference-signature">
+
+`fun setDefaultAudioDeviceType(audioDeviceType: `[`AudioDeviceType`](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype)`): Unit`
+
+</div>
+
+Sets the default audio device type used when no higher-priority device is connected.
+
+Only [AudioDeviceType.Earpiece](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype#earpiece) or [AudioDeviceType.Speaker](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype#speaker) can be set. The earpiece is the default on phones; the speaker is the default on tablets.
+
+Has no effect if the requested type is not present in [AudioDeviceManager.audioDevices](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#audiodevices).
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setdefaultaudiodevicetype-parameter-audiodevicetype" className="sdk-reference-anchor" />`audioDeviceType` | [`AudioDeviceType`](/reference/androidsdk3/android/sdk/core/audio/audiodevicetype) |  | Audio device type to use as the default between earpiece and speaker |
+
+**Returns:** Unit
+
+<h3 id="settelecomconnection" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setTelecomConnection</h3>
+
+<div className="sdk-reference-signature">
+
+`fun setTelecomConnection(connection: Connection?): Unit`
+
+</div>
+
+Sets the Telecom Connection used for audio routing when integrating a self-managed ConnectionService.
+
+On Android 12 (API 31) and above, passing a non-null connection enables Telecom-based audio routing. Passing `null` reverts routing to the default SDK behavior.
+
+This method should be called before each call starts.
+
+The connection should be updated when the active Telecom Connection changes for the next call.
+
+**Annotations:** `RequiresApi`
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="settelecomconnection-parameter-connection" className="sdk-reference-anchor" />`connection` | `Connection?` |  | Telecom Connection, or `null` to reset routing to the default SDK behavior |
+
+**Returns:** Unit
+
+## Properties
+
+<h3 id="audiodevices" className="sdk-reference-member-heading">audioDevices</h3>
+
+<div className="sdk-reference-signature">
+
+`val audioDevices: List<`[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`>`
+
+</div>
+
+List of currently available audio devices.
+
+Updated when devices are connected or disconnected. Subscribe to changes via [AudioDeviceListener.onAudioDeviceListChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicelistchanged).
+
+**Read-only.**
+
+<h3 id="audiofocuslistener" className="sdk-reference-member-heading">audioFocusListener</h3>
+
+<div className="sdk-reference-signature">
+
+`var audioFocusListener: `[`AudioFocusListener`](/reference/androidsdk3/android/sdk/core/audio/audiofocuslistener)`?`
+
+</div>
+
+Listener for system audio focus changes during calls.
+
+Assign an [AudioFocusListener](/reference/androidsdk3/android/sdk/core/audio/audiofocuslistener) implementation to receive [AudioFocusListener.onAudioFocusChanged](/reference/androidsdk3/android/sdk/core/audio/audiofocuslistener#onaudiofocuschanged) callbacks on the main thread.
+
+<h3 id="selectedaudiodevice" className="sdk-reference-member-heading">selectedAudioDevice</h3>
+
+<div className="sdk-reference-signature">
+
+`val selectedAudioDevice: `[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`?`
+
+</div>
+
+Currently selected audio device.
+
+During a call, it returns the device used for audio playback and capture. When no call is active, it returns the device used for the next call.
+
+Updated automatically when a higher-priority device is connected or the active device is disconnected. Subscribe to changes via [AudioDeviceListener.onAudioDeviceChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicechanged). Change the selection manually via [AudioDeviceManager.selectAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectaudiodevice).
+
+**Read-only.**

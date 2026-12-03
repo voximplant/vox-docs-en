@@ -1,0 +1,87 @@
+---
+title: "Error (enum)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[CallUpgradeDecision](/reference/androidsdk3/android/sdk/calls/callupgradedecision)
+
+Errors that can be reported via [Callback.onFailure](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback#onfailure) for [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend).
+
+<div className="sdk-reference-member-index">
+
+**Values**
+
+- [AlreadyDecided](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error#alreadydecided)
+- [FailedToStartCapturing](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error#failedtostartcapturing)
+- [Internal](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error#internal)
+- [InvalidCallState](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error#invalidcallstate)
+- [NegotiationFailed](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error#negotiationfailed)
+- [PermissionRequired](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error#permissionrequired)
+
+</div>
+
+## Values
+
+<h3 id="alreadydecided" className="sdk-reference-member-heading">AlreadyDecided</h3>
+
+<div className="sdk-reference-signature">
+
+`AlreadyDecided`
+
+</div>
+
+Decision for this call upgrade request has already been made.
+
+One of [CallUpgradeDecision.acceptReceiveOnly](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveonly), [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend), or [CallUpgradeDecision.reject](/reference/androidsdk3/android/sdk/calls/callupgradedecision#reject) has been called earlier on the same [CallUpgradeDecision](/reference/androidsdk3/android/sdk/calls/callupgradedecision) instance, or the upgrade request has already been rejected by timeout via [CallListener.onCallUpgradeRequestTimeout](/reference/androidsdk3/android/sdk/calls/calllistener#oncallupgraderequesttimeout).
+
+<h3 id="failedtostartcapturing" className="sdk-reference-member-heading">FailedToStartCapturing</h3>
+
+<div className="sdk-reference-signature">
+
+`FailedToStartCapturing`
+
+</div>
+
+[CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) has failed to start capturing video from the provided local video stream.
+
+<h3 id="internal" className="sdk-reference-member-heading">Internal</h3>
+
+<div className="sdk-reference-signature">
+
+`Internal`
+
+</div>
+
+Internal error occurred while applying the upgrade decision.
+
+<h3 id="invalidcallstate" className="sdk-reference-member-heading">InvalidCallState</h3>
+
+<div className="sdk-reference-signature">
+
+`InvalidCallState`
+
+</div>
+
+Decision cannot be applied because the [Call](/reference/androidsdk3/android/sdk/calls/call) is in an invalid state, for example, if the call has ended or is reconnecting.
+
+<h3 id="negotiationfailed" className="sdk-reference-member-heading">NegotiationFailed</h3>
+
+<div className="sdk-reference-signature">
+
+`NegotiationFailed`
+
+</div>
+
+[CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) has failed because the remote participant is not ready to receive video.
+
+<h3 id="permissionrequired" className="sdk-reference-member-heading">PermissionRequired</h3>
+
+<div className="sdk-reference-signature">
+
+`PermissionRequired`
+
+</div>
+
+[CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) cannot be applied because the CAMERA permission is missing.
+
+Use [VICalls.getMissingPermissions](/reference/androidsdk3/android/sdk/calls/vicalls#getmissingpermissions) to check required permissions before answering the upgrade request.

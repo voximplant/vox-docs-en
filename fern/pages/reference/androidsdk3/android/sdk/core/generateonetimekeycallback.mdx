@@ -1,0 +1,55 @@
+---
+title: "GenerateOneTimeKeyCallback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that the application implements to receive the result of a one-time key generation.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/core/generateonetimekeycallback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/core/generateonetimekeycallback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(error: `[`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror)`): Unit`
+
+</div>
+
+Reports failure generation of a one-time key.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror) |  | Error type |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(key: String): Unit`
+
+</div>
+
+Reports successful generation of a one-time key.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onsuccess-parameter-key" className="sdk-reference-anchor" />`key` | `String` |  | Generated one-time key |
+
+**Returns:** Unit

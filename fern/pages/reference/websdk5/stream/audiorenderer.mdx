@@ -1,0 +1,132 @@
+---
+title: "AudioRenderer (class)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Class that represents an audio renderer.
+
+An instance should be created via the [RendererManager.createAudioRenderer](/reference/websdk5/stream/renderermanager#createaudiorenderer) method.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [clear](/reference/websdk5/stream/audiorenderer#clear)
+- [getElement](/reference/websdk5/stream/audiorenderer#getelement)
+- [setVolume](/reference/websdk5/stream/audiorenderer#setvolume)
+- [updateSpeaker](/reference/websdk5/stream/audiorenderer#updatespeaker)
+- [updateStream](/reference/websdk5/stream/audiorenderer#updatestream)
+
+**Properties**
+
+- [currentSpeakerId](/reference/websdk5/stream/audiorenderer#currentspeakerid)
+- [type](/reference/websdk5/stream/audiorenderer#type)
+
+</div>
+
+## Methods
+
+<h3 id="clear" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> clear</h3>
+
+<div className="sdk-reference-signature">
+
+`clear(): void`
+
+</div>
+
+Stops playing audio and releases all resources.
+
+**Returns:** void
+
+<h3 id="getelement" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getElement</h3>
+
+<div className="sdk-reference-signature">
+
+`getElement(): `[`HTMLAudioElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement)
+
+</div>
+
+Returns a [HTMLAudioElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement) object
+and starts playing audio.
+
+**Returns:** [HTMLAudioElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement)
+
+<h3 id="setvolume" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setVolume</h3>
+
+<div className="sdk-reference-signature">
+
+`setVolume(value: number): this`
+
+</div>
+
+Sets the audio volume for the &lt;audio> element.
+
+Setting this value has no effect in iOS.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setvolume-parameter-value" className="sdk-reference-anchor" />`value` | `number` | Required | Audio volume. The value should fall between 0 and 1, where 0 is effectively muted and 1 is the loudest possible value. |
+
+**Returns:** this
+
+<h3 id="updatespeaker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateSpeaker</h3>
+
+<div className="sdk-reference-signature">
+
+`updateSpeaker(speakerId: string): Promise<void>`
+
+</div>
+
+Changes the audio renderer output to the specified device id.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="updatespeaker-parameter-speakerid" className="sdk-reference-anchor" />`speakerId` | `string` | Required | Output device id |
+
+**Returns:** Promise&lt;void>
+
+<h3 id="updatestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateStream</h3>
+
+<div className="sdk-reference-signature">
+
+`updateStream(stream: `[`Stream`](/reference/websdk5/stream/stream)`): void`
+
+</div>
+
+Replaces a stream for the renderer.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="updatestream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`Stream`](/reference/websdk5/stream/stream) | Required | Audio stream to be rendered |
+
+**Returns:** void
+
+## Properties
+
+<h3 id="currentspeakerid" className="sdk-reference-member-heading">currentSpeakerId</h3>
+
+<div className="sdk-reference-signature">
+
+`currentSpeakerId: null | string`
+
+</div>
+
+Current speaker device id.
+
+<h3 id="type" className="sdk-reference-member-heading">type</h3>
+
+<div className="sdk-reference-signature">
+
+`type: `[`MediaRendererType.Audio`](/reference/websdk5/stream/mediarenderertype#audio)
+
+</div>
+
+Returns the renderer type (audio).

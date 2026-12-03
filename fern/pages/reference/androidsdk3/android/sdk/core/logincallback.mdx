@@ -1,0 +1,56 @@
+---
+title: "LoginCallback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that the application implements to receive the result of login.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/core/logincallback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/core/logincallback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(loginError: `[`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror)`): Unit`
+
+</div>
+
+Report that the login process failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-loginerror" className="sdk-reference-anchor" />`loginError` | [`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror) |  | Failure reason |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(displayName: String, authParams: `[`AuthParams`](/reference/androidsdk3/android/sdk/core/authparams)`?): Unit`
+
+</div>
+
+Reports that the login process finished successfully.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onsuccess-parameter-displayname" className="sdk-reference-anchor" />`displayName` | `String` |  | Display name of the logged in user |
+| <a id="onsuccess-parameter-authparams" className="sdk-reference-anchor" />`authParams` | [`AuthParams`](/reference/androidsdk3/android/sdk/core/authparams)`?` |  | Parameters to log in via access token |
+
+**Returns:** Unit

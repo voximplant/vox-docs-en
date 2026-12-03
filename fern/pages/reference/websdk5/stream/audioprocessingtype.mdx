@@ -1,0 +1,73 @@
+---
+title: "AudioProcessingType (enum)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Enum that represents audio prcessing types.
+
+<div className="sdk-reference-member-index">
+
+**Values**
+
+- [Aggressive](/reference/websdk5/stream/audioprocessingtype#aggressive)
+- [Balanced](/reference/websdk5/stream/audioprocessingtype#balanced)
+- [Basic](/reference/websdk5/stream/audioprocessingtype#basic)
+- [Disabled](/reference/websdk5/stream/audioprocessingtype#disabled)
+
+</div>
+
+## Values
+
+<h3 id="aggressive" className="sdk-reference-member-heading">Aggressive</h3>
+
+<div className="sdk-reference-signature">
+
+`Aggressive: "AGGRESSIVE"`
+
+</div>
+
+Aggressive noise suppression with browser-based echo cancellation and auto gain control, high CPU usage.
+It is recommended to use only for very noisy environments.
+Good for high-end devices and desktop browsers with an external microphone.
+
+Not recommended for mobile browsers and microphones with built-in noise suppression.
+
+[NoiseSuppressionAggressive](/reference/websdk5/noisesuppressionaggressive/overview) module is required before using this option.
+
+<h3 id="balanced" className="sdk-reference-member-heading">Balanced</h3>
+
+<div className="sdk-reference-signature">
+
+`Balanced: "BALANCED"`
+
+</div>
+
+Advanced noise suppression with browser-based echo cancellation and auto gain control, moderate CPU usage.
+Good for mid-range devices and desktop browsers.
+
+Not recommended for mobile devices.
+
+[NoiseSuppressionBalanced](/reference/websdk5/noisesuppressionbalanced/overview) module is required before using this option.
+
+<h3 id="basic" className="sdk-reference-member-heading">Basic</h3>
+
+<div className="sdk-reference-signature">
+
+`Basic: "BASIC"`
+
+</div>
+
+Browser-based noise suppression, echo cancellation, and auto gain control, minimal CPU usage.
+Good for low-end and mobile devices.
+
+<h3 id="disabled" className="sdk-reference-member-heading">Disabled</h3>
+
+<div className="sdk-reference-signature">
+
+`Disabled: "DISABLED"`
+
+</div>
+
+No audio enhancements.

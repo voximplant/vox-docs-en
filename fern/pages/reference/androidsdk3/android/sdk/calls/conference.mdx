@@ -1,0 +1,383 @@
+---
+title: "Conference (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addVideoStream](/reference/androidsdk3/android/sdk/calls/conference#addvideostream)
+- [hangup](/reference/androidsdk3/android/sdk/calls/conference#hangup)
+- [join](/reference/androidsdk3/android/sdk/calls/conference#join)
+- [muteAudio](/reference/androidsdk3/android/sdk/calls/conference#muteaudio)
+- [removeVideoStream](/reference/androidsdk3/android/sdk/calls/conference#removevideostream)
+- [sendInfo](/reference/androidsdk3/android/sdk/calls/conference#sendinfo)
+- [sendMessage](/reference/androidsdk3/android/sdk/calls/conference#sendmessage)
+- [setConferenceListener](/reference/androidsdk3/android/sdk/calls/conference#setconferencelistener)
+- [setQualityIssueListener](/reference/androidsdk3/android/sdk/calls/conference#setqualityissuelistener)
+- [startScreenSharing](/reference/androidsdk3/android/sdk/calls/conference#startscreensharing)
+- [stopScreenSharing](/reference/androidsdk3/android/sdk/calls/conference#stopscreensharing)
+- [toString](/reference/androidsdk3/android/sdk/calls/conference#tostring)
+
+**Properties**
+
+- [currentQualityIssues](/reference/androidsdk3/android/sdk/calls/conference#currentqualityissues)
+- [duration](/reference/androidsdk3/android/sdk/calls/conference#duration)
+- [endpointId](/reference/androidsdk3/android/sdk/calls/conference#endpointid)
+- [endpoints](/reference/androidsdk3/android/sdk/calls/conference#endpoints)
+- [id](/reference/androidsdk3/android/sdk/calls/conference#id)
+- [isMuted](/reference/androidsdk3/android/sdk/calls/conference#ismuted)
+- [localVideoStreams](/reference/androidsdk3/android/sdk/calls/conference#localvideostreams)
+- [number](/reference/androidsdk3/android/sdk/calls/conference#number)
+- [state](/reference/androidsdk3/android/sdk/calls/conference#state)
+
+</div>
+
+## Methods
+
+<h3 id="addvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`fun addVideoStream(videoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`, callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+
+</div>
+
+Starts sending video associated with the provided local video stream.
+
+If the operation is completed successfully, other conference participants receive [EndpointListener.onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamadded) event.
+
+To start sharing a device screen, use [Conference.startScreenSharing](/reference/androidsdk3/android/sdk/calls/conference#startscreensharing) API.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addvideostream-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream) |  | Video stream to be sent within the conference |
+| <a id="addvideostream-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+<h3 id="hangup" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hangup</h3>
+
+<div className="sdk-reference-signature">
+
+`fun hangup(headers: Map<String, String>?): Unit`
+
+</div>
+
+Hangs up the conference.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="hangup-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` | Optional | Optional set of headers to be sent to Voximplant Cloud. Names should begin with "X-" to be processed by SDK |
+
+**Returns:** Unit
+
+<h3 id="join" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> join</h3>
+
+<div className="sdk-reference-signature">
+
+`fun join(): Unit`
+
+</div>
+
+Joins the conference.
+
+**Annotations:** `Throws(CallException)`
+
+**Returns:** Unit
+
+**Throws**
+
+[CallException](/reference/androidsdk3/android/sdk/calls/callexception) if the conference is already started or RECORD_AUDIO permission is not granted.
+
+<h3 id="muteaudio" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> muteAudio</h3>
+
+<div className="sdk-reference-signature">
+
+`fun muteAudio(muted: Boolean): Unit`
+
+</div>
+
+Enables or disables audio transfer from microphone to the call. Other participants receive the [EndpointListener.onEndpointMuteStateChanged](/reference/androidsdk3/android/sdk/calls/endpointlistener#onendpointmutestatechanged) event.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="muteaudio-parameter-muted" className="sdk-reference-anchor" />`muted` | `Boolean` |  | Whether to mute the microphone |
+
+**Returns:** Unit
+
+<h3 id="removevideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`fun removeVideoStream(videoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`, callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+
+</div>
+
+Stops sending video associated with the provided local video stream.
+
+[LocalVideoStream](/reference/androidsdk3/android/sdk/calls/localvideostream) should be additionally closed if the operation is completed successfully, i.e. [CallCallback.onSuccess](/reference/androidsdk3/android/sdk/calls/callcallback#onsuccess) is called. Otherwise the video resources are not released.
+
+If the operation is completed successfully, other conference participants receive [EndpointListener.onRemoteVideoStreamRemoved](/reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamremoved) event.
+
+To stop sharing a device screen, use [Conference.stopScreenSharing](/reference/androidsdk3/android/sdk/calls/conference#stopscreensharing) API.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removevideostream-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream) |  | Local video stream that should be stopped sending video |
+| <a id="removevideostream-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+<h3 id="sendinfo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendInfo</h3>
+
+<div className="sdk-reference-signature">
+
+`fun sendInfo(mimeType: String, content: String, headers: Map<String, String>?): Unit`
+
+</div>
+
+Sends an INFO message within the conference.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="sendinfo-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `String` |  | MIME type of info |
+| <a id="sendinfo-parameter-content" className="sdk-reference-anchor" />`content` | `String` |  | Custom string data |
+| <a id="sendinfo-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional set of headers to be sent with message. Names should begin with "X-" to be processed by SDK |
+
+**Returns:** Unit
+
+<h3 id="sendmessage" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendMessage</h3>
+
+<div className="sdk-reference-signature">
+
+`fun sendMessage(text: String): Unit`
+
+</div>
+
+Sends a message within the conference.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="sendmessage-parameter-text" className="sdk-reference-anchor" />`text` | `String` |  | Message text |
+
+**Returns:** Unit
+
+<h3 id="setconferencelistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setConferenceListener</h3>
+
+<div className="sdk-reference-signature">
+
+`fun setConferenceListener(listener: `[`ConferenceListener`](/reference/androidsdk3/android/sdk/calls/conferencelistener)`?): Unit`
+
+</div>
+
+Sets the listener to be notified of the conference events.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setconferencelistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`ConferenceListener`](/reference/androidsdk3/android/sdk/calls/conferencelistener)`?` |  | Listener to be notified of the conference events. If null, a previously set listener is removed. |
+
+**Returns:** Unit
+
+<h3 id="setqualityissuelistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setQualityIssueListener</h3>
+
+<div className="sdk-reference-signature">
+
+`fun setQualityIssueListener(listener: `[`QualityIssueListener`](/reference/androidsdk3/android/sdk/calls/qualityissuelistener)`?): Unit`
+
+</div>
+
+Sets [QualityIssueListener](/reference/androidsdk3/android/sdk/calls/qualityissuelistener) to monitor issues that affect call quality.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setqualityissuelistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`QualityIssueListener`](/reference/androidsdk3/android/sdk/calls/qualityissuelistener)`?` |  | [QualityIssueListener](/reference/androidsdk3/android/sdk/calls/qualityissuelistener) instance or null |
+
+**Returns:** Unit
+
+<h3 id="startscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startScreenSharing</h3>
+
+<div className="sdk-reference-signature">
+
+`fun startScreenSharing(videoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`, callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+
+</div>
+
+Starts sharing a device screen in the conference call.
+
+If the operation is completed successfully, other conference participants receive the following events:
+
+1. [ConferenceListener.onEndpointAdded](/reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointadded)
+1. [EndpointListener.onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamadded)
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="startscreensharing-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream) |  | Local video stream created with [ScreenCaptureVideoSource](/reference/androidsdk3/android/sdk/calls/video/screencapturevideosource) |
+| <a id="startscreensharing-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+<h3 id="stopscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopScreenSharing</h3>
+
+<div className="sdk-reference-signature">
+
+`fun stopScreenSharing(callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+
+</div>
+
+Stops sharing a device screen in the conference call.
+
+[LocalVideoStream](/reference/androidsdk3/android/sdk/calls/localvideostream) with a [ScreenCaptureVideoSource](/reference/androidsdk3/android/sdk/calls/video/screencapturevideosource) should be additionally closed if the operation is completed successfully.
+
+If the operation is completed successfully, other conference participants receive [ConferenceListener.onEndpointRemoved](/reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) event.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="stopscreensharing-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+
+**Returns:** Unit
+
+<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
+
+<div className="sdk-reference-signature">
+
+`fun toString(): String`
+
+</div>
+
+**Returns:** String
+
+## Properties
+
+<h3 id="currentqualityissues" className="sdk-reference-member-heading">currentQualityIssues</h3>
+
+<div className="sdk-reference-signature">
+
+`val currentQualityIssues: Map<`[`QualityIssue`](/reference/androidsdk3/android/sdk/calls/qualityissue)`, `[`QualityIssueLevel`](/reference/androidsdk3/android/sdk/calls/qualityissuelevel)`>`
+
+</div>
+
+Gets the current status for all quality issues.
+
+**Read-only.**
+
+<h3 id="duration" className="sdk-reference-member-heading">duration</h3>
+
+<div className="sdk-reference-signature">
+
+`val duration: Long`
+
+</div>
+
+Conference duration in milliseconds.
+
+**Read-only.**
+
+<h3 id="endpointid" className="sdk-reference-member-heading">endpointId</h3>
+
+<div className="sdk-reference-signature">
+
+`val endpointId: String?`
+
+</div>
+
+Conference endpoint id of this client.
+
+Available after [ConferenceListener.onConferenceConnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferenceconnected)
+
+**Read-only.**
+
+<h3 id="endpoints" className="sdk-reference-member-heading">endpoints</h3>
+
+<div className="sdk-reference-signature">
+
+`val endpoints: List<`[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`>`
+
+</div>
+
+List of the endpoints associated with the conference.
+
+**Read-only.**
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`val id: String`
+
+</div>
+
+Conference id.
+
+**Read-only.**
+
+<h3 id="ismuted" className="sdk-reference-member-heading">isMuted</h3>
+
+<div className="sdk-reference-signature">
+
+`val isMuted: Boolean`
+
+</div>
+
+Whether the current conference participant's microphone is muted. You can change this state via [Conference.muteAudio](/reference/androidsdk3/android/sdk/calls/conference#muteaudio).
+
+**Read-only.**
+
+<h3 id="localvideostreams" className="sdk-reference-member-heading">localVideoStreams</h3>
+
+<div className="sdk-reference-signature">
+
+`val localVideoStreams: List<`[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`>?`
+
+</div>
+
+Local video streams which are currently streaming in the conference.
+
+**Read-only.**
+
+<h3 id="number" className="sdk-reference-member-heading">number</h3>
+
+<div className="sdk-reference-signature">
+
+`val number: String`
+
+</div>
+
+Number used to make the conference call.
+
+**Read-only.**
+
+<h3 id="state" className="sdk-reference-member-heading">state</h3>
+
+<div className="sdk-reference-signature">
+
+`val state: `[`CallState`](/reference/androidsdk3/android/sdk/calls/callstate)
+
+</div>
+
+Conference state.
+
+**Read-only.**

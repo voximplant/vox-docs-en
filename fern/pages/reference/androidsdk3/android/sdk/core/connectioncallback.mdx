@@ -1,0 +1,49 @@
+---
+title: "ConnectionCallback (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
+
+Interface that the application implements to receive the result of establishing the connection to the Voximplant Cloud.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onFailure](/reference/androidsdk3/android/sdk/core/connectioncallback#onfailure)
+- [onSuccess](/reference/androidsdk3/android/sdk/core/connectioncallback#onsuccess)
+
+</div>
+
+## Methods
+
+<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onFailure(error: `[`ConnectionError`](/reference/androidsdk3/android/sdk/core/connectionerror)`): Unit`
+
+</div>
+
+Reports that the connection is failed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`ConnectionError`](/reference/androidsdk3/android/sdk/core/connectionerror) |  | Reason why the connection is not established |
+
+**Returns:** Unit
+
+<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onSuccess(): Unit`
+
+</div>
+
+Reports that the connection is established successfully.
+
+**Returns:** Unit

@@ -1,0 +1,134 @@
+---
+title: "Watchable (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Watchable](/reference/websdk5/core/watchable/overview)
+
+Basic WebSDK reactive type for immutable structures and primitives.
+It uses strict equality check to determine if the
+`value`
+ has changed.
+The value can be set and read any time.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [clear](/reference/websdk5/core/watchable/watchable#clear)
+- [reset](/reference/websdk5/core/watchable/watchable#reset)
+- [unwatch](/reference/websdk5/core/watchable/watchable#unwatch)
+- [watch](/reference/websdk5/core/watchable/watchable#watch)
+
+**Properties**
+
+- [oldValue](/reference/websdk5/core/watchable/watchable#oldvalue)
+- [value](/reference/websdk5/core/watchable/watchable#value)
+
+</div>
+
+## Methods
+
+<h3 id="clear" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> clear</h3>
+
+<div className="sdk-reference-signature">
+
+`clear(): void`
+
+</div>
+
+Clears all observers for this watchable excluding the ones created with [WatchOptions.clearable](/reference/websdk5/core/watchable/watchoptions#clearable): false.
+
+**Returns:** void
+
+<h3 id="reset" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> reset</h3>
+
+<div className="sdk-reference-signature">
+
+`reset(value?: T): void`
+
+</div>
+
+Sets both [Watchable.value](/reference/websdk5/core/watchable/watchable#value) and [Watchable.oldValue](/reference/websdk5/core/watchable/watchable#oldvalue) to the given or initial value.
+
+The [Watchable.watch](/reference/websdk5/core/watchable/watchable#watch) callback is triggered only when the reset value differs from the current [Watchable.value](/reference/websdk5/core/watchable/watchable#value).
+It receives the previous content as its second argument, but [Watchable.oldValue](/reference/websdk5/core/watchable/watchable#oldvalue) is already reset.
+
+Does not remove watchers.
+
+Note: Teardown is a common use case, since assigning
+`null`
+ is not enough - the watchable holds a reference to the previous value.
+
+**Since:** 5.4.0
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="reset-parameter-value" className="sdk-reference-anchor" />`value` | `T` | Optional | Value to reset to. Defaults to the value the watchable was created with or to the value used in the last reset. |
+
+**Returns:** void
+
+<h3 id="unwatch" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> unwatch</h3>
+
+<div className="sdk-reference-signature">
+
+`unwatch(onValueChangeCallback: `[`OnValueChangeCallback`](/reference/websdk5/core/watchable/onvaluechangecallback)`): void`
+
+</div>
+
+Stops triggering the specified callback on the value change.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="unwatch-parameter-onvaluechangecallback" className="sdk-reference-anchor" />`onValueChangeCallback` | [`OnValueChangeCallback`](/reference/websdk5/core/watchable/onvaluechangecallback) | Required | Observer that should not be triggered anymore |
+
+**Returns:** void
+
+<h3 id="watch" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> watch</h3>
+
+<div className="sdk-reference-signature">
+
+`watch(onValueChangeCallback: `[`OnValueChangeCallback`](/reference/websdk5/core/watchable/onvaluechangecallback)`, options?: `[`WatchOptions`](/reference/websdk5/core/watchable/watchoptions)`): `[`UnwatchFunction`](/reference/websdk5/core/watchable/unwatchfunction)
+
+</div>
+
+Subscribes to the value changes.
+
+When the value is changed, the [OnValueChangeCallback](/reference/websdk5/core/watchable/onvaluechangecallback) callback is triggered.
+
+Returns [UnwatchFunction](/reference/websdk5/core/watchable/unwatchfunction), to unwatch observable value changes.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="watch-parameter-onvaluechangecallback" className="sdk-reference-anchor" />`onValueChangeCallback` | [`OnValueChangeCallback`](/reference/websdk5/core/watchable/onvaluechangecallback) | Required | Observer to be triggered when the value is changed |
+| <a id="watch-parameter-options" className="sdk-reference-anchor" />`options` | [`WatchOptions`](/reference/websdk5/core/watchable/watchoptions) | Optional | Options |
+
+**Returns:** [UnwatchFunction](/reference/websdk5/core/watchable/unwatchfunction)
+
+## Properties
+
+<h3 id="oldvalue" className="sdk-reference-member-heading">oldValue</h3>
+
+<div className="sdk-reference-signature">
+
+`oldValue: T`
+
+</div>
+
+Previous value of the observable property.
+
+<h3 id="value" className="sdk-reference-member-heading">value</h3>
+
+<div className="sdk-reference-signature">
+
+`value: T`
+
+</div>
+
+Current value of the observable property.

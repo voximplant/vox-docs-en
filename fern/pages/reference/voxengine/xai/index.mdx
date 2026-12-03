@@ -12,23 +12,23 @@ Use `XAI.createRealtimeTTSPlayer(...)` when you only need realtime text-to-speec
 ## Related guides
 
 <CardGroup cols={2}>
-  <Card title="Grok TTS" icon="fa-duotone fa-waveform-lines" href="/voice-ai/speech/grok-tts">
+  <Card title="Grok TTS" icon="fa-duotone fa-waveform-lines" href="https://docs.voximplant.ai/feature-guides/speech/grok-tts">
     Stream speech with the standalone realtime TTS player.
   </Card>
-  <Card title="Grok full cascade" icon="fa-duotone fa-diagram-project" href="/voice-ai/bring-your-own-llm/grok-full-cascade">
+  <Card title="Grok full cascade" icon="fa-duotone fa-diagram-project" href="https://docs.voximplant.ai/voice-ai-orchestration/bring-your-own-llm/grok-full-cascade">
     Combine Microsoft STT, Grok text generation, and Grok TTS.
   </Card>
-  <Card title="Grok connector overview" icon="fa-duotone fa-circle-info" href="/voice-ai/xai/overview">
+  <Card title="Grok connector overview" icon="fa-duotone fa-circle-info" href="https://docs.voximplant.ai/voice-ai-orchestration/grok/overview">
     Learn how Grok Voice Agent fits into a VoxEngine call flow.
   </Card>
-  <Card title="Answer an incoming call" icon="fa-duotone fa-phone-arrow-down-left" href="/voice-ai/xai/inbound">
-    Start from a complete incoming Grok Voice Agent scenario.
+  <Card title="Answer an inbound call" icon="fa-duotone fa-phone-arrow-down-left" href="https://docs.voximplant.ai/voice-ai-orchestration/grok/inbound">
+    Start from a complete inbound Grok Voice Agent scenario.
   </Card>
-  <Card title="Grok features" icon="fa-duotone fa-stars" href="/voice-ai/xai/features">
+  <Card title="Grok features" icon="fa-duotone fa-stars" href="https://docs.voximplant.ai/voice-ai-orchestration/grok/features">
     See tool calls, context, and event-driven interaction patterns.
   </Card>
-  <Card title="Place an outgoing call" icon="fa-duotone fa-phone-arrow-up-right" href="/voice-ai/xai/outbound">
-    Start from a complete outgoing Grok Voice Agent scenario.
+  <Card title="Place an outbound call" icon="fa-duotone fa-phone-arrow-up-right" href="https://docs.voximplant.ai/voice-ai-orchestration/grok/outbound">
+    Start from a complete outbound Grok Voice Agent scenario.
   </Card>
 </CardGroup>
 
@@ -106,6 +106,7 @@ createVoiceAgentAPIClient(parameters: {
   model?: string;
   conversationId?: string;
   reasoningEffort?: string;
+  callId?: string;
 }): Promise<XAI.VoiceAgentAPIClient>
 ```
 
@@ -124,6 +125,7 @@ The required `parameters` object is typed as <code>XAI.VoiceAgent<wbr />APIClien
 | ↳ `model` | `string` | ✗ | The model to use for the XAI VoiceAgent API. [https://docs.x.ai/developers/model-capabilities/audio/voice-agent#model-selection](https://docs.x.ai/developers/model-capabilities/audio/voice-agent#model-selection). Note: The default value is **grok-voice-fast-1.0**. |
 | ↳ <code>conversation<wbr />Id</code> | `string` | ✗ | Conversation id from a previous `XAI.VoiceAgentAPIEvents.ConversationCreated` event. Pass it when creating a new client to resume the session after a WebSocket disconnect (xAI [session resumption](https://docs.x.ai/docs/guides/voice/agent#session-resumption)). Enable caching with `resumption: { enabled: true }` in `XAI.VoiceAgentAPIClient.sessionUpdate`. |
 | ↳ <code>reasoning<wbr />Effort</code> | `string` | ✗ | Controls whether the model uses reasoning (`high` \| `none`). Passed as the WebSocket `reasoning.effort` query parameter. Defaults to `high` on the xAI side when omitted. |
+| ↳ `callId` | `string` | ✗ | xAI SIP call identifier for Speech-to-Speech telephony. Pass the `call_id` from the xAI `realtime.call.incoming` webhook—not `Call.id`. Passed as the WebSocket `call_id` query parameter when set to a non-empty string. [https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech/sip](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech/sip) |
 
 **Returns**
 
@@ -878,6 +880,18 @@ Example `data`:
 Returned when the input audio buffer idle timeout is triggered. [https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.timeout_triggered](https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.timeout_triggered)
 
 Event constant: `VoiceAgentAPIEvents.InputAudioBufferTimeoutTriggered`
+
+**Payload**
+
+*No event-specific payload columns are listed here; this callback still receives the common `client` and `data` fields. For `data`, see the partner documentation for the exact JSON shape.*
+</Accordion>
+<a id="voiceagentapievents-inputaudiobufferdtmfeventreceived" />
+<a id="-inputaudiobufferdtmfeventreceived" />
+<Accordion title="InputAudioBufferDTMFEventReceived">
+
+Returned when a DTMF keypad event is received (telephony integrations). [https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.dtmf_event_received](https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.dtmf_event_received)
+
+Event constant: `VoiceAgentAPIEvents.InputAudioBufferDTMFEventReceived`
 
 **Payload**
 

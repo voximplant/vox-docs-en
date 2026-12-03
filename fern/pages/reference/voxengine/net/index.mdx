@@ -6,7 +6,7 @@ title: Net
 
 ### httpRequest
 
-Performs a regular HTTP or HTTPS request. To perform an HTTPS request, insert "https://" at the URL's beginning. The default request method is **GET**, TCP connect timeout is **6** seconds and total request timeout is **90** seconds. Learn more about the [limits](/help/troubleshooting/limits-and-restrictions).
+Performs a regular HTTP or HTTPS request. To perform an HTTPS request, insert "https://" at the URL's beginning. The default request method is **GET**, TCP connect timeout is **6** seconds and total request timeout is **90** seconds. Learn more about the [limits](https://docs.voximplant.ai/platform/voxengine/limits).
 
 ```ts
 httpRequest(url: string, callback: (result: HttpRequestResult) => void, options?: HttpRequestOptions): void
@@ -22,7 +22,7 @@ httpRequest(url: string, callback: (result: HttpRequestResult) => void, options?
 
 ### httpRequestAsync
 
-Performs an asynchronous HTTP request. TCP connect timeout is 6 seconds and total request timeout is 90 seconds. Learn more about the [limits](/help/troubleshooting/limits-and-restrictions).
+Performs an asynchronous HTTP request. TCP connect timeout is 6 seconds and total request timeout is 90 seconds. Learn more about the [limits](https://docs.voximplant.ai/platform/voxengine/limits).
 
 ```ts
 httpRequestAsync(url: string, options?: HttpRequestOptions): Promise<HttpRequestResult>
@@ -157,7 +157,7 @@ HTTP response.
 <ParamField path="code" type="number">
 Response code. HTTP code (2xx-5xx) or one of our internal status codes
 
-- `0`: [VoxEngine limits](/help/troubleshooting/limits-and-restrictions) are violated (e.g. HTTP request count exceeded)
+- `0`: [VoxEngine limits](https://docs.voximplant.ai/platform/voxengine/limits) are violated (e.g. HTTP request count exceeded)
 - `-1`: Unknown error
 - `-2`: Malformed URL
 - `-3`: Host not found

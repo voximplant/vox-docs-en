@@ -1,0 +1,466 @@
+---
+title: "DeviceTrackerHelper (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Device tracker helper that simplifies handling audio and video device changes during an active call or conference.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [attachCall](/reference/websdk5/stream/devicetrackerhelper#attachcall)
+- [attachConference](/reference/websdk5/stream/devicetrackerhelper#attachconference)
+- [clear](/reference/websdk5/stream/devicetrackerhelper#clear)
+- [disableTracker](/reference/websdk5/stream/devicetrackerhelper#disabletracker)
+- [enableTracker](/reference/websdk5/stream/devicetrackerhelper#enabletracker)
+- [startPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#startpreviewvideo)
+- [startSendingVideo](/reference/websdk5/stream/devicetrackerhelper#startsendingvideo)
+- [stopPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#stoppreviewvideo)
+- [stopSendingVideo](/reference/websdk5/stream/devicetrackerhelper#stopsendingvideo)
+- [togglePreviewVideo](/reference/websdk5/stream/devicetrackerhelper#togglepreviewvideo)
+- [toggleSendingVideo](/reference/websdk5/stream/devicetrackerhelper#togglesendingvideo)
+- [toggleTracker](/reference/websdk5/stream/devicetrackerhelper#toggletracker)
+
+**Properties**
+
+- [audioProcessing](/reference/websdk5/stream/devicetrackerhelper#audioprocessing)
+- [audioStream](/reference/websdk5/stream/devicetrackerhelper#audiostream)
+- [bypassAudioProcessing](/reference/websdk5/stream/devicetrackerhelper#bypassaudioprocessing)
+- [cameraConfig](/reference/websdk5/stream/devicetrackerhelper#cameraconfig)
+- [cameras](/reference/websdk5/stream/devicetrackerhelper#cameras)
+- [currentCamera](/reference/websdk5/stream/devicetrackerhelper#currentcamera)
+- [currentMicrophone](/reference/websdk5/stream/devicetrackerhelper#currentmicrophone)
+- [currentSpeaker](/reference/websdk5/stream/devicetrackerhelper#currentspeaker)
+- [enabled](/reference/websdk5/stream/devicetrackerhelper#enabled)
+- [id](/reference/websdk5/stream/devicetrackerhelper#id)
+- [isAudioStreamUpdating](/reference/websdk5/stream/devicetrackerhelper#isaudiostreamupdating)
+- [isPreviewVideoStreamUpdating](/reference/websdk5/stream/devicetrackerhelper#ispreviewvideostreamupdating)
+- [isVideoStreamUpdating](/reference/websdk5/stream/devicetrackerhelper#isvideostreamupdating)
+- [microphones](/reference/websdk5/stream/devicetrackerhelper#microphones)
+- [previewVideoStream](/reference/websdk5/stream/devicetrackerhelper#previewvideostream)
+- [shouldPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#shouldpreviewvideo)
+- [shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo)
+- [speakers](/reference/websdk5/stream/devicetrackerhelper#speakers)
+- [videoStream](/reference/websdk5/stream/devicetrackerhelper#videostream)
+
+</div>
+
+## Methods
+
+<h3 id="attachcall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> attachCall</h3>
+
+<div className="sdk-reference-signature">
+
+`attachCall(call: `[`Call`](/reference/websdk5/call/call)`): Promise<void>`
+
+</div>
+
+Connects a conference instance to the device tracker helper. Only one [Conference](/reference/websdk5/conference/conference) or [Call](/reference/websdk5/call/call) instance
+can be connected to the device helper.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="attachcall-parameter-call" className="sdk-reference-anchor" />`call` | [`Call`](/reference/websdk5/call/call) | Required | Call instance |
+
+**Returns:** Promise&lt;void>
+
+<h3 id="attachconference" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> attachConference</h3>
+
+<div className="sdk-reference-signature">
+
+`attachConference(conference: `[`Conference`](/reference/websdk5/conference/conference)`): Promise<void>`
+
+</div>
+
+Connects a conference instance to the device tracker helper. Only one [Conference](/reference/websdk5/conference/conference) or [Call](/reference/websdk5/call/call) instance
+can be connected to the device helper.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="attachconference-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/websdk5/conference/conference) | Required | Conference instance |
+
+**Returns:** Promise&lt;void>
+
+<h3 id="clear" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> clear</h3>
+
+<div className="sdk-reference-signature">
+
+`clear(): Promise<void>`
+
+</div>
+
+Stops all streams managed by the device tracker helper and releases all resources.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="disabletracker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> disableTracker</h3>
+
+<div className="sdk-reference-signature">
+
+`disableTracker(): void`
+
+</div>
+
+Disables the helper.
+
+**Returns:** void
+
+<h3 id="enabletracker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> enableTracker</h3>
+
+<div className="sdk-reference-signature">
+
+`enableTracker(): void`
+
+</div>
+
+Enables the helper.
+
+**Returns:** void
+
+<h3 id="startpreviewvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startPreviewVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`startPreviewVideo(): Promise<void>`
+
+</div>
+
+Creates a local video stream for the local preview.
+
+Returns a promise that is resolved when the operation is completed.
+
+If the operation is completed successfully, [DeviceTrackerHelper.previewVideoStream](/reference/websdk5/stream/devicetrackerhelper#previewvideostream) is updated.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="startsendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startSendingVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`startSendingVideo(): Promise<void>`
+
+</div>
+
+Starts sending video to a call or conference.
+
+Returns a promise that is resolved when the operation is completed.
+
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="stoppreviewvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopPreviewVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`stopPreviewVideo(): Promise<void>`
+
+</div>
+
+Closes a local video stream created for the local preview and releases its resources.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="stopsendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopSendingVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`stopSendingVideo(): Promise<void>`
+
+</div>
+
+Stops sending video to a call or conference.
+
+Returns a promise that is resolved when the operation is completed.
+
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="togglepreviewvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> togglePreviewVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`togglePreviewVideo(): Promise<void>`
+
+</div>
+
+Creates or closes a local video stream for the local preview.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="togglesendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toggleSendingVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`toggleSendingVideo(): Promise<void>`
+
+</div>
+
+Toggles the video sending state in a call or conference (starts sending video if the video is not sent or
+stops sending video if it is currently being sent).
+
+Returns a promise that is resolved when the operation is completed.
+
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="toggletracker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toggleTracker</h3>
+
+<div className="sdk-reference-signature">
+
+`toggleTracker(): void`
+
+</div>
+
+Toggles the helper state (disables it if it is enabled and enables it if it is disabled).
+
+**Returns:** void
+
+## Properties
+
+<h3 id="audioprocessing" className="sdk-reference-member-heading">audioProcessing</h3>
+
+<div className="sdk-reference-signature">
+
+`audioProcessing: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<`[`AudioProcessingType`](/reference/websdk5/stream/audioprocessingtype)`>`
+
+</div>
+
+Watchable property that allows getting and setting the audio processing type.
+
+<h3 id="audiostream" className="sdk-reference-member-heading">audioStream</h3>
+
+<div className="sdk-reference-signature">
+
+`audioStream: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | `[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Watchable property that allows getting the currently active local audio stream and observe its changes.
+
+The audio stream updates if:
+  - the audio processing type changed
+  - the current microphone has changed
+  - the current microphone has been detached from the device
+  - a new headset attached
+
+<h3 id="bypassaudioprocessing" className="sdk-reference-member-heading">bypassAudioProcessing</h3>
+
+<div className="sdk-reference-signature">
+
+`bypassAudioProcessing: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+
+</div>
+
+Watchable property that indicates if the audio processing should be applied.
+
+Affects only [AudioProcessingType.Balanced](/reference/websdk5/stream/audioprocessingtype#balanced) and [AudioProcessingType.Aggressive](/reference/websdk5/stream/audioprocessingtype#aggressive) processing types.
+
+<h3 id="cameraconfig" className="sdk-reference-member-heading">cameraConfig</h3>
+
+<div className="sdk-reference-signature">
+
+`cameraConfig: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<`[`VideoConfig`](/reference/websdk5/stream/videoconfig)`>`
+
+</div>
+
+Watchable property that allows getting and setting the current video configuration for a call or conference.
+
+<h3 id="cameras" className="sdk-reference-member-heading">cameras</h3>
+
+<div className="sdk-reference-signature">
+
+`cameras: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`InputDevice`](/reference/websdk5/stream/inputdevice)`[]>`
+
+</div>
+
+Watchable property that allows getting the list of currently available camera devices.
+
+<h3 id="currentcamera" className="sdk-reference-member-heading">currentCamera</h3>
+
+<div className="sdk-reference-signature">
+
+`currentCamera: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<null | `[`InputDevice`](/reference/websdk5/stream/inputdevice)`>`
+
+</div>
+
+Watchable property that allows getting and setting the currently active camera.
+
+When a new camera connects, camera selection remains unchanged (no automatic switch occurs).
+
+When the active camera disconnects:
+
+- [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is set to false
+- [DeviceTrackerHelper.videoStream](/reference/websdk5/stream/devicetrackerhelper#videostream) is stopped and set to null
+- [DeviceTrackerHelper.shouldPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#shouldpreviewvideo) is set to false
+- [DeviceTrackerHelper.previewVideoStream](/reference/websdk5/stream/devicetrackerhelper#previewvideostream) is stopped and set to null
+- [DeviceTrackerHelper.currentCamera](/reference/websdk5/stream/devicetrackerhelper#currentcamera) is updated to point to an alternative available camera, with a fallback to null if none remain
+
+<h3 id="currentmicrophone" className="sdk-reference-member-heading">currentMicrophone</h3>
+
+<div className="sdk-reference-signature">
+
+`currentMicrophone: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<null | `[`InputDevice`](/reference/websdk5/stream/inputdevice)`>`
+
+</div>
+
+Watchable property that allows getting and setting and changing the currently active microphone.
+
+When a new microphone is connected:
+
+- audio routing automatically switches to the new microphone (excluding microphones paired with a camera).
+- [DeviceTrackerHelper.audioStream](/reference/websdk5/stream/devicetrackerhelper#audiostream) is updated with the new microphone track and attached to active calls or conferences.
+
+When the active microphone is disconnected:
+- the current audio stream stops and is removed from any active call or conference.
+- a fallback available microphone is selected automatically.
+- [DeviceTrackerHelper.audioStream](/reference/websdk5/stream/devicetrackerhelper#audiostream) is updated with the fallback microphone track and attached to the active call or conference.
+
+<h3 id="currentspeaker" className="sdk-reference-member-heading">currentSpeaker</h3>
+
+<div className="sdk-reference-signature">
+
+`currentSpeaker: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<null | `[`OutputDevice`](/reference/websdk5/stream/outputdevice)`>`
+
+</div>
+
+Watchable property that allows getting and setting the currently active speaker.
+
+When a new speaker is connected:
+
+- audio routing is automatically switched to the new speaker if it is part of a headset, updating all [Renderer](/reference/websdk5/stream/renderer) output devices.
+- no automatic switch is performed if the new device is a standalone speaker (e.g., an HDMI display) and a speaker is already active.
+- the new speaker is selected automatically if no active speaker was previously selected.
+
+When the active speaker is disconnected:
+
+- [DeviceTrackerHelper.currentSpeaker](/reference/websdk5/stream/devicetrackerhelper#currentspeaker) is reassigned to another available speaker, or to null if no alternative exists.
+- all [Renderer](/reference/websdk5/stream/renderer) output devices are updated to reflect the change.
+
+<h3 id="enabled" className="sdk-reference-member-heading">enabled</h3>
+
+<div className="sdk-reference-signature">
+
+`enabled: boolean`
+
+</div>
+
+Whether the helper is enabled.
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`id: string`
+
+</div>
+
+Instance id.
+
+<h3 id="isaudiostreamupdating" className="sdk-reference-member-heading">isAudioStreamUpdating</h3>
+
+<div className="sdk-reference-signature">
+
+`isAudioStreamUpdating: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+
+</div>
+
+Watchable property that allows observing if a local audio stream is currently being updated.
+
+<h3 id="ispreviewvideostreamupdating" className="sdk-reference-member-heading">isPreviewVideoStreamUpdating</h3>
+
+<div className="sdk-reference-signature">
+
+`isPreviewVideoStreamUpdating: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+
+</div>
+
+Watchable property that allows observing if a video stream for a local preview is currently being updated.
+
+<h3 id="isvideostreamupdating" className="sdk-reference-member-heading">isVideoStreamUpdating</h3>
+
+<div className="sdk-reference-signature">
+
+`isVideoStreamUpdating: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+
+</div>
+
+Watchable property that allows observing if a local video stream is currently being updated.
+
+<h3 id="microphones" className="sdk-reference-member-heading">microphones</h3>
+
+<div className="sdk-reference-signature">
+
+`microphones: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`InputDevice`](/reference/websdk5/stream/inputdevice)`[]>`
+
+</div>
+
+Watchable property that allows getting the list of currently available microphone devices.
+
+<h3 id="previewvideostream" className="sdk-reference-member-heading">previewVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`previewVideoStream: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | `[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Watchable property that allows getting a video stream preview.
+
+The preview video stream is not sending in a call or conference, but may be used to show the local preview before
+a call or conference starts or in the video settings of the active call or conference.
+
+<h3 id="shouldpreviewvideo" className="sdk-reference-member-heading">shouldPreviewVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`shouldPreviewVideo: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+
+</div>
+
+Watchable property that allows starting or stopping a preview video stream.
+
+<h3 id="shouldsendvideo" className="sdk-reference-member-heading">shouldSendVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`shouldSendVideo: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+
+</div>
+
+Watchable property that allows getting and setting the video sending status in a call or conference.
+
+<h3 id="speakers" className="sdk-reference-member-heading">speakers</h3>
+
+<div className="sdk-reference-signature">
+
+`speakers: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`OutputDevice`](/reference/websdk5/stream/outputdevice)`[]>`
+
+</div>
+
+Watchable property that allows getting the list of currently available speaker devices.
+
+<h3 id="videostream" className="sdk-reference-member-heading">videoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`videoStream: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | `[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+
+</div>
+
+Watchable property that allows getting the currently active local video stream and observe its changes.
+
+The video stream is set to null and removed from the call/conference if the current input device detach.

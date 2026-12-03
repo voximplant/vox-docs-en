@@ -1,0 +1,172 @@
+---
+title: "VideoRenderer (class)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Class that represents an audio renderer.
+
+An instance should be created via the [RendererManager.createVideoRenderer](/reference/websdk5/stream/renderermanager#createvideorenderer) method
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [clear](/reference/websdk5/stream/videorenderer#clear)
+- [enablePIPControl](/reference/websdk5/stream/videorenderer#enablepipcontrol)
+- [getElement](/reference/websdk5/stream/videorenderer#getelement)
+- [mirror](/reference/websdk5/stream/videorenderer#mirror)
+- [setElementClasses](/reference/websdk5/stream/videorenderer#setelementclasses)
+- [setElementId](/reference/websdk5/stream/videorenderer#setelementid)
+- [setStyles](/reference/websdk5/stream/videorenderer#setstyles)
+- [updateStream](/reference/websdk5/stream/videorenderer#updatestream)
+
+**Properties**
+
+- [type](/reference/websdk5/stream/videorenderer#type)
+
+</div>
+
+## Methods
+
+<h3 id="clear" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> clear</h3>
+
+<div className="sdk-reference-signature">
+
+`clear(): void`
+
+</div>
+
+Stops playing audio and releases all resources.
+
+**Returns:** void
+
+<h3 id="enablepipcontrol" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> enablePIPControl</h3>
+
+<div className="sdk-reference-signature">
+
+`enablePIPControl(enabled: boolean): void`
+
+</div>
+
+Enables or disables Picture-in-Picture browser native control for the video element.
+
+Picture-in-Picture control is disabled by default.
+
+**Since:** 5.3.0
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="enablepipcontrol-parameter-enabled" className="sdk-reference-anchor" />`enabled` | `boolean` | Required | Whether Picture-in-Picture control is allowed |
+
+**Returns:** void
+
+<h3 id="getelement" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getElement</h3>
+
+<div className="sdk-reference-signature">
+
+`getElement(): `[`HTMLVideoElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement)
+
+</div>
+
+Returns a [HTMLVideoElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement) object
+and starts playing video.
+
+**Returns:** [HTMLVideoElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement)
+
+<h3 id="mirror" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> mirror</h3>
+
+<div className="sdk-reference-signature">
+
+`mirror(): this`
+
+</div>
+
+Mirrors the current video element.
+
+**Returns:** this
+
+<h3 id="setelementclasses" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setElementClasses</h3>
+
+<div className="sdk-reference-signature">
+
+`setElementClasses(classes: string[]): this`
+
+</div>
+
+Updates the collection of the class attributes of the video element with the provided ones.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setelementclasses-parameter-classes" className="sdk-reference-anchor" />`classes` | `string[]` | Required | Array of class attributes |
+
+**Returns:** this
+
+<h3 id="setelementid" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setElementId</h3>
+
+<div className="sdk-reference-signature">
+
+`setElementId(elementId: string): this`
+
+</div>
+
+Sets the HTML id attribute to the video element.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setelementid-parameter-elementid" className="sdk-reference-anchor" />`elementId` | `string` | Required | Id attribute |
+
+**Returns:** this
+
+<h3 id="setstyles" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setStyles</h3>
+
+<div className="sdk-reference-signature">
+
+`setStyles(styles: `[`PlainStyles`](/reference/websdk5/stream/plainstyles)`): this`
+
+</div>
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="setstyles-parameter-styles" className="sdk-reference-anchor" />`styles` | [`PlainStyles`](/reference/websdk5/stream/plainstyles) | Required |  |
+
+**Returns:** this
+
+<h3 id="updatestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateStream</h3>
+
+<div className="sdk-reference-signature">
+
+`updateStream(stream: `[`Stream`](/reference/websdk5/stream/stream)`): void`
+
+</div>
+
+Replaces a stream for the renderer.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="updatestream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`Stream`](/reference/websdk5/stream/stream) | Required | Video stream to be rendered |
+
+**Returns:** void
+
+## Properties
+
+<h3 id="type" className="sdk-reference-member-heading">type</h3>
+
+<div className="sdk-reference-signature">
+
+`type: `[`MediaRendererType.Video`](/reference/websdk5/stream/mediarenderertype#video)
+
+</div>
+
+Returns the renderer type (video).

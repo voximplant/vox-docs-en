@@ -1,0 +1,149 @@
+---
+title: "CameraDevice (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[video](/reference/androidsdk3/android/sdk/calls/video/overview)
+
+Provides information about the camera device.
+
+<div className="sdk-reference-member-index">
+
+**Properties**
+
+- [autoFocus](/reference/androidsdk3/android/sdk/calls/video/cameradevice#autofocus)
+- [flash](/reference/androidsdk3/android/sdk/calls/video/cameradevice#flash)
+- [id](/reference/androidsdk3/android/sdk/calls/video/cameradevice#id)
+- [isAutoFocusSupported](/reference/androidsdk3/android/sdk/calls/video/cameradevice#isautofocussupported)
+- [isFlashSupported](/reference/androidsdk3/android/sdk/calls/video/cameradevice#isflashsupported)
+- [resolution](/reference/androidsdk3/android/sdk/calls/video/cameradevice#resolution)
+- [stabilizationMode](/reference/androidsdk3/android/sdk/calls/video/cameradevice#stabilizationmode)
+- [supportedResolutions](/reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedresolutions)
+- [supportedStabilizationModes](/reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedstabilizationmodes)
+- [type](/reference/androidsdk3/android/sdk/calls/video/cameradevice#type)
+
+</div>
+
+## Properties
+
+<h3 id="autofocus" className="sdk-reference-member-heading">autoFocus</h3>
+
+<div className="sdk-reference-signature">
+
+`var autoFocus: Boolean`
+
+</div>
+
+Whether autofocus is enabled. The default value is true if supported.
+
+<h3 id="flash" className="sdk-reference-member-heading">flash</h3>
+
+<div className="sdk-reference-signature">
+
+`var flash: Boolean`
+
+</div>
+
+Whether flash is enabled.
+
+The default value is false.
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`val id: String`
+
+</div>
+
+Human-readable ID of the camera device.
+
+**Read-only.**
+
+<h3 id="isautofocussupported" className="sdk-reference-member-heading">isAutoFocusSupported</h3>
+
+<div className="sdk-reference-signature">
+
+`val isAutoFocusSupported: Boolean`
+
+</div>
+
+Whether autofocus is supported. Applications should call this before attempting to set [autoFocus](/reference/androidsdk3/android/sdk/calls/video/cameradevice#autofocus).
+
+**Read-only.**
+
+<h3 id="isflashsupported" className="sdk-reference-member-heading">isFlashSupported</h3>
+
+<div className="sdk-reference-signature">
+
+`val isFlashSupported: Boolean`
+
+</div>
+
+Whether flash is supported. Applications should call this before attempting to set [flash](/reference/androidsdk3/android/sdk/calls/video/cameradevice#flash).
+
+**Read-only.**
+
+<h3 id="resolution" className="sdk-reference-member-heading">resolution</h3>
+
+<div className="sdk-reference-signature">
+
+`val resolution: `[`CameraResolution`](/reference/androidsdk3/android/sdk/calls/video/cameraresolution)
+
+</div>
+
+Camera device resolution.
+
+Selected resolution from available [supportedResolutions](/reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedresolutions). Can be changed later if camera permission is not granted when using Camera 1.
+
+**Read-only.**
+
+<h3 id="stabilizationmode" className="sdk-reference-member-heading">stabilizationMode</h3>
+
+<div className="sdk-reference-signature">
+
+`var stabilizationMode: `[`StabilizationMode`](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode)
+
+</div>
+
+Stabilization mode value. The default value is [StabilizationMode.Optical](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode#optical) if supported, otherwise [StabilizationMode.Off](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode#off).
+
+<h3 id="supportedresolutions" className="sdk-reference-member-heading">supportedResolutions</h3>
+
+<div className="sdk-reference-signature">
+
+`val supportedResolutions: List<`[`CameraResolution`](/reference/androidsdk3/android/sdk/calls/video/cameraresolution)`>`
+
+</div>
+
+Returns a list of supported [CameraResolution](/reference/androidsdk3/android/sdk/calls/video/cameraresolution)s.
+
+Is empty if camera permission not granted when using Camera 1.
+
+**Read-only.**
+
+<h3 id="supportedstabilizationmodes" className="sdk-reference-member-heading">supportedStabilizationModes</h3>
+
+<div className="sdk-reference-signature">
+
+`val supportedStabilizationModes: List<`[`StabilizationMode`](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode)`>`
+
+</div>
+
+Returns the list of supported [StabilizationMode](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode)s.
+
+Empty if stabilization mode is not supported. Applications should call this before attempting to set [stabilizationMode](/reference/androidsdk3/android/sdk/calls/video/cameradevice#stabilizationmode).
+
+**Read-only.**
+
+<h3 id="type" className="sdk-reference-member-heading">type</h3>
+
+<div className="sdk-reference-signature">
+
+`val type: `[`CameraDeviceType`](/reference/androidsdk3/android/sdk/calls/video/cameradevicetype)
+
+</div>
+
+Camera device type.
+
+**Read-only.**

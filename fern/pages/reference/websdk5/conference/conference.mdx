@@ -1,0 +1,425 @@
+---
+title: "Conference (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Conference](/reference/websdk5/conference/overview)
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addEventListener](/reference/websdk5/conference/conference#addeventlistener)
+- [addStream](/reference/websdk5/conference/conference#addstream)
+- [hangup](/reference/websdk5/conference/conference#hangup)
+- [join](/reference/websdk5/conference/conference#join)
+- [muteMicrophone](/reference/websdk5/conference/conference#mutemicrophone)
+- [removeEventListener](/reference/websdk5/conference/conference#removeeventlistener)
+- [removeStream](/reference/websdk5/conference/conference#removestream)
+- [replaceStream](/reference/websdk5/conference/conference#replacestream)
+- [sendInfo](/reference/websdk5/conference/conference#sendinfo)
+- [sendMessage](/reference/websdk5/conference/conference#sendmessage)
+- [startScreenSharing](/reference/websdk5/conference/conference#startscreensharing)
+- [stopScreenSharing](/reference/websdk5/conference/conference#stopscreensharing)
+- [unmuteMicrophone](/reference/websdk5/conference/conference#unmutemicrophone)
+
+**Properties**
+
+- [conferenceName](/reference/websdk5/conference/conference#conferencename)
+- [duration](/reference/websdk5/conference/conference#duration)
+- [endpointId](/reference/websdk5/conference/conference#endpointid)
+- [endpoints](/reference/websdk5/conference/conference#endpoints)
+- [hasScreenSharing](/reference/websdk5/conference/conference#hasscreensharing)
+- [id](/reference/websdk5/conference/conference#id)
+- [isMicrophoneMuted](/reference/websdk5/conference/conference#ismicrophonemuted)
+- [isSimulcast](/reference/websdk5/conference/conference#issimulcast)
+- [localStreams](/reference/websdk5/conference/conference#localstreams)
+- [state](/reference/websdk5/conference/conference#state)
+- [voiceActivityDetected](/reference/websdk5/conference/conference#voiceactivitydetected)
+
+</div>
+
+## Methods
+
+<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`addEventListener(eventName: `[`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent)`, listener: (event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of registration.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent) | Required | Event name |
+| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
+| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+
+**Returns:** void
+
+<h3 id="addstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addStream</h3>
+
+<div className="sdk-reference-signature">
+
+`addStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+
+</div>
+
+Starts sending an audio or video stream to the conference.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addstream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Audio or video stream |
+
+**Returns:** Promise&lt;void>
+
+**Throws**
+
+• [ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/websdk5/conference/conferencestate#failed),
+[ConferenceState.Disconnecting](/reference/websdk5/conference/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/websdk5/conference/conferencestate#disconnected) state
+
+
+• [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) if the operation has failed
+
+
+• [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) if the stream is not active
+
+<h3 id="hangup" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hangup</h3>
+
+<div className="sdk-reference-signature">
+
+`hangup(headers?: Record<string, string>): void`
+
+</div>
+
+Terminates the conference on the current user.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="hangup-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional set of headers to be sent. Names should begin with “X-” to be processed by the SDK. |
+
+**Returns:** void
+
+<h3 id="join" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> join</h3>
+
+<div className="sdk-reference-signature">
+
+`join(): Promise<void>`
+
+</div>
+
+Joins a conference.
+
+Returns a promise that is resolved if the conference connection process has started successfully. A resolved promise
+does not mean that the conference is connected. You should subscribe to [ConferenceEvent.Connected](/reference/websdk5/conference/events/conferenceevent#connected)
+to be notified that the current user has joined the conference.
+
+**Returns:** Promise&lt;void>
+
+<h3 id="mutemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> muteMicrophone</h3>
+
+<div className="sdk-reference-signature">
+
+`muteMicrophone(): void`
+
+</div>
+
+Mutes the audio in the conference.
+
+**Returns:** void
+
+<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`removeEventListener(eventName: `[`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent)`, listener: (event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void | Promise<void>): void`
+
+</div>
+
+Removes a previously registered handler for the specified event.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent) | Required | Event name |
+| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+
+**Returns:** void
+
+<h3 id="removestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeStream</h3>
+
+<div className="sdk-reference-signature">
+
+`removeStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+
+</div>
+
+Stops sending audio or video stream to the conference.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removestream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Audio or video stream |
+
+**Returns:** Promise&lt;void>
+
+**Throws**
+
+• [ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/websdk5/conference/conferencestate#failed),
+[ConferenceState.Disconnecting](/reference/websdk5/conference/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/websdk5/conference/conferencestate#disconnected) state
+
+
+• [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) if the operation has failed
+
+<h3 id="replacestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> replaceStream</h3>
+
+<div className="sdk-reference-signature">
+
+`replaceStream(newStream: `[`LocalStream`](/reference/websdk5/stream/localstream)`, oldStream?: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+
+</div>
+
+Replaces the local audio or video stream that is currently being sent to the conference with another local audio or video stream.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="replacestream-parameter-newstream" className="sdk-reference-anchor" />`newStream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | New local stream |
+| <a id="replacestream-parameter-oldstream" className="sdk-reference-anchor" />`oldStream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Optional | Stream to replace |
+
+**Returns:** Promise&lt;void>
+
+**Throws**
+
+• [ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/websdk5/conference/conferencestate#failed),
+[ConferenceState.Disconnecting](/reference/websdk5/conference/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/websdk5/conference/conferencestate#disconnected) state
+
+
+• [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+
+
+• [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) if the operation has failed
+
+<h3 id="sendinfo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendInfo</h3>
+
+<div className="sdk-reference-signature">
+
+`sendInfo(mimeType: ${string}/${string}, body: string, extraHeaders?: Record<string, string>): void`
+
+</div>
+
+Sends an INFO message within the conference.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="sendinfo-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `${string}/${string}` | Required | MIME type of the info |
+| <a id="sendinfo-parameter-body" className="sdk-reference-anchor" />`body` | `string` | Required | Custom string data |
+| <a id="sendinfo-parameter-extraheaders" className="sdk-reference-anchor" />`extraHeaders` | `Record<string, string>` | Optional | Optional set of headers to be sent with the message. Names should begin with “X-” to be processed by the SDK. |
+
+**Returns:** void
+
+**Throws**
+
+[InvalidMimeTypeError](/reference/websdk5/core/sharederrors/invalidmimetypeerror) if the provided mimeType is in an invalid format
+
+<h3 id="sendmessage" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendMessage</h3>
+
+<div className="sdk-reference-signature">
+
+`sendMessage(message: string): void`
+
+</div>
+
+Sends a message within the conference.
+
+Implemented atop of SIP INFO for communication between the conference endpoint and the Voximplant Cloud.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="sendmessage-parameter-message" className="sdk-reference-anchor" />`message` | `string` | Required | Message text |
+
+**Returns:** void
+
+<h3 id="startscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startScreenSharing</h3>
+
+<div className="sdk-reference-signature">
+
+`startScreenSharing(stream: `[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]): Promise<void>`
+
+</div>
+
+Starts sending a screen sharing stream to the conference.
+
+Other conference participants receive the [ConferenceEvent.EndpointAdded](/reference/websdk5/conference/events/conferenceevent#endpointadded) event.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="startscreensharing-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]` | Required | Array of screen sharing streams |
+
+**Returns:** Promise&lt;void>
+
+**Throws**
+
+[ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is not in the [ConferenceState.Connected](/reference/websdk5/conference/conferencestate#connected) state
+
+<h3 id="stopscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopScreenSharing</h3>
+
+<div className="sdk-reference-signature">
+
+`stopScreenSharing(): void`
+
+</div>
+
+Stops sending a screen sharing stream to the conference.
+
+**Returns:** void
+
+<h3 id="unmutemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> unmuteMicrophone</h3>
+
+<div className="sdk-reference-signature">
+
+`unmuteMicrophone(): void`
+
+</div>
+
+Unmutes the audio in the conference.
+
+**Returns:** void
+
+## Properties
+
+<h3 id="conferencename" className="sdk-reference-member-heading">conferenceName</h3>
+
+<div className="sdk-reference-signature">
+
+`conferenceName: string`
+
+</div>
+
+Conference name.
+
+<h3 id="duration" className="sdk-reference-member-heading">duration</h3>
+
+<div className="sdk-reference-signature">
+
+`duration: number`
+
+</div>
+
+Conference duration in milliseconds.
+
+<h3 id="endpointid" className="sdk-reference-member-heading">endpointId</h3>
+
+<div className="sdk-reference-signature">
+
+`endpointId: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | string>`
+
+</div>
+
+Conference endpoint id of this client.
+
+<h3 id="endpoints" className="sdk-reference-member-heading">endpoints</h3>
+
+<div className="sdk-reference-signature">
+
+`endpoints: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Map<string, `[`Endpoint`](/reference/websdk5/conference/endpoint)`>>`
+
+</div>
+
+Watchable property that allows getting the array of the endpoints associated with the conference and observing
+its changes.
+
+<h3 id="hasscreensharing" className="sdk-reference-member-heading">hasScreenSharing</h3>
+
+<div className="sdk-reference-signature">
+
+`hasScreenSharing: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+
+</div>
+
+Watchable property that allows getting the screen sharing sending status and observing its changes.
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`id: string`
+
+</div>
+
+Conference id.
+
+<h3 id="ismicrophonemuted" className="sdk-reference-member-heading">isMicrophoneMuted</h3>
+
+<div className="sdk-reference-signature">
+
+`isMicrophoneMuted: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+
+</div>
+
+Watchable property that allows getting the audio mute status and observing its changes.
+
+<h3 id="issimulcast" className="sdk-reference-member-heading">isSimulcast</h3>
+
+<div className="sdk-reference-signature">
+
+`isSimulcast: boolean`
+
+</div>
+
+Whether the simulcast feature is enabled in the conference call.
+
+<h3 id="localstreams" className="sdk-reference-member-heading">localStreams</h3>
+
+<div className="sdk-reference-signature">
+
+`localStreams: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Set<`[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`  |  `[`LocalStream`](/reference/websdk5/stream/localstream)`>>`
+
+</div>
+
+Watchable property that allows getting the local audio and video streams that are currently being sent.
+
+<h3 id="state" className="sdk-reference-member-heading">state</h3>
+
+<div className="sdk-reference-signature">
+
+`state: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`ConferenceState`](/reference/websdk5/conference/conferencestate)`>`
+
+</div>
+
+Watchable property that allows getting the current conference state and observing its changes.
+
+<h3 id="voiceactivitydetected" className="sdk-reference-member-heading">voiceActivityDetected</h3>
+
+<div className="sdk-reference-signature">
+
+`voiceActivityDetected: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+
+</div>
+
+Watchable property that allows getting the voice activity status of the current user and observing its changes.

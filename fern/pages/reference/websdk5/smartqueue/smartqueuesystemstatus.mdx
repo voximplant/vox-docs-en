@@ -1,0 +1,64 @@
+---
+title: "SmartQueueSystemStatus (enum)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[SmartQueue](/reference/websdk5/smartqueue/overview)
+
+Enum that represents SmartQueue statuses that are automatically assigned
+and cannot be manually selected.
+
+<div className="sdk-reference-member-index">
+
+**Values**
+
+- [AfterService](/reference/websdk5/smartqueue/smartqueuesystemstatus#afterservice)
+- [Banned](/reference/websdk5/smartqueue/smartqueuesystemstatus#banned)
+- [Dialing](/reference/websdk5/smartqueue/smartqueuesystemstatus#dialing)
+- [InService](/reference/websdk5/smartqueue/smartqueuesystemstatus#inservice)
+
+</div>
+
+## Values
+
+<h3 id="afterservice" className="sdk-reference-member-heading">AfterService</h3>
+
+<div className="sdk-reference-signature">
+
+`AfterService: "AFTER_SERVICE"`
+
+</div>
+
+Incoming call has ended and now an agent is processing after service work.
+
+<h3 id="banned" className="sdk-reference-member-heading">Banned</h3>
+
+<div className="sdk-reference-signature">
+
+`Banned: "BANNED"`
+
+</div>
+
+Agent has intentionally declined or ignored an incoming call from a queue within the specified timeout.
+
+You may implement your own logic on how to return to the Online status.
+
+<h3 id="dialing" className="sdk-reference-member-heading">Dialing</h3>
+
+<div className="sdk-reference-signature">
+
+`Dialing: "DIALING"`
+
+</div>
+
+Agent currently has an incoming call, which he has not yet answered or declined.
+
+<h3 id="inservice" className="sdk-reference-member-heading">InService</h3>
+
+<div className="sdk-reference-signature">
+
+`InService: "IN_SERVICE"`
+
+</div>
+
+Incoming call is in service.

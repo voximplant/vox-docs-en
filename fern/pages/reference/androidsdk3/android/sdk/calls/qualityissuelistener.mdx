@@ -1,0 +1,100 @@
+---
+title: "QualityIssueListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+Interface to monitor issues that affect call quality during a call. Use the [Call.setQualityIssueListener](/reference/androidsdk3/android/sdk/calls/call#setqualityissuelistener) API to subscribe to the following events.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onNoAudioReceive](/reference/androidsdk3/android/sdk/calls/qualityissuelistener#onnoaudioreceive)
+- [onNoVideoReceive](/reference/androidsdk3/android/sdk/calls/qualityissuelistener#onnovideoreceive)
+
+</div>
+
+## Methods
+
+<h3 id="onnoaudioreceive" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onNoAudioReceive</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onNoAudioReceive(id: String, level: `[`QualityIssueLevel`](/reference/androidsdk3/android/sdk/calls/qualityissuelevel)`, audioStream: `[`RemoteAudioStream`](/reference/androidsdk3/android/sdk/calls/remoteaudiostream)`): Unit`
+
+</div>
+
+Triggered if no audio is received on the remote audio stream.
+
+Issue level can be only [QualityIssueLevel.Critical](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical) if the issue is detected or [QualityIssueLevel.None](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) if the issue is not detected or resolved.
+
+If no audio receive is detected on several remote audio streams, the event is invoked for each of the remote audio streams with the issue.
+
+If the issue level is [QualityIssueLevel.Critical](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical), the event is not invoked with the level [QualityIssueLevel.None](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) in cases:
+
+1. The (conference) call ended
+1. The endpoint left the conference call.
+
+The issue is not detected for the following cases:
+
+1. The endpoint put the call on hold via [Call.hold](/reference/androidsdk3/android/sdk/calls/call#hold)
+1. The endpoint stopped sending audio during a call via [Call.muteAudio](/reference/androidsdk3/android/sdk/calls/call#muteaudio)
+
+Possible reasons:
+
+1. Poor internet connection on the client or the endpoint
+1. Connection lost on the endpoint - [ConferenceListener.onEndpointRemoved](/reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) is invoked
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onnoaudioreceive-parameter-id" className="sdk-reference-anchor" />`id` | `String` |  | Call or Conference id the issue belongs to |
+| <a id="onnoaudioreceive-parameter-level" className="sdk-reference-anchor" />`level` | [`QualityIssueLevel`](/reference/androidsdk3/android/sdk/calls/qualityissuelevel) |  | Issue level |
+| <a id="onnoaudioreceive-parameter-audiostream" className="sdk-reference-anchor" />`audioStream` | [`RemoteAudioStream`](/reference/androidsdk3/android/sdk/calls/remoteaudiostream) |  | Remote audio stream the issue occurred on |
+
+**Returns:** Unit
+
+<h3 id="onnovideoreceive" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onNoVideoReceive</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onNoVideoReceive(id: String, level: `[`QualityIssueLevel`](/reference/androidsdk3/android/sdk/calls/qualityissuelevel)`, videoStream: `[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`): Unit`
+
+</div>
+
+Triggered if no video is received on the remote video stream.
+
+Issue level can be only [QualityIssueLevel.Critical](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical) if the issue is detected or [QualityIssueLevel.None](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) if the issue is not detected or resolved.
+
+If no video receive is detected on several remote video streams, the event is invoked for each of the remote video streams with the issue.
+
+If the issue level is [QualityIssueLevel.Critical](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical), the event is not invoked with the level [QualityIssueLevel.None](/reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) in cases:
+
+1. The (conference) call ended
+1. The remote video stream is removed - [EndpointListener.onRemoteVideoStreamRemoved](/reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamremoved) is invoked.
+1. The endpoint left the conference call - [ConferenceListener.onEndpointRemoved](/reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) is invoked
+
+The issue is not detected for the following cases:
+
+1. The endpoint put the call on hold via [Call.hold](/reference/androidsdk3/android/sdk/calls/call#hold)
+1. The endpoint stopped sending video during the call via [Call.stopSendingVideo](/reference/androidsdk3/android/sdk/calls/call#stopsendingvideo)
+1. Video receiving has been stopped on the remote video stream via [Endpoint.stopReceiveVideo](/reference/androidsdk3/android/sdk/calls/endpoint#stopreceivevideo).
+
+Possible reasons:
+
+1. Poor internet connection on the client or the endpoint
+1. Connection lost on the endpoint
+1. The endpoint's application has been moved to the background state on an iOS device
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onnovideoreceive-parameter-id" className="sdk-reference-anchor" />`id` | `String` |  | Call or Conference id the issue belongs to |
+| <a id="onnovideoreceive-parameter-level" className="sdk-reference-anchor" />`level` | [`QualityIssueLevel`](/reference/androidsdk3/android/sdk/calls/qualityissuelevel) |  | Issue level |
+| <a id="onnovideoreceive-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream) |  | Remote video stream the issue occurred on |
+
+**Returns:** Unit

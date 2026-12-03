@@ -1,0 +1,115 @@
+---
+title: "CallSettings (class)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc.
+
+<div className="sdk-reference-member-index">
+
+**Constructors**
+
+- [CallSettings](/reference/androidsdk3/android/sdk/calls/callsettings#ctor)
+
+**Methods**
+
+- [toString](/reference/androidsdk3/android/sdk/calls/callsettings#tostring)
+
+**Properties**
+
+- [customData](/reference/androidsdk3/android/sdk/calls/callsettings#customdata)
+- [extraHeaders](/reference/androidsdk3/android/sdk/calls/callsettings#extraheaders)
+- [localVideoStream](/reference/androidsdk3/android/sdk/calls/callsettings#localvideostream)
+- [preferredVideoCodec](/reference/androidsdk3/android/sdk/calls/callsettings#preferredvideocodec)
+- [receiveVideo](/reference/androidsdk3/android/sdk/calls/callsettings#receivevideo)
+- [statsCollectionInterval](/reference/androidsdk3/android/sdk/calls/callsettings#statscollectioninterval)
+
+</div>
+
+## Constructors
+
+<h3 id="ctor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> CallSettings</h3>
+
+<div className="sdk-reference-signature">
+
+`CallSettings()`
+
+</div>
+
+## Methods
+
+<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
+
+<div className="sdk-reference-signature">
+
+`fun toString(): String`
+
+</div>
+
+**Returns:** String
+
+## Properties
+
+<h3 id="customdata" className="sdk-reference-member-heading">customData</h3>
+
+<div className="sdk-reference-signature">
+
+`var customData: String?`
+
+</div>
+
+Custom string associated with the call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting) event or [Call History](https://voximplant.com/docs/references/httpapi/managing_history#getcallhistory) via HTTP API.
+
+Maximum size is 200 bytes.
+
+Use the [Call.sendMessage](/reference/androidsdk3/android/sdk/calls/call#sendmessage) method to pass a string over the limit; in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios) on your backend.
+
+<h3 id="extraheaders" className="sdk-reference-member-heading">extraHeaders</h3>
+
+<div className="sdk-reference-signature">
+
+`var extraHeaders: Map<String, String>?`
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with "X-" to be processed by SDK.
+
+<h3 id="localvideostream" className="sdk-reference-member-heading">localVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`var localVideoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`?`
+
+</div>
+
+<h3 id="preferredvideocodec" className="sdk-reference-member-heading">preferredVideoCodec</h3>
+
+<div className="sdk-reference-signature">
+
+`var preferredVideoCodec: `[`VideoCodec`](/reference/androidsdk3/android/sdk/calls/videocodec)
+
+</div>
+
+Preferred video codec for a particular call that this CallSettings are applied to. [VideoCodec.Auto](/reference/androidsdk3/android/sdk/calls/videocodec#auto) by default.
+
+<h3 id="receivevideo" className="sdk-reference-member-heading">receiveVideo</h3>
+
+<div className="sdk-reference-signature">
+
+`var receiveVideo: Boolean`
+
+</div>
+
+<h3 id="statscollectioninterval" className="sdk-reference-member-heading">statsCollectionInterval</h3>
+
+<div className="sdk-reference-signature">
+
+`var statsCollectionInterval: Int`
+
+</div>
+
+Call statistics collection interval in milliseconds. Default 5000. should be multiple of 500.

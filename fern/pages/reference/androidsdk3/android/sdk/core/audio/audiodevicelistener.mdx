@@ -1,0 +1,59 @@
+---
+title: "AudioDeviceListener (interface)"
+subtitle: "Android SDK v3 API reference"
+---
+
+[audio](/reference/androidsdk3/android/sdk/core/audio/overview)
+
+Interface that monitors audio device changes.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [onAudioDeviceChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicechanged)
+- [onAudioDeviceListChanged](/reference/androidsdk3/android/sdk/core/audio/audiodevicelistener#onaudiodevicelistchanged)
+
+</div>
+
+## Methods
+
+<h3 id="onaudiodevicechanged" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onAudioDeviceChanged</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onAudioDeviceChanged(audioDevice: `[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`): Unit`
+
+</div>
+
+Triggered when the active audio device or audio device that is used for a further call is changed.
+
+If the event is triggered during the call, [AudioDeviceManager.selectedAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectedaudiodevice) is the audio device that is currently used.
+
+If the event is triggered when there is no call, [AudioDeviceManager.selectedAudioDevice](/reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectedaudiodevice) is the audio device that is used for the next call.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onaudiodevicechanged-parameter-audiodevice" className="sdk-reference-anchor" />`audioDevice` | [`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice) |  | Audio device to be used |
+
+**Returns:** Unit
+
+<h3 id="onaudiodevicelistchanged" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onAudioDeviceListChanged</h3>
+
+<div className="sdk-reference-signature">
+
+`fun onAudioDeviceListChanged(audioDevices: List<`[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`>): Unit`
+
+</div>
+
+Triggered when a new audio device is connected or previously connected audio device is disconnected.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="onaudiodevicelistchanged-parameter-audiodevices" className="sdk-reference-anchor" />`audioDevices` | `List<`[`AudioDevice`](/reference/androidsdk3/android/sdk/core/audio/audiodevice)`>` |  | List of currently available audio devices |
+
+**Returns:** Unit

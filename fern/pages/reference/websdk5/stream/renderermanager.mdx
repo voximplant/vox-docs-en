@@ -1,0 +1,148 @@
+---
+title: "RendererManager (class)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Class that provides API for creating and managing audio and video renderers.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [createAudioRenderer](/reference/websdk5/stream/renderermanager#createaudiorenderer)
+- [createVideoRenderer](/reference/websdk5/stream/renderermanager#createvideorenderer)
+- [removeByStreamId](/reference/websdk5/stream/renderermanager#removebystreamid)
+- [updateSpeaker](/reference/websdk5/stream/renderermanager#updatespeaker)
+- [updateStream](/reference/websdk5/stream/renderermanager#updatestream)
+
+**Properties**
+
+- [renderers](/reference/websdk5/stream/renderermanager#renderers)
+
+</div>
+
+## Methods
+
+<h3 id="createaudiorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createAudioRenderer</h3>
+
+<div className="sdk-reference-signature">
+
+`createAudioRenderer(stream: `[`Stream`](/reference/websdk5/stream/stream)`): `[`AudioRenderer`](/reference/websdk5/stream/audiorenderer)
+
+</div>
+
+Create an audio renderer for a stream.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="createaudiorenderer-parameter-stream" className="sdk-reference-anchor" />`stream` | [`Stream`](/reference/websdk5/stream/stream) | Required | Audio stream |
+
+**Returns:** [AudioRenderer](/reference/websdk5/stream/audiorenderer)
+
+<h3 id="createvideorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createVideoRenderer</h3>
+
+<div className="sdk-reference-signature">
+
+`createVideoRenderer(stream: `[`Stream`](/reference/websdk5/stream/stream)`): `[`VideoRenderer`](/reference/websdk5/stream/videorenderer)
+
+</div>
+
+Creates a video renderer for a stream.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="createvideorenderer-parameter-stream" className="sdk-reference-anchor" />`stream` | [`Stream`](/reference/websdk5/stream/stream) | Required |  |
+
+**Returns:** [VideoRenderer](/reference/websdk5/stream/videorenderer)
+
+<h3 id="removebystreamid" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeByStreamId</h3>
+
+<div className="sdk-reference-signature">
+
+`removeByStreamId(id: string): void`
+
+</div>
+
+Removes a renderer by the id of the stream that the renderer currently renders.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removebystreamid-parameter-id" className="sdk-reference-anchor" />`id` | `string` | Required | Stream id |
+
+**Returns:** void
+
+<h3 id="updatespeaker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateSpeaker</h3>
+
+<div className="sdk-reference-signature">
+
+`updateSpeaker(streamId: string, speakerId: string): Promise<void>`
+
+</div>
+
+Changes the audio renderer output to the specified device id.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="updatespeaker-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `string` | Required | Id of the stream which renderer should change the output |
+| <a id="updatespeaker-parameter-speakerid" className="sdk-reference-anchor" />`speakerId` | `string` | Required | Output device id |
+
+**Returns:** Promise&lt;void>
+
+<h3 id="updatestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateStream</h3>
+
+<div className="sdk-reference-signature">
+
+`updateStream(oldStreamId: string, newStream: `[`Stream`](/reference/websdk5/stream/stream)`): void`
+
+</div>
+
+Replaces a stream for a renderer.
+
+**Parameters**
+
+<div className="sdk-reference-field" id="updatestream-parameter-oldstreamid">
+
+`oldStreamId` · Required
+
+**Type:** string
+
+Stream that is currently rendered
+
+</div>
+
+<div className="sdk-reference-field" id="updatestream-parameter-newstream">
+
+`newStream` · Required
+
+**Type:** [Stream](/reference/websdk5/stream/stream)
+
+Stream that should be rendered in the renderer that renders a stream with
+`oldStreamId`
+
+</div>
+
+**Returns:** void
+
+## Properties
+
+<h3 id="renderers" className="sdk-reference-member-heading">renderers</h3>
+
+<div className="sdk-reference-signature">
+
+`renderers: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Map<string, null | `[`Renderer`](/reference/websdk5/stream/renderer)`>>`
+
+</div>
+
+Watchable property that allows getting audio and video renderers.
+
+Audio and video renderers are stored in a map which keys are stream ids associated with a renderer.

@@ -15,9 +15,9 @@ The SDK is split into two specialized products:
 
 Applications interact with the SDK through centralized singleton managers and delegate callbacks:
 
-* **Client management**: The [VIClient]() singleton is your primary interface for connecting to your account's node and authenticating users.
-* **Session events**: Implement [VIClientSessionDelegate]() to handle global connection status changes and network drops.
-* **Call control**: The [VICall]() class manages active call lifecycles, handling answering, muting, holding, sending DTMF tones, and stream routing via [VICallDelegate]().
+* **Client management**: The [VIClient](/reference/iossdk/core/viclient) singleton is your primary interface for connecting to your account's node and authenticating users.
+* **Session events**: Implement [VIClientSessionDelegate](/reference/iossdk/core/viclientsessiondelegate) to handle global connection status changes and network drops.
+* **Call control**: The [VICall](/reference/iossdk/calls/vicall) class manages active call lifecycles, handling answering, muting, holding, sending DTMF tones, and stream routing via [VICallDelegate](/reference/iossdk/calls/vicalldelegate).
 
 ---
 
@@ -25,8 +25,8 @@ Applications interact with the SDK through centralized singleton managers and de
 
 Explore detailed API documentation across these core areas:
 
-* **[VoximplantCore reference]()** — Comprehensive guide to `VIClient`, connection nodes, session delegates, and authentication models.
-* **[VoximplantCalls reference]()** — Methods, properties, and delegates for `VICall`, conference controls, and call quality events.
-* **[Audio and hardware management]()** — Manage system audio routing (earpiece, speaker, Bluetooth) and microphone permissions.
+* **[VoximplantCore reference](/reference/iossdk/core/overview)** — Comprehensive guide to `VIClient`, connection nodes, session delegates, and authentication models.
+* **[VoximplantCalls reference](/reference/iossdk/calls/overview)** — Methods, properties, and delegates for `VICall`, conference controls, and call quality events.
+* **[Audio and hardware management](/reference/iossdk/core/viaudiodevice)** — Manage system audio routing (earpiece, speaker, Bluetooth) and microphone permissions.
 * **[Video and stream rendering]()** — Camera management, local preview rendering, and remote video stream views (`VIVideoView`).
 * **[CallKit and PushKit integration]()** — Native system calling UI, VoIP background push processing, and CallKit audio session handling.

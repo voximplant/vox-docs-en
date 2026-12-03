@@ -1,0 +1,79 @@
+---
+title: "CallUpgradePayload (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[CallEvents](/reference/websdk5/call/callevents/overview)
+
+If neither [CallUpgradePayload.accept](/reference/websdk5/call/callevents/callupgradepayload#accept) nor [CallUpgradePayload.reject](/reference/websdk5/call/callevents/callupgradepayload#reject)
+is called within 8 seconds, the request is automatically rejected.
+
+**Since:** 5.2.0
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [accept](/reference/websdk5/call/callevents/callupgradepayload#accept)
+- [reject](/reference/websdk5/call/callevents/callupgradepayload#reject)
+
+**Properties**
+
+- [callId](/reference/websdk5/call/callevents/callupgradepayload#callid)
+- [upgradeStatus](/reference/websdk5/call/callevents/callupgradepayload#upgradestatus)
+
+</div>
+
+## Methods
+
+<h3 id="accept" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> accept</h3>
+
+<div className="sdk-reference-signature">
+
+`accept(): void`
+
+</div>
+
+Accepts the call upgrade request and enables video receiving for the call.
+
+To also send local video, use [Call.addStream](/reference/websdk5/call/call#addstream) after accepting.
+
+**Returns:** void
+
+<h3 id="reject" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> reject</h3>
+
+<div className="sdk-reference-signature">
+
+`reject(): void`
+
+</div>
+
+Rejects the call upgrade request.
+
+The call continues as audio only.
+
+**Returns:** void
+
+## Properties
+
+<h3 id="callid" className="sdk-reference-member-heading">callId</h3>
+
+<div className="sdk-reference-signature">
+
+`callId: string`
+
+</div>
+
+Call id
+
+<h3 id="upgradestatus" className="sdk-reference-member-heading">upgradeStatus</h3>
+
+<div className="sdk-reference-signature">
+
+`upgradeStatus: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`CallUpgradeStatus`](/reference/websdk5/call/callupgradestatus)`>`
+
+</div>
+
+Watchable property that reflects the current state of the call upgrade request.
+
+Initially set to [CallUpgradeStatus.Pending](/reference/websdk5/call/callupgradestatus#pending).

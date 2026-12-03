@@ -107,7 +107,7 @@ This method can change the following fields for the current task: `start_at`, `a
 This method does not change the global call list settings.
 NOTE: if you do not change the `attempts_left` manually, the call list decreases its value by 1 automatically.
 After an unsuccessful calling attempt, provide an error field to the data object.
-Refer to the [Editable call lists](/platform/solutions/automated-call-lists) guide to learn more.
+Refer to the [Editable call lists](https://docs.voximplant.ai/feature-guides/features/call-lists/editable-dial-lists) guide to learn more.
 
 ```ts
 requestNextAttempt(data: Object, callback?: (result: Net.HttpRequestResult) => void): void
@@ -127,7 +127,7 @@ This method can change the following fields for the current task: `start_at`, `a
 This method does not change the global call list settings.
 NOTE: if you do not change the `attempts_left` manually, the call list decreases its value by 1 automatically.
 After an unsuccessful calling attempt, provide an error field to the data object.
-Refer to the [Editable call lists](/platform/solutions/automated-call-lists) guide to learn more.
+Refer to the [Editable call lists](https://docs.voximplant.ai/feature-guides/features/call-lists/editable-dial-lists) guide to learn more.
 
 ```ts
 requestNextAttemptAsync(data: Object): Promise<Net.HttpRequestResult>
@@ -136,3 +136,27 @@ requestNextAttemptAsync(data: Object): Promise<Net.HttpRequestResult>
 **Parameters**
 
 <ParamField path="data" type="Object" required />
+
+### sendPDSTaskStatus
+
+Sends the status of the PDS task to the server.
+
+```ts
+sendPDSTaskStatus(status: string): void
+```
+
+**Parameters**
+
+<ParamField path="status" type="string" required />
+
+### sendUserFeedback
+
+Sends user feedback to the call list processor.
+
+```ts
+sendUserFeedback(feedback: string): void
+```
+
+**Parameters**
+
+<ParamField path="feedback" type="string" required />

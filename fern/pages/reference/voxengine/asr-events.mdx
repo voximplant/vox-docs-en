@@ -32,7 +32,7 @@ Triggered when a speech recognition result has been received from ASR. We strong
 
 <a id="interimresult" />
 <ParamField path="InterimResult" type="'ASR.InterimResult'">
-Triggered when interim recognition result received from ASR. Note that event could be triggered only if the `ASRParameters.interimResults` option is set to **true**.
+Triggers when ASR receives a partial transcript. With Sarvam, set `request.stream_type` to `fast` or `balanced` (the default) to receive this event. For other providers that support interim results, set `ASRParameters.interimResults` to **true**.
 </ParamField>
 
 <a id="stopped" />

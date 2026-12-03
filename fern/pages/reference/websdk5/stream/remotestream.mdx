@@ -1,0 +1,142 @@
+---
+title: "RemoteStream (interface)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[Stream](/reference/websdk5/stream/overview)
+
+Interface that represents a remote audio, video, or screen sharing stream.
+
+<div className="sdk-reference-member-index">
+
+**Methods**
+
+- [addEventListener](/reference/websdk5/stream/remotestream#addeventlistener)
+- [removeEventListener](/reference/websdk5/stream/remotestream#removeeventlistener)
+
+**Properties**
+
+- [id](/reference/websdk5/stream/remotestream#id)
+- [isReceiving](/reference/websdk5/stream/remotestream#isreceiving)
+- [source](/reference/websdk5/stream/remotestream#source)
+- [sourceStream](/reference/websdk5/stream/remotestream#sourcestream)
+- [track](/reference/websdk5/stream/remotestream#track)
+- [type](/reference/websdk5/stream/remotestream#type)
+
+</div>
+
+## Methods
+
+<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`addEventListener(eventName: `[`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended)`, listener: (event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended) | Required | Event name |
+| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
+| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+
+**Returns:** void
+
+<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+
+<div className="sdk-reference-signature">
+
+`removeEventListener(eventName: `[`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended)`, listener: (event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended) | Required | Event name |
+| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
+| <a id="removeeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+
+**Returns:** void
+
+## Properties
+
+<h3 id="id" className="sdk-reference-member-heading">id</h3>
+
+<div className="sdk-reference-signature">
+
+`id: string`
+
+</div>
+
+Stream id.
+
+<h3 id="isreceiving" className="sdk-reference-member-heading">isReceiving</h3>
+
+<div className="sdk-reference-signature">
+
+`isReceiving: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+
+</div>
+
+Watchable property that allows getting and setting video receiving status and observe its changes.
+
+For the remote streams in a conference, changes the value when one of the following events is triggered:
+- [EndpointEvent.StartReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingaudiostream)
+- [EndpointEvent.StartReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingvideostream)
+- [EndpointEvent.StopReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointevent#stopreceivingaudiostream)
+- [EndpointEvent.StopReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#stopreceivingvideostream)
+
+For remote stream in a call, it is always true.
+
+<h3 id="source" className="sdk-reference-member-heading">source</h3>
+
+<div className="sdk-reference-signature">
+
+`source: "remote"`
+
+</div>
+
+Stream source type (remote).
+
+<h3 id="sourcestream" className="sdk-reference-member-heading">sourceStream</h3>
+
+<div className="sdk-reference-signature">
+
+`sourceStream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+
+</div>
+
+[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object.
+
+<h3 id="track" className="sdk-reference-member-heading">track</h3>
+
+<div className="sdk-reference-signature">
+
+`track: `[`MediaStreamTrack`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)
+
+</div>
+
+[MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) object.
+
+<h3 id="type" className="sdk-reference-member-heading">type</h3>
+
+<div className="sdk-reference-signature">
+
+`type: `[`StreamType`](/reference/websdk5/stream/streamtype)
+
+</div>
+
+Stream type.

@@ -1,0 +1,158 @@
+---
+title: "EndpointEvent (enum)"
+subtitle: "Web SDK v5 API reference"
+---
+
+[EndpointEvents](/reference/websdk5/conference/endpointevents/overview)
+
+<div className="sdk-reference-member-index">
+
+**Values**
+
+- [RemoteMediaAdded](/reference/websdk5/conference/endpointevents/endpointevent#remotemediaadded)
+- [RemoteMediaRemoved](/reference/websdk5/conference/endpointevents/endpointevent#remotemediaremoved)
+- [StartReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingaudiostream)
+- [StartReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingvideostream)
+- [StopReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointevent#stopreceivingaudiostream)
+- [StopReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#stopreceivingvideostream)
+
+</div>
+
+## Values
+
+<h3 id="remotemediaadded" className="sdk-reference-member-heading">RemoteMediaAdded</h3>
+
+<div className="sdk-reference-signature">
+
+`RemoteMediaAdded: "RemoteMediaAdded"`
+
+</div>
+
+Triggered after an endpoint has added an audio or video stream.
+
+Listener is called with [EndpointRemoteMediaAdded](/reference/websdk5/conference/endpointevents/endpointremotemediaadded) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="remotemediaadded-parameter-endpointid" className="sdk-reference-anchor" />`endpointId` | `string` | Required | Endpoint id. |
+| <a id="remotemediaadded-parameter-stream" className="sdk-reference-anchor" />`stream` | [`RemoteStream`](/reference/websdk5/stream/remotestream) | Required | Remote audio or video stream. |
+| <a id="remotemediaadded-parameter-type" className="sdk-reference-anchor" />`type` | [`StreamType`](/reference/websdk5/stream/streamtype) | Required | Remote stream type. |
+
+<h3 id="remotemediaremoved" className="sdk-reference-member-heading">RemoteMediaRemoved</h3>
+
+<div className="sdk-reference-signature">
+
+`RemoteMediaRemoved: "RemoteMediaRemoved"`
+
+</div>
+
+Triggered after an endpoint has removed an audio or video stream.
+
+Listener is called with [EndpointRemoteMediaRemoved](/reference/websdk5/conference/endpointevents/endpointremotemediaremoved) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="remotemediaremoved-parameter-endpointid" className="sdk-reference-anchor" />`endpointId` | `string` | Required | Endpoint id. |
+| <a id="remotemediaremoved-parameter-stream" className="sdk-reference-anchor" />`stream` | [`RemoteStream`](/reference/websdk5/stream/remotestream) | Required | Remote audio or video stream. |
+| <a id="remotemediaremoved-parameter-type" className="sdk-reference-anchor" />`type` | [`StreamType`](/reference/websdk5/stream/streamtype) | Required | Remote stream type. |
+
+<h3 id="startreceivingaudiostream" className="sdk-reference-member-heading">StartReceivingAudioStream</h3>
+
+<div className="sdk-reference-signature">
+
+`StartReceivingAudioStream: "StartReceivingAudioStream"`
+
+</div>
+
+Triggered when receiving video on a remote video stream is started after previously being stopped.
+
+Listener is called with [EndpointStartReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointstartreceivingaudiostream) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="startreceivingaudiostream-parameter-endpointid" className="sdk-reference-anchor" />`endpointId` | `string` | Required | Endpoint id. |
+| <a id="startreceivingaudiostream-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `string` | Required | Remote audio stream id. |
+
+<h3 id="startreceivingvideostream" className="sdk-reference-member-heading">StartReceivingVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`StartReceivingVideoStream: "StartReceivingVideoStream"`
+
+</div>
+
+Triggered when receiving video on a remote video stream is started after previously being stopped.
+
+The event is triggered if:
+- [Endpoint.startReceivingVideo](/reference/websdk5/conference/endpoint#startreceivingvideo) has been called and the request has been processed successfully.
+- A network issue that caused the Voximplant Cloud to stop receiving video of the remote video stream is gone.
+
+The event is not triggered if the endpoint client has started sending video via the [Conference.addStream](/reference/websdk5/conference/conference#addstream) API.
+
+Listener is called with [EndpointStartReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointstartreceivingvideostream) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="startreceivingvideostream-parameter-endpointid" className="sdk-reference-anchor" />`endpointId` | `string` | Required | Endpoint id. |
+| <a id="startreceivingvideostream-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `string` | Required | Remote video stream id. |
+
+<h3 id="stopreceivingaudiostream" className="sdk-reference-member-heading">StopReceivingAudioStream</h3>
+
+<div className="sdk-reference-signature">
+
+`StopReceivingAudioStream: "StopReceivingAudioStream"`
+
+</div>
+
+Triggered when receiving audio on a remote audio stream is stopped.
+
+Listener is called with [EndpointStopReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointstopreceivingaudiostream) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="stopreceivingaudiostream-parameter-endpointid" className="sdk-reference-anchor" />`endpointId` | `string` | Required | Endpoint id. |
+| <a id="stopreceivingaudiostream-parameter-reason" className="sdk-reference-anchor" />`reason` | [`StreamReceiveStopReason`](/reference/websdk5/conference/streamreceivestopreason) | Required | Reason for the event, such as receiving audio, is disabled by the client or automatically. |
+| <a id="stopreceivingaudiostream-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `string` | Required | Remote audio stream id. |
+
+<h3 id="stopreceivingvideostream" className="sdk-reference-member-heading">StopReceivingVideoStream</h3>
+
+<div className="sdk-reference-signature">
+
+`StopReceivingVideoStream: "StopReceivingVideoStream"`
+
+</div>
+
+Triggered when receiving video on a remote video stream is stopped.
+
+Receiving video on a remote video stream can be stopped due to:
+- [Endpoint.stopReceivingVideo](/reference/websdk5/conference/endpoint#stopreceivingvideo) has been called and the request has been processed successfully. In this case
+the value of the “reason” parameter is [StreamReceiveStopReason.Manual](/reference/websdk5/conference/streamreceivestopreason#manual).
+- Voximplant Cloud has detected a network issue on the client and automatically stopped the video. In this case
+the value of the “reason” parameter is [StreamReceiveStopReason.Automatic](/reference/websdk5/conference/streamreceivestopreason#automatic).
+
+If the receiving video is disabled automatically, it may be automatically enabled as soon as the network condition
+on the device is good and there is enough bandwidth to receive the video on this remote video stream.
+In this case [EndpointEvent.StartReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingvideostream) event is triggered.
+
+The event is not triggered if the endpoint client has stopped sending video via
+the [Conference.removeStream](/reference/websdk5/conference/conference#removestream) API.
+
+Listener is called with [EndpointStopReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointstopreceivingvideostream) and payload:
+
+**Parameters**
+
+| Parameter | Type | Requirement | Description |
+| --- | --- | --- | --- |
+| <a id="stopreceivingvideostream-parameter-endpointid" className="sdk-reference-anchor" />`endpointId` | `string` | Required | Endpoint id. |
+| <a id="stopreceivingvideostream-parameter-reason" className="sdk-reference-anchor" />`reason` | [`StreamReceiveStopReason`](/reference/websdk5/conference/streamreceivestopreason) | Required | Reason for the event, such as receiving video, is disabled by the client or automatically. |
+| <a id="stopreceivingvideostream-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `string` | Required | Remote video stream id. |
