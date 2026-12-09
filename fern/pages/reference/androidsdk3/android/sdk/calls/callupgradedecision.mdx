@@ -1,15 +1,19 @@
 ---
-title: "CallUpgradeDecision (interface)"
+title: "CallUpgradeDecision"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
-Interface that processes a call upgrade request received in [CallListener.onCallUpgradeRequested](/reference/androidsdk3/android/sdk/calls/calllistener#oncallupgraderequested).
+Interface that processes a call upgrade request received in [CallListener.onCallUpgradeRequested](/reference/android-sdk-v-3/calls/calllistener#oncallupgraderequested).
 
 The application should use the provided instance exactly once by calling one of its methods.
 
-If no decision is made before the timeout, [CallListener.onCallUpgradeRequestTimeout](/reference/androidsdk3/android/sdk/calls/calllistener#oncallupgraderequesttimeout) is triggered. The upgrade request is then automatically rejected.
+If no decision is made before the timeout, [CallListener.onCallUpgradeRequestTimeout](/reference/android-sdk-v-3/calls/calllistener#oncallupgraderequesttimeout) is triggered. The upgrade request is then automatically rejected.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> CallUpgradeDecision
+
+</div>
 
 ## Nested types
 
@@ -17,31 +21,28 @@ If no decision is made before the timeout, [CallListener.onCallUpgradeRequestTim
 
 ### Interfaces
 
-- [Callback](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback)
+- [Callback](/reference/android-sdk-v-3/calls/callupgradedecision/callback)
 
 ### Enumerations
 
-- [Error](/reference/androidsdk3/android/sdk/calls/callupgradedecision/error)
-
-</div>
-
-<div className="sdk-reference-member-index">
-
-**Methods**
-
-- [acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend)
-- [acceptReceiveOnly](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveonly)
-- [reject](/reference/androidsdk3/android/sdk/calls/callupgradedecision#reject)
+- [Error](/reference/android-sdk-v-3/calls/callupgradedecision/error)
 
 </div>
 
 ## Methods
 
-<h3 id="acceptreceiveandsend" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> acceptReceiveAndSend</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### acceptReceiveAndSend [#acceptreceiveandsend]
 
-`fun acceptReceiveAndSend(localVideoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`, callback: `[`Callback`](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback)`?): Unit`
+<a className="sdk-reference-permalink" href="#acceptreceiveandsend" aria-label="Copy link to acceptReceiveAndSend" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> acceptReceiveAndSend(localVideoStream: [LocalVideoStream](/reference/android-sdk-v-3/calls/localvideostream), callback: [Callback](/reference/android-sdk-v-3/calls/callupgradedecision/callback)?): Unit
 
 </div>
 
@@ -49,39 +50,58 @@ Accepts the incoming video from the remote participant and starts sending the lo
 
 The callback parameter reports the result of starting local video capture and renegotiation.
 
-After the decision is applied successfully, [CallListener.onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/calllistener#onremotevideostreamadded) may be triggered and [Call.localVideoStream](/reference/androidsdk3/android/sdk/calls/call#localvideostream) becomes available.
+After the decision is applied successfully, [CallListener.onRemoteVideoStreamAdded](/reference/android-sdk-v-3/calls/calllistener#onremotevideostreamadded) may be triggered and [Call.localVideoStream](/reference/android-sdk-v-3/calls/call#localvideostream) becomes available.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="acceptreceiveandsend-parameter-localvideostream" className="sdk-reference-anchor" />`localVideoStream` | [`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream) |  | Local video stream to be sent to the remote participant |
-| <a id="acceptreceiveandsend-parameter-callback" className="sdk-reference-anchor" />`callback` | [`Callback`](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback)`?` |  | [Callback](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback) to receive the result of this operation, or null |
+<div className="sdk-reference-field sdk-reference-field-row" id="acceptreceiveandsend-parameter-localvideostream">
 
-**Returns:** Unit
+**localVideoStream** <span className="sdk-reference-field-type">[LocalVideoStream](/reference/android-sdk-v-3/calls/localvideostream)</span> Required
 
-<h3 id="acceptreceiveonly" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> acceptReceiveOnly</h3>
+Local video stream to be sent to the remote participant
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun acceptReceiveOnly(): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="acceptreceiveandsend-parameter-callback">
+
+**callback** <span className="sdk-reference-field-type">[Callback](/reference/android-sdk-v-3/calls/callupgradedecision/callback)?</span> Required
+
+[Callback](/reference/android-sdk-v-3/calls/callupgradedecision/callback) to receive the result of this operation, or null
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### acceptReceiveOnly [#acceptreceiveonly]
+
+<a className="sdk-reference-permalink" href="#acceptreceiveonly" aria-label="Copy link to acceptReceiveOnly" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> acceptReceiveOnly(): Unit
 
 </div>
 
 Accepts video receiving from the remote participant.
 
-After the decision is applied successfully, [CallListener.onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/calllistener#onremotevideostreamadded) may be triggered.
+After the decision is applied successfully, [CallListener.onRemoteVideoStreamAdded](/reference/android-sdk-v-3/calls/calllistener#onremotevideostreamadded) may be triggered.
 
-**Returns:** Unit
+<div className="sdk-reference-member-title">
 
-<h3 id="reject" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> reject</h3>
+### reject [#reject]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`fun reject(): Unit`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> reject(): Unit
 
 </div>
 
 Rejects the call upgrade request and keeps the call audio-only.
-
-**Returns:** Unit

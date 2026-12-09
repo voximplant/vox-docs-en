@@ -32,7 +32,7 @@ Interface that provides API to connect and log in to the Voximplant Cloud.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIClientSessionDelegate</span>](/reference/iossdk/core/viclientsessiondelegate)? &#123; <span className="sdk-reference-token-keyword">get</span> <span className="sdk-reference-token-keyword">set</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIClientSessionDelegate</span>](/reference/i-os-sdk-v-3/core/viclientsessiondelegate)? &#123; <span className="sdk-reference-token-keyword">get</span> <span className="sdk-reference-token-keyword">set</span> &#125;
 
 </div>
 
@@ -46,7 +46,7 @@ Session delegate that handles events for the connection to the Voximplant Cloud.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">let</span> shared: [<span className="sdk-reference-token-type">VIClient</span>](/reference/iossdk/core/viclient)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">let</span> shared: [<span className="sdk-reference-token-type">VIClient</span>](/reference/i-os-sdk-v-3/core/viclient)
 
 </div>
 
@@ -60,7 +60,7 @@ Shared client instance.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> state: [<span className="sdk-reference-token-type">VIClientState</span>](/reference/iossdk/core/viclientstate) &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> state: [<span className="sdk-reference-token-type">VIClientState</span>](/reference/i-os-sdk-v-3/core/viclientstate) &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -76,7 +76,7 @@ Current client state.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> connect(<br />&#160;&#160;&#160;&#160;to node: [<span className="sdk-reference-token-type">VINode</span>](/reference/iossdk/core/vinode),<br />&#160;&#160;&#160;&#160;gateways: \[<span className="sdk-reference-token-type">String</span>\]? = \[\],<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIConnectionError</span>](/reference/iossdk/core/viconnectionerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> connect(<br />&#160;&#160;&#160;&#160;to node: [<span className="sdk-reference-token-type">VINode</span>](/reference/i-os-sdk-v-3/core/vinode),<br />&#160;&#160;&#160;&#160;gateways: \[<span className="sdk-reference-token-type">String</span>\]? = \[\],<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIConnectionError</span>](/reference/i-os-sdk-v-3/core/viconnectionerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -86,9 +86,9 @@ Connects to the Voximplant Cloud.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**node** <span className="sdk-reference-field-type">[VINode](/reference/iossdk/core/vinode)</span>
+**node** <span className="sdk-reference-field-type">[VINode](/reference/i-os-sdk-v-3/core/vinode)</span>
 
-Node the Voximplant account belongs to. Find more information about [VINode](/reference/iossdk/core/vinode) in the [getting started guide](/sdk/i-os-and-mac-os/getting-started).
+Node the Voximplant account belongs to. Find more information about [VINode](/reference/i-os-sdk-v-3/core/vinode) in the [getting started guide](/sdk/i-os-and-mac-os/getting-started).
 
 </div>
 
@@ -102,9 +102,9 @@ Optional. Array of the media gateway servers for connection. The default value i
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIConnectionError](/reference/iossdk/core/viconnectionerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIConnectionError](/reference/i-os-sdk-v-3/core/viconnectionerror)?) -&gt; Void</span>
 
-Completion handler to call when the connection is complete. This handler is executed on the delegate queue. The SDK passes a [VIConnectionError](/reference/iossdk/core/viconnectionerror) object if the operation has failed
+Completion handler to call when the connection is complete. This handler is executed on the delegate queue. The SDK passes a [VIConnectionError](/reference/i-os-sdk-v-3/core/viconnectionerror) object if the operation has failed
 
 </div>
 
@@ -150,7 +150,7 @@ Incoming notification which comes from [pushRegistry(_:didReceiveIncomingPushWit
 
 UUID that can be used as the [CXCall.uuid](https://developer.apple.com/documentation/callkit/cxcall/uuid) for CallKit integration.
 
-Can be called in any [VIClientState](/reference/iossdk/core/viclientstate), but to receive an incoming call instance, it is required to connect to the Voximplant Cloud and log in. After the login, the [VICallManagerDelegate.callManager(_:didReceiveIncomingCall:withVideo:headers:)](/reference/iossdk/calls/vicallmanagerdelegate#symbol-b1827d8d55ef6538) method is called to provide access to the [VICall](/reference/iossdk/calls/vicall) object.
+Can be called in any [VIClientState](/reference/i-os-sdk-v-3/core/viclientstate), but to receive an incoming call instance, it is required to connect to the Voximplant Cloud and log in. After the login, the [VICallManagerDelegate.callManager(_:didReceiveIncomingCall:withVideo:headers:)](/reference/i-os-sdk-v-3/calls/vicallmanagerdelegate#symbol-b1827d8d55ef6538) method is called to provide access to the [VICall](/reference/i-os-sdk-v-3/calls/vicall) object.
 
 <a className="sdk-reference-anchor" id="symbol-4101800f64f5b15f" />
 
@@ -160,7 +160,7 @@ Can be called in any [VIClientState](/reference/iossdk/core/viclientstate), but 
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> login(<br />&#160;&#160;&#160;&#160;withOneTimeKey key: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VILoginResult</span>](/reference/iossdk/core/viloginresult)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/iossdk/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> login(<br />&#160;&#160;&#160;&#160;withOneTimeKey key: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VILoginResult</span>](/reference/i-os-sdk-v-3/core/viloginresult)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -186,9 +186,9 @@ Full user name, including app and account name, e.g., ``someuser@someapp.youracc
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VILoginResult](/reference/iossdk/core/viloginresult)?, [VILoginError](/reference/iossdk/core/viloginerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VILoginResult](/reference/i-os-sdk-v-3/core/viloginresult)?, [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VILoginResult](/reference/iossdk/core/viloginresult) object with the user display name and tokens if the operation has completed successfully, or a [VILoginError](/reference/iossdk/core/viloginerror) object if the operation has failed
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VILoginResult](/reference/i-os-sdk-v-3/core/viloginresult) object with the user display name and tokens if the operation has completed successfully, or a [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror) object if the operation has failed
 
 </div>
 
@@ -200,7 +200,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> login(<br />&#160;&#160;&#160;&#160;withPassword password: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VILoginResult</span>](/reference/iossdk/core/viloginresult)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/iossdk/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> login(<br />&#160;&#160;&#160;&#160;withPassword password: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VILoginResult</span>](/reference/i-os-sdk-v-3/core/viloginresult)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -226,9 +226,9 @@ Full user name, including app and account name, e.g., ``someuser@someapp.youracc
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VILoginResult](/reference/iossdk/core/viloginresult)?, [VILoginError](/reference/iossdk/core/viloginerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VILoginResult](/reference/i-os-sdk-v-3/core/viloginresult)?, [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VILoginResult](/reference/iossdk/core/viloginresult) object with the user display name and tokens if the operation has completed successfully, or a [VILoginError](/reference/iossdk/core/viloginerror) object if the operation has failed
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VILoginResult](/reference/i-os-sdk-v-3/core/viloginresult) object with the user display name and tokens if the operation has completed successfully, or a [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror) object if the operation has failed
 
 </div>
 
@@ -240,7 +240,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> login(<br />&#160;&#160;&#160;&#160;withToken token: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VILoginResult</span>](/reference/iossdk/core/viloginresult)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/iossdk/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> login(<br />&#160;&#160;&#160;&#160;withToken token: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VILoginResult</span>](/reference/i-os-sdk-v-3/core/viloginresult)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -252,7 +252,7 @@ Logs in a user with an access token to the Voximplant Cloud.
 
 **token** <span className="sdk-reference-field-type">String</span>
 
-Access token. It is obtained either from [auth](/reference/iossdk/core/viloginresult#symbol-726217425bdaa226), or via [refreshTokens(forUser:refreshToken:completion:)](/reference/iossdk/core/viclient#symbol-bef0d17786ea85ed)
+Access token. It is obtained either from [auth](/reference/i-os-sdk-v-3/core/viloginresult#symbol-726217425bdaa226), or via [refreshTokens(forUser:refreshToken:completion:)](/reference/i-os-sdk-v-3/core/viclient#symbol-bef0d17786ea85ed)
 
 </div>
 
@@ -266,9 +266,9 @@ Full user name, including app and account name, e.g., ``someuser@someapp.youracc
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VILoginResult](/reference/iossdk/core/viloginresult)?, [VILoginError](/reference/iossdk/core/viloginerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VILoginResult](/reference/i-os-sdk-v-3/core/viloginresult)?, [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VILoginResult](/reference/iossdk/core/viloginresult) object with the user display name and tokens if the operation has completed successfully, or a [VILoginError](/reference/iossdk/core/viloginerror) object if the operation has failed
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VILoginResult](/reference/i-os-sdk-v-3/core/viloginresult) object with the user display name and tokens if the operation has completed successfully, or a [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror) object if the operation has failed
 
 </div>
 
@@ -280,11 +280,11 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> refreshTokens(<br />&#160;&#160;&#160;&#160;forUser user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;refreshToken: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIAuth</span>](/reference/iossdk/core/viauth)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/iossdk/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> refreshTokens(<br />&#160;&#160;&#160;&#160;forUser user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;refreshToken: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIAuth</span>](/reference/i-os-sdk-v-3/core/viauth)?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
-Performs a refresh of login tokens required for [login(withToken:user:completion:)](/reference/iossdk/core/viclient#symbol-0a8cefdc66f8472d).
+Performs a refresh of login tokens required for [login(withToken:user:completion:)](/reference/i-os-sdk-v-3/core/viclient#symbol-0a8cefdc66f8472d).
 
 **Parameters**
 
@@ -300,15 +300,15 @@ Full user name, including app and account name, e.g., ``someuser@someapp.youracc
 
 **refreshToken** <span className="sdk-reference-field-type">String</span>
 
-Refresh token obtained via [auth](/reference/iossdk/core/viloginresult#symbol-726217425bdaa226)
+Refresh token obtained via [auth](/reference/i-os-sdk-v-3/core/viloginresult#symbol-726217425bdaa226)
 
 </div>
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIAuth](/reference/iossdk/core/viauth)?, [VILoginError](/reference/iossdk/core/viloginerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIAuth](/reference/i-os-sdk-v-3/core/viauth)?, [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIAuth](/reference/iossdk/core/viauth) object with tokens if the operation has completed successfully or a [VILoginError](/reference/iossdk/core/viloginerror) object if the operation has failed
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIAuth](/reference/i-os-sdk-v-3/core/viauth) object with tokens if the operation has completed successfully or a [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror) object if the operation has failed
 
 </div>
 
@@ -320,7 +320,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> registerIMPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ imToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/iossdk/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> registerIMPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ imToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -346,9 +346,9 @@ Application bundle id. Set only if push notifications are going to be sent acros
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/iossdk/core/vipushtokenerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/iossdk/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
 
 </div>
 
@@ -362,7 +362,7 @@ After calling this method, the application can receive push notifications from t
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> registerVoIPPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ voipToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/iossdk/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> registerVoIPPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ voipToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -388,9 +388,9 @@ Application bundle id. Set only if push notifications are going to be sent acros
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/iossdk/core/vipushtokenerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/iossdk/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
 
 </div>
 
@@ -404,7 +404,7 @@ After calling this method, the application can receive push notifications from t
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> requestOneTimeKey(<br />&#160;&#160;&#160;&#160;forUser user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> (<span className="sdk-reference-token-type">String</span>?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/iossdk/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> requestOneTimeKey(<br />&#160;&#160;&#160;&#160;forUser user: <span className="sdk-reference-token-type">String</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> (<span className="sdk-reference-token-type">String</span>?, [<span className="sdk-reference-token-type">VILoginError</span>](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -422,9 +422,9 @@ Full user name, including app and account name, e.g., ``someuser@someapp.youracc
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping (String?, [VILoginError](/reference/iossdk/core/viloginerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping (String?, [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the one-time key if the operation is completed successfully or a [VILoginError](/reference/iossdk/core/viloginerror) object if the operation has failed
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the one-time key if the operation is completed successfully or a [VILoginError](/reference/i-os-sdk-v-3/core/viloginerror) object if the operation has failed
 
 </div>
 
@@ -446,7 +446,7 @@ For additional information please see the [guide](https://docs.voximplant.ai/pla
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> unregisterIMPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ imToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/iossdk/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> unregisterIMPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ imToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -472,9 +472,9 @@ Application bundle id. Set only if push notifications are going to be sent acros
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/iossdk/core/vipushtokenerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/iossdk/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
 
 </div>
 
@@ -488,7 +488,7 @@ After calling this method, the application cannot receive push notifications fro
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> unregisterVoIPPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ voipToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/iossdk/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> unregisterVoIPPushNotificationsToken(<br />&#160;&#160;&#160;&#160;\_ voipToken: <span className="sdk-reference-token-type">Data</span>,<br />&#160;&#160;&#160;&#160;bundleId: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIPushTokenError</span>](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -514,9 +514,9 @@ Application bundle id. Set only if push notifications are going to be sent acros
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/iossdk/core/vipushtokenerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/iossdk/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VIPushTokenError](/reference/i-os-sdk-v-3/core/vipushtokenerror) object if the operation has failed, otherwise the value is nil.
 
 </div>
 

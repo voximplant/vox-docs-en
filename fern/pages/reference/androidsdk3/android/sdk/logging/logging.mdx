@@ -1,0 +1,96 @@
+---
+title: "Logging"
+subtitle: "Android SDK v3 API reference"
+---
+
+SDK log output.
+
+Controls which messages reach Logcat and custom [Logger](/reference/android-sdk-v-3/core/logging/logger) instances.
+
+<a id="ctor" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">object</span> Logging
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### enableLogcat [#enablelogcat]
+
+<a className="sdk-reference-permalink" href="#enablelogcat" aria-label="Copy link to enableLogcat" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> enableLogcat: Boolean = <span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether messages are written to Logcat.
+
+Custom [Logger](/reference/android-sdk-v-3/core/logging/logger) instances still receive messages when this is false.
+
+<div className="sdk-reference-member-title">
+
+### level [#level]
+
+<a className="sdk-reference-permalink" href="#level" aria-label="Copy link to level" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> level: [LogLevel](/reference/android-sdk-v-3/core/logging/loglevel) = [LogLevel.Info](/reference/android-sdk-v-3/core/logging/loglevel#info)
+
+</div>
+
+Minimum severity that reaches Logcat and [loggers](/reference/android-sdk-v-3/core/logging/logging#loggers).
+
+Messages below this level are discarded.
+
+<a id="logger" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-member-title">
+
+### loggers [#loggers]
+
+<a className="sdk-reference-permalink" href="#loggers" aria-label="Copy link to loggers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> loggers: MutableList&lt;[Logger](/reference/android-sdk-v-3/core/logging/logger)&gt;
+
+</div>
+
+Custom loggers that receive SDK log messages.
+
+A message reaches these loggers only when its severity is at least [level](/reference/android-sdk-v-3/core/logging/logging#level). The default value is an empty list.
+
+<div className="sdk-reference-member-title">
+
+### logTag [#logtag]
+
+<a className="sdk-reference-permalink" href="#logtag" aria-label="Copy link to logTag" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> logTag: String = ""
+
+</div>
+
+Logcat tag for SDK log messages that do not specify a tag.
+
+Custom [Logger](/reference/android-sdk-v-3/core/logging/logger) instances do not receive this tag.

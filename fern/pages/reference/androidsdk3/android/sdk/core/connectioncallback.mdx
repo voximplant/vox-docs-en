@@ -1,28 +1,30 @@
 ---
-title: "ConnectionCallback (interface)"
+title: "ConnectionCallback"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
-
 Interface that the application implements to receive the result of establishing the connection to the Voximplant Cloud.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [onFailure](/reference/androidsdk3/android/sdk/core/connectioncallback#onfailure)
-- [onSuccess](/reference/androidsdk3/android/sdk/core/connectioncallback#onsuccess)
+<span className="sdk-reference-token-keyword">interface</span> ConnectionCallback
 
 </div>
 
 ## Methods
 
-<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onFailure [#onfailure]
 
-`fun onFailure(error: `[`ConnectionError`](/reference/androidsdk3/android/sdk/core/connectionerror)`): Unit`
+<a className="sdk-reference-permalink" href="#onfailure" aria-label="Copy link to onFailure" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onFailure(error: [ConnectionError](/reference/android-sdk-v-3/core/connectionerror)): Unit
 
 </div>
 
@@ -30,20 +32,27 @@ Reports that the connection is failed.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`ConnectionError`](/reference/androidsdk3/android/sdk/core/connectionerror) |  | Reason why the connection is not established |
+<div className="sdk-reference-field sdk-reference-field-row" id="onfailure-parameter-error">
 
-**Returns:** Unit
+**error** <span className="sdk-reference-field-type">[ConnectionError](/reference/android-sdk-v-3/core/connectionerror)</span> Required
 
-<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+Reason why the connection is not established
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onSuccess(): Unit`
+<div className="sdk-reference-member-title">
+
+### onSuccess [#onsuccess]
+
+<a className="sdk-reference-permalink" href="#onsuccess" aria-label="Copy link to onSuccess" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onSuccess(): Unit
 
 </div>
 
 Reports that the connection is established successfully.
-
-**Returns:** Unit

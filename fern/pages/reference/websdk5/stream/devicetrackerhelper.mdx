@@ -1,134 +1,205 @@
 ---
-title: "DeviceTrackerHelper (interface)"
+title: "DeviceTrackerHelper"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Stream](/reference/websdk5/stream/overview)
-
 Device tracker helper that simplifies handling audio and video device changes during an active call or conference.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [attachCall](/reference/websdk5/stream/devicetrackerhelper#attachcall)
-- [attachConference](/reference/websdk5/stream/devicetrackerhelper#attachconference)
-- [clear](/reference/websdk5/stream/devicetrackerhelper#clear)
-- [disableTracker](/reference/websdk5/stream/devicetrackerhelper#disabletracker)
-- [enableTracker](/reference/websdk5/stream/devicetrackerhelper#enabletracker)
-- [startPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#startpreviewvideo)
-- [startSendingVideo](/reference/websdk5/stream/devicetrackerhelper#startsendingvideo)
-- [stopPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#stoppreviewvideo)
-- [stopSendingVideo](/reference/websdk5/stream/devicetrackerhelper#stopsendingvideo)
-- [togglePreviewVideo](/reference/websdk5/stream/devicetrackerhelper#togglepreviewvideo)
-- [toggleSendingVideo](/reference/websdk5/stream/devicetrackerhelper#togglesendingvideo)
-- [toggleTracker](/reference/websdk5/stream/devicetrackerhelper#toggletracker)
-
-**Properties**
-
-- [audioProcessing](/reference/websdk5/stream/devicetrackerhelper#audioprocessing)
-- [audioStream](/reference/websdk5/stream/devicetrackerhelper#audiostream)
-- [bypassAudioProcessing](/reference/websdk5/stream/devicetrackerhelper#bypassaudioprocessing)
-- [cameraConfig](/reference/websdk5/stream/devicetrackerhelper#cameraconfig)
-- [cameras](/reference/websdk5/stream/devicetrackerhelper#cameras)
-- [currentCamera](/reference/websdk5/stream/devicetrackerhelper#currentcamera)
-- [currentMicrophone](/reference/websdk5/stream/devicetrackerhelper#currentmicrophone)
-- [currentSpeaker](/reference/websdk5/stream/devicetrackerhelper#currentspeaker)
-- [enabled](/reference/websdk5/stream/devicetrackerhelper#enabled)
-- [id](/reference/websdk5/stream/devicetrackerhelper#id)
-- [isAudioStreamUpdating](/reference/websdk5/stream/devicetrackerhelper#isaudiostreamupdating)
-- [isPreviewVideoStreamUpdating](/reference/websdk5/stream/devicetrackerhelper#ispreviewvideostreamupdating)
-- [isVideoStreamUpdating](/reference/websdk5/stream/devicetrackerhelper#isvideostreamupdating)
-- [microphones](/reference/websdk5/stream/devicetrackerhelper#microphones)
-- [previewVideoStream](/reference/websdk5/stream/devicetrackerhelper#previewvideostream)
-- [shouldPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#shouldpreviewvideo)
-- [shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo)
-- [speakers](/reference/websdk5/stream/devicetrackerhelper#speakers)
-- [videoStream](/reference/websdk5/stream/devicetrackerhelper#videostream)
+<span className="sdk-reference-token-keyword">interface</span> DeviceTrackerHelper
 
 </div>
 
 ## Methods
 
-<h3 id="attachcall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> attachCall</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`attachCall(call: `[`Call`](/reference/websdk5/call/call)`): Promise<void>`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Connects a conference instance to the device tracker helper. Only one [Conference](/reference/websdk5/conference/conference) or [Call](/reference/websdk5/call/call) instance
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;event: [DeviceTrackerHelperEvent](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent),<br />&#160;&#160;&#160;&#160;listener: (event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options?: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
+
+</div>
+
+Adds a listener for device tracker helper events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-event">
+
+**event** <span className="sdk-reference-field-type">[DeviceTrackerHelperEvent](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent)</span> Required
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Optional
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### attachCall [#attachcall]
+
+<a className="sdk-reference-permalink" href="#attachcall" aria-label="Copy link to attachCall" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+attachCall(call: [Call](/reference/web-sdk-v-5/calls/call)): Promise&lt;void&gt;
+
+</div>
+
+Connects a conference instance to the device tracker helper. Only one [Conference](/reference/web-sdk-v-5/conferences/conference) or [Call](/reference/web-sdk-v-5/calls/call) instance
 can be connected to the device helper.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="attachcall-parameter-call" className="sdk-reference-anchor" />`call` | [`Call`](/reference/websdk5/call/call) | Required | Call instance |
+<div className="sdk-reference-field sdk-reference-field-row" id="attachcall-parameter-call">
 
-**Returns:** Promise&lt;void>
+**call** <span className="sdk-reference-field-type">[Call](/reference/web-sdk-v-5/calls/call)</span> Required
 
-<h3 id="attachconference" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> attachConference</h3>
-
-<div className="sdk-reference-signature">
-
-`attachConference(conference: `[`Conference`](/reference/websdk5/conference/conference)`): Promise<void>`
+Call instance
 
 </div>
 
-Connects a conference instance to the device tracker helper. Only one [Conference](/reference/websdk5/conference/conference) or [Call](/reference/websdk5/call/call) instance
+<div className="sdk-reference-member-title">
+
+### attachConference [#attachconference]
+
+<a className="sdk-reference-permalink" href="#attachconference" aria-label="Copy link to attachConference" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+attachConference(conference: [Conference](/reference/web-sdk-v-5/conferences/conference)): Promise&lt;void&gt;
+
+</div>
+
+Connects a conference instance to the device tracker helper. Only one [Conference](/reference/web-sdk-v-5/conferences/conference) or [Call](/reference/web-sdk-v-5/calls/call) instance
 can be connected to the device helper.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="attachconference-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/websdk5/conference/conference) | Required | Conference instance |
+<div className="sdk-reference-field sdk-reference-field-row" id="attachconference-parameter-conference">
 
-**Returns:** Promise&lt;void>
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/web-sdk-v-5/conferences/conference)</span> Required
 
-<h3 id="clear" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> clear</h3>
+Conference instance
 
-<div className="sdk-reference-signature">
+</div>
 
-`clear(): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### clear [#clear]
+
+<a className="sdk-reference-permalink" href="#clear" aria-label="Copy link to clear" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+clear(): Promise&lt;void&gt;
 
 </div>
 
 Stops all streams managed by the device tracker helper and releases all resources.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="disabletracker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> disableTracker</h3>
+### disableTracker [#disabletracker]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#disabletracker" aria-label="Copy link to disableTracker" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`disableTracker(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+disableTracker(): void
 
 </div>
 
 Disables the helper.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="enabletracker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> enableTracker</h3>
+### enableTracker [#enabletracker]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#enabletracker" aria-label="Copy link to enableTracker" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`enableTracker(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+enableTracker(): void
 
 </div>
 
 Enables the helper.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="startpreviewvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startPreviewVideo</h3>
+### removeEventListener [#removeeventlistener]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`startPreviewVideo(): Promise<void>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;event: [DeviceTrackerHelperEvent](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent),<br />&#160;&#160;&#160;&#160;listener: (event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;<br />): void
+
+</div>
+
+Removes a listener for device tracker helper events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-event">
+
+**event** <span className="sdk-reference-field-type">[DeviceTrackerHelperEvent](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent)</span> Required
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startPreviewVideo [#startpreviewvideo]
+
+<a className="sdk-reference-permalink" href="#startpreviewvideo" aria-label="Copy link to startPreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startPreviewVideo(): Promise&lt;void&gt;
 
 </div>
 
@@ -136,15 +207,20 @@ Creates a local video stream for the local preview.
 
 Returns a promise that is resolved when the operation is completed.
 
-If the operation is completed successfully, [DeviceTrackerHelper.previewVideoStream](/reference/websdk5/stream/devicetrackerhelper#previewvideostream) is updated.
+If the operation is completed successfully, [DeviceTrackerHelper.previewVideoStream](/reference/web-sdk-v-5/streams/devicetrackerhelper#previewvideostream) is updated.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="startsendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startSendingVideo</h3>
+### startSendingVideo [#startsendingvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#startsendingvideo" aria-label="Copy link to startSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`startSendingVideo(): Promise<void>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startSendingVideo(): Promise&lt;void&gt;
 
 </div>
 
@@ -152,15 +228,20 @@ Starts sending video to a call or conference.
 
 Returns a promise that is resolved when the operation is completed.
 
-This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/web-sdk-v-5/streams/devicetrackerhelper#shouldsendvideo) is not changed.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="stoppreviewvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopPreviewVideo</h3>
+### stopPreviewVideo [#stoppreviewvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#stoppreviewvideo" aria-label="Copy link to stopPreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`stopPreviewVideo(): Promise<void>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopPreviewVideo(): Promise&lt;void&gt;
 
 </div>
 
@@ -168,13 +249,18 @@ Closes a local video stream created for the local preview and releases its resou
 
 Returns a promise that is resolved when the operation is completed.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="stopsendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopSendingVideo</h3>
+### stopSendingVideo [#stopsendingvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#stopsendingvideo" aria-label="Copy link to stopSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`stopSendingVideo(): Promise<void>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopSendingVideo(): Promise&lt;void&gt;
 
 </div>
 
@@ -182,15 +268,20 @@ Stops sending video to a call or conference.
 
 Returns a promise that is resolved when the operation is completed.
 
-This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/web-sdk-v-5/streams/devicetrackerhelper#shouldsendvideo) is not changed.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="togglepreviewvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> togglePreviewVideo</h3>
+### togglePreviewVideo [#togglepreviewvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#togglepreviewvideo" aria-label="Copy link to togglePreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`togglePreviewVideo(): Promise<void>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+togglePreviewVideo(): Promise&lt;void&gt;
 
 </div>
 
@@ -198,13 +289,18 @@ Creates or closes a local video stream for the local preview.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="togglesendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toggleSendingVideo</h3>
+### toggleSendingVideo [#togglesendingvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#togglesendingvideo" aria-label="Copy link to toggleSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`toggleSendingVideo(): Promise<void>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+toggleSendingVideo(): Promise&lt;void&gt;
 
 </div>
 
@@ -213,39 +309,60 @@ stops sending video if it is currently being sent).
 
 Returns a promise that is resolved when the operation is completed.
 
-This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/reference/web-sdk-v-5/streams/devicetrackerhelper#shouldsendvideo) is not changed.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="toggletracker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toggleTracker</h3>
+### toggleTracker [#toggletracker]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#toggletracker" aria-label="Copy link to toggleTracker" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`toggleTracker(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+toggleTracker(): void
 
 </div>
 
 Toggles the helper state (disables it if it is enabled and enables it if it is disabled).
 
-**Returns:** void
-
 ## Properties
 
-<h3 id="audioprocessing" className="sdk-reference-member-heading">audioProcessing</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### audioProcessing [#audioprocessing]
 
-`audioProcessing: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<`[`AudioProcessingType`](/reference/websdk5/stream/audioprocessingtype)`>`
+<a className="sdk-reference-permalink" href="#audioprocessing" aria-label="Copy link to audioProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Watchable property that allows getting and setting the audio processing type.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="audiostream" className="sdk-reference-member-heading">audioStream</h3>
+audioProcessing: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;[AudioProcessingConfig](/reference/web-sdk-v-5/streams/audioprocessingconfig)&gt;
 
-<div className="sdk-reference-signature">
+</div>
 
-`audioStream: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | `[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+Watchable property that allows getting and setting the audio processing configuration —
+either an [AudioProcessingPreset](/reference/web-sdk-v-5/streams/audioprocessingpreset) or an [AudioProcessingExtendedConfig](/reference/web-sdk-v-5/streams/audioprocessingextendedconfig).
+
+Treat the assigned config as immutable. To change settings, assign a new object;
+mutating a previously-assigned config will not be observed.
+
+<div className="sdk-reference-member-title">
+
+### audioStream [#audiostream]
+
+<a className="sdk-reference-permalink" href="#audiostream" aria-label="Copy link to audioStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+audioStream: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 
@@ -257,43 +374,75 @@ The audio stream updates if:
   - the current microphone has been detached from the device
   - a new headset attached
 
-<h3 id="bypassaudioprocessing" className="sdk-reference-member-heading">bypassAudioProcessing</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### bypassAudioProcessing [#bypassaudioprocessing]
 
-`bypassAudioProcessing: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#bypassaudioprocessing" aria-label="Copy link to bypassAudioProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+bypassAudioProcessing: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that indicates if the audio processing should be applied.
 
-Affects only [AudioProcessingType.Balanced](/reference/websdk5/stream/audioprocessingtype#balanced) and [AudioProcessingType.Aggressive](/reference/websdk5/stream/audioprocessingtype#aggressive) processing types.
+Affects only [AudioProcessingPreset.Balanced](/reference/web-sdk-v-5/streams/audioprocessingpreset#balanced), [AudioProcessingPreset.Aggressive](/reference/web-sdk-v-5/streams/audioprocessingpreset#aggressive), or any
+[AudioProcessingExtendedConfig](/reference/web-sdk-v-5/streams/audioprocessingextendedconfig) whose
+`externalNoiseSuppression`
+ is
+[ExternalNoiseSuppression.Balanced](/reference/web-sdk-v-5/streams/externalnoisesuppression#balanced) or [ExternalNoiseSuppression.Aggressive](/reference/web-sdk-v-5/streams/externalnoisesuppression#aggressive).
 
-<h3 id="cameraconfig" className="sdk-reference-member-heading">cameraConfig</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### cameraConfig [#cameraconfig]
 
-`cameraConfig: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<`[`VideoConfig`](/reference/websdk5/stream/videoconfig)`>`
+<a className="sdk-reference-permalink" href="#cameraconfig" aria-label="Copy link to cameraConfig" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+cameraConfig: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;[VideoConfig](/reference/web-sdk-v-5/streams/videoconfig)&gt;
 
 </div>
 
 Watchable property that allows getting and setting the current video configuration for a call or conference.
 
-<h3 id="cameras" className="sdk-reference-member-heading">cameras</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### cameras [#cameras]
 
-`cameras: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`InputDevice`](/reference/websdk5/stream/inputdevice)`[]>`
+<a className="sdk-reference-permalink" href="#cameras" aria-label="Copy link to cameras" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+cameras: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[InputDevice](/reference/web-sdk-v-5/streams/inputdevice)\[\]&gt;
 
 </div>
 
 Watchable property that allows getting the list of currently available camera devices.
 
-<h3 id="currentcamera" className="sdk-reference-member-heading">currentCamera</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### currentCamera [#currentcamera]
 
-`currentCamera: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<null | `[`InputDevice`](/reference/websdk5/stream/inputdevice)`>`
+<a className="sdk-reference-permalink" href="#currentcamera" aria-label="Copy link to currentCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+currentCamera: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;null | [InputDevice](/reference/web-sdk-v-5/streams/inputdevice)&gt;
 
 </div>
 
@@ -303,17 +452,24 @@ When a new camera connects, camera selection remains unchanged (no automatic swi
 
 When the active camera disconnects:
 
-- [DeviceTrackerHelper.shouldSendVideo](/reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is set to false
-- [DeviceTrackerHelper.videoStream](/reference/websdk5/stream/devicetrackerhelper#videostream) is stopped and set to null
-- [DeviceTrackerHelper.shouldPreviewVideo](/reference/websdk5/stream/devicetrackerhelper#shouldpreviewvideo) is set to false
-- [DeviceTrackerHelper.previewVideoStream](/reference/websdk5/stream/devicetrackerhelper#previewvideostream) is stopped and set to null
-- [DeviceTrackerHelper.currentCamera](/reference/websdk5/stream/devicetrackerhelper#currentcamera) is updated to point to an alternative available camera, with a fallback to null if none remain
+- [DeviceTrackerHelper.shouldSendVideo](/reference/web-sdk-v-5/streams/devicetrackerhelper#shouldsendvideo) is set to false
+- [DeviceTrackerHelper.videoStream](/reference/web-sdk-v-5/streams/devicetrackerhelper#videostream) is stopped and set to null
+- [DeviceTrackerHelper.shouldPreviewVideo](/reference/web-sdk-v-5/streams/devicetrackerhelper#shouldpreviewvideo) is set to false
+- [DeviceTrackerHelper.previewVideoStream](/reference/web-sdk-v-5/streams/devicetrackerhelper#previewvideostream) is stopped and set to null
+- [DeviceTrackerHelper.currentCamera](/reference/web-sdk-v-5/streams/devicetrackerhelper#currentcamera) is updated to point to an alternative available camera, with a fallback to null if none remain
 
-<h3 id="currentmicrophone" className="sdk-reference-member-heading">currentMicrophone</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### currentMicrophone [#currentmicrophone]
 
-`currentMicrophone: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<null | `[`InputDevice`](/reference/websdk5/stream/inputdevice)`>`
+<a className="sdk-reference-permalink" href="#currentmicrophone" aria-label="Copy link to currentMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+currentMicrophone: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;null | [InputDevice](/reference/web-sdk-v-5/streams/inputdevice)&gt;
 
 </div>
 
@@ -322,18 +478,25 @@ Watchable property that allows getting and setting and changing the currently ac
 When a new microphone is connected:
 
 - audio routing automatically switches to the new microphone (excluding microphones paired with a camera).
-- [DeviceTrackerHelper.audioStream](/reference/websdk5/stream/devicetrackerhelper#audiostream) is updated with the new microphone track and attached to active calls or conferences.
+- [DeviceTrackerHelper.audioStream](/reference/web-sdk-v-5/streams/devicetrackerhelper#audiostream) is updated with the new microphone track and attached to active calls or conferences.
 
 When the active microphone is disconnected:
 - the current audio stream stops and is removed from any active call or conference.
 - a fallback available microphone is selected automatically.
-- [DeviceTrackerHelper.audioStream](/reference/websdk5/stream/devicetrackerhelper#audiostream) is updated with the fallback microphone track and attached to the active call or conference.
+- [DeviceTrackerHelper.audioStream](/reference/web-sdk-v-5/streams/devicetrackerhelper#audiostream) is updated with the fallback microphone track and attached to the active call or conference.
 
-<h3 id="currentspeaker" className="sdk-reference-member-heading">currentSpeaker</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### currentSpeaker [#currentspeaker]
 
-`currentSpeaker: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<null | `[`OutputDevice`](/reference/websdk5/stream/outputdevice)`>`
+<a className="sdk-reference-permalink" href="#currentspeaker" aria-label="Copy link to currentSpeaker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+currentSpeaker: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;null | [OutputDevice](/reference/web-sdk-v-5/streams/outputdevice)&gt;
 
 </div>
 
@@ -341,80 +504,129 @@ Watchable property that allows getting and setting the currently active speaker.
 
 When a new speaker is connected:
 
-- audio routing is automatically switched to the new speaker if it is part of a headset, updating all [Renderer](/reference/websdk5/stream/renderer) output devices.
+- audio routing is automatically switched to the new speaker if it is part of a headset, updating all [Renderer](/reference/web-sdk-v-5/streams/renderer) output devices.
 - no automatic switch is performed if the new device is a standalone speaker (e.g., an HDMI display) and a speaker is already active.
 - the new speaker is selected automatically if no active speaker was previously selected.
 
 When the active speaker is disconnected:
 
-- [DeviceTrackerHelper.currentSpeaker](/reference/websdk5/stream/devicetrackerhelper#currentspeaker) is reassigned to another available speaker, or to null if no alternative exists.
-- all [Renderer](/reference/websdk5/stream/renderer) output devices are updated to reflect the change.
+- [DeviceTrackerHelper.currentSpeaker](/reference/web-sdk-v-5/streams/devicetrackerhelper#currentspeaker) is reassigned to another available speaker, or to null if no alternative exists.
+- all [Renderer](/reference/web-sdk-v-5/streams/renderer) output devices are updated to reflect the change.
 
-<h3 id="enabled" className="sdk-reference-member-heading">enabled</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### enabled [#enabled]
 
-`enabled: boolean`
+<a className="sdk-reference-permalink" href="#enabled" aria-label="Copy link to enabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+enabled: boolean
 
 </div>
 
 Whether the helper is enabled.
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### id [#id]
 
-`id: string`
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+id: string
 
 </div>
 
 Instance id.
 
-<h3 id="isaudiostreamupdating" className="sdk-reference-member-heading">isAudioStreamUpdating</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isAudioStreamUpdating [#isaudiostreamupdating]
 
-`isAudioStreamUpdating: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#isaudiostreamupdating" aria-label="Copy link to isAudioStreamUpdating" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isAudioStreamUpdating: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows observing if a local audio stream is currently being updated.
 
-<h3 id="ispreviewvideostreamupdating" className="sdk-reference-member-heading">isPreviewVideoStreamUpdating</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isPreviewVideoStreamUpdating [#ispreviewvideostreamupdating]
 
-`isPreviewVideoStreamUpdating: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#ispreviewvideostreamupdating" aria-label="Copy link to isPreviewVideoStreamUpdating" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isPreviewVideoStreamUpdating: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows observing if a video stream for a local preview is currently being updated.
 
-<h3 id="isvideostreamupdating" className="sdk-reference-member-heading">isVideoStreamUpdating</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isVideoStreamUpdating [#isvideostreamupdating]
 
-`isVideoStreamUpdating: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#isvideostreamupdating" aria-label="Copy link to isVideoStreamUpdating" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isVideoStreamUpdating: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows observing if a local video stream is currently being updated.
 
-<h3 id="microphones" className="sdk-reference-member-heading">microphones</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### microphones [#microphones]
 
-`microphones: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`InputDevice`](/reference/websdk5/stream/inputdevice)`[]>`
+<a className="sdk-reference-permalink" href="#microphones" aria-label="Copy link to microphones" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+microphones: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[InputDevice](/reference/web-sdk-v-5/streams/inputdevice)\[\]&gt;
 
 </div>
 
 Watchable property that allows getting the list of currently available microphone devices.
 
-<h3 id="previewvideostream" className="sdk-reference-member-heading">previewVideoStream</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### previewVideoStream [#previewvideostream]
 
-`previewVideoStream: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | `[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+<a className="sdk-reference-permalink" href="#previewvideostream" aria-label="Copy link to previewVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+previewVideoStream: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 
@@ -423,41 +635,103 @@ Watchable property that allows getting a video stream preview.
 The preview video stream is not sending in a call or conference, but may be used to show the local preview before
 a call or conference starts or in the video settings of the active call or conference.
 
-<h3 id="shouldpreviewvideo" className="sdk-reference-member-heading">shouldPreviewVideo</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### shouldPreviewVideo [#shouldpreviewvideo]
 
-`shouldPreviewVideo: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#shouldpreviewvideo" aria-label="Copy link to shouldPreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+shouldPreviewVideo: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows starting or stopping a preview video stream.
 
-<h3 id="shouldsendvideo" className="sdk-reference-member-heading">shouldSendVideo</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### shouldSendVideo [#shouldsendvideo]
 
-`shouldSendVideo: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#shouldsendvideo" aria-label="Copy link to shouldSendVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+shouldSendVideo: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows getting and setting the video sending status in a call or conference.
 
-<h3 id="speakers" className="sdk-reference-member-heading">speakers</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### speakers [#speakers]
 
-`speakers: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`OutputDevice`](/reference/websdk5/stream/outputdevice)`[]>`
+<a className="sdk-reference-permalink" href="#speakers" aria-label="Copy link to speakers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+speakers: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[OutputDevice](/reference/web-sdk-v-5/streams/outputdevice)\[\]&gt;
 
 </div>
 
 Watchable property that allows getting the list of currently available speaker devices.
 
-<h3 id="videostream" className="sdk-reference-member-heading">videoStream</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### videoProcessing [#videoprocessing]
 
-`videoStream: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | `[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+<a className="sdk-reference-permalink" href="#videoprocessing" aria-label="Copy link to videoProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+videoProcessing: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;null | [ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)&gt;
+
+</div>
+
+Watchable property that allows getting and setting video processing options.
+
+When set to a non-null value, local preview and outbound video streams are processed
+through the VideoProcessor module. Set to null to disable video processing.
+
+The VideoProcessor module should be registered before using this option.
+
+If video processing has failed or is not available on the current device, videoProcessing is reset to null.
+Add a listener to [DeviceTrackerHelperEvent.VideoProcessingFailed](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent#videoprocessingfailed) to catch processing errors.
+
+
+**See:** [VideoProcessor.isVideoProcessingAvailable](/reference/web-sdk-v-5/video-processor/videoprocessor#isvideoprocessingavailable)
+
+**Since:** 5.4.0
+
+**See also**
+
+[VideoProcessor.isVideoProcessingAvailable](/reference/web-sdk-v-5/video-processor/videoprocessor#isvideoprocessingavailable)
+
+<div className="sdk-reference-member-title">
+
+### videoStream [#videostream]
+
+<a className="sdk-reference-permalink" href="#videostream" aria-label="Copy link to videoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+videoStream: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 

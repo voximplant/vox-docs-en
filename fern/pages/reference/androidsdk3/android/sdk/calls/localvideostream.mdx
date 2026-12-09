@@ -1,40 +1,32 @@
 ---
-title: "LocalVideoStream (class)"
+title: "LocalVideoStream"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Class that represents a local video stream.
 
-Inherits from [VideoStream](/reference/androidsdk3/android/sdk/calls/videostream) class.
+Inherits from [VideoStream](/reference/android-sdk-v-3/calls/videostream) class.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Constructors**
-
-- [LocalVideoStream](/reference/androidsdk3/android/sdk/calls/localvideostream#ctor)
-
-**Methods**
-
-- [addVideoRenderer](/reference/androidsdk3/android/sdk/calls/localvideostream#addvideorenderer)
-- [removeAllVideoRenderers](/reference/androidsdk3/android/sdk/calls/localvideostream#removeallvideorenderers)
-- [removeVideoRenderer](/reference/androidsdk3/android/sdk/calls/localvideostream#removevideorenderer)
-- [toString](/reference/androidsdk3/android/sdk/calls/localvideostream#tostring)
-
-**Properties**
-
-- [videoSource](/reference/androidsdk3/android/sdk/calls/localvideostream#videosource)
+<span className="sdk-reference-token-keyword">class</span> LocalVideoStream
 
 </div>
 
-## Constructors
+<a id="constructors" className="sdk-reference-anchor" />
 
-<h3 id="ctor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> LocalVideoStream</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+## Constructors [#ctor]
 
-`LocalVideoStream(videoSource: `[`VideoSource`](/reference/androidsdk3/android/sdk/calls/video/videosource)`)`
+<a className="sdk-reference-permalink" href="#ctor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">constructor</span>(videoSource: [VideoSource](/reference/android-sdk-v-3/calls/video/videosource))
 
 </div>
 
@@ -42,17 +34,28 @@ Video source for the local video stream
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="ctor-parameter-videosource" className="sdk-reference-anchor" />`videoSource` | [`VideoSource`](/reference/androidsdk3/android/sdk/calls/video/videosource) |  | Video source for the local video stream |
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-parameter-videosource">
+
+**videoSource** <span className="sdk-reference-field-type">[VideoSource](/reference/android-sdk-v-3/calls/video/videosource)</span> Required
+
+Video source for the local video stream
+
+</div>
 
 ## Methods
 
-<h3 id="addvideorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addVideoRenderer</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addVideoRenderer [#addvideorenderer]
 
-`fun addVideoRenderer(videoSink: VideoSink, scaleType: `[`RenderScaleType`](/reference/androidsdk3/android/sdk/calls/renderscaletype)`, callback: `[`RendererCallback`](/reference/androidsdk3/android/sdk/calls/videostream/renderercallback)`): Unit`
+<a className="sdk-reference-permalink" href="#addvideorenderer" aria-label="Copy link to addVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> addVideoRenderer(videoSink: VideoSink, scaleType: [RenderScaleType](/reference/android-sdk-v-3/calls/renderscaletype), callback: [RendererCallback](/reference/android-sdk-v-3/calls/videostream/renderercallback)): Unit
 
 </div>
 
@@ -60,31 +63,59 @@ Adds a video renderer.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addvideorenderer-parameter-videosink" className="sdk-reference-anchor" />`videoSink` | `VideoSink` |  | `SurfaceViewRenderer` or `TextureViewRenderer` |
-| <a id="addvideorenderer-parameter-scaletype" className="sdk-reference-anchor" />`scaleType` | [`RenderScaleType`](/reference/androidsdk3/android/sdk/calls/renderscaletype) |  | Scale type for the video renderer |
-| <a id="addvideorenderer-parameter-callback" className="sdk-reference-anchor" />`callback` | [`RendererCallback`](/reference/androidsdk3/android/sdk/calls/videostream/renderercallback) |  | Callback invoked once the video renderer starts or fails to start |
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-videosink">
 
-**Returns:** Unit
+**videoSink** <span className="sdk-reference-field-type">VideoSink</span> Required
 
-<h3 id="removeallvideorenderers" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeAllVideoRenderers</h3>
+`SurfaceViewRenderer` or `TextureViewRenderer`
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun removeAllVideoRenderers(): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-scaletype">
+
+**scaleType** <span className="sdk-reference-field-type">[RenderScaleType](/reference/android-sdk-v-3/calls/renderscaletype)</span> Required
+
+Scale type for the video renderer
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-callback">
+
+**callback** <span className="sdk-reference-field-type">[RendererCallback](/reference/android-sdk-v-3/calls/videostream/renderercallback)</span> Required
+
+Callback invoked once the video renderer starts or fails to start
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeAllVideoRenderers [#removeallvideorenderers]
+
+<a className="sdk-reference-permalink" href="#removeallvideorenderers" aria-label="Copy link to removeAllVideoRenderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> removeAllVideoRenderers(): Unit
 
 </div>
 
 Removes all video renderers.
 
-**Returns:** Unit
+<div className="sdk-reference-member-title">
 
-<h3 id="removevideorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeVideoRenderer</h3>
+### removeVideoRenderer [#removevideorenderer]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#removevideorenderer" aria-label="Copy link to removeVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`fun removeVideoRenderer(videoSink: VideoSink): Unit`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> removeVideoRenderer(videoSink: VideoSink): Unit
 
 </div>
 
@@ -92,32 +123,69 @@ Removes a previously added video renderer.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removevideorenderer-parameter-videosink" className="sdk-reference-anchor" />`videoSink` | `VideoSink` |  | `SurfaceViewRenderer` or `TextureViewRenderer` |
+<div className="sdk-reference-field sdk-reference-field-row" id="removevideorenderer-parameter-videosink">
 
-**Returns:** Unit
+**videoSink** <span className="sdk-reference-field-type">VideoSink</span> Required
 
-<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
-
-<div className="sdk-reference-signature">
-
-`fun toString(): String`
+`SurfaceViewRenderer` or `TextureViewRenderer`
 
 </div>
 
-**Returns:** String
+<div className="sdk-reference-member-title">
+
+### toString [#tostring]
+
+<a className="sdk-reference-permalink" href="#tostring" aria-label="Copy link to toString" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> toString(): String
+
+</div>
 
 ## Properties
 
-<h3 id="videosource" className="sdk-reference-member-heading">videoSource</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### processor [#processor]
 
-`val videoSource: `[`VideoSource`](/reference/androidsdk3/android/sdk/calls/video/videosource)
+<a className="sdk-reference-permalink" href="#processor" aria-label="Copy link to processor" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> processor: [VideoFrameProcessor](/reference/android-sdk-v-3/video-processor/videoframeprocessor)?
+
+</div>
+
+Video frame processor applied to captured frames of this stream.
+
+When set to null, captured frames pass through unprocessed.
+
+Lifecycle and threading behavior:
+
+- Clearing or replacing the processor invokes [VideoFrameProcessor.release](/reference/android-sdk-v-3/video-processor/videoframeprocessor#release) on the capture EGL thread to free GPU resources of the previous instance.
+- The processor remains attached across capture restarts. When capture stops, [VideoFrameProcessor.release](/reference/android-sdk-v-3/video-processor/videoframeprocessor#release) is called so GPU state can be recreated when capture resumes.
+- A single [VideoFrameProcessor](/reference/android-sdk-v-3/video-processor/videoframeprocessor) instance is intended for use with only one [LocalVideoStream](/reference/android-sdk-v-3/calls/localvideostream) at a time.
+
+<div className="sdk-reference-member-title">
+
+### videoSource [#videosource]
+
+<a className="sdk-reference-permalink" href="#videosource" aria-label="Copy link to videoSource" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> videoSource: [VideoSource](/reference/android-sdk-v-3/calls/video/videosource)
 
 </div>
 
 Video source for the local video stream
-
-**Read-only.**

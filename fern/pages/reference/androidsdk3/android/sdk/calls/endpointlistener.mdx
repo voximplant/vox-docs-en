@@ -1,53 +1,63 @@
 ---
-title: "EndpointListener (interface)"
+title: "EndpointListener"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Interface that handles events of the remote participant in a conference call.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [onEndpointMuteStateChanged](/reference/androidsdk3/android/sdk/calls/endpointlistener#onendpointmutestatechanged)
-- [onEndpointVoiceActivityChanged](/reference/androidsdk3/android/sdk/calls/endpointlistener#onendpointvoiceactivitychanged)
-- [onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamadded)
-- [onRemoteVideoStreamRemoved](/reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamremoved)
-- [onStartReceivingVideoStream](/reference/androidsdk3/android/sdk/calls/endpointlistener#onstartreceivingvideostream)
-- [onStopReceivingVideoStream](/reference/androidsdk3/android/sdk/calls/endpointlistener#onstopreceivingvideostream)
+<span className="sdk-reference-token-keyword">interface</span> EndpointListener
 
 </div>
 
 ## Methods
 
-<h3 id="onendpointmutestatechanged" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onEndpointMuteStateChanged</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onEndpointMuteStateChanged [#onendpointmutestatechanged]
 
-`fun onEndpointMuteStateChanged(endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, muted: Boolean): Unit`
+<a className="sdk-reference-permalink" href="#onendpointmutestatechanged" aria-label="Copy link to onEndpointMuteStateChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onEndpointMuteStateChanged(endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint), muted: Boolean): Unit
 
 </div>
 
 Triggered when a mute status of the enpoint is changed in a conference call.
 
-The event is triggered as the result of [Conference.muteAudio](/reference/androidsdk3/android/sdk/calls/conference#muteaudio) API call on an endpoint client.
+The event is triggered as the result of [Conference.muteAudio](/reference/android-sdk-v-3/calls/conference#muteaudio) API call on an endpoint client.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onendpointmutestatechanged-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  |  |
-| <a id="onendpointmutestatechanged-parameter-muted" className="sdk-reference-anchor" />`muted` | `Boolean` |  |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointmutestatechanged-parameter-endpoint">
 
-**Returns:** Unit
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
 
-<h3 id="onendpointvoiceactivitychanged" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onEndpointVoiceActivityChanged</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointmutestatechanged-parameter-muted">
 
-`fun onEndpointVoiceActivityChanged(endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, voiceDetected: Boolean): Unit`
+**muted** <span className="sdk-reference-field-type">Boolean</span> Required
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEndpointVoiceActivityChanged [#onendpointvoiceactivitychanged]
+
+<a className="sdk-reference-permalink" href="#onendpointvoiceactivitychanged" aria-label="Copy link to onEndpointVoiceActivityChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onEndpointVoiceActivityChanged(endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint), voiceDetected: Boolean): Unit
 
 </div>
 
@@ -55,18 +65,34 @@ Triggered when a voice activity of the endpoint is detected or stopped in a conf
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onendpointvoiceactivitychanged-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | Endpoint that triggered this event |
-| <a id="onendpointvoiceactivitychanged-parameter-voicedetected" className="sdk-reference-anchor" />`voiceDetected` | `Boolean` |  | Whether the remote participant is currently talking |
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointvoiceactivitychanged-parameter-endpoint">
 
-**Returns:** Unit
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
 
-<h3 id="onremotevideostreamadded" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onRemoteVideoStreamAdded</h3>
+Endpoint that triggered this event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onRemoteVideoStreamAdded(endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, videoStream: `[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointvoiceactivitychanged-parameter-voicedetected">
+
+**voiceDetected** <span className="sdk-reference-field-type">Boolean</span> Required
+
+Whether the remote participant is currently talking
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamAdded [#onremotevideostreamadded]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamadded" aria-label="Copy link to onRemoteVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onRemoteVideoStreamAdded(endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint), videoStream: [RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)): Unit
 
 </div>
 
@@ -74,18 +100,34 @@ Triggered after the endpoint has added the video stream.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onremotevideostreamadded-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | Endpoint that triggered this event |
-| <a id="onremotevideostreamadded-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream) |  | Remote video stream |
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamadded-parameter-endpoint">
 
-**Returns:** Unit
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
 
-<h3 id="onremotevideostreamremoved" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onRemoteVideoStreamRemoved</h3>
+Endpoint that triggered this event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onRemoteVideoStreamRemoved(endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, videoStream: `[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamadded-parameter-videostream">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)</span> Required
+
+Remote video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamRemoved [#onremotevideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamremoved" aria-label="Copy link to onRemoteVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onRemoteVideoStreamRemoved(endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint), videoStream: [RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)): Unit
 
 </div>
 
@@ -95,18 +137,34 @@ Event is not triggered on a conference end.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onremotevideostreamremoved-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | Endpoint that triggered this event |
-| <a id="onremotevideostreamremoved-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream) |  | Remote video stream |
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamremoved-parameter-endpoint">
 
-**Returns:** Unit
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
 
-<h3 id="onstartreceivingvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onStartReceivingVideoStream</h3>
+Endpoint that triggered this event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onStartReceivingVideoStream(endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, videoStream: `[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamremoved-parameter-videostream">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)</span> Required
+
+Remote video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onStartReceivingVideoStream [#onstartreceivingvideostream]
+
+<a className="sdk-reference-permalink" href="#onstartreceivingvideostream" aria-label="Copy link to onStartReceivingVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onStartReceivingVideoStream(endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint), videoStream: [RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)): Unit
 
 </div>
 
@@ -114,25 +172,41 @@ Triggered when video receive on a remote video stream is started after previousl
 
 The event is triggered if:
 
-1. [Endpoint.startReceiveVideo](/reference/androidsdk3/android/sdk/calls/endpoint#startreceivevideo) has been called and the request has been processed successfully.
+1. [Endpoint.startReceiveVideo](/reference/android-sdk-v-3/calls/endpoint#startreceivevideo) has been called and the request has been processed successfully.
 1. A network issue that caused the Voximplant Cloud to stop video receive of the remote video stream is gone.
 
-The event is not triggered if the endpoint client has started sending video via [Conference.addVideoStream](/reference/androidsdk3/android/sdk/calls/conference#addvideostream) API.
+The event is not triggered if the endpoint client has started sending video via [Conference.addVideoStream](/reference/android-sdk-v-3/calls/conference#addvideostream) API.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onstartreceivingvideostream-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | Endpoint that triggered this event |
-| <a id="onstartreceivingvideostream-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream) |  | Remote video stream where video receive is started |
+<div className="sdk-reference-field sdk-reference-field-row" id="onstartreceivingvideostream-parameter-endpoint">
 
-**Returns:** Unit
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
 
-<h3 id="onstopreceivingvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onStopReceivingVideoStream</h3>
+Endpoint that triggered this event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onStopReceivingVideoStream(endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`, videoStream: `[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`, reason: `[`VideoStreamReceiveStopReason`](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onstartreceivingvideostream-parameter-videostream">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)</span> Required
+
+Remote video stream where video receive is started
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onStopReceivingVideoStream [#onstopreceivingvideostream]
+
+<a className="sdk-reference-permalink" href="#onstopreceivingvideostream" aria-label="Copy link to onStopReceivingVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onStopReceivingVideoStream(<br />&#160;&#160;&#160;&#160;endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint),<br />&#160;&#160;&#160;&#160;videoStream: [RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream),<br />&#160;&#160;&#160;&#160;reason: [VideoStreamReceiveStopReason](/reference/android-sdk-v-3/calls/videostreamreceivestopreason)<br />): Unit
 
 </div>
 
@@ -140,19 +214,35 @@ Triggered when video receive on a remote video stream is stopped.
 
 Video receive on a remote video stream can be stopped due to:
 
-1. [Endpoint.stopReceiveVideo](/reference/androidsdk3/android/sdk/calls/endpoint#stopreceivevideo) has been called and the request has been processed successfully. In this case the value of the "reason" parameter is [VideoStreamReceiveStopReason.Manual](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason#manual).
-1. Voximplant Cloud has detected a network issue on the client and automatically stopped the video. In this case the value of the "reason" parameter is [VideoStreamReceiveStopReason.Automatic](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason#automatic).
+1. [Endpoint.stopReceiveVideo](/reference/android-sdk-v-3/calls/endpoint#stopreceivevideo) has been called and the request has been processed successfully. In this case the value of the "reason" parameter is [VideoStreamReceiveStopReason.Manual](/reference/android-sdk-v-3/calls/videostreamreceivestopreason#manual).
+1. Voximplant Cloud has detected a network issue on the client and automatically stopped the video. In this case the value of the "reason" parameter is [VideoStreamReceiveStopReason.Automatic](/reference/android-sdk-v-3/calls/videostreamreceivestopreason#automatic).
 
 If the video receive is disabled automatically, it may be automatically enabled as soon as the network condition on the device is good and there is enough bandwidth to receive the video on this remote video stream. In this case event is invoked.
 
-The event is not triggered if the endpoint client has stopped sending video via [Conference.removeVideoStream](/reference/androidsdk3/android/sdk/calls/conference#removevideostream) API.
+The event is not triggered if the endpoint client has stopped sending video via [Conference.removeVideoStream](/reference/android-sdk-v-3/calls/conference#removevideostream) API.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onstopreceivingvideostream-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | Endpoint that triggered this event |
-| <a id="onstopreceivingvideostream-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream) |  | Remote video stream where video receive is stopped |
-| <a id="onstopreceivingvideostream-parameter-reason" className="sdk-reference-anchor" />`reason` | [`VideoStreamReceiveStopReason`](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason) |  | Reason video receive has stopped, for example [VideoStreamReceiveStopReason.Manual](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason#manual) or [VideoStreamReceiveStopReason.Automatic](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason#automatic) |
+<div className="sdk-reference-field sdk-reference-field-row" id="onstopreceivingvideostream-parameter-endpoint">
 
-**Returns:** Unit
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
+
+Endpoint that triggered this event
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onstopreceivingvideostream-parameter-videostream">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)</span> Required
+
+Remote video stream where video receive is stopped
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onstopreceivingvideostream-parameter-reason">
+
+**reason** <span className="sdk-reference-field-type">[VideoStreamReceiveStopReason](/reference/android-sdk-v-3/calls/videostreamreceivestopreason)</span> Required
+
+Reason video receive has stopped, for example [VideoStreamReceiveStopReason.Manual](/reference/android-sdk-v-3/calls/videostreamreceivestopreason#manual) or [VideoStreamReceiveStopReason.Automatic](/reference/android-sdk-v-3/calls/videostreamreceivestopreason#automatic)
+
+</div>

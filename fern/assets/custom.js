@@ -216,3 +216,34 @@
   installVoxEngineTocHandler();
   initHashHandlers();
 })();
+
+(function () {
+  const resetTimers = new WeakMap();
+
+  document.addEventListener("click", async function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+    const link = event.target.closest("a.sdk-reference-permalink");
+    if (!link || !navigator.clipboard?.writeText) return;
+
+    event.preventDefault();
+    const url = new URL(link.href);
+    url.search = "";
+    try {
+      await navigator.clipboard.writeText(url.href);
+    } catch {
+      // Copy can be refused by the browser. The permalink still works as a link.
+      if (link.isConnected) window.location.hash = url.hash;
+      return;
+    }
+
+    const status = link.nextElementSibling;
+    link.setAttribute("data-copied", "");
+    if (status) status.textContent = "Link copied";
+    clearTimeout(resetTimers.get(link));
+    resetTimers.set(link, setTimeout(function () {
+      link.removeAttribute("data-copied");
+      if (status) status.textContent = "";
+    }, 2000));
+  }, { capture: true }); // Handle the permalink before Astro's client-side router.
+})();

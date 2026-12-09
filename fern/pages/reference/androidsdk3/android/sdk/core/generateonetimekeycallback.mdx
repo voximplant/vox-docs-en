@@ -1,28 +1,30 @@
 ---
-title: "GenerateOneTimeKeyCallback (interface)"
+title: "GenerateOneTimeKeyCallback"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
-
 Interface that the application implements to receive the result of a one-time key generation.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [onFailure](/reference/androidsdk3/android/sdk/core/generateonetimekeycallback#onfailure)
-- [onSuccess](/reference/androidsdk3/android/sdk/core/generateonetimekeycallback#onsuccess)
+<span className="sdk-reference-token-keyword">interface</span> GenerateOneTimeKeyCallback
 
 </div>
 
 ## Methods
 
-<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onFailure [#onfailure]
 
-`fun onFailure(error: `[`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror)`): Unit`
+<a className="sdk-reference-permalink" href="#onfailure" aria-label="Copy link to onFailure" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onFailure(error: [LoginError](/reference/android-sdk-v-3/core/loginerror)): Unit
 
 </div>
 
@@ -30,17 +32,26 @@ Reports failure generation of a one-time key.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror) |  | Error type |
+<div className="sdk-reference-field sdk-reference-field-row" id="onfailure-parameter-error">
 
-**Returns:** Unit
+**error** <span className="sdk-reference-field-type">[LoginError](/reference/android-sdk-v-3/core/loginerror)</span> Required
 
-<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+Error type
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onSuccess(key: String): Unit`
+<div className="sdk-reference-member-title">
+
+### onSuccess [#onsuccess]
+
+<a className="sdk-reference-permalink" href="#onsuccess" aria-label="Copy link to onSuccess" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onSuccess(key: String): Unit
 
 </div>
 
@@ -48,8 +59,10 @@ Reports successful generation of a one-time key.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onsuccess-parameter-key" className="sdk-reference-anchor" />`key` | `String` |  | Generated one-time key |
+<div className="sdk-reference-field sdk-reference-field-row" id="onsuccess-parameter-key">
 
-**Returns:** Unit
+**key** <span className="sdk-reference-field-type">String</span> Required
+
+Generated one-time key
+
+</div>

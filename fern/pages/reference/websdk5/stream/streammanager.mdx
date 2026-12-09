@@ -1,74 +1,96 @@
 ---
-title: "StreamManager (class)"
+title: "StreamManager"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Stream](/reference/websdk5/stream/overview)
-
 Class that provides API for creating and managing audio and video streams.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [createAudioStream](/reference/websdk5/stream/streammanager#createaudiostream)
-- [createScreenSharingStream](/reference/websdk5/stream/streammanager#createscreensharingstream)
-- [createVideoStream](/reference/websdk5/stream/streammanager#createvideostream)
-- [getStream](/reference/websdk5/stream/streammanager#getstream)
-- [stopStream](/reference/websdk5/stream/streammanager#stopstream)
-- [wrapAudioStream](/reference/websdk5/stream/streammanager#wrapaudiostream)
-- [wrapVideoStream](/reference/websdk5/stream/streammanager#wrapvideostream)
+<span className="sdk-reference-token-keyword">class</span> StreamManager
 
 </div>
 
 ## Methods
 
-<h3 id="createaudiostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createAudioStream</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### createAudioStream [#createaudiostream]
 
-`createAudioStream(config: `[`AudioConfig`](/reference/websdk5/stream/audioconfig)`, deviceId?: string): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+<a className="sdk-reference-permalink" href="#createaudiostream" aria-label="Copy link to createAudioStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+createAudioStream(config: [AudioConfig](/reference/web-sdk-v-5/streams/audioconfig), deviceId?: string): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 
 Creates an audio stream.
 
-Returns a promise that resolves to a [LocalStream](/reference/websdk5/stream/localstream) object.
+Returns a promise that resolves to a [LocalStream](/reference/web-sdk-v-5/streams/localstream) object.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createaudiostream-parameter-config" className="sdk-reference-anchor" />`config` | [`AudioConfig`](/reference/websdk5/stream/audioconfig) | Required | Audio stream configuration |
-| <a id="createaudiostream-parameter-deviceid" className="sdk-reference-anchor" />`deviceId` | `string` | Optional | Preferred audio device id |
+<div className="sdk-reference-field sdk-reference-field-row" id="createaudiostream-parameter-config">
 
-**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+**config** <span className="sdk-reference-field-type">[AudioConfig](/reference/web-sdk-v-5/streams/audioconfig)</span> Required
 
-<h3 id="createscreensharingstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createScreenSharingStream</h3>
+Audio stream configuration
 
-<div className="sdk-reference-signature">
+</div>
 
-`createScreenSharingStream(config?: `[`ScreenSharingConfig`](/reference/websdk5/stream/screensharingconfig)`): Promise<`[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]>`
+<div className="sdk-reference-field sdk-reference-field-row" id="createaudiostream-parameter-deviceid">
+
+**deviceId** <span className="sdk-reference-field-type">string</span> Optional
+
+Preferred audio device id
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### createScreenSharingStream [#createscreensharingstream]
+
+<a className="sdk-reference-permalink" href="#createscreensharingstream" aria-label="Copy link to createScreenSharingStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+createScreenSharingStream(config?: [ScreenSharingConfig](/reference/web-sdk-v-5/streams/screensharingconfig)): Promise&lt;[LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream)\[\]&gt;
 
 </div>
 
 Creates a screen sharing stream.
 
-Returns a promise that resolves to a [LocalScreenSharingStream](/reference/websdk5/stream/localscreensharingstream) object.
+Returns a promise that resolves to a [LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream) object.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createscreensharingstream-parameter-config" className="sdk-reference-anchor" />`config` | [`ScreenSharingConfig`](/reference/websdk5/stream/screensharingconfig) | Optional | Screen sharing configuration |
+<div className="sdk-reference-field sdk-reference-field-row" id="createscreensharingstream-parameter-config">
 
-**Returns:** Promise&lt;[LocalScreenSharingStream](/reference/websdk5/stream/localscreensharingstream)[]>
+**config** <span className="sdk-reference-field-type">[ScreenSharingConfig](/reference/web-sdk-v-5/streams/screensharingconfig)</span> Optional
 
-<h3 id="createvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createVideoStream</h3>
+Screen sharing configuration
 
-<div className="sdk-reference-signature">
+</div>
 
-`createVideoStream(config: `[`VideoConfig`](/reference/websdk5/stream/videoconfig)`, deviceId?: string): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+<div className="sdk-reference-member-title">
+
+### createVideoStream [#createvideostream]
+
+<a className="sdk-reference-permalink" href="#createvideostream" aria-label="Copy link to createVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+createVideoStream(config: [VideoConfig](/reference/web-sdk-v-5/streams/videoconfig), deviceId?: string): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 
@@ -76,24 +98,40 @@ Creates a video stream.
 
 The specified quality in the video configuration can be lowered if the device cannot provided, or if the stream capture has already begun.
 
-Please avoid concurrent calls of this method with [DevicePermission.requestCameraPermission](/reference/websdk5/stream/devicepermission#requestcamerapermission) and [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
+Please avoid concurrent calls of this method with [DevicePermission.requestCameraPermission](/reference/web-sdk-v-5/streams/devicepermission#requestcamerapermission) and [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
 
-Returns a promise that resolves to a [LocalStream](/reference/websdk5/stream/localstream) object.
+Returns a promise that resolves to a [LocalStream](/reference/web-sdk-v-5/streams/localstream) object.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createvideostream-parameter-config" className="sdk-reference-anchor" />`config` | [`VideoConfig`](/reference/websdk5/stream/videoconfig) | Required | Video stream configuration |
-| <a id="createvideostream-parameter-deviceid" className="sdk-reference-anchor" />`deviceId` | `string` | Optional | Preferred video device id |
+<div className="sdk-reference-field sdk-reference-field-row" id="createvideostream-parameter-config">
 
-**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+**config** <span className="sdk-reference-field-type">[VideoConfig](/reference/web-sdk-v-5/streams/videoconfig)</span> Required
 
-<h3 id="getstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getStream</h3>
+Video stream configuration
 
-<div className="sdk-reference-signature">
+</div>
 
-`getStream(id: string): null | `[`LocalStream`](/reference/websdk5/stream/localstream)`  |  `[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)
+<div className="sdk-reference-field sdk-reference-field-row" id="createvideostream-parameter-deviceid">
+
+**deviceId** <span className="sdk-reference-field-type">string</span> Optional
+
+Preferred video device id
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getStream [#getstream]
+
+<a className="sdk-reference-permalink" href="#getstream" aria-label="Copy link to getStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getStream(id: string): null | [LocalStream](/reference/web-sdk-v-5/streams/localstream) | [LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream)
 
 </div>
 
@@ -101,17 +139,26 @@ Returns a local audio or video stream by its id or null if there is no stream wi
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="getstream-parameter-id" className="sdk-reference-anchor" />`id` | `string` | Required | Stream id |
+<div className="sdk-reference-field sdk-reference-field-row" id="getstream-parameter-id">
 
-**Returns:** null | [LocalStream](/reference/websdk5/stream/localstream) | [LocalScreenSharingStream](/reference/websdk5/stream/localscreensharingstream)
+**id** <span className="sdk-reference-field-type">string</span> Required
 
-<h3 id="stopstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopStream</h3>
+Stream id
 
-<div className="sdk-reference-signature">
+</div>
 
-`stopStream(id: string): void`
+<div className="sdk-reference-member-title">
+
+### stopStream [#stopstream]
+
+<a className="sdk-reference-permalink" href="#stopstream" aria-label="Copy link to stopStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopStream(id: string): void
 
 </div>
 
@@ -120,21 +167,30 @@ Stops and removes a stream by its id.
 Stream stop results in closing all [MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)
 associated with the stream and releasing its source (microphone, camera, or display)
 
-After calling this method, the stream cannot be obtained by the [StreamManager.getStream](/reference/websdk5/stream/streammanager#getstream) method.
+After calling this method, the stream cannot be obtained by the [StreamManager.getStream](/reference/web-sdk-v-5/streams/streammanager#getstream) method.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="stopstream-parameter-id" className="sdk-reference-anchor" />`id` | `string` | Required | Stream id |
+<div className="sdk-reference-field sdk-reference-field-row" id="stopstream-parameter-id">
 
-**Returns:** void
+**id** <span className="sdk-reference-field-type">string</span> Required
 
-<h3 id="wrapaudiostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> wrapAudioStream</h3>
+Stream id
 
-<div className="sdk-reference-signature">
+</div>
 
-`wrapAudioStream(stream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)`): `[`LocalStream`](/reference/websdk5/stream/localstream)
+<div className="sdk-reference-member-title">
+
+### wrapAudioStream [#wrapaudiostream]
+
+<a className="sdk-reference-permalink" href="#wrapaudiostream" aria-label="Copy link to wrapAudioStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+wrapAudioStream(stream: [MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)): [LocalStream](/reference/web-sdk-v-5/streams/localstream)
 
 </div>
 
@@ -142,17 +198,26 @@ Creates a local audio stream with a provided [MediaStream](https://developer.moz
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="wrapaudiostream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) | Required | MediaStream object |
+<div className="sdk-reference-field sdk-reference-field-row" id="wrapaudiostream-parameter-stream">
 
-**Returns:** [LocalStream](/reference/websdk5/stream/localstream)
+**stream** <span className="sdk-reference-field-type">[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)</span> Required
 
-<h3 id="wrapvideostream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> wrapVideoStream</h3>
+MediaStream object
 
-<div className="sdk-reference-signature">
+</div>
 
-`wrapVideoStream(stream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)`): `[`LocalStream`](/reference/websdk5/stream/localstream)
+<div className="sdk-reference-member-title">
+
+### wrapVideoStream [#wrapvideostream]
+
+<a className="sdk-reference-permalink" href="#wrapvideostream" aria-label="Copy link to wrapVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+wrapVideoStream(stream: [MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)): [LocalStream](/reference/web-sdk-v-5/streams/localstream)
 
 </div>
 
@@ -160,8 +225,10 @@ Creates a local video stream with a provided [MediaStream](https://developer.moz
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="wrapvideostream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) | Required | MediaStream object |
+<div className="sdk-reference-field sdk-reference-field-row" id="wrapvideostream-parameter-stream">
 
-**Returns:** [LocalStream](/reference/websdk5/stream/localstream)
+**stream** <span className="sdk-reference-field-type">[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)</span> Required
+
+MediaStream object
+
+</div>

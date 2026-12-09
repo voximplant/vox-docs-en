@@ -1,39 +1,30 @@
 ---
-title: "Client (interface)"
+title: "Client"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Core](/reference/websdk5/core/overview)
-
 Interface that provides API to connect and log in to the Voximplant Cloud.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [addEventListener](/reference/websdk5/core/client#addeventlistener)
-- [connect](/reference/websdk5/core/client#connect)
-- [disconnect](/reference/websdk5/core/client#disconnect)
-- [login](/reference/websdk5/core/client#login)
-- [loginAccessToken](/reference/websdk5/core/client#loginaccesstoken)
-- [loginOneTimeKey](/reference/websdk5/core/client#loginonetimekey)
-- [refreshTokens](/reference/websdk5/core/client#refreshtokens)
-- [removeEventListener](/reference/websdk5/core/client#removeeventlistener)
-- [requestOneTimeKey](/reference/websdk5/core/client#requestonetimekey)
-
-**Properties**
-
-- [state](/reference/websdk5/core/client#state)
+<span className="sdk-reference-token-keyword">interface</span> Client
 
 </div>
 
 ## Methods
 
-<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`addEventListener(eventName: `[`ClientEvent.Disconnected`](/reference/websdk5/core/events/clientevent#disconnected)`, listener: (event: `[`ClientDisconnected`](/reference/websdk5/core/events/clientdisconnected)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;eventName: [ClientEvent.Disconnected](/reference/web-sdk-v-5/core/events/clientevent#disconnected),<br />&#160;&#160;&#160;&#160;listener: (event: [ClientDisconnected](/reference/web-sdk-v-5/core/events/clientdisconnected)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -43,19 +34,42 @@ One event can have more than one handler; handlers are executed in order of thei
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`ClientEvent.Disconnected`](/reference/websdk5/core/events/clientevent#disconnected) | Required | Event name |
-| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`ClientDisconnected`](/reference/websdk5/core/events/clientdisconnected)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[ClientEvent.Disconnected](/reference/web-sdk-v-5/core/events/clientevent#disconnected)</span> Required
 
-<h3 id="connect" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> connect</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`connect(options: `[`ConnectionOptions`](/reference/websdk5/core/connectionoptions)`): Promise<void>`
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [ClientDisconnected](/reference/web-sdk-v-5/core/events/clientdisconnected)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### connect [#connect]
+
+<a className="sdk-reference-permalink" href="#connect" aria-label="Copy link to connect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+connect(options: [ConnectionOptions](/reference/web-sdk-v-5/core/connectionoptions)): Promise&lt;void&gt;
 
 </div>
 
@@ -63,23 +77,32 @@ Connects to the Voximplant Cloud.
 
 Returns a promise that is resolved when the connection to the Voximplant Cloud is established.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="connect-parameter-options" className="sdk-reference-anchor" />`options` | [`ConnectionOptions`](/reference/websdk5/core/connectionoptions) | Required | Connect options |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-One of [ConnectionErrors](/reference/websdk5/core/connectionerrors/overview)
+One of [ConnectionErrors](/reference/web-sdk-v-5/core/connectionerrors/overview)
 
-<h3 id="disconnect" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> disconnect</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="connect-parameter-options">
 
-`disconnect(): Promise<void>`
+**options** <span className="sdk-reference-field-type">[ConnectionOptions](/reference/web-sdk-v-5/core/connectionoptions)</span> Required
+
+Connect options
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### disconnect [#disconnect]
+
+<a className="sdk-reference-permalink" href="#disconnect" aria-label="Copy link to disconnect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+disconnect(): Promise&lt;void&gt;
 
 </div>
 
@@ -87,109 +110,150 @@ Disconnects from the Voximplant Cloud.
 
 Returns a promise that is resolved when the connection to the Voximplant Cloud is closed.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="login" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> login</h3>
+### login [#login]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#login" aria-label="Copy link to login" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`login(options: `[`PasswordLoginOptions`](/reference/websdk5/core/passwordloginoptions)`): Promise<`[`LoginResult`](/reference/websdk5/core/loginresult)`>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+login(options: [PasswordLoginOptions](/reference/web-sdk-v-5/core/passwordloginoptions)): Promise&lt;[LoginResult](/reference/web-sdk-v-5/core/loginresult)&gt;
 
 </div>
 
 Logs in a user with a password to the Voximplant Cloud.
 
-Returns a promise that is resolved to a [LoginResult](/reference/websdk5/core/loginresult) object.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="login-parameter-options" className="sdk-reference-anchor" />`options` | [`PasswordLoginOptions`](/reference/websdk5/core/passwordloginoptions) | Required | Options to log in with a password |
-
-**Returns:** Promise&lt;[LoginResult](/reference/websdk5/core/loginresult)>
+Returns a promise that is resolved to a [LoginResult](/reference/web-sdk-v-5/core/loginresult) object.
 
 **Throws**
 
-One of [LoginErrors](/reference/websdk5/core/loginerrors/overview)
+One of [LoginErrors](/reference/web-sdk-v-5/core/loginerrors/overview)
 
-<h3 id="loginaccesstoken" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> loginAccessToken</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-options">
 
-`loginAccessToken(options: `[`AccessTokenLoginOptions`](/reference/websdk5/core/accesstokenloginoptions)`): Promise<`[`LoginResult`](/reference/websdk5/core/loginresult)`>`
+**options** <span className="sdk-reference-field-type">[PasswordLoginOptions](/reference/web-sdk-v-5/core/passwordloginoptions)</span> Required
+
+Options to log in with a password
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginAccessToken [#loginaccesstoken]
+
+<a className="sdk-reference-permalink" href="#loginaccesstoken" aria-label="Copy link to loginAccessToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+loginAccessToken(options: [AccessTokenLoginOptions](/reference/web-sdk-v-5/core/accesstokenloginoptions)): Promise&lt;[LoginResult](/reference/web-sdk-v-5/core/loginresult)&gt;
 
 </div>
 
 Logs in a user with an access token to the Voximplant Cloud.
 
-Returns a promise that is resolved to a [LoginResult](/reference/websdk5/core/loginresult) object.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="loginaccesstoken-parameter-options" className="sdk-reference-anchor" />`options` | [`AccessTokenLoginOptions`](/reference/websdk5/core/accesstokenloginoptions) | Required | Options to log in with an access token |
-
-**Returns:** Promise&lt;[LoginResult](/reference/websdk5/core/loginresult)>
+Returns a promise that is resolved to a [LoginResult](/reference/web-sdk-v-5/core/loginresult) object.
 
 **Throws**
 
-One of [LoginErrors](/reference/websdk5/core/loginerrors/overview)
+One of [LoginErrors](/reference/web-sdk-v-5/core/loginerrors/overview)
 
-<h3 id="loginonetimekey" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> loginOneTimeKey</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="loginaccesstoken-parameter-options">
 
-`loginOneTimeKey(options: `[`OneTimeKeyLoginOptions`](/reference/websdk5/core/onetimekeyloginoptions)`): Promise<`[`LoginResult`](/reference/websdk5/core/loginresult)`>`
+**options** <span className="sdk-reference-field-type">[AccessTokenLoginOptions](/reference/web-sdk-v-5/core/accesstokenloginoptions)</span> Required
+
+Options to log in with an access token
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginOneTimeKey [#loginonetimekey]
+
+<a className="sdk-reference-permalink" href="#loginonetimekey" aria-label="Copy link to loginOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+loginOneTimeKey(options: [OneTimeKeyLoginOptions](/reference/web-sdk-v-5/core/onetimekeyloginoptions)): Promise&lt;[LoginResult](/reference/web-sdk-v-5/core/loginresult)&gt;
 
 </div>
 
 Logs in a user with a one-time key to the Voximplant Cloud.
 
-Returns a promise that is resolved to a [LoginResult](/reference/websdk5/core/loginresult) object.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="loginonetimekey-parameter-options" className="sdk-reference-anchor" />`options` | [`OneTimeKeyLoginOptions`](/reference/websdk5/core/onetimekeyloginoptions) | Required | Options to log in with a one-time key |
-
-**Returns:** Promise&lt;[LoginResult](/reference/websdk5/core/loginresult)>
+Returns a promise that is resolved to a [LoginResult](/reference/web-sdk-v-5/core/loginresult) object.
 
 **Throws**
 
-One of [LoginErrors](/reference/websdk5/core/loginerrors/overview)
+One of [LoginErrors](/reference/web-sdk-v-5/core/loginerrors/overview)
 
-<h3 id="refreshtokens" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> refreshTokens</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="loginonetimekey-parameter-options">
 
-`refreshTokens(options: `[`RefreshTokenOptions`](/reference/websdk5/core/refreshtokenoptions)`): Promise<`[`LoginTokens`](/reference/websdk5/core/logintokens)`>`
+**options** <span className="sdk-reference-field-type">[OneTimeKeyLoginOptions](/reference/web-sdk-v-5/core/onetimekeyloginoptions)</span> Required
+
+Options to log in with a one-time key
 
 </div>
 
-Performs a refresh of login tokens required for [Client.loginAccessToken](/reference/websdk5/core/client#loginaccesstoken).
+<div className="sdk-reference-member-title">
 
-Returns a promise that is resolved to a [LoginTokens](/reference/websdk5/core/logintokens) object.
+### refreshTokens [#refreshtokens]
 
-**Parameters**
+<a className="sdk-reference-permalink" href="#refreshtokens" aria-label="Copy link to refreshTokens" title="Copy link" />
+<span className="sr-only" role="status" />
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="refreshtokens-parameter-options" className="sdk-reference-anchor" />`options` | [`RefreshTokenOptions`](/reference/websdk5/core/refreshtokenoptions) | Required | Options to refresh tokens |
+</div>
 
-**Returns:** Promise&lt;[LoginTokens](/reference/websdk5/core/logintokens)>
+<div className="sdk-reference-signature sdk-reference-typed">
+
+refreshTokens(options: [RefreshTokenOptions](/reference/web-sdk-v-5/core/refreshtokenoptions)): Promise&lt;[LoginTokens](/reference/web-sdk-v-5/core/logintokens)&gt;
+
+</div>
+
+Performs a refresh of login tokens required for [Client.loginAccessToken](/reference/web-sdk-v-5/core/client#loginaccesstoken).
+
+Returns a promise that is resolved to a [LoginTokens](/reference/web-sdk-v-5/core/logintokens) object.
 
 **Throws**
 
-One of [LoginErrors](/reference/websdk5/core/loginerrors/overview)
+One of [LoginErrors](/reference/web-sdk-v-5/core/loginerrors/overview)
 
-<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokens-parameter-options">
 
-`removeEventListener(eventName: `[`ClientEvent.Disconnected`](/reference/websdk5/core/events/clientevent#disconnected)`, listener: (event: `[`ClientDisconnected`](/reference/websdk5/core/events/clientdisconnected)`) => void | Promise<void>): void`
+**options** <span className="sdk-reference-field-type">[RefreshTokenOptions](/reference/web-sdk-v-5/core/refreshtokenoptions)</span> Required
+
+Options to refresh tokens
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;eventName: [ClientEvent.Disconnected](/reference/web-sdk-v-5/core/events/clientevent#disconnected),<br />&#160;&#160;&#160;&#160;listener: (event: [ClientDisconnected](/reference/web-sdk-v-5/core/events/clientdisconnected)) =&gt; void | Promise&lt;void&gt;<br />): void
 
 </div>
 
@@ -197,18 +261,34 @@ Removes a previously registered handler for the specified event.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`ClientEvent.Disconnected`](/reference/websdk5/core/events/clientevent#disconnected) | Required | Event name |
-| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`ClientDisconnected`](/reference/websdk5/core/events/clientdisconnected)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[ClientEvent.Disconnected](/reference/web-sdk-v-5/core/events/clientevent#disconnected)</span> Required
 
-<h3 id="requestonetimekey" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestOneTimeKey</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`requestOneTimeKey(options: `[`RequestOneTimeKeyOptions`](/reference/websdk5/core/requestonetimekeyoptions)`): Promise<string>`
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [ClientDisconnected](/reference/web-sdk-v-5/core/events/clientdisconnected)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function to remove from the event target
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestOneTimeKey [#requestonetimekey]
+
+<a className="sdk-reference-permalink" href="#requestonetimekey" aria-label="Copy link to requestOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+requestOneTimeKey(options: [RequestOneTimeKeyOptions](/reference/web-sdk-v-5/core/requestonetimekeyoptions)): Promise&lt;string&gt;
 
 </div>
 
@@ -218,26 +298,35 @@ For additional information please see the [guide](https://voximplant.com/docs/gu
 
 Returns a promise that is resolved to a string that represents the one-time key.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="requestonetimekey-parameter-options" className="sdk-reference-anchor" />`options` | [`RequestOneTimeKeyOptions`](/reference/websdk5/core/requestonetimekeyoptions) | Required | Options to request a one-time key |
-
-**Returns:** Promise&lt;string>
-
 **Throws**
 
-One of [LoginErrors](/reference/websdk5/core/loginerrors/overview)
+One of [LoginErrors](/reference/web-sdk-v-5/core/loginerrors/overview)
 
-## Properties
+**Parameters**
 
-<h3 id="state" className="sdk-reference-member-heading">state</h3>
+<div className="sdk-reference-field sdk-reference-field-row" id="requestonetimekey-parameter-options">
 
-<div className="sdk-reference-signature">
+**options** <span className="sdk-reference-field-type">[RequestOneTimeKeyOptions](/reference/web-sdk-v-5/core/requestonetimekeyoptions)</span> Required
 
-`state: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`ClientState`](/reference/websdk5/core/clientstate)`>`
+Options to request a one-time key
 
 </div>
 
-Watchable property that allows getting the current client state and observe its changes.
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+state: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[ClientState](/reference/web-sdk-v-5/core/clientstate)&gt;
+
+</div>
+
+Watchable property that allows getting the current client state and observe its changes

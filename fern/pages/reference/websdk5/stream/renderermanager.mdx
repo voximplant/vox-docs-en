@@ -1,35 +1,30 @@
 ---
-title: "RendererManager (class)"
+title: "RendererManager"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Stream](/reference/websdk5/stream/overview)
-
 Class that provides API for creating and managing audio and video renderers.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [createAudioRenderer](/reference/websdk5/stream/renderermanager#createaudiorenderer)
-- [createVideoRenderer](/reference/websdk5/stream/renderermanager#createvideorenderer)
-- [removeByStreamId](/reference/websdk5/stream/renderermanager#removebystreamid)
-- [updateSpeaker](/reference/websdk5/stream/renderermanager#updatespeaker)
-- [updateStream](/reference/websdk5/stream/renderermanager#updatestream)
-
-**Properties**
-
-- [renderers](/reference/websdk5/stream/renderermanager#renderers)
+<span className="sdk-reference-token-keyword">class</span> RendererManager
 
 </div>
 
 ## Methods
 
-<h3 id="createaudiorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createAudioRenderer</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### createAudioRenderer [#createaudiorenderer]
 
-`createAudioRenderer(stream: `[`Stream`](/reference/websdk5/stream/stream)`): `[`AudioRenderer`](/reference/websdk5/stream/audiorenderer)
+<a className="sdk-reference-permalink" href="#createaudiorenderer" aria-label="Copy link to createAudioRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+createAudioRenderer(stream: [Stream](/reference/web-sdk-v-5/streams/stream)): [AudioRenderer](/reference/web-sdk-v-5/streams/audiorenderer)
 
 </div>
 
@@ -37,17 +32,26 @@ Create an audio renderer for a stream.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createaudiorenderer-parameter-stream" className="sdk-reference-anchor" />`stream` | [`Stream`](/reference/websdk5/stream/stream) | Required | Audio stream |
+<div className="sdk-reference-field sdk-reference-field-row" id="createaudiorenderer-parameter-stream">
 
-**Returns:** [AudioRenderer](/reference/websdk5/stream/audiorenderer)
+**stream** <span className="sdk-reference-field-type">[Stream](/reference/web-sdk-v-5/streams/stream)</span> Required
 
-<h3 id="createvideorenderer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createVideoRenderer</h3>
+Audio stream
 
-<div className="sdk-reference-signature">
+</div>
 
-`createVideoRenderer(stream: `[`Stream`](/reference/websdk5/stream/stream)`): `[`VideoRenderer`](/reference/websdk5/stream/videorenderer)
+<div className="sdk-reference-member-title">
+
+### createVideoRenderer [#createvideorenderer]
+
+<a className="sdk-reference-permalink" href="#createvideorenderer" aria-label="Copy link to createVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+createVideoRenderer(stream: [Stream](/reference/web-sdk-v-5/streams/stream)): [VideoRenderer](/reference/web-sdk-v-5/streams/videorenderer)
 
 </div>
 
@@ -55,17 +59,24 @@ Creates a video renderer for a stream.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createvideorenderer-parameter-stream" className="sdk-reference-anchor" />`stream` | [`Stream`](/reference/websdk5/stream/stream) | Required |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="createvideorenderer-parameter-stream">
 
-**Returns:** [VideoRenderer](/reference/websdk5/stream/videorenderer)
+**stream** <span className="sdk-reference-field-type">[Stream](/reference/web-sdk-v-5/streams/stream)</span> Required
 
-<h3 id="removebystreamid" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeByStreamId</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-member-title">
 
-`removeByStreamId(id: string): void`
+### removeByStreamId [#removebystreamid]
+
+<a className="sdk-reference-permalink" href="#removebystreamid" aria-label="Copy link to removeByStreamId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeByStreamId(id: string): void
 
 </div>
 
@@ -73,17 +84,26 @@ Removes a renderer by the id of the stream that the renderer currently renders.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removebystreamid-parameter-id" className="sdk-reference-anchor" />`id` | `string` | Required | Stream id |
+<div className="sdk-reference-field sdk-reference-field-row" id="removebystreamid-parameter-id">
 
-**Returns:** void
+**id** <span className="sdk-reference-field-type">string</span> Required
 
-<h3 id="updatespeaker" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateSpeaker</h3>
+Stream id
 
-<div className="sdk-reference-signature">
+</div>
 
-`updateSpeaker(streamId: string, speakerId: string): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### updateSpeaker [#updatespeaker]
+
+<a className="sdk-reference-permalink" href="#updatespeaker" aria-label="Copy link to updateSpeaker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+updateSpeaker(streamId: string, speakerId: string): Promise&lt;void&gt;
 
 </div>
 
@@ -91,18 +111,34 @@ Changes the audio renderer output to the specified device id.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="updatespeaker-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `string` | Required | Id of the stream which renderer should change the output |
-| <a id="updatespeaker-parameter-speakerid" className="sdk-reference-anchor" />`speakerId` | `string` | Required | Output device id |
+<div className="sdk-reference-field sdk-reference-field-row" id="updatespeaker-parameter-streamid">
 
-**Returns:** Promise&lt;void>
+**streamId** <span className="sdk-reference-field-type">string</span> Required
 
-<h3 id="updatestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateStream</h3>
+Id of the stream which renderer should change the output
 
-<div className="sdk-reference-signature">
+</div>
 
-`updateStream(oldStreamId: string, newStream: `[`Stream`](/reference/websdk5/stream/stream)`): void`
+<div className="sdk-reference-field sdk-reference-field-row" id="updatespeaker-parameter-speakerid">
+
+**speakerId** <span className="sdk-reference-field-type">string</span> Required
+
+Output device id
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateStream [#updatestream]
+
+<a className="sdk-reference-permalink" href="#updatestream" aria-label="Copy link to updateStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+updateStream(oldStreamId: string, newStream: [Stream](/reference/web-sdk-v-5/streams/stream)): void
 
 </div>
 
@@ -110,36 +146,37 @@ Replaces a stream for a renderer.
 
 **Parameters**
 
-<div className="sdk-reference-field" id="updatestream-parameter-oldstreamid">
+<div className="sdk-reference-field sdk-reference-field-row" id="updatestream-parameter-oldstreamid">
 
-`oldStreamId` · Required
-
-**Type:** string
+**oldStreamId** <span className="sdk-reference-field-type">string</span> Required
 
 Stream that is currently rendered
 
 </div>
 
-<div className="sdk-reference-field" id="updatestream-parameter-newstream">
+<div className="sdk-reference-field sdk-reference-field-row" id="updatestream-parameter-newstream">
 
-`newStream` · Required
-
-**Type:** [Stream](/reference/websdk5/stream/stream)
+**newStream** <span className="sdk-reference-field-type">[Stream](/reference/web-sdk-v-5/streams/stream)</span> Required
 
 Stream that should be rendered in the renderer that renders a stream with
 `oldStreamId`
 
 </div>
 
-**Returns:** void
-
 ## Properties
 
-<h3 id="renderers" className="sdk-reference-member-heading">renderers</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### renderers [#renderers]
 
-`renderers: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Map<string, null | `[`Renderer`](/reference/websdk5/stream/renderer)`>>`
+<a className="sdk-reference-permalink" href="#renderers" aria-label="Copy link to renderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+renderers: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;Map&lt;string, null | [Renderer](/reference/web-sdk-v-5/streams/renderer)&gt;&gt;
 
 </div>
 

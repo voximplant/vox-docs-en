@@ -336,8 +336,17 @@ html.dark .theme-dark-asset {
 }
 
 /* Generated client SDK reference. */
-.sdk-reference-index,
-.sdk-reference-member-index {
+/* Generated client SDK reference. */
+/* Fern's mobile TOC flag is site-wide; keep the new bar on client SDK pages. */
+html:not(:has(main:is(
+  [data-fern-active-slugs^="reference/android-sdk-v-3/"],
+  [data-fern-active-slugs^="reference/i-os-sdk-v-3/"],
+  [data-fern-active-slugs^="reference/web-sdk-v-5/"]
+))) .toc-mobile-bar {
+  display: none;
+}
+
+.sdk-reference-index {
   margin-block: 1.5rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--grayscale-a6, currentColor);
@@ -345,37 +354,66 @@ html.dark .theme-dark-asset {
 }
 
 .sdk-reference-index > :first-child,
-.sdk-reference-member-index > :first-child,
 .sdk-reference-field > :first-child {
   margin-top: 0;
 }
 
 .sdk-reference-index > :last-child,
-.sdk-reference-member-index > :last-child,
 .sdk-reference-field > :last-child {
   margin-bottom: 0;
 }
 
-.sdk-reference-member-index ul {
+.sdk-reference-member-title {
+  position: relative;
+}
+
+.sdk-reference-member-title > :is(h2, h3) {
+  padding-inline-end: 2rem;
+  cursor: auto !important; /* Astro renders Fern's native click affordance without its handler. */
+}
+
+@media (width < 80rem) {
+  .sdk-reference-member-title > :is(h2, h3)[id] {
+    /* A direct fragment can scroll before Fern measures the 41px mobile TOC.
+       Fill only the missing offset; hydrated navigation already includes it. */
+    scroll-margin-block-start: max(0px, 2.5625rem - var(--mobile-toc-height, 0px));
+  }
+}
+
+.sdk-reference-permalink {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 0.25rem 1.25rem;
-  list-style: none;
-  padding-left: 0;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
 }
 
-.sdk-reference-member-index li {
-  margin-block: 0;
-  overflow-wrap: anywhere;
+.sdk-reference-permalink::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 13.5a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.6 1.6m2.3 3.6a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.6-1.6'/%3E%3C/svg%3E");
 }
 
-.sdk-reference-member-index li > p {
-  margin-block: 0;
+.sdk-reference-permalink:hover,
+.sdk-reference-permalink:focus-visible {
+  background-color: var(--grayscale-a4, rgba(125, 125, 125, 0.2));
 }
 
-.sdk-reference-member-heading {
-  padding-top: 1rem;
-  border-top: 1px solid var(--grayscale-a6, currentColor);
+.sdk-reference-permalink[data-copied]::after {
+  content: "Copied";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-end: 0;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--grayscale-a6, currentColor);
+  border-radius: 0.25rem;
+  background: var(--background, Canvas);
+  font-size: 0.75rem;
 }
 
 .sdk-reference-signature {
@@ -419,7 +457,8 @@ html.dark .theme-dark-asset {
   margin-top: 0.25rem;
 }
 
-.sdk-reference-swift {
+/* Keep the DocC class names as aliases for the existing iOS snapshots. */
+:is(.sdk-reference-typed, .sdk-reference-swift) {
   --sdk-token-keyword: #783a9b;
   --sdk-token-attribute: #765617;
   --sdk-token-type: #205a7c;
@@ -429,15 +468,14 @@ html.dark .theme-dark-asset {
   white-space: normal;
 }
 
-html.dark .sdk-reference-swift,
-html.dark .sdk-reference-swift-field {
+html.dark :is(.sdk-reference-typed, .sdk-reference-swift, .sdk-reference-field-row, .sdk-reference-swift-field) {
   --sdk-token-keyword: #d9a6f4;
   --sdk-token-attribute: #dfc384;
   --sdk-token-type: #98cfe8;
   --sdk-field-type: #bbb6c3;
 }
 
-.sdk-reference-swift p {
+:is(.sdk-reference-typed, .sdk-reference-swift) p {
   min-width: fit-content;
   white-space: pre;
 }
@@ -454,7 +492,7 @@ html.dark .sdk-reference-swift-field {
   color: var(--sdk-token-type);
 }
 
-.sdk-reference-swift a {
+:is(.sdk-reference-typed, .sdk-reference-swift) a {
   color: var(--sdk-token-type);
 }
 
@@ -495,7 +533,7 @@ html.dark .sdk-reference-swift-field {
   margin-top: 0.25rem;
 }
 
-.sdk-reference-swift-field {
+:is(.sdk-reference-field-row, .sdk-reference-swift-field) {
   --sdk-field-type: #625e69;
   margin-block: 0;
   padding: 0.625rem 0;
@@ -503,11 +541,11 @@ html.dark .sdk-reference-swift-field {
   border-block-end: 1px solid var(--grayscale-a6, rgba(125, 125, 125, 0.2));
 }
 
-.sdk-reference-swift-field > p:first-child {
+:is(.sdk-reference-field-row, .sdk-reference-swift-field) > p:first-child {
   margin-block: 0;
 }
 
-.sdk-reference-swift-field p + p {
+:is(.sdk-reference-field-row, .sdk-reference-swift-field) p + p {
   margin-block: 0.25rem 0;
 }
 

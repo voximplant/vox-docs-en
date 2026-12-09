@@ -38,7 +38,7 @@ Class that represents a call and provides the API to manage it.
 
 CallKit UUID that may be used to match an incoming call with a push notification received before.
 
-Always nil for outgoing calls on a [VICall](/reference/iossdk/calls/vicall) instance creation.
+Always nil for outgoing calls on a [VICall](/reference/i-os-sdk-v-3/calls/vicall) instance creation.
 
 For outgoing calls it is recommended to set [CXStartCallAction.callUUID](https://developer.apple.com/documentation/callkit/cxstartcallaction) value to this property on handling CXStartCallAction
 
@@ -50,23 +50,23 @@ For outgoing calls it is recommended to set [CXStartCallAction.callUUID](https:/
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> callUpgradeHandler: ((<span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallUpgradeDecision</span>](/reference/iossdk/calls/vicallupgradedecision)) -&gt; <span className="sdk-reference-token-type">Void</span>) -&gt; <span className="sdk-reference-token-type">Void</span>)?
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> callUpgradeHandler: ((<span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallUpgradeDecision</span>](/reference/i-os-sdk-v-3/calls/vicallupgradedecision)) -&gt; <span className="sdk-reference-token-type">Void</span>) -&gt; <span className="sdk-reference-token-type">Void</span>)?
 
 </div>
 
 Triggered when the remote participant enables video during an audio call, allowing the application to accept or reject switching the call to video.
 
-The handler receives a callback that should be invoked exactly once with a configured [VICallUpgradeDecision](/reference/iossdk/calls/vicallupgradedecision) object:
+The handler receives a callback that should be invoked exactly once with a configured [VICallUpgradeDecision](/reference/i-os-sdk-v-3/calls/vicallupgradedecision) object:
 
-- [accept()](/reference/iossdk/calls/vicallupgradedecision#symbol-e42376a92ceee6af) — enables receiving the remote video.
-- [acceptAndSend(localVideoStream:completion:)](/reference/iossdk/calls/vicallupgradedecision#symbol-1745cea1f091cc96) — enables receiving and start sending the provided local video stream.
-- [reject()](/reference/iossdk/calls/vicallupgradedecision#symbol-8d46a7f1018f543d) — keeps the call audio-only and declines the remote video.
+- [accept()](/reference/i-os-sdk-v-3/calls/vicallupgradedecision#symbol-e42376a92ceee6af) — enables receiving the remote video.
+- [acceptAndSend(localVideoStream:completion:)](/reference/i-os-sdk-v-3/calls/vicallupgradedecision#symbol-1745cea1f091cc96) — enables receiving and start sending the provided local video stream.
+- [reject()](/reference/i-os-sdk-v-3/calls/vicallupgradedecision#symbol-8d46a7f1018f543d) — keeps the call audio-only and declines the remote video.
 
 If this property is nil (the default), the upgrade is accepted automatically and video receiving is enabled.
 
-The handler should provide a decision within 20 seconds. If it does not, the call upgrade is rejected automatically and [callUpgradeTimeoutHandler](/reference/iossdk/calls/vicall#symbol-14dad8123e057b3b) is invoked.
+The handler should provide a decision within 20 seconds. If it does not, the call upgrade is rejected automatically and [callUpgradeTimeoutHandler](/reference/i-os-sdk-v-3/calls/vicall#symbol-14dad8123e057b3b) is invoked.
 
-If the call has already been upgraded to video, [callUpgradeHandler](/reference/iossdk/calls/vicall#symbol-116c25a32daa1d14) is not invoked when the remote participant enables video again.
+If the call has already been upgraded to video, [callUpgradeHandler](/reference/i-os-sdk-v-3/calls/vicall#symbol-116c25a32daa1d14) is not invoked when the remote participant enables video again.
 
 This handler is executed on the delegateQueue queue.
 
@@ -74,7 +74,7 @@ This handler is executed on the delegateQueue queue.
 
 <Note>
 
-An audio call is one that is established with [localVideoStream](/reference/iossdk/calls/vicallsettings#symbol-6fd7a38891511931) is ``nil`` and [receiveVideo](/reference/iossdk/calls/vicallsettings#symbol-45621f12c82c3938) is ``false``.
+An audio call is one that is established with [localVideoStream](/reference/i-os-sdk-v-3/calls/vicallsettings#symbol-6fd7a38891511931) is ``nil`` and [receiveVideo](/reference/i-os-sdk-v-3/calls/vicallsettings#symbol-45621f12c82c3938) is ``false``.
 
 </Note>
 
@@ -84,7 +84,7 @@ An audio call is one that is established with [localVideoStream](/reference/ioss
 
 <Note>
 
-The handler is not invoked if video receiving enables automatically. For example, when [localVideoStream](/reference/iossdk/calls/vicallsettings#symbol-6fd7a38891511931) is set but [receiveVideo](/reference/iossdk/calls/vicallsettings#symbol-45621f12c82c3938) is ``false`` at the call start. In such cases, video receiving enables automatically without invoking the handler.
+The handler is not invoked if video receiving enables automatically. For example, when [localVideoStream](/reference/i-os-sdk-v-3/calls/vicallsettings#symbol-6fd7a38891511931) is set but [receiveVideo](/reference/i-os-sdk-v-3/calls/vicallsettings#symbol-45621f12c82c3938) is ``false`` at the call start. In such cases, video receiving enables automatically without invoking the handler.
 
 </Note>
 
@@ -102,13 +102,13 @@ The handler is not invoked if video receiving enables automatically. For example
 
 </div>
 
-Triggered when [callUpgradeHandler](/reference/iossdk/calls/vicall#symbol-116c25a32daa1d14) does not provide a decision within 20 seconds.
+Triggered when [callUpgradeHandler](/reference/i-os-sdk-v-3/calls/vicall#symbol-116c25a32daa1d14) does not provide a decision within 20 seconds.
 
 Use this handler to dismiss any upgrade request presented to the user or to notify the user that the call upgrade times out.
 
 When the timeout expires, the SDK rejects the upgrade automatically and the call remains audio-only. No further action is required in this handler.
 
-This handler is executed on the delegate queue. It is optional and is never invoked when [callUpgradeHandler](/reference/iossdk/calls/vicall#symbol-116c25a32daa1d14) is not set.
+This handler is executed on the delegate queue. It is optional and is never invoked when [callUpgradeHandler](/reference/i-os-sdk-v-3/calls/vicall#symbol-116c25a32daa1d14) is not set.
 
 <a className="sdk-reference-anchor" id="symbol-c424b26209aeb3cb" />
 
@@ -118,7 +118,7 @@ This handler is executed on the delegate queue. It is optional and is never invo
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VICallDelegate</span>](/reference/iossdk/calls/vicalldelegate)?
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VICallDelegate</span>](/reference/i-os-sdk-v-3/calls/vicalldelegate)?
 
 </div>
 
@@ -132,7 +132,7 @@ Call delegate.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">let</span> direction: [<span className="sdk-reference-token-type">VICallDirection</span>](/reference/iossdk/calls/vicalldirection)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">let</span> direction: [<span className="sdk-reference-token-type">VICallDirection</span>](/reference/i-os-sdk-v-3/calls/vicalldirection)
 
 </div>
 
@@ -202,7 +202,7 @@ Whether the call is on hold.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> localVideoStreams: \[[<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> localVideoStreams: \[[<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -218,7 +218,7 @@ This array can contain the local video stream instance before a call has been es
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteAudioStreams: \[[<span className="sdk-reference-token-type">VIRemoteAudioStream</span>](/reference/iossdk/calls/viremoteaudiostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteAudioStreams: \[[<span className="sdk-reference-token-type">VIRemoteAudioStream</span>](/reference/i-os-sdk-v-3/calls/viremoteaudiostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -232,7 +232,7 @@ Array of the remote audio streams that are currently being received.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteVideoStreams: \[[<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/iossdk/calls/viremotevideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteVideoStreams: \[[<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/i-os-sdk-v-3/calls/viremotevideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -246,7 +246,7 @@ Array of the remote video streams that are currently being received.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> state: [<span className="sdk-reference-token-type">VICallState</span>](/reference/iossdk/calls/vicallstate) &#123; get &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> state: [<span className="sdk-reference-token-type">VICallState</span>](/reference/i-os-sdk-v-3/calls/vicallstate) &#123; get &#125;
 
 </div>
 
@@ -268,7 +268,7 @@ Call participant user name.
 
 Not nil for incoming calls.
 
-Nil for outgoing calls until ``VICallDelegate/call(_:didConnectWithHeaders:)`` is triggered.
+Nil for outgoing calls until [call(_:didConnectWithVideo:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-7ff005cb6c154788) is triggered.
 
 <a className="sdk-reference-anchor" id="symbol-bc105f0ed43d7fc8" />
 
@@ -286,7 +286,7 @@ Call participant user display name.
 
 Not nil for incoming calls.
 
-Nil for outgoing calls until ``VICallDelegate/call(_:didConnectWithHeaders:)`` is triggered.
+Nil for outgoing calls until [call(_:didConnectWithVideo:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-7ff005cb6c154788) is triggered.
 
 ## Methods
 
@@ -298,7 +298,7 @@ Nil for outgoing calls until ``VICallDelegate/call(_:didConnectWithHeaders:)`` i
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span>(answerWithSettings:) <span className="sdk-reference-token-keyword">func</span> answer(with settings: [<span className="sdk-reference-token-type">VICallSettings</span>](/reference/iossdk/calls/vicallsettings))
+<span className="sdk-reference-token-attribute">@objc</span>(answerWithSettings:) <span className="sdk-reference-token-keyword">func</span> answer(with settings: [<span className="sdk-reference-token-type">VICallSettings</span>](/reference/i-os-sdk-v-3/calls/vicallsettings))
 
 </div>
 
@@ -308,9 +308,9 @@ Answers an incoming call.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**settings** <span className="sdk-reference-field-type">[VICallSettings](/reference/iossdk/calls/vicallsettings)</span>
+**settings** <span className="sdk-reference-field-type">[VICallSettings](/reference/i-os-sdk-v-3/calls/vicallsettings)</span>
 
-Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc. Any changes to the [VICallSettings](/reference/iossdk/calls/vicallsettings) object after calling this method have no effect.
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc. Any changes to the [VICallSettings](/reference/i-os-sdk-v-3/calls/vicallsettings) object after calling this method have no effect.
 
 </div>
 
@@ -318,10 +318,10 @@ It is possible to answer a call with video while the application is in the backg
 
 Does nothing if the method is called for an outgoing call.
 
-Calling this method initiates the connection process. One of the following [VICallDelegate](/reference/iossdk/calls/vicalldelegate) events is triggered as a result:
+Calling this method initiates the connection process. One of the following [VICallDelegate](/reference/i-os-sdk-v-3/calls/vicalldelegate) events is triggered as a result:
 
-- [call(_:didConnectWithVideo:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-7ff005cb6c154788) is triggered when the call connects successfully.
-- [call(_:didFailWithError:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered if the call fails to connect.
+- [call(_:didConnectWithVideo:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-7ff005cb6c154788) is triggered when the call connects successfully.
+- [call(_:didFailWithError:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered if the call fails to connect.
 
 <a className="sdk-reference-anchor" id="symbol-ee9d85b1dbc942a8" />
 
@@ -347,12 +347,12 @@ Optional set of headers to send to the Voximplant Cloud. Names should begin with
 
 </div>
 
-Calling this method terminates the call. The following [VICallDelegate](/reference/iossdk/calls/vicalldelegate) events are triggered depending on the call state:
+Calling this method terminates the call. The following [VICallDelegate](/reference/i-os-sdk-v-3/calls/vicalldelegate) events are triggered depending on the call state:
 
-- [call(_:didDisconnectWithReason:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the local call instance.
-- [call(_:didDisconnectWithReason:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the remote participant side if the call has connected.
-- [call(_:didDisconnectWithReason:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the callee side if an outgoing call is still connecting.
-- [call(_:didFailWithError:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered on the caller side if an incoming call has not been answered.
+- [call(_:didDisconnectWithReason:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the local call instance.
+- [call(_:didDisconnectWithReason:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the remote participant side if the call has connected.
+- [call(_:didDisconnectWithReason:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the callee side if an outgoing call is still connecting.
+- [call(_:didFailWithError:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered on the caller side if an incoming call has not been answered.
 
 <a className="sdk-reference-anchor" id="symbol-640b2a5b6fb6e43c" />
 
@@ -362,7 +362,7 @@ Calling this method terminates the call. The following [VICallDelegate](/referen
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> hold(\_ hold: <span className="sdk-reference-token-type">Bool</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> hold(\_ hold: <span className="sdk-reference-token-type">Bool</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -380,9 +380,9 @@ Whether to hold or unhold the call
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -394,7 +394,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> muteAudio(\_ mute: <span className="sdk-reference-token-type">Bool</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> muteAudio(\_ mute: <span className="sdk-reference-token-type">Bool</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -412,9 +412,9 @@ Whether the audio should be muted
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -426,7 +426,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span>(rejectWithMode:headers:) <span className="sdk-reference-token-keyword">func</span> reject(<br />&#160;&#160;&#160;&#160;with mode: [<span className="sdk-reference-token-type">VIRejectMode</span>](/reference/iossdk/calls/virejectmode),<br />&#160;&#160;&#160;&#160;headers: \[<span className="sdk-reference-token-type">String</span> : <span className="sdk-reference-token-type">String</span>\]? = <span className="sdk-reference-token-keyword">nil</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span>(rejectWithMode:headers:) <span className="sdk-reference-token-keyword">func</span> reject(<br />&#160;&#160;&#160;&#160;with mode: [<span className="sdk-reference-token-type">VIRejectMode</span>](/reference/i-os-sdk-v-3/calls/virejectmode),<br />&#160;&#160;&#160;&#160;headers: \[<span className="sdk-reference-token-type">String</span> : <span className="sdk-reference-token-type">String</span>\]? = <span className="sdk-reference-token-keyword">nil</span><br />)
 
 </div>
 
@@ -436,7 +436,7 @@ Rejects an incoming call.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**mode** <span className="sdk-reference-field-type">[VIRejectMode](/reference/iossdk/calls/virejectmode)</span>
+**mode** <span className="sdk-reference-field-type">[VIRejectMode](/reference/i-os-sdk-v-3/calls/virejectmode)</span>
 
 Call rejection mode
 
@@ -452,10 +452,10 @@ Optional set of headers to send to the Voximplant Cloud. Names should begin with
 
 Does nothing if the method is called for an outgoing call.
 
-Calling this method terminates the incoming call attempt. The following [VICallDelegate](/reference/iossdk/calls/vicalldelegate) events are triggered as a result:
+Calling this method terminates the incoming call attempt. The following [VICallDelegate](/reference/i-os-sdk-v-3/calls/vicalldelegate) events are triggered as a result:
 
-- [call(_:didDisconnectWithReason:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the callee side.
-- [call(_:didFailWithError:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered on the caller side.
+- [call(_:didDisconnectWithReason:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-1ece00171ff67b73) is triggered on the callee side.
+- [call(_:didFailWithError:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered on the caller side.
 
 <a className="sdk-reference-anchor" id="symbol-6f5bbae417fcf757" />
 
@@ -465,7 +465,7 @@ Calling this method terminates the incoming call attempt. The following [VICallD
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> replaceSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> replaceSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -475,7 +475,7 @@ Replaces the local video stream that is currently being sent to the call with an
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/iossdk/calls/vilocalvideostream)</span>
+**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/i-os-sdk-v-3/calls/vilocalvideostream)</span>
 
 New local video stream
 
@@ -483,13 +483,13 @@ New local video stream
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
-If the new local video stream has a different video source type, the other call participant receives the [call(_:didChangeRemoteVideoStreamSource:)](/reference/iossdk/calls/vicalldelegate#symbol-587c4a8992c371dd) event.
+If the new local video stream has a different video source type, the other call participant receives the [call(_:didChangeRemoteVideoStreamSource:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-587c4a8992c371dd) event.
 
 <a className="sdk-reference-anchor" id="symbol-83b182d9e0a16db7" />
 
@@ -499,7 +499,7 @@ If the new local video stream has a different video source type, the other call 
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> sendDTMF(\_ dtmf: <span className="sdk-reference-token-type">String</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> sendDTMF(\_ dtmf: <span className="sdk-reference-token-type">String</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -517,9 +517,9 @@ DTMF(s)
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -605,11 +605,11 @@ Starts an outgoing call.
 
 Does nothing if the method is called for an incoming call.
 
-Calling this method initiates the call setup. The following [VICallDelegate](/reference/iossdk/calls/vicalldelegate) events may be triggered as a result:
+Calling this method initiates the call setup. The following [VICallDelegate](/reference/i-os-sdk-v-3/calls/vicalldelegate) events may be triggered as a result:
 
-- [call(_:didStartRingingWithHeaders:)](/reference/iossdk/calls/vicalldelegate#symbol-34e868e1c43cc8dd) is triggered when the remote participant’s device starts ringing.
-- [call(_:didConnectWithVideo:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-7ff005cb6c154788) is triggered when the call connects successfully.
-- [call(_:didFailWithError:headers:)](/reference/iossdk/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered if the call fails to connect, including when the callee rejects the call.
+- [call(_:didStartRingingWithHeaders:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-34e868e1c43cc8dd) is triggered when the remote participant’s device starts ringing.
+- [call(_:didConnectWithVideo:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-7ff005cb6c154788) is triggered when the call connects successfully.
+- [call(_:didFailWithError:headers:)](/reference/i-os-sdk-v-3/calls/vicalldelegate#symbol-a291f746b32b1239) is triggered if the call fails to connect, including when the callee rejects the call.
 
 <a className="sdk-reference-anchor" id="symbol-08c162da5f755f17" />
 
@@ -619,7 +619,7 @@ Calling this method initiates the call setup. The following [VICallDelegate](/re
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -629,7 +629,7 @@ Starts sending video to the call.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/iossdk/calls/vilocalvideostream)</span>
+**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/i-os-sdk-v-3/calls/vilocalvideostream)</span>
 
 Local video stream
 
@@ -637,17 +637,17 @@ Local video stream
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
-If the call starts as an audio call ([localVideoStream](/reference/iossdk/calls/vicallsettings#symbol-6fd7a38891511931) is ``nil`` and [receiveVideo](/reference/iossdk/calls/vicallsettings#symbol-45621f12c82c3938) is ``false``), starting to send video also enables receiving video.
+If the call starts as an audio call ([localVideoStream](/reference/i-os-sdk-v-3/calls/vicallsettings#symbol-6fd7a38891511931) is ``nil`` and [receiveVideo](/reference/i-os-sdk-v-3/calls/vicallsettings#symbol-45621f12c82c3938) is ``false``), starting to send video also enables receiving video.
 
-In an audio call, the SDK triggers the remote participant’s  [callUpgradeHandler](/reference/iossdk/calls/vicall#symbol-116c25a32daa1d14), if set, to accept or reject switching the call to video.
+In an audio call, the SDK triggers the remote participant’s  [callUpgradeHandler](/reference/i-os-sdk-v-3/calls/vicall#symbol-116c25a32daa1d14), if set, to accept or reject switching the call to video.
 
-If the call already sends a video stream, use [replaceSendingVideo(with:completion:)](/reference/iossdk/calls/vicall#symbol-6f5bbae417fcf757) to replace the video without stopping the current video feed.
+If the call already sends a video stream, use [replaceSendingVideo(with:completion:)](/reference/i-os-sdk-v-3/calls/vicall#symbol-6f5bbae417fcf757) to replace the video without stopping the current video feed.
 
 <a className="sdk-reference-anchor" id="symbol-a222fdc068368063" />
 
@@ -657,7 +657,7 @@ If the call already sends a video stream, use [replaceSendingVideo(with:completi
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopSendingVideo(completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopSendingVideo(completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -667,9 +667,9 @@ Stops sending video in the call.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 

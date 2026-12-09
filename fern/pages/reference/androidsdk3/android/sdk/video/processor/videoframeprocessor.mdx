@@ -1,0 +1,60 @@
+---
+title: "VideoFrameProcessor"
+subtitle: "Android SDK v3 API reference"
+---
+
+Interface for applying custom processing to [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe) instances.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> VideoFrameProcessor
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### process [#process]
+
+<a className="sdk-reference-permalink" href="#process" aria-label="Copy link to process" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> process(frame: [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe)): [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe)?
+
+</div>
+
+Processes an incoming [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe).
+
+Returns a new frame with processing applied, or null to keep the frame unchanged.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="process-parameter-frame">
+
+**frame** <span className="sdk-reference-field-type">[VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe)</span> Required
+
+Frame to process
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### release [#release]
+
+<a className="sdk-reference-permalink" href="#release" aria-label="Copy link to release" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> release(): Unit
+
+</div>
+
+Releases resources owned by this processor.

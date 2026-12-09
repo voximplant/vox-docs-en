@@ -26,7 +26,7 @@ Use this API for application sounds such as a ringtone or hold music. Supported 
 
 Outside a call or conference, playback configures the audio session with the ``.playback`` category. During a call or conference, playback reuses the existing ``.playAndRecord`` plus ``.voiceChat`` session.
 
-Multiple [VIAudioFile](/reference/iossdk/core/viaudiofile) instances can play at the same time.
+Multiple [VIAudioFile](/reference/i-os-sdk-v-3/core/viaudiofile) instances can play at the same time.
 
 ## Initializers
 
@@ -56,7 +56,7 @@ Audio file contents.
 
 **Throws**
 
-[VIAudioFileError](/reference/iossdk/core/viaudiofileerror) with [VIAudioFileErrorType.failedToInitialize](/reference/iossdk/core/viaudiofileerrortype#symbol-748a29a837bd3b1e) if the player cannot be created.
+[VIAudioFileError](/reference/i-os-sdk-v-3/core/viaudiofileerror) with [VIAudioFileErrorType.failedToInitialize](/reference/i-os-sdk-v-3/core/viaudiofileerrortype#symbol-748a29a837bd3b1e) if the player cannot be created.
 
 <a className="sdk-reference-anchor" id="symbol-91faa885adfea8d0" />
 
@@ -84,7 +84,7 @@ Local file URL of the audio resource.
 
 **Throws**
 
-[VIAudioFileError](/reference/iossdk/core/viaudiofileerror) with [VIAudioFileErrorType.failedToInitialize](/reference/iossdk/core/viaudiofileerrortype#symbol-748a29a837bd3b1e) if the player cannot be created.
+[VIAudioFileError](/reference/i-os-sdk-v-3/core/viaudiofileerror) with [VIAudioFileErrorType.failedToInitialize](/reference/i-os-sdk-v-3/core/viaudiofileerrortype#symbol-748a29a837bd3b1e) if the player cannot be created.
 
 ## Properties
 
@@ -96,11 +96,11 @@ Local file URL of the audio resource.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIAudioFileDelegate</span>](/reference/iossdk/core/viaudiofiledelegate)?
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIAudioFileDelegate</span>](/reference/i-os-sdk-v-3/core/viaudiofiledelegate)?
 
 </div>
 
-Object that conforms to the [VIAudioFileDelegate](/reference/iossdk/core/viaudiofiledelegate) protocol to receive playback events.
+Object that conforms to the [VIAudioFileDelegate](/reference/i-os-sdk-v-3/core/viaudiofiledelegate) protocol to receive playback events.
 
 <a className="sdk-reference-anchor" id="symbol-946bdb0e217f1a22" />
 
@@ -144,7 +144,7 @@ File URL used to create this player, or ``nil`` if the player was created from d
 
 </div>
 
-Pauses playback and reports [audioFile(_:didStopPlaying:)](/reference/iossdk/core/viaudiofiledelegate#symbol-cdb3cad399a0fb0d) with a ``nil`` error.
+Pauses playback and reports [audioFile(_:didStopPlaying:)](/reference/i-os-sdk-v-3/core/viaudiofiledelegate#symbol-cdb3cad399a0fb0d) with a ``nil`` error.
 
 Has no effect if the file is not playing.
 
@@ -162,7 +162,7 @@ Has no effect if the file is not playing.
 
 Starts playback once from the current position.
 
-Reports the result via [audioFile(_:didStartPlaying:)](/reference/iossdk/core/viaudiofiledelegate#symbol-b169f45b01df2a07). If the file is already playing, reports [VIAudioFileErrorType.alreadyPlaying](/reference/iossdk/core/viaudiofileerrortype#symbol-a0f1c767c1a3a626).
+Reports the result via [audioFile(_:didStartPlaying:)](/reference/i-os-sdk-v-3/core/viaudiofiledelegate#symbol-b169f45b01df2a07). If the file is already playing, reports [VIAudioFileErrorType.alreadyPlaying](/reference/i-os-sdk-v-3/core/viaudiofileerrortype#symbol-a0f1c767c1a3a626).
 
 <a className="sdk-reference-anchor" id="symbol-a1bfb57f7dccd778" />
 
@@ -178,7 +178,7 @@ Reports the result via [audioFile(_:didStartPlaying:)](/reference/iossdk/core/vi
 
 Starts looped playback from the current position.
 
-Reports the result via [audioFile(_:didStartPlaying:)](/reference/iossdk/core/viaudiofiledelegate#symbol-b169f45b01df2a07). If the file is already playing, reports [VIAudioFileErrorType.alreadyPlaying](/reference/iossdk/core/viaudiofileerrortype#symbol-a0f1c767c1a3a626).
+Reports the result via [audioFile(_:didStartPlaying:)](/reference/i-os-sdk-v-3/core/viaudiofiledelegate#symbol-b169f45b01df2a07). If the file is already playing, reports [VIAudioFileErrorType.alreadyPlaying](/reference/i-os-sdk-v-3/core/viaudiofileerrortype#symbol-a0f1c767c1a3a626).
 
 <a className="sdk-reference-anchor" id="symbol-8281134274c010b7" />
 
@@ -192,7 +192,7 @@ Reports the result via [audioFile(_:didStartPlaying:)](/reference/iossdk/core/vi
 
 </div>
 
-Stops playback, resets the position to the beginning, and reports [audioFile(_:didStopPlaying:)](/reference/iossdk/core/viaudiofiledelegate#symbol-cdb3cad399a0fb0d) with a ``nil`` error.
+Stops playback, resets the position to the beginning, and reports [audioFile(_:didStopPlaying:)](/reference/i-os-sdk-v-3/core/viaudiofiledelegate#symbol-cdb3cad399a0fb0d) with a ``nil`` error.
 
 Has no effect if the file is not playing.
 

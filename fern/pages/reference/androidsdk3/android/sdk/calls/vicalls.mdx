@@ -1,58 +1,65 @@
 ---
-title: "VICalls (object)"
+title: "VICalls"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Interface that creates calls, conferences.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [createCall](/reference/androidsdk3/android/sdk/calls/vicalls#createcall)
-- [createConference](/reference/androidsdk3/android/sdk/calls/vicalls#createconference)
-- [getMissingPermissions](/reference/androidsdk3/android/sdk/calls/vicalls#getmissingpermissions)
-- [initialize](/reference/androidsdk3/android/sdk/calls/vicalls#initialize)
-- [setIncomingCallListener](/reference/androidsdk3/android/sdk/calls/vicalls#setincomingcalllistener)
-
-**Properties**
-
-- [calls](/reference/androidsdk3/android/sdk/calls/vicalls#calls)
-- [conferences](/reference/androidsdk3/android/sdk/calls/vicalls#conferences)
-- [eglBase](/reference/androidsdk3/android/sdk/calls/vicalls#eglbase)
-- [isInitialized](/reference/androidsdk3/android/sdk/calls/vicalls#isinitialized)
-- [version](/reference/androidsdk3/android/sdk/calls/vicalls#version)
+<span className="sdk-reference-token-keyword">object</span> VICalls
 
 </div>
 
 ## Methods
 
-<h3 id="createcall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createCall</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### createCall [#createcall]
 
-`fun createCall(number: String, callSettings: `[`CallSettings`](/reference/androidsdk3/android/sdk/calls/callsettings)`): `[`Call`](/reference/androidsdk3/android/sdk/calls/call)`?`
+<a className="sdk-reference-permalink" href="#createcall" aria-label="Copy link to createCall" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Creates a new call instance. Call should be then started via [Call.start](/reference/androidsdk3/android/sdk/calls/call#start) API.
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> createCall(number: String, callSettings: [CallSettings](/reference/android-sdk-v-3/calls/callsettings)): [Call](/reference/android-sdk-v-3/calls/call)?
+
+</div>
+
+Creates a new call instance. Call should be then started via [Call.start](/reference/android-sdk-v-3/calls/call#start) API.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createcall-parameter-number" className="sdk-reference-anchor" />`number` | `String` |  | SIP URI, username or phone number to make call to. Actual routing is then performed by VoxEngine scenario. See [this article](https://voximplant.com/docs/getting-started/basic-concepts/routing-rules) to learn more about routing |
-| <a id="createcall-parameter-callsettings" className="sdk-reference-anchor" />`callSettings` | [`CallSettings`](/reference/androidsdk3/android/sdk/calls/callsettings) |  | Call settings with additional call parameters, such as preferred video codec, custom data, extra headers, etc. |
+<div className="sdk-reference-field sdk-reference-field-row" id="createcall-parameter-number">
 
-**Returns:** [Call](/reference/androidsdk3/android/sdk/calls/call)?
+**number** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="createconference" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createConference</h3>
+SIP URI, username or phone number to make call to. Actual routing is then performed by VoxEngine scenario. See [this article](https://voximplant.com/docs/getting-started/basic-concepts/routing-rules) to learn more about routing
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun createConference(number: String, conferenceSettings: `[`ConferenceSettings`](/reference/androidsdk3/android/sdk/calls/conferencesettings)`): `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`?`
+<div className="sdk-reference-field sdk-reference-field-row" id="createcall-parameter-callsettings">
+
+**callSettings** <span className="sdk-reference-field-type">[CallSettings](/reference/android-sdk-v-3/calls/callsettings)</span> Required
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers, etc.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### createConference [#createconference]
+
+<a className="sdk-reference-permalink" href="#createconference" aria-label="Copy link to createConference" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> createConference(number: String, conferenceSettings: [ConferenceSettings](/reference/android-sdk-v-3/calls/conferencesettings)): [Conference](/reference/android-sdk-v-3/calls/conference)?
 
 </div>
 
@@ -60,115 +67,174 @@ Creates a conference instance.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createconference-parameter-number" className="sdk-reference-anchor" />`number` | `String` |  | Conference name. For SIP compatibility reasons it should be a non-empty string. |
-| <a id="createconference-parameter-conferencesettings" className="sdk-reference-anchor" />`conferenceSettings` | [`ConferenceSettings`](/reference/androidsdk3/android/sdk/calls/conferencesettings) |  | Conference settings with additional conference parameters, such as preferred video codec, custom data, extra headers, etc. |
+<div className="sdk-reference-field sdk-reference-field-row" id="createconference-parameter-number">
 
-**Returns:** [Conference](/reference/androidsdk3/android/sdk/calls/conference)?
+**number** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="getmissingpermissions" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getMissingPermissions</h3>
+Conference name. For SIP compatibility reasons it should be a non-empty string.
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun getMissingPermissions(videoSupportEnabled: Boolean): List<String>`
+<div className="sdk-reference-field sdk-reference-field-row" id="createconference-parameter-conferencesettings">
+
+**conferenceSettings** <span className="sdk-reference-field-type">[ConferenceSettings](/reference/android-sdk-v-3/calls/conferencesettings)</span> Required
+
+Conference settings with additional conference parameters, such as preferred video codec, custom data, extra headers, etc.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getMissingPermissions [#getmissingpermissions]
+
+<a className="sdk-reference-permalink" href="#getmissingpermissions" aria-label="Copy link to getMissingPermissions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-attribute">@JvmStatic</span><br /><span className="sdk-reference-token-keyword">fun</span> getMissingPermissions(videoSupportEnabled: Boolean): List&lt;String&gt;
 
 </div>
 
 Gets the list of required permissions that have not been granted by user yet.
 
-**Annotations:** `JvmStatic`
-
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="getmissingpermissions-parameter-videosupportenabled" className="sdk-reference-anchor" />`videoSupportEnabled` | `Boolean` |  | Whether permissions for video calls are required |
+<div className="sdk-reference-field sdk-reference-field-row" id="getmissingpermissions-parameter-videosupportenabled">
 
-**Returns:** List&lt;String>
+**videoSupportEnabled** <span className="sdk-reference-field-type">Boolean</span> Required
 
-<h3 id="initialize" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> initialize</h3>
+Whether permissions for video calls are required
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun initialize(): Unit`
+<div className="sdk-reference-member-title">
+
+### initialize [#initialize]
+
+<a className="sdk-reference-permalink" href="#initialize" aria-label="Copy link to initialize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> initialize(): Unit
 
 </div>
 
 Initialize the VICalls module to make calls.
 
-**Returns:** Unit
+<div className="sdk-reference-member-title">
 
-<h3 id="setincomingcalllistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setIncomingCallListener</h3>
+### setIncomingCallListener [#setincomingcalllistener]
 
-<div className="sdk-reference-signature">
-
-`fun setIncomingCallListener(listener: `[`IncomingCallListener`](/reference/androidsdk3/android/sdk/calls/incomingcalllistener)`?): Unit`
+<a className="sdk-reference-permalink" href="#setincomingcalllistener" aria-label="Copy link to setIncomingCallListener" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Sets [IncomingCallListener](/reference/androidsdk3/android/sdk/calls/incomingcalllistener) to handle incoming calls.
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setIncomingCallListener(listener: [IncomingCallListener](/reference/android-sdk-v-3/calls/incomingcalllistener)?): Unit
+
+</div>
+
+Sets [IncomingCallListener](/reference/android-sdk-v-3/calls/incomingcalllistener) to handle incoming calls.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="setincomingcalllistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`IncomingCallListener`](/reference/androidsdk3/android/sdk/calls/incomingcalllistener)`?` |  | Listener to be notified of incoming calls If null, previous listener is removed |
+<div className="sdk-reference-field sdk-reference-field-row" id="setincomingcalllistener-parameter-listener">
 
-**Returns:** Unit
+**listener** <span className="sdk-reference-field-type">[IncomingCallListener](/reference/android-sdk-v-3/calls/incomingcalllistener)?</span> Required
+
+Listener to be notified of incoming calls If null, previous listener is removed
+
+</div>
 
 ## Properties
 
-<h3 id="calls" className="sdk-reference-member-heading">calls</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### calls [#calls]
 
-`val calls: Map<String, `[`Call`](/reference/androidsdk3/android/sdk/calls/call)`>`
+<a className="sdk-reference-permalink" href="#calls" aria-label="Copy link to calls" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> calls: Map&lt;String, [Call](/reference/android-sdk-v-3/calls/call)&gt;
 
 </div>
 
 Returns all active calls.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="conferences" className="sdk-reference-member-heading">conferences</h3>
+### conferences [#conferences]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#conferences" aria-label="Copy link to conferences" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val conferences: Map<String, `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> conferences: Map&lt;String, [Conference](/reference/android-sdk-v-3/calls/conference)&gt;
 
 </div>
 
 Returns all active conferences.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="eglbase" className="sdk-reference-member-heading">eglBase</h3>
+### eglBase [#eglbase]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#eglbase" aria-label="Copy link to eglBase" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`var eglBase: EglBase?`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> eglBase: EglBase?
 
 </div>
 
 Externally created WebRTC EglBase.
 
-Should be set before the [VICalls.initialize](/reference/androidsdk3/android/sdk/calls/vicalls#initialize) API is called, otherwise it is ignored.
+Should be set before the [VICalls.initialize](/reference/android-sdk-v-3/calls/vicalls#initialize) API is called, otherwise it is ignored.
 
-<h3 id="isinitialized" className="sdk-reference-member-heading">isInitialized</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isInitialized [#isinitialized]
 
-`var isInitialized: Boolean`
-
-</div>
-
-<h3 id="version" className="sdk-reference-member-heading">version</h3>
-
-<div className="sdk-reference-signature">
-
-`val version: String`
+<a className="sdk-reference-permalink" href="#isinitialized" aria-label="Copy link to isInitialized" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-**Read-only.**
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> isInitialized: Boolean
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### version [#version]
+
+<a className="sdk-reference-permalink" href="#version" aria-label="Copy link to version" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> version: String
+
+</div>

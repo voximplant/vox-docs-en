@@ -1,50 +1,52 @@
 ---
-title: "CallUpgradePayload (interface)"
+title: "CallUpgradePayload"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[CallEvents](/reference/websdk5/call/callevents/overview)
-
-If neither [CallUpgradePayload.accept](/reference/websdk5/call/callevents/callupgradepayload#accept) nor [CallUpgradePayload.reject](/reference/websdk5/call/callevents/callupgradepayload#reject)
+If neither [CallUpgradePayload.accept](/reference/web-sdk-v-5/calls/callevents/callupgradepayload#accept) nor [CallUpgradePayload.reject](/reference/web-sdk-v-5/calls/callevents/callupgradepayload#reject)
 is called within 8 seconds, the request is automatically rejected.
 
-**Since:** 5.2.0
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Methods**
-
-- [accept](/reference/websdk5/call/callevents/callupgradepayload#accept)
-- [reject](/reference/websdk5/call/callevents/callupgradepayload#reject)
-
-**Properties**
-
-- [callId](/reference/websdk5/call/callevents/callupgradepayload#callid)
-- [upgradeStatus](/reference/websdk5/call/callevents/callupgradepayload#upgradestatus)
+<span className="sdk-reference-token-keyword">interface</span> CallUpgradePayload
 
 </div>
 
+**Since:** 5.2.0
+
 ## Methods
 
-<h3 id="accept" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> accept</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### accept [#accept]
 
-`accept(): void`
+<a className="sdk-reference-permalink" href="#accept" aria-label="Copy link to accept" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+accept(): void
 
 </div>
 
 Accepts the call upgrade request and enables video receiving for the call.
 
-To also send local video, use [Call.addStream](/reference/websdk5/call/call#addstream) after accepting.
+To also send local video, use [Call.addStream](/reference/web-sdk-v-5/calls/call#addstream) after accepting.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="reject" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> reject</h3>
+### reject [#reject]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`reject(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+reject(): void
 
 </div>
 
@@ -52,28 +54,40 @@ Rejects the call upgrade request.
 
 The call continues as audio only.
 
-**Returns:** void
-
 ## Properties
 
-<h3 id="callid" className="sdk-reference-member-heading">callId</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### callId [#callid]
 
-`callId: string`
+<a className="sdk-reference-permalink" href="#callid" aria-label="Copy link to callId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+callId: string
 
 </div>
 
 Call id
 
-<h3 id="upgradestatus" className="sdk-reference-member-heading">upgradeStatus</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### upgradeStatus [#upgradestatus]
 
-`upgradeStatus: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`CallUpgradeStatus`](/reference/websdk5/call/callupgradestatus)`>`
+<a className="sdk-reference-permalink" href="#upgradestatus" aria-label="Copy link to upgradeStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+upgradeStatus: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[CallUpgradeStatus](/reference/web-sdk-v-5/calls/callupgradestatus)&gt;
 
 </div>
 
 Watchable property that reflects the current state of the call upgrade request.
 
-Initially set to [CallUpgradeStatus.Pending](/reference/websdk5/call/callupgradestatus#pending).
+Initially set to [CallUpgradeStatus.Pending](/reference/web-sdk-v-5/calls/callupgradestatus#pending).

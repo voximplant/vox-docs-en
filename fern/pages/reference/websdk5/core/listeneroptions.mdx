@@ -1,76 +1,82 @@
 ---
-title: "ListenerOptions (interface)"
+title: "ListenerOptions"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Core](/reference/websdk5/core/overview)
-
 Interface that specifies characteristics about the event listener
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [guard](/reference/websdk5/core/listeneroptions#guard)
-
-**Properties**
-
-- [once](/reference/websdk5/core/listeneroptions#once)
-- [signal](/reference/websdk5/core/listeneroptions#signal)
+<span className="sdk-reference-token-keyword">interface</span> ListenerOptions
 
 </div>
 
 ## Methods
 
-<h3 id="guard" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> guard</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### guard [#guard]
 
-`guard(event: Extract): boolean`
+<a className="sdk-reference-permalink" href="#guard" aria-label="Copy link to guard" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+guard?(event: Extract): boolean
 
 </div>
 
 A function that returns a boolean to determine if the listener should be called.
 The guard not set by default.
 
-**Optional.**
-
 **Since:** 5.1.0
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="guard-parameter-event" className="sdk-reference-anchor" />`event` | `Extract` | Required |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="guard-parameter-event">
 
-**Returns:** boolean
+**event** <span className="sdk-reference-field-type">Extract</span> Required
+
+</div>
 
 ## Properties
 
-<h3 id="once" className="sdk-reference-member-heading">once</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### once [#once]
 
-`once?: boolean`
+<a className="sdk-reference-permalink" href="#once" aria-label="Copy link to once" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+once?: boolean
 
 </div>
 
 Whether a listener should be invoked at most once after being added.
 The default value is false.
 
-**Optional.**
+<div className="sdk-reference-member-title">
 
-<h3 id="signal" className="sdk-reference-member-heading">signal</h3>
+### signal [#signal]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#signal" aria-label="Copy link to signal" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`signal?: AbortSignal`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+signal?: AbortSignal
 
 </div>
 
 An AbortSignal. The listener will be removed when the abort() method of the AbortController which owns the AbortSignal is called.
 See [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) for details.
-
-**Optional.**
 
 **Since:** 5.1.0

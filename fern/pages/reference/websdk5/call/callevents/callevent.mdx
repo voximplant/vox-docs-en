@@ -1,35 +1,30 @@
 ---
-title: "CallEvent (enum)"
+title: "CallEvent"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[CallEvents](/reference/websdk5/call/callevents/overview)
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Values**
-
-- [CallUpgrade](/reference/websdk5/call/callevents/callevent#callupgrade)
-- [Connected](/reference/websdk5/call/callevents/callevent#connected)
-- [Disconnected](/reference/websdk5/call/callevents/callevent#disconnected)
-- [Failed](/reference/websdk5/call/callevents/callevent#failed)
-- [InfoReceived](/reference/websdk5/call/callevents/callevent#inforeceived)
-- [MessageReceived](/reference/websdk5/call/callevents/callevent#messagereceived)
-- [RemoteMediaAdded](/reference/websdk5/call/callevents/callevent#remotemediaadded)
-- [RemoteMediaRemoved](/reference/websdk5/call/callevents/callevent#remotemediaremoved)
-- [StartRinging](/reference/websdk5/call/callevents/callevent#startringing)
-- [StatsReport](/reference/websdk5/call/callevents/callevent#statsreport)
-- [StopRinging](/reference/websdk5/call/callevents/callevent#stopringing)
+<span className="sdk-reference-token-keyword">enum</span> CallEvent
 
 </div>
 
 ## Values
 
-<h3 id="callupgrade" className="sdk-reference-member-heading">CallUpgrade</h3>
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-member-title">
 
-`CallUpgrade: "CallUpgrade"`
+### CallUpgrade [#callupgrade]
+
+<a className="sdk-reference-permalink" href="#callupgrade" aria-label="Copy link to CallUpgrade" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+CallUpgrade = "CallUpgrade"
 
 </div>
 
@@ -49,332 +44,524 @@ or
 . If neither method is invoked within 8 seconds,
 the upgrade request is automatically rejected.
 
-Listener is called with [CallUpgrade](/reference/websdk5/call/callevents/callupgrade) and payload:
+Listener is called with [CallUpgrade](/reference/web-sdk-v-5/calls/callevents/callupgrade) and payload:
 
 **Since:** 5.2.0
 
 **Parameters**
 
-<div className="sdk-reference-field" id="callupgrade-parameter-accept">
+<div className="sdk-reference-field sdk-reference-field-row" id="callupgrade-parameter-accept">
 
-`accept` · Required
-
-**Type:** () => void
+**accept** <span className="sdk-reference-field-type">() =&gt; void</span> Required
 
 Accepts the call upgrade request and enables video receiving for the call.
 
-To also send local video, use [Call.addStream](/reference/websdk5/call/call#addstream) after accepting.
-
-**Returns:** void
+To also send local video, use [Call.addStream](/reference/web-sdk-v-5/calls/call#addstream) after accepting.
 
 </div>
 
-<div className="sdk-reference-field" id="callupgrade-parameter-reject">
+<div className="sdk-reference-field sdk-reference-field-row" id="callupgrade-parameter-reject">
 
-`reject` · Required
-
-**Type:** () => void
+**reject** <span className="sdk-reference-field-type">() =&gt; void</span> Required
 
 Rejects the call upgrade request.
 
 The call continues as audio only.
 
-**Returns:** void
-
 </div>
 
-<div className="sdk-reference-field" id="callupgrade-parameter-callid">
+<div className="sdk-reference-field sdk-reference-field-row" id="callupgrade-parameter-callid">
 
-`callId` · Required
-
-**Type:** string
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
 Call id
 
 </div>
 
-<div className="sdk-reference-field" id="callupgrade-parameter-upgradestatus">
+<div className="sdk-reference-field sdk-reference-field-row" id="callupgrade-parameter-upgradestatus">
 
-`upgradeStatus` · Required
-
-**Type:** [ReadonlyWatchable](/reference/websdk5/core/watchable/readonlywatchable)&lt;[CallUpgradeStatus](/reference/websdk5/call/callupgradestatus)>
+**upgradeStatus** <span className="sdk-reference-field-type">[ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[CallUpgradeStatus](/reference/web-sdk-v-5/calls/callupgradestatus)&gt;</span> Required
 
 Watchable property that reflects the current state of the call upgrade request.
 
-Initially set to [CallUpgradeStatus.Pending](/reference/websdk5/call/callupgradestatus#pending).
+Initially set to [CallUpgradeStatus.Pending](/reference/web-sdk-v-5/calls/callupgradestatus#pending).
 
 </div>
 
-<h3 id="connected" className="sdk-reference-member-heading">Connected</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Connected: "Connected"`
+<div className="sdk-reference-member-title">
+
+### Connected [#connected]
+
+<a className="sdk-reference-permalink" href="#connected" aria-label="Copy link to Connected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+Connected = "Connected"
 
 </div>
 
 Triggered after a call has been successfully connected.
 
-Listener is called with [CallConnected](/reference/websdk5/call/callevents/callconnected) and payload:
+Listener is called with [CallConnected](/reference/web-sdk-v-5/calls/callevents/callconnected) and payload:
 
 **Parameters**
 
-<div className="sdk-reference-field" id="connected-parameter-callid">
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-callid">
 
-`callId` · Required
-
-**Type:** string
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
 Call id
 
 </div>
 
-<div className="sdk-reference-field" id="connected-parameter-headers">
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-headers">
 
-`headers` · Optional
-
-**Type:** Record&lt;string, string>
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
 
 Optional headers passed with the event
 
 </div>
 
-<div className="sdk-reference-field" id="connected-parameter-videosendingstatus">
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-videosendingstatus">
 
-`videoSendingStatus` · Required
-
-**Type:** [VideoSendingStatus](/reference/websdk5/call/videosendingstatus)
+**videoSendingStatus** <span className="sdk-reference-field-type">[VideoSendingStatus](/reference/web-sdk-v-5/calls/videosendingstatus)</span> Required
 
 Local video sending status at the moment when the call is connected.
 
-This property is initialized with one of the following [VideoSendingStatus](/reference/websdk5/call/videosendingstatus) values:
-- [VideoSendingStatus.Sending](/reference/websdk5/call/videosendingstatus#sending): A local video stream is being sent.
-- [VideoSendingStatus.NotSending](/reference/websdk5/call/videosendingstatus#notsending): No local video is being sent.
+This property is initialized with one of the following [VideoSendingStatus](/reference/web-sdk-v-5/calls/videosendingstatus) values:
+- [VideoSendingStatus.Sending](/reference/web-sdk-v-5/calls/videosendingstatus#sending): A local video stream is being sent.
+- [VideoSendingStatus.NotSending](/reference/web-sdk-v-5/calls/videosendingstatus#notsending): No local video is being sent.
 
-To monitor status changes after the call is established, observe [Call.videoSendingStatus](/reference/websdk5/call/call#videosendingstatus).
+To monitor status changes after the call is established, observe [Call.videoSendingStatus](/reference/web-sdk-v-5/calls/call#videosendingstatus).
 
 **Since:** 5.2.0
 
 </div>
 
-<h3 id="disconnected" className="sdk-reference-member-heading">Disconnected</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Disconnected: "Disconnected"`
+<div className="sdk-reference-member-title">
+
+### Disconnected [#disconnected]
+
+<a className="sdk-reference-permalink" href="#disconnected" aria-label="Copy link to Disconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+Disconnected = "Disconnected"
 
 </div>
 
 Triggered when the call ends.
 
-After this event, [Call.state](/reference/websdk5/call/call#state) is [CallState.Disconnected](/reference/websdk5/call/callstate#disconnected) and the current call's features
+After this event, [Call.state](/reference/web-sdk-v-5/calls/call#state) is [CallState.Disconnected](/reference/web-sdk-v-5/calls/callstate#disconnected) and the current call's features
 are no longer available.
 
-For outgoing calls, the event is triggered after [Call.hangup](/reference/websdk5/call/call#hangup), or when the remote
+For outgoing calls, the event is triggered after [Call.hangup](/reference/web-sdk-v-5/calls/call#hangup), or when the remote
 participant ends the call.
 
-For incoming calls, the event is triggered after [Call.hangup](/reference/websdk5/call/call#hangup), when the caller cancels
+For incoming calls, the event is triggered after [Call.hangup](/reference/web-sdk-v-5/calls/call#hangup), when the caller cancels
 the call, or when the call is answered on another device.
 
-After [Call.reject](/reference/websdk5/call/call#reject), this event is triggered on the callee side. The caller receives
-[CallEvent.Failed](/reference/websdk5/call/callevents/callevent#failed) instead.
+After [Call.reject](/reference/web-sdk-v-5/calls/call#reject), this event is triggered on the callee side. The caller receives
+[CallEvent.Failed](/reference/web-sdk-v-5/calls/callevents/callevent#failed) instead.
 
 If a network issue occurs after the call has connected and reconnect does not succeed,
 this event is triggered as well.
 
-If the call fails to connect, [CallEvent.Failed](/reference/websdk5/call/callevents/callevent#failed) is triggered instead.
+If the call fails to connect, [CallEvent.Failed](/reference/web-sdk-v-5/calls/callevents/callevent#failed) is triggered instead.
 
-Listener is called with [CallDisconnected](/reference/websdk5/call/callevents/calldisconnected) and payload:
+Listener is called with [CallDisconnected](/reference/web-sdk-v-5/calls/callevents/calldisconnected) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="disconnected-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
-| <a id="disconnected-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
-| <a id="disconnected-parameter-reason" className="sdk-reference-anchor" />`reason` | [`CallDisconnectReason`](/reference/websdk5/call/callevents/calldisconnectreason) | Required | Reason the call has ended |
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-callid">
 
-<h3 id="failed" className="sdk-reference-member-heading">Failed</h3>
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Call id
 
-`Failed: "Failed"`
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
+
+Optional headers passed with the event
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-reason">
+
+**reason** <span className="sdk-reference-field-type">[CallDisconnectReason](/reference/web-sdk-v-5/calls/callevents/calldisconnectreason)</span> Required
+
+Reason the call has ended
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Failed [#failed]
+
+<a className="sdk-reference-permalink" href="#failed" aria-label="Copy link to Failed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+Failed = "Failed"
 
 </div>
 
 Triggered when the call fails to connect.
 
-After this event, [Call.state](/reference/websdk5/call/call#state) is [CallState.Failed](/reference/websdk5/call/callstate#failed) and the current call's features
+After this event, [Call.state](/reference/web-sdk-v-5/calls/call#state) is [CallState.Failed](/reference/web-sdk-v-5/calls/callstate#failed) and the current call's features
 are no longer available.
 
 The event is triggered when the Voximplant Cloud does not establish the connection.
 
-After [Call.reject](/reference/websdk5/call/call#reject), this event is triggered on the caller side. The callee receives
-[CallEvent.Disconnected](/reference/websdk5/call/callevents/callevent#disconnected) instead.
+After [Call.reject](/reference/web-sdk-v-5/calls/call#reject), this event is triggered on the caller side. The callee receives
+[CallEvent.Disconnected](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected) instead.
 
 If a network issue occurs while the call is connecting and reconnect does not succeed,
 this event is triggered as well.
 
-After the call has connected, later termination is reported via [CallEvent.Disconnected](/reference/websdk5/call/callevents/callevent#disconnected).
+After the call has connected, later termination is reported via [CallEvent.Disconnected](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected).
 
-Listener is called with [CallFailed](/reference/websdk5/call/callevents/callfailed) and payload:
+Listener is called with [CallFailed](/reference/web-sdk-v-5/calls/callevents/callfailed) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="failed-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
-| <a id="failed-parameter-code" className="sdk-reference-anchor" />`code` | `number` | Required | Status code of the call failure |
-| <a id="failed-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
-| <a id="failed-parameter-reason" className="sdk-reference-anchor" />`reason` | `string` | Required | Status message of the call failure |
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-callid">
 
-<h3 id="inforeceived" className="sdk-reference-member-heading">InfoReceived</h3>
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Call id
 
-`InfoReceived: "InfoReceived"`
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-code">
+
+**code** <span className="sdk-reference-field-type">number</span> Required
+
+Status code of the call failure
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
+
+Optional headers passed with the event
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-reason">
+
+**reason** <span className="sdk-reference-field-type">string</span> Required
+
+Status message of the call failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### InfoReceived [#inforeceived]
+
+<a className="sdk-reference-permalink" href="#inforeceived" aria-label="Copy link to InfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+InfoReceived = "InfoReceived"
 
 </div>
 
 Triggered when an INFO message is received within a call.
 
-Listener is called with [CallInfoReceived](/reference/websdk5/call/callevents/callinforeceived) and payload:
+Listener is called with [CallInfoReceived](/reference/web-sdk-v-5/calls/callevents/callinforeceived) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="inforeceived-parameter-body" className="sdk-reference-anchor" />`body` | `string` | Required | Body of an INFO message |
-| <a id="inforeceived-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
-| <a id="inforeceived-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional headers passed with the event |
-| <a id="inforeceived-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `${string}/${string}` | Required | MIME type of an INFO message |
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-body">
 
-<h3 id="messagereceived" className="sdk-reference-member-heading">MessageReceived</h3>
+**body** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Body of an INFO message
 
-`MessageReceived: "MessageReceived"`
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-callid">
+
+**callId** <span className="sdk-reference-field-type">string</span> Required
+
+Call id
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
+
+Optional headers passed with the event
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-mimetype">
+
+**mimeType** <span className="sdk-reference-field-type">$&#123;string&#125;/$&#123;string&#125;</span> Required
+
+MIME type of an INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MessageReceived [#messagereceived]
+
+<a className="sdk-reference-permalink" href="#messagereceived" aria-label="Copy link to MessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+MessageReceived = "MessageReceived"
 
 </div>
 
 Triggered when a message is received within a call.
 
-Listener is called with [CallMessageReceived](/reference/websdk5/call/callevents/callmessagereceived) and payload:
+Listener is called with [CallMessageReceived](/reference/web-sdk-v-5/calls/callevents/callmessagereceived) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="messagereceived-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
-| <a id="messagereceived-parameter-message" className="sdk-reference-anchor" />`message` | `string` | Required | Content of the message |
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-callid">
 
-<h3 id="remotemediaadded" className="sdk-reference-member-heading">RemoteMediaAdded</h3>
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Call id
 
-`RemoteMediaAdded: "RemoteMediaAdded"`
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-message">
+
+**message** <span className="sdk-reference-field-type">string</span> Required
+
+Content of the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RemoteMediaAdded [#remotemediaadded]
+
+<a className="sdk-reference-permalink" href="#remotemediaadded" aria-label="Copy link to RemoteMediaAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+RemoteMediaAdded = "RemoteMediaAdded"
 
 </div>
 
 Triggered when another call participant has added an audio or video stream to a call.
 
-Listener is called with [CallRemoteMediaAdded](/reference/websdk5/call/callevents/callremotemediaadded) and payload:
+Listener is called with [CallRemoteMediaAdded](/reference/web-sdk-v-5/calls/callevents/callremotemediaadded) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="remotemediaadded-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
-| <a id="remotemediaadded-parameter-stream" className="sdk-reference-anchor" />`stream` | [`RemoteStream`](/reference/websdk5/stream/remotestream) | Required | Remote media stream |
-| <a id="remotemediaadded-parameter-type" className="sdk-reference-anchor" />`type` | [`StreamType`](/reference/websdk5/stream/streamtype) | Required | Remote media stream type |
+<div className="sdk-reference-field sdk-reference-field-row" id="remotemediaadded-parameter-callid">
 
-<h3 id="remotemediaremoved" className="sdk-reference-member-heading">RemoteMediaRemoved</h3>
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Call id
 
-`RemoteMediaRemoved: "RemoteMediaRemoved"`
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotemediaadded-parameter-stream">
+
+**stream** <span className="sdk-reference-field-type">[RemoteStream](/reference/web-sdk-v-5/streams/remotestream)</span> Required
+
+Remote media stream
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotemediaadded-parameter-type">
+
+**type** <span className="sdk-reference-field-type">[StreamType](/reference/web-sdk-v-5/streams/streamtype)</span> Required
+
+Remote media stream type
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RemoteMediaRemoved [#remotemediaremoved]
+
+<a className="sdk-reference-permalink" href="#remotemediaremoved" aria-label="Copy link to RemoteMediaRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+RemoteMediaRemoved = "RemoteMediaRemoved"
 
 </div>
 
 Triggered when another call participant has removed an audio or video stream from a call.
 
-Listener is called with [CallRemoteMediaRemoved](/reference/websdk5/call/callevents/callremotemediaremoved) and payload:
+Listener is called with [CallRemoteMediaRemoved](/reference/web-sdk-v-5/calls/callevents/callremotemediaremoved) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="remotemediaremoved-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
-| <a id="remotemediaremoved-parameter-stream" className="sdk-reference-anchor" />`stream` | [`RemoteStream`](/reference/websdk5/stream/remotestream) | Required | Remote media stream |
-| <a id="remotemediaremoved-parameter-type" className="sdk-reference-anchor" />`type` | [`StreamType`](/reference/websdk5/stream/streamtype) | Required | Remote media stream type |
+<div className="sdk-reference-field sdk-reference-field-row" id="remotemediaremoved-parameter-callid">
 
-<h3 id="startringing" className="sdk-reference-member-heading">StartRinging</h3>
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Call id
 
-`StartRinging: "StartRinging"`
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotemediaremoved-parameter-stream">
+
+**stream** <span className="sdk-reference-field-type">[RemoteStream](/reference/web-sdk-v-5/streams/remotestream)</span> Required
+
+Remote media stream
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotemediaremoved-parameter-type">
+
+**type** <span className="sdk-reference-field-type">[StreamType](/reference/web-sdk-v-5/streams/streamtype)</span> Required
+
+Remote media stream type
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StartRinging [#startringing]
+
+<a className="sdk-reference-permalink" href="#startringing" aria-label="Copy link to StartRinging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+StartRinging = "StartRinging"
 
 </div>
 
 Triggered when the [Call.ring](https://voximplant.com/docs/references/voxengine/call#ring) method is called on the scenario side.
 
-Listener is called with [CallStartRinging](/reference/websdk5/call/callevents/callstartringing) and payload:
+Listener is called with [CallStartRinging](/reference/web-sdk-v-5/calls/callevents/callstartringing) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="startringing-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
+<div className="sdk-reference-field sdk-reference-field-row" id="startringing-parameter-callid">
 
-<h3 id="statsreport" className="sdk-reference-member-heading">StatsReport</h3>
+**callId** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Call id
 
-`StatsReport: "StatsReport"`
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StatsReport [#statsreport]
+
+<a className="sdk-reference-permalink" href="#statsreport" aria-label="Copy link to StatsReport" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+StatsReport = "StatsReport"
 
 </div>
 
 Triggered when call statistics are available for a call.
 
-Listener is called with [CallStatsReport](/reference/websdk5/call/callevents/callstatsreport) and payload:
+Listener is called with [CallStatsReport](/reference/web-sdk-v-5/calls/callevents/callstatsreport) and payload:
 
 **Parameters**
 
-<div className="sdk-reference-field" id="statsreport-parameter-connection">
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-connection">
 
-`connection` · Required
-
-**Type:** [ConnectionStatsReport](/reference/websdk5/statistics/connectionstatsreport)
+**connection** <span className="sdk-reference-field-type">[ConnectionStatsReport](/reference/web-sdk-v-5/statistics/connectionstatsreport)</span> Required
 
 Media connectivity statistics.
 
 </div>
 
-<div className="sdk-reference-field" id="statsreport-parameter-localaudio">
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-localaudio">
 
-`localAudio` · Required
-
-**Type:** [LocalAudioStreamStatsReport](/reference/websdk5/statistics/localaudiostreamstatsreport)
+**localAudio** <span className="sdk-reference-field-type">[LocalAudioStreamStatsReport](/reference/web-sdk-v-5/statistics/localaudiostreamstatsreport)</span> Required
 
 Statistics for all active outgoing audio streams in a call at the moment of the statistics collection.
 
 </div>
 
-<div className="sdk-reference-field" id="statsreport-parameter-localvideo">
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-localvideo">
 
-`localVideo` · Required
-
-**Type:** [LocalVideoStreamStatsReport](/reference/websdk5/statistics/localvideostreamstatsreport)
+**localVideo** <span className="sdk-reference-field-type">[LocalVideoStreamStatsReport](/reference/web-sdk-v-5/statistics/localvideostreamstatsreport)</span> Required
 
 Statistics for all active outgoing video streams in a call at the moment of the statistics collection.
 
 </div>
 
-<div className="sdk-reference-field" id="statsreport-parameter-mos">
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-mos">
 
-`mos` · Required
-
-**Type:** MOSReport
+**mos** <span className="sdk-reference-field-type">MOSReport</span> Required
 
 Mean opinion score metrics for the call audio.
 
@@ -382,41 +569,54 @@ Mean opinion score metrics for the call audio.
 
 </div>
 
-<div className="sdk-reference-field" id="statsreport-parameter-remote">
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-remote">
 
-`remote` · Required
-
-**Type:** \{ audio: [RemoteAudioStreamStatsReport](/reference/websdk5/statistics/remoteaudiostreamstatsreport), video: [RemoteVideoStreamStatsReport](/reference/websdk5/statistics/remotevideostreamstatsreport) \}
+**remote** <span className="sdk-reference-field-type">&#123; audio: [RemoteAudioStreamStatsReport](/reference/web-sdk-v-5/statistics/remoteaudiostreamstatsreport), video: [RemoteVideoStreamStatsReport](/reference/web-sdk-v-5/statistics/remotevideostreamstatsreport) &#125;</span> Required
 
 Statistics for all incoming audio and video streams of a call at the moment of the statistics collection.
 
 </div>
 
-<div className="sdk-reference-field" id="statsreport-parameter-timestamp">
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-timestamp">
 
-`timestamp` · Required
-
-**Type:** number
+**timestamp** <span className="sdk-reference-field-type">number</span> Required
 
 Time at which the call statistics are collected, relative to the UNIX epoch (Jan 1, 1970, UTC), in microseconds.
 
 </div>
 
-<h3 id="stopringing" className="sdk-reference-member-heading">StopRinging</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`StopRinging: "StopRinging"`
+<div className="sdk-reference-member-title">
+
+### StopRinging [#stopringing]
+
+<a className="sdk-reference-permalink" href="#stopringing" aria-label="Copy link to StopRinging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+StopRinging = "StopRinging"
 
 </div>
 
 Triggered when the [Call.answer](https://voximplant.com/docs/references/voxengine/call#answer) or
 [Call.startEarlyMedia method](https://voximplant.com/docs/references/voxengine/call#startearlymedia) is called on the scenario side.
 
-Listener is called with [CallStopRinging](/reference/websdk5/call/callevents/callstopringing) and payload:
+Listener is called with [CallStopRinging](/reference/web-sdk-v-5/calls/callevents/callstopringing) and payload:
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="stopringing-parameter-callid" className="sdk-reference-anchor" />`callId` | `string` | Required | Call id |
+<div className="sdk-reference-field sdk-reference-field-row" id="stopringing-parameter-callid">
+
+**callId** <span className="sdk-reference-field-type">string</span> Required
+
+Call id
+
+</div>
+
+</div>

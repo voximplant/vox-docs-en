@@ -1,42 +1,30 @@
 ---
-title: "Endpoint (class)"
+title: "Endpoint"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Class that represents a remote participant in a conference.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [requestVideoSize](/reference/androidsdk3/android/sdk/calls/endpoint#requestvideosize)
-- [setEndpointListener](/reference/androidsdk3/android/sdk/calls/endpoint#setendpointlistener)
-- [startReceiveVideo](/reference/androidsdk3/android/sdk/calls/endpoint#startreceivevideo)
-- [stopReceiveVideo](/reference/androidsdk3/android/sdk/calls/endpoint#stopreceivevideo)
-- [toString](/reference/androidsdk3/android/sdk/calls/endpoint#tostring)
-
-**Properties**
-
-- [audioStreams](/reference/androidsdk3/android/sdk/calls/endpoint#audiostreams)
-- [displayName](/reference/androidsdk3/android/sdk/calls/endpoint#displayname)
-- [id](/reference/androidsdk3/android/sdk/calls/endpoint#id)
-- [isMuted](/reference/androidsdk3/android/sdk/calls/endpoint#ismuted)
-- [isVoiceActivityDetected](/reference/androidsdk3/android/sdk/calls/endpoint#isvoiceactivitydetected)
-- [sipUri](/reference/androidsdk3/android/sdk/calls/endpoint#sipuri)
-- [username](/reference/androidsdk3/android/sdk/calls/endpoint#username)
-- [videoStreams](/reference/androidsdk3/android/sdk/calls/endpoint#videostreams)
+<span className="sdk-reference-token-keyword">class</span> Endpoint
 
 </div>
 
 ## Methods
 
-<h3 id="requestvideosize" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestVideoSize</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### requestVideoSize [#requestvideosize]
 
-`fun requestVideoSize(streamId: String, width: Int, height: Int): Unit`
+<a className="sdk-reference-permalink" href="#requestvideosize" aria-label="Copy link to requestVideoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> requestVideoSize(streamId: String, width: Int, height: Int): Unit
 
 </div>
 
@@ -46,19 +34,40 @@ The stream resolution may be changed to the closest to the specified width and h
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="requestvideosize-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `String` |  |  |
-| <a id="requestvideosize-parameter-width" className="sdk-reference-anchor" />`width` | `Int` |  | Requested width of the video stream |
-| <a id="requestvideosize-parameter-height" className="sdk-reference-anchor" />`height` | `Int` |  | Requested height of the video stream |
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-streamid">
 
-**Returns:** Unit
+**streamId** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="setendpointlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setEndpointListener</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-width">
 
-`fun setEndpointListener(endpointListener: `[`EndpointListener`](/reference/androidsdk3/android/sdk/calls/endpointlistener)`?): Unit`
+**width** <span className="sdk-reference-field-type">Int</span> Required
+
+Requested width of the video stream
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-height">
+
+**height** <span className="sdk-reference-field-type">Int</span> Required
+
+Requested height of the video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setEndpointListener [#setendpointlistener]
+
+<a className="sdk-reference-permalink" href="#setendpointlistener" aria-label="Copy link to setEndpointListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setEndpointListener(endpointListener: [EndpointListener](/reference/android-sdk-v-3/calls/endpointlistener)?): Unit
 
 </div>
 
@@ -66,17 +75,26 @@ Sets the listener to be notified of the endpoint events.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="setendpointlistener-parameter-endpointlistener" className="sdk-reference-anchor" />`endpointListener` | [`EndpointListener`](/reference/androidsdk3/android/sdk/calls/endpointlistener)`?` |  | Listener to be notified of the endpoint events If null, previous listener is removed |
+<div className="sdk-reference-field sdk-reference-field-row" id="setendpointlistener-parameter-endpointlistener">
 
-**Returns:** Unit
+**endpointListener** <span className="sdk-reference-field-type">[EndpointListener](/reference/android-sdk-v-3/calls/endpointlistener)?</span> Required
 
-<h3 id="startreceivevideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startReceiveVideo</h3>
+Listener to be notified of the endpoint events If null, previous listener is removed
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun startReceiveVideo(streamId: String): Unit`
+<div className="sdk-reference-member-title">
+
+### startReceiveVideo [#startreceivevideo]
+
+<a className="sdk-reference-permalink" href="#startreceivevideo" aria-label="Copy link to startReceiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> startReceiveVideo(streamId: String): Unit
 
 </div>
 
@@ -84,136 +102,192 @@ Starts receiving video on the remote video stream.
 
 If the video is already receiving, this method call is ignored.
 
-If the request is processed successfully, [EndpointListener.onStartReceivingVideoStream](/reference/androidsdk3/android/sdk/calls/endpointlistener#onstartreceivingvideostream) event is invoked.
+If the request is processed successfully, [EndpointListener.onStartReceivingVideoStream](/reference/android-sdk-v-3/calls/endpointlistener#onstartreceivingvideostream) event is invoked.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="startreceivevideo-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `String` |  |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivevideo-parameter-streamid">
 
-**Returns:** Unit
+**streamId** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="stopreceivevideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopReceiveVideo</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-member-title">
 
-`fun stopReceiveVideo(streamId: String): Unit`
+### stopReceiveVideo [#stopreceivevideo]
+
+<a className="sdk-reference-permalink" href="#stopreceivevideo" aria-label="Copy link to stopReceiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> stopReceiveVideo(streamId: String): Unit
 
 </div>
 
 Stops receiving video on the remote video stream.
 
-If the request is processed successfully, [EndpointListener.onStopReceivingVideoStream](/reference/androidsdk3/android/sdk/calls/endpointlistener#onstopreceivingvideostream) event is invoked with the [VideoStreamReceiveStopReason.Manual](/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason#manual) reason
+If the request is processed successfully, [EndpointListener.onStopReceivingVideoStream](/reference/android-sdk-v-3/calls/endpointlistener#onstopreceivingvideostream) event is invoked with the [VideoStreamReceiveStopReason.Manual](/reference/android-sdk-v-3/calls/videostreamreceivestopreason#manual) reason
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="stopreceivevideo-parameter-streamid" className="sdk-reference-anchor" />`streamId` | `String` |  |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivevideo-parameter-streamid">
 
-**Returns:** Unit
-
-<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
-
-<div className="sdk-reference-signature">
-
-`fun toString(): String`
+**streamId** <span className="sdk-reference-field-type">String</span> Required
 
 </div>
 
-**Returns:** String
+<div className="sdk-reference-member-title">
+
+### toString [#tostring]
+
+<a className="sdk-reference-permalink" href="#tostring" aria-label="Copy link to toString" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> toString(): String
+
+</div>
 
 ## Properties
 
-<h3 id="audiostreams" className="sdk-reference-member-heading">audioStreams</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### audioStreams [#audiostreams]
 
-`val audioStreams: List<`[`RemoteAudioStream`](/reference/androidsdk3/android/sdk/calls/remoteaudiostream)`>`
+<a className="sdk-reference-permalink" href="#audiostreams" aria-label="Copy link to audioStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> audioStreams: List&lt;[RemoteAudioStream](/reference/android-sdk-v-3/calls/remoteaudiostream)&gt;
 
 </div>
 
 All active audio streams of the endpoint.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="displayname" className="sdk-reference-member-heading">displayName</h3>
+### displayName [#displayname]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val displayName: String?`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> displayName: String?
 
 </div>
 
 Endpoint display name.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+### id [#id]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val id: String`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> id: String
 
 </div>
 
 Endpoint id.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="ismuted" className="sdk-reference-member-heading">isMuted</h3>
+### isMuted [#ismuted]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#ismuted" aria-label="Copy link to isMuted" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`var isMuted: Boolean`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> isMuted: Boolean
 
 </div>
 
 Whether the endpoint's microphone is muted.
 
-<h3 id="isvoiceactivitydetected" className="sdk-reference-member-heading">isVoiceActivityDetected</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isVoiceActivityDetected [#isvoiceactivitydetected]
 
-`var isVoiceActivityDetected: Boolean`
+<a className="sdk-reference-permalink" href="#isvoiceactivitydetected" aria-label="Copy link to isVoiceActivityDetected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> isVoiceActivityDetected: Boolean
 
 </div>
 
 Whether the endpoint is currently talking.
 
-<h3 id="sipuri" className="sdk-reference-member-heading">sipUri</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### sipUri [#sipuri]
 
-`val sipUri: String?`
+<a className="sdk-reference-permalink" href="#sipuri" aria-label="Copy link to sipUri" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> sipUri: String?
 
 </div>
 
 Endpoint SIP URI.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="username" className="sdk-reference-member-heading">username</h3>
+### username [#username]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#username" aria-label="Copy link to username" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val username: String?`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> username: String?
 
 </div>
 
 Endpoint username.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="videostreams" className="sdk-reference-member-heading">videoStreams</h3>
+### videoStreams [#videostreams]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#videostreams" aria-label="Copy link to videoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val videoStreams: List<`[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> videoStreams: List&lt;[RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)&gt;
 
 </div>
 
 All active video streams of the endpoint.
-
-**Read-only.**

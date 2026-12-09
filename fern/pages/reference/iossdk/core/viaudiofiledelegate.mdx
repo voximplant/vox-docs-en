@@ -14,7 +14,7 @@ subtitle: "VoximplantCore · iOS SDK v3"
 
 {/* sdk-symbol:d563905df9039eb8 language:swift */}
 
-Protocol that provides methods to handle [VIAudioFile](/reference/iossdk/core/viaudiofile) playback events.
+Protocol that provides methods to handle [VIAudioFile](/reference/i-os-sdk-v-3/core/viaudiofile) playback events.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
@@ -22,7 +22,7 @@ Protocol that provides methods to handle [VIAudioFile](/reference/iossdk/core/vi
 
 </div>
 
-All methods are optional. Events are delivered on [delegateQueue](/reference/iossdk/core/vicore#symbol-91aa9ae1615040da).
+All methods are optional. Events are delivered on [delegateQueue](/reference/i-os-sdk-v-3/core/vicore#symbol-91aa9ae1615040da).
 
 ## Methods
 
@@ -34,7 +34,7 @@ All methods are optional. Events are delivered on [delegateQueue](/reference/ios
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">optional</span> <span className="sdk-reference-token-keyword">func</span> audioFile(\_ audioFile: [<span className="sdk-reference-token-type">VIAudioFile</span>](/reference/iossdk/core/viaudiofile), didStartPlaying error: [<span className="sdk-reference-token-type">VIAudioFileError</span>](/reference/iossdk/core/viaudiofileerror)?)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">optional</span> <span className="sdk-reference-token-keyword">func</span> audioFile(\_ audioFile: [<span className="sdk-reference-token-type">VIAudioFile</span>](/reference/i-os-sdk-v-3/core/viaudiofile), didStartPlaying error: [<span className="sdk-reference-token-type">VIAudioFileError</span>](/reference/i-os-sdk-v-3/core/viaudiofileerror)?)
 
 </div>
 
@@ -44,7 +44,7 @@ Triggered when playback start succeeds or fails.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**audioFile** <span className="sdk-reference-field-type">[VIAudioFile](/reference/iossdk/core/viaudiofile)</span>
+**audioFile** <span className="sdk-reference-field-type">[VIAudioFile](/reference/i-os-sdk-v-3/core/viaudiofile)</span>
 
 Audio file instance.
 
@@ -52,9 +52,9 @@ Audio file instance.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**error** <span className="sdk-reference-field-type">[VIAudioFileError](/reference/iossdk/core/viaudiofileerror)?</span>
+**error** <span className="sdk-reference-field-type">[VIAudioFileError](/reference/i-os-sdk-v-3/core/viaudiofileerror)?</span>
 
-``nil`` on success; otherwise a [VIAudioFileError](/reference/iossdk/core/viaudiofileerror) describing why start failed
+``nil`` on success; otherwise a [VIAudioFileError](/reference/i-os-sdk-v-3/core/viaudiofileerror) describing why start failed
 
 </div>
 
@@ -66,7 +66,7 @@ Audio file instance.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">optional</span> <span className="sdk-reference-token-keyword">func</span> audioFile(\_ audioFile: [<span className="sdk-reference-token-type">VIAudioFile</span>](/reference/iossdk/core/viaudiofile)?, didStopPlaying error: [<span className="sdk-reference-token-type">VIAudioFileError</span>](/reference/iossdk/core/viaudiofileerror)?)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">optional</span> <span className="sdk-reference-token-keyword">func</span> audioFile(\_ audioFile: [<span className="sdk-reference-token-type">VIAudioFile</span>](/reference/i-os-sdk-v-3/core/viaudiofile)?, didStopPlaying error: [<span className="sdk-reference-token-type">VIAudioFileError</span>](/reference/i-os-sdk-v-3/core/viaudiofileerror)?)
 
 </div>
 
@@ -76,7 +76,7 @@ Triggered when playback stops.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**audioFile** <span className="sdk-reference-field-type">[VIAudioFile](/reference/iossdk/core/viaudiofile)?</span>
+**audioFile** <span className="sdk-reference-field-type">[VIAudioFile](/reference/i-os-sdk-v-3/core/viaudiofile)?</span>
 
 Audio file instance, or ``nil`` if the instance was deallocated while playing.
 
@@ -84,13 +84,13 @@ Audio file instance, or ``nil`` if the instance was deallocated while playing.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**error** <span className="sdk-reference-field-type">[VIAudioFileError](/reference/iossdk/core/viaudiofileerror)?</span>
+**error** <span className="sdk-reference-field-type">[VIAudioFileError](/reference/i-os-sdk-v-3/core/viaudiofileerror)?</span>
 
-``nil`` for a user-initiated pause/stop or a successful natural finish; otherwise a [VIAudioFileError](/reference/iossdk/core/viaudiofileerror) describing why playback stopped.
+``nil`` for a user-initiated pause/stop or a successful natural finish; otherwise a [VIAudioFileError](/reference/i-os-sdk-v-3/core/viaudiofileerror) describing why playback stopped.
 
 </div>
 
-Invoked for [pause()](/reference/iossdk/core/viaudiofile#symbol-fd005284704c7cce), [stop()](/reference/iossdk/core/viaudiofile#symbol-8281134274c010b7), natural finish, failures, CallKit activation, interruptions, media services loss, and deallocation while playing.
+Invoked for [pause()](/reference/i-os-sdk-v-3/core/viaudiofile#symbol-fd005284704c7cce), [stop()](/reference/i-os-sdk-v-3/core/viaudiofile#symbol-8281134274c010b7), natural finish, failures, CallKit activation, interruptions, media services loss, and deallocation while playing.
 
 <a className="sdk-reference-anchor" id="symbol-6862f52e7aa09b8e" />
 
@@ -100,7 +100,7 @@ Invoked for [pause()](/reference/iossdk/core/viaudiofile#symbol-fd005284704c7cce
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">optional</span> <span className="sdk-reference-token-keyword">func</span> audioFile(\_ audioFile: [<span className="sdk-reference-token-type">VIAudioFile</span>](/reference/iossdk/core/viaudiofile), interruptionDidEnd shouldResume: <span className="sdk-reference-token-type">Bool</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">optional</span> <span className="sdk-reference-token-keyword">func</span> audioFile(\_ audioFile: [<span className="sdk-reference-token-type">VIAudioFile</span>](/reference/i-os-sdk-v-3/core/viaudiofile), interruptionDidEnd shouldResume: <span className="sdk-reference-token-type">Bool</span>)
 
 </div>
 
@@ -110,7 +110,7 @@ Triggered when an audio session interruption that affected playback has ended.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**audioFile** <span className="sdk-reference-field-type">[VIAudioFile](/reference/iossdk/core/viaudiofile)</span>
+**audioFile** <span className="sdk-reference-field-type">[VIAudioFile](/reference/i-os-sdk-v-3/core/viaudiofile)</span>
 
 Audio file instance.
 
@@ -124,4 +124,4 @@ Audio file instance.
 
 </div>
 
-Use this to decide whether to call [play()](/reference/iossdk/core/viaudiofile#symbol-74d53ed2069659d1) or [playLooped()](/reference/iossdk/core/viaudiofile#symbol-a1bfb57f7dccd778) again.
+Use this to decide whether to call [play()](/reference/i-os-sdk-v-3/core/viaudiofile#symbol-74d53ed2069659d1) or [playLooped()](/reference/i-os-sdk-v-3/core/viaudiofile#symbol-a1bfb57f7dccd778) again.

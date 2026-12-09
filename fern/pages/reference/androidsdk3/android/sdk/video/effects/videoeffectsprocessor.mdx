@@ -1,0 +1,110 @@
+---
+title: "VideoEffectsProcessor"
+subtitle: "Android SDK v3 API reference"
+---
+
+Applies video effects to [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe) instances.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> VideoEffectsProcessor
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#ctor]
+
+<a className="sdk-reference-permalink" href="#ctor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">constructor</span>(context: Context)
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-parameter-context">
+
+**context** <span className="sdk-reference-field-type">Context</span> Required
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### process [#process]
+
+<a className="sdk-reference-permalink" href="#process" aria-label="Copy link to process" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> process(frame: [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe)): [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe)?
+
+</div>
+
+Applies the configured effect to the [frame](/reference/android-sdk-v-3/video-effects/videoeffectsprocessor#process).
+
+Returns a new frame with the effect applied, or null to keep the frame unchanged when no effect is configured or processing fails.
+
+Should run on a thread with a current OpenGL ES context.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="process-parameter-frame">
+
+**frame** <span className="sdk-reference-field-type">[VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe)</span> Required
+
+Frame to process
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### release [#release]
+
+<a className="sdk-reference-permalink" href="#release" aria-label="Copy link to release" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> release(): Unit
+
+</div>
+
+Releases GPU and native resources held by this processor.
+
+Should run on the same thread as [process](/reference/android-sdk-v-3/video-effects/videoeffectsprocessor#process), with the current OpenGL ES context. [process](/reference/android-sdk-v-3/video-effects/videoeffectsprocessor#process) may be called again afterward. Resources are recreated as needed.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### background [#background]
+
+<a className="sdk-reference-permalink" href="#background" aria-label="Copy link to background" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> background: [Background](/reference/android-sdk-v-3/video-effects/background)?
+
+</div>
+
+Effect applied to the background of each processed [VideoFrame](/reference/android-sdk-v-3/video-processor/videoframe).
+
+Null leaves the background unchanged.

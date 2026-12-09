@@ -141,7 +141,7 @@ This method does not accept parameters.
 Sets or gets a custom string associated with the particular call (the Call object). The **customData** value could be sent from WEB/iOS/Android SDKs, and then it becomes the **customData** value in the [Call](/reference/voxengine/call) instance. Note that if you receive a value from an SDK, you can always replace it manually.
 SDKs can pass customData in two ways:
 1) when SDK calls the Voximplant cloud
-2) when SDK answers the call from the Voximplant cloud. See the syntax and details in the corresponding references: [WEB SDK call()](/reference/websdk5/overview) / [WEB SDK answer()](/reference/websdk5/overview) / [iOS call:settings:](/reference/iossdk/overview) / [iOS answerWithSettings](/reference/iossdk/overview) / [Android call()](https://docs.voximplant.ai/api-reference/androidsdk/overview) / [Android answer()](https://docs.voximplant.ai/api-reference/androidsdk/overview)
+2) when SDK answers the call from the Voximplant cloud. See the syntax and details in the corresponding references: [WEB SDK call()](/reference/web-sdk-v-5/overview) / [WEB SDK answer()](/reference/web-sdk-v-5/overview) / [iOS call:settings:](/reference/i-os-sdk-v-3/overview) / [iOS answerWithSettings](/reference/i-os-sdk-v-3/overview) / [Android call()](https://docs.voximplant.ai/api-reference/androidsdk/overview) / [Android answer()](https://docs.voximplant.ai/api-reference/androidsdk/overview)
 
 ```ts
 customData(customData?: string): string
@@ -1718,7 +1718,7 @@ The parameters can be passed as arguments to the `Call.transferTo` method.
 | Property | Type | Req. | Description |
 | --- | --- | --- | --- |
 | <a id="transfertoparameters-call" /> `call` | `Call` | ✓ | Call (for 'attendant transfer' only) |
-| <a id="transfertoparameters-headers" /> `headers` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with a call (INVITE) message. Custom header names have to begin with the 'X-' prefix except the 'VI-CallTimeout': '60' which hangs up if there is no answer after the timeout (in seconds, the default value is **60**, must not be less than **10** or greater than **400**). The "X-" headers can be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/reference/websdk5/overview) event). Example: \{'X-header':'value'\}. |
+| <a id="transfertoparameters-headers" /> `headers` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with a call (INVITE) message. Custom header names have to begin with the 'X-' prefix except the 'VI-CallTimeout': '60' which hangs up if there is no answer after the timeout (in seconds, the default value is **60**, must not be less than **10** or greater than **400**). The "X-" headers can be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/reference/web-sdk-v-5/overview) event). Example: \{'X-header':'value'\}. |
 | <a id="transfertoparameters-to" /> `to` | `string` | ✓ | SIP(S) URI to make a call to. Example of an external call: **sip:alice@example.org**. Examples with the usage of TLS: **sips:alice@example.org:5061** ; **alice@example.org:5061;transport=tls**. The format for calls to another user of the same Voximplant application: user-of-the-application@application-name.account-name.voximplant.com |
 
 <a id="monitormediastatisticsparameters" />

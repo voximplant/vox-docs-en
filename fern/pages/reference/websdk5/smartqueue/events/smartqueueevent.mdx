@@ -1,28 +1,30 @@
 ---
-title: "SmartQueueEvent (enum)"
+title: "SmartQueueEvent"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Events](/reference/websdk5/smartqueue/events/overview)
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Values**
-
-- [CallStatusUpdated](/reference/websdk5/smartqueue/events/smartqueueevent#callstatusupdated)
-- [CallStatusUpdateFailed](/reference/websdk5/smartqueue/events/smartqueueevent#callstatusupdatefailed)
-- [MessagingStatusUpdated](/reference/websdk5/smartqueue/events/smartqueueevent#messagingstatusupdated)
-- [MessagingStatusUpdateFailed](/reference/websdk5/smartqueue/events/smartqueueevent#messagingstatusupdatefailed)
+<span className="sdk-reference-token-keyword">enum</span> SmartQueueEvent
 
 </div>
 
 ## Values
 
-<h3 id="callstatusupdated" className="sdk-reference-member-heading">CallStatusUpdated</h3>
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-member-title">
 
-`CallStatusUpdated: "CallStatusUpdated"`
+### CallStatusUpdated [#callstatusupdated]
+
+<a className="sdk-reference-permalink" href="#callstatusupdated" aria-label="Copy link to CallStatusUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+CallStatusUpdated = "CallStatusUpdated"
 
 </div>
 
@@ -30,16 +32,48 @@ Triggered when the contact center agent's call status changes via the SDK or wit
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="callstatusupdated-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Optional | Additional information. |
-| <a id="callstatusupdated-parameter-status" className="sdk-reference-anchor" />`status` | [`SmartQueueStatus`](/reference/websdk5/smartqueue/smartqueuestatus) | Required | Current call status of the contact center agent. |
+<div className="sdk-reference-field sdk-reference-field-row" id="callstatusupdated-parameter-deferredstatus">
 
-<h3 id="callstatusupdatefailed" className="sdk-reference-member-heading">CallStatusUpdateFailed</h3>
+**deferredStatus** <span className="sdk-reference-field-type">[SmartQueueStatus](/reference/web-sdk-v-5/smart-queue/smartqueuestatus)</span> Optional
 
-<div className="sdk-reference-signature">
+Deferred status of the contact center agent.
 
-`CallStatusUpdateFailed: "CallStatusUpdateFailed"`
+**Since:** 5.4.0
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callstatusupdated-parameter-description">
+
+**description** <span className="sdk-reference-field-type">string</span> Optional
+
+Additional information.
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callstatusupdated-parameter-status">
+
+**status** <span className="sdk-reference-field-type">[SmartQueueStatus](/reference/web-sdk-v-5/smart-queue/smartqueuestatus)</span> Required
+
+Current call status of the contact center agent.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CallStatusUpdateFailed [#callstatusupdatefailed]
+
+<a className="sdk-reference-permalink" href="#callstatusupdatefailed" aria-label="Copy link to CallStatusUpdateFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+CallStatusUpdateFailed = "CallStatusUpdateFailed"
 
 </div>
 
@@ -47,15 +81,30 @@ Triggered when a contact center agent's call status update has failed.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="callstatusupdatefailed-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Required | Reason why the call status update of a contact center agent has failed. |
+<div className="sdk-reference-field sdk-reference-field-row" id="callstatusupdatefailed-parameter-description">
 
-<h3 id="messagingstatusupdated" className="sdk-reference-member-heading">MessagingStatusUpdated</h3>
+**description** <span className="sdk-reference-field-type">string</span> Required
 
-<div className="sdk-reference-signature">
+Reason why the call status update of a contact center agent has failed.
 
-`MessagingStatusUpdated: "MessagingStatusUpdated"`
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MessagingStatusUpdated [#messagingstatusupdated]
+
+<a className="sdk-reference-permalink" href="#messagingstatusupdated" aria-label="Copy link to MessagingStatusUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+MessagingStatusUpdated = "MessagingStatusUpdated"
 
 </div>
 
@@ -64,16 +113,48 @@ the SmartQueue messaging service inner logic.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="messagingstatusupdated-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Optional | Additional information. |
-| <a id="messagingstatusupdated-parameter-status" className="sdk-reference-anchor" />`status` | [`SmartQueueStatus`](/reference/websdk5/smartqueue/smartqueuestatus) | Required | Current messaging status of the contact center agent. |
+<div className="sdk-reference-field sdk-reference-field-row" id="messagingstatusupdated-parameter-deferredstatus">
 
-<h3 id="messagingstatusupdatefailed" className="sdk-reference-member-heading">MessagingStatusUpdateFailed</h3>
+**deferredStatus** <span className="sdk-reference-field-type">[SmartQueueStatus](/reference/web-sdk-v-5/smart-queue/smartqueuestatus)</span> Optional
 
-<div className="sdk-reference-signature">
+Deferred status of the contact center agent.
 
-`MessagingStatusUpdateFailed: "MessagingStatusUpdateFailed"`
+**Since:** 5.4.0
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagingstatusupdated-parameter-description">
+
+**description** <span className="sdk-reference-field-type">string</span> Optional
+
+Additional information.
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagingstatusupdated-parameter-status">
+
+**status** <span className="sdk-reference-field-type">[SmartQueueStatus](/reference/web-sdk-v-5/smart-queue/smartqueuestatus)</span> Required
+
+Current messaging status of the contact center agent.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MessagingStatusUpdateFailed [#messagingstatusupdatefailed]
+
+<a className="sdk-reference-permalink" href="#messagingstatusupdatefailed" aria-label="Copy link to MessagingStatusUpdateFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+MessagingStatusUpdateFailed = "MessagingStatusUpdateFailed"
 
 </div>
 
@@ -81,6 +162,12 @@ Triggered when a contact center agent's messaging status update has failed.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="messagingstatusupdatefailed-parameter-description" className="sdk-reference-anchor" />`description` | `string` | Required | Reason why the messaging status update of a contact center agent has failed. |
+<div className="sdk-reference-field sdk-reference-field-row" id="messagingstatusupdatefailed-parameter-description">
+
+**description** <span className="sdk-reference-field-type">string</span> Required
+
+Reason why the messaging status update of a contact center agent has failed.
+
+</div>
+
+</div>

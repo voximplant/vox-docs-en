@@ -32,7 +32,7 @@ Class that represents a local video stream.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">init</span>?(videoSource: [<span className="sdk-reference-token-type">VILocalVideoSource</span>](/reference/iossdk/calls/vilocalvideosource))
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">init</span>?(videoSource: [<span className="sdk-reference-token-type">VILocalVideoSource</span>](/reference/i-os-sdk-v-3/calls/vilocalvideosource))
 
 </div>
 
@@ -42,7 +42,7 @@ Creates the local video stream instance with the provided video source.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**videoSource** <span className="sdk-reference-field-type">[VILocalVideoSource](/reference/iossdk/calls/vilocalvideosource)</span>
+**videoSource** <span className="sdk-reference-field-type">[VILocalVideoSource](/reference/i-os-sdk-v-3/calls/vilocalvideosource)</span>
 
 Video source for the local video stream.
 
@@ -86,7 +86,7 @@ Local video stream id.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-keyword">var</span> renderers: \[[<span className="sdk-reference-token-type">VIVideoRenderer</span>](/reference/iossdk/calls/vivideorenderer)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-keyword">var</span> renderers: \[[<span className="sdk-reference-token-type">VIVideoRenderer</span>](/reference/i-os-sdk-v-3/calls/vivideorenderer)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -114,7 +114,7 @@ Width and height of a captured video frame.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">let</span> source: [<span className="sdk-reference-token-type">VILocalVideoSource</span>](/reference/iossdk/calls/vilocalvideosource)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">let</span> source: [<span className="sdk-reference-token-type">VILocalVideoSource</span>](/reference/i-os-sdk-v-3/calls/vilocalvideosource)
 
 </div>
 
@@ -128,7 +128,7 @@ Local video stream source.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-keyword">let</span> type: [<span className="sdk-reference-token-type">VIVideoStreamType</span>](/reference/iossdk/calls/vivideostreamtype)
+<span className="sdk-reference-token-keyword">let</span> type: [<span className="sdk-reference-token-type">VIVideoStreamType</span>](/reference/i-os-sdk-v-3/calls/vivideostreamtype)
 
 </div>
 
@@ -144,7 +144,7 @@ Local video stream type.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-keyword">func</span> addRenderer(\_ renderer: [<span className="sdk-reference-token-type">VIVideoRenderer</span>](/reference/iossdk/calls/vivideorenderer), completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIVideoSourceError</span>](/reference/iossdk/calls/vivideosourceerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-keyword">func</span> addRenderer(\_ renderer: [<span className="sdk-reference-token-type">VIVideoRenderer</span>](/reference/i-os-sdk-v-3/calls/vivideorenderer), completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VIVideoSourceError</span>](/reference/i-os-sdk-v-3/calls/vivideosourceerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -154,21 +154,35 @@ Adds a new video renderer to the video stream.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**renderer** <span className="sdk-reference-field-type">[VIVideoRenderer](/reference/iossdk/calls/vivideorenderer)</span>
+**renderer** <span className="sdk-reference-field-type">[VIVideoRenderer](/reference/i-os-sdk-v-3/calls/vivideorenderer)</span>
 
-Video renderer. Must be the instance of [VIVideoRendererUIView](/reference/iossdk/calls/vivideorendereruiview).
+Video renderer. Must be the instance of [VIVideoRendererUIView](/reference/i-os-sdk-v-3/calls/vivideorendereruiview).
 
 </div>
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VIVideoSourceError](/reference/iossdk/calls/vivideosourceerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VIVideoSourceError](/reference/i-os-sdk-v-3/calls/vivideosourceerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the main queue. The SDK passes the [VIVideoSourceError](/reference/iossdk/calls/vivideosourceerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the main queue. The SDK passes the [VIVideoSourceError](/reference/i-os-sdk-v-3/calls/vivideosourceerror) object if the operation has failed.
 
 </div>
 
 It is recommended to call this method on the main queue and when the application is in the foreground.
+
+<a className="sdk-reference-anchor" id="symbol-504f8158de1459db" />
+
+### clearVideoFrameProcessor()
+
+{/* sdk-symbol:504f8158de1459db language:swift */}
+
+<div className="sdk-reference-signature sdk-reference-swift">
+
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> clearVideoFrameProcessor()
+
+</div>
+
+Removes the video frame processor from this local video stream.
 
 <a className="sdk-reference-anchor" id="symbol-44a3d578b95ef971" />
 
@@ -206,7 +220,7 @@ It is recommended to call this method on the main queue.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-keyword">func</span> removeRenderer(\_ renderer: [<span className="sdk-reference-token-type">VIVideoRenderer</span>](/reference/iossdk/calls/vivideorenderer))
+<span className="sdk-reference-token-keyword">func</span> removeRenderer(\_ renderer: [<span className="sdk-reference-token-type">VIVideoRenderer</span>](/reference/i-os-sdk-v-3/calls/vivideorenderer))
 
 </div>
 
@@ -216,7 +230,7 @@ Removes the previously added video renderer from the video stream.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**renderer** <span className="sdk-reference-field-type">[VIVideoRenderer](/reference/iossdk/calls/vivideorenderer)</span>
+**renderer** <span className="sdk-reference-field-type">[VIVideoRenderer](/reference/i-os-sdk-v-3/calls/vivideorenderer)</span>
 
 Video renderer
 
@@ -224,8 +238,48 @@ Video renderer
 
 It is recommended to call this method on the main queue.
 
+<a className="sdk-reference-anchor" id="symbol-a2a9c251c97a0065" />
+
+### setVideoFrameProcessor(_:)
+
+{/* sdk-symbol:a2a9c251c97a0065 language:swift */}
+
+<div className="sdk-reference-signature sdk-reference-swift">
+
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> setVideoFrameProcessor(\_ processor: <span className="sdk-reference-token-keyword">any</span> [<span className="sdk-reference-token-type">VIVideoFrameProcessing</span>](/reference/i-os-sdk-v-3/calls/vivideoframeprocessing)) <span className="sdk-reference-token-keyword">throws</span>
+
+</div>
+
+Attaches a video frame processor to this local video stream.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-swift-field">
+
+**processor** <span className="sdk-reference-field-type">any [VIVideoFrameProcessing](/reference/i-os-sdk-v-3/calls/vivideoframeprocessing)</span>
+
+Object that processes captured frames
+
+</div>
+
+Only one local video stream can have a processor at a time.
+
+<div className="sdk-reference-callout">
+
+<Note>
+
+The stream sends and renders a frame only when the processor returns a new pixel buffer.
+
+</Note>
+
+</div>
+
+**Throws**
+
+[VIVideoFrameProcessingError](/reference/i-os-sdk-v-3/calls/vivideoframeprocessingerror) if the processor cannot be attached
+
 ## Relationships
 
 **Inherits From:** NSObject
 
-**Conforms To:** ObjectiveC.NSObjectProtocol, Swift.CVarArg, Swift.CustomDebugStringConvertible, Swift.CustomStringConvertible, Swift.Equatable, Swift.Hashable, [VIVideoStream](/reference/iossdk/calls/vivideostream)
+**Conforms To:** ObjectiveC.NSObjectProtocol, Swift.CVarArg, Swift.CustomDebugStringConvertible, Swift.CustomStringConvertible, Swift.Equatable, Swift.Hashable, [VIVideoStream](/reference/i-os-sdk-v-3/calls/vivideostream)

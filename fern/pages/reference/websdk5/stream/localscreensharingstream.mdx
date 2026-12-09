@@ -1,39 +1,30 @@
 ---
-title: "LocalScreenSharingStream (interface)"
+title: "LocalScreenSharingStream"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Stream](/reference/websdk5/stream/overview)
-
 Interface that represents a local screen sharing stream.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [addEventListener](/reference/websdk5/stream/localscreensharingstream#addeventlistener)
-- [close](/reference/websdk5/stream/localscreensharingstream#close)
-- [removeEventListener](/reference/websdk5/stream/localscreensharingstream#removeeventlistener)
-
-**Properties**
-
-- [config](/reference/websdk5/stream/localscreensharingstream#config)
-- [id](/reference/websdk5/stream/localscreensharingstream#id)
-- [source](/reference/websdk5/stream/localscreensharingstream#source)
-- [sourceDeviceId](/reference/websdk5/stream/localscreensharingstream#sourcedeviceid)
-- [sourceStream](/reference/websdk5/stream/localscreensharingstream#sourcestream)
-- [track](/reference/websdk5/stream/localscreensharingstream#track)
-- [type](/reference/websdk5/stream/localscreensharingstream#type)
+<span className="sdk-reference-token-keyword">interface</span> LocalScreenSharingStream
 
 </div>
 
 ## Methods
 
-<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`addEventListener(eventName: `[`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended)`, listener: (event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;eventName: [StreamEvent.Ended](/reference/web-sdk-v-5/streams/events/streamevent#ended),<br />&#160;&#160;&#160;&#160;listener: (event: [StreamEnded](/reference/web-sdk-v-5/streams/events/streamended)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -43,31 +34,59 @@ One event can have more than one handler; handlers are executed in order of thei
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended) | Required | Event name |
-| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[StreamEvent.Ended](/reference/web-sdk-v-5/streams/events/streamevent#ended)</span> Required
 
-<h3 id="close" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> close</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`close(): void`
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [StreamEnded](/reference/web-sdk-v-5/streams/events/streamended)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### close [#close]
+
+<a className="sdk-reference-permalink" href="#close" aria-label="Copy link to close" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+close(): void
 
 </div>
 
 Stops capturing media and releases all resources.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+### removeEventListener [#removeeventlistener]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`removeEventListener(eventName: `[`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended)`, listener: (event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;eventName: [StreamEvent.Ended](/reference/web-sdk-v-5/streams/events/streamevent#ended),<br />&#160;&#160;&#160;&#160;listener: (event: [StreamEnded](/reference/web-sdk-v-5/streams/events/streamended)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -77,82 +96,145 @@ One event can have more than one handler; handlers are executed in order of thei
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`StreamEvent.Ended`](/reference/websdk5/stream/events/streamevent#ended) | Required | Event name |
-| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`StreamEnded`](/reference/websdk5/stream/events/streamended)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="removeeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[StreamEvent.Ended](/reference/web-sdk-v-5/streams/events/streamevent#ended)</span> Required
+
+Event name
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [StreamEnded](/reference/web-sdk-v-5/streams/events/streamended)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
 
 ## Properties
 
-<h3 id="config" className="sdk-reference-member-heading">config</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### config [#config]
 
-`config?: `[`ScreenSharingConfig`](/reference/websdk5/stream/screensharingconfig)
-
-</div>
-
-**Optional.**
-
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
-
-<div className="sdk-reference-signature">
-
-`id: string`
+<a className="sdk-reference-permalink" href="#config" aria-label="Copy link to config" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Stream id.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="source" className="sdk-reference-member-heading">source</h3>
-
-<div className="sdk-reference-signature">
-
-`source: "local"`
+config?: [ScreenSharingConfig](/reference/web-sdk-v-5/streams/screensharingconfig)
 
 </div>
 
-Stream source type (local).
+<div className="sdk-reference-member-title">
 
-<h3 id="sourcedeviceid" className="sdk-reference-member-heading">sourceDeviceId</h3>
+### id [#id]
 
-<div className="sdk-reference-signature">
-
-`sourceDeviceId: null | string`
-
-</div>
-
-Media device id that produces media data for the local stream.
-
-<h3 id="sourcestream" className="sdk-reference-member-heading">sourceStream</h3>
-
-<div className="sdk-reference-signature">
-
-`sourceStream: `[`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="track" className="sdk-reference-member-heading">track</h3>
-
-<div className="sdk-reference-signature">
-
-`track: `[`MediaStreamTrack`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)
+id: string
 
 </div>
 
-[MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) object.
+Stream id
 
-<h3 id="type" className="sdk-reference-member-heading">type</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### source [#source]
 
-`type: `[`StreamType.ScreenVideo`](/reference/websdk5/stream/streamtype#screenvideo)`  |  `[`StreamType.ScreenAudio`](/reference/websdk5/stream/streamtype#screenaudio)
+<a className="sdk-reference-permalink" href="#source" aria-label="Copy link to source" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Stream type.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+source: "local"
+
+</div>
+
+Stream source type (local)
+
+<div className="sdk-reference-member-title">
+
+### sourceDeviceId [#sourcedeviceid]
+
+<a className="sdk-reference-permalink" href="#sourcedeviceid" aria-label="Copy link to sourceDeviceId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+sourceDeviceId: null | string
+
+</div>
+
+Media device id that produces media data for the local stream
+
+<div className="sdk-reference-member-title">
+
+### sourceStream [#sourcestream]
+
+<a className="sdk-reference-permalink" href="#sourcestream" aria-label="Copy link to sourceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+sourceStream: [MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+
+</div>
+
+[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object
+
+<div className="sdk-reference-member-title">
+
+### track [#track]
+
+<a className="sdk-reference-permalink" href="#track" aria-label="Copy link to track" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+track: [MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)
+
+</div>
+
+[MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) object
+
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+type: [StreamType.ScreenVideo](/reference/web-sdk-v-5/streams/streamtype#screenvideo) | [StreamType.ScreenAudio](/reference/web-sdk-v-5/streams/streamtype#screenaudio)
+
+</div>
+
+Stream type

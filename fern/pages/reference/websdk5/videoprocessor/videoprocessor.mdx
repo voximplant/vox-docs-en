@@ -1,0 +1,188 @@
+---
+title: "VideoProcessor"
+subtitle: "Web SDK v5 API reference"
+---
+
+Module that applies real-time video effects such as background blur and
+background replacement to local video streams.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> VideoProcessor
+
+</div>
+
+**Since:** 5.4.0
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### processVideoStream [#processvideostream]
+
+<a className="sdk-reference-permalink" href="#processvideostream" aria-label="Copy link to processVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+processVideoStream(<br />&#160;&#160;&#160;&#160;videoStream: [LocalStream](/reference/web-sdk-v-5/streams/localstream),<br />&#160;&#160;&#160;&#160;options: [ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions),<br />&#160;&#160;&#160;&#160;callbacks?: ProcessVideoStreamCallbacks<br />): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
+
+</div>
+
+Starts a video processing pipeline for the given video stream with the given options.
+Returns a new processed stream.
+
+**Throws**
+
+- [VideoProcessorUnsupportedError](/reference/web-sdk-v-5/video-processor/errors/videoprocessorunsupportederror) If video processing
+  is not supported in the current browser or environment
+- [VideoProcessorInvalidBackgroundError](/reference/web-sdk-v-5/video-processor/errors/videoprocessorinvalidbackgrounderror) If
+  [VideoProcessingMode.ReplaceBackground](/reference/web-sdk-v-5/video-processor/videoprocessingmode#replacebackground) options contain a
+  background image that cannot be decoded
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processvideostream-parameter-videostream">
+
+**videoStream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Local video stream to process
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processvideostream-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)</span> Required
+
+Video processing options
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processvideostream-parameter-callbacks">
+
+**callbacks** <span className="sdk-reference-field-type">ProcessVideoStreamCallbacks</span> Optional
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopAll [#stopall]
+
+<a className="sdk-reference-permalink" href="#stopall" aria-label="Copy link to stopAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopAll(): Promise&lt;void&gt;
+
+</div>
+
+Stops all processing pipelines and the processed streams.
+Original streams should be stopped manually.
+
+<div className="sdk-reference-member-title">
+
+### stopProcessing [#stopprocessing]
+
+<a className="sdk-reference-permalink" href="#stopprocessing" aria-label="Copy link to stopProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopProcessing(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
+
+</div>
+
+Stops the processing pipeline and the processed stream.
+The original stream should be stopped manually.
+
+**Throws**
+
+[VideoProcessorNotInitializedError](/reference/web-sdk-v-5/video-processor/errors/videoprocessornotinitializederror) If there is no active processing pipeline for the given stream
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopprocessing-parameter-stream">
+
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Original or processed local video stream associated with the pipeline
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateProcessingOptions [#updateprocessingoptions]
+
+<a className="sdk-reference-permalink" href="#updateprocessingoptions" aria-label="Copy link to updateProcessingOptions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+updateProcessingOptions(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream), options: [ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)): Promise&lt;void&gt;
+
+</div>
+
+Updates processing options for the given video stream.
+Processing mode can be changed, for example, from
+[VideoProcessingMode.ReplaceBackground](/reference/web-sdk-v-5/video-processor/videoprocessingmode#replacebackground) to
+[VideoProcessingMode.Blur](/reference/web-sdk-v-5/video-processor/videoprocessingmode#blur), without recreating the pipeline.
+
+**Throws**
+
+- [VideoProcessorNotInitializedError](/reference/web-sdk-v-5/video-processor/errors/videoprocessornotinitializederror) If there is no
+  active processing pipeline for the given stream
+- [VideoProcessorInactiveError](/reference/web-sdk-v-5/video-processor/errors/videoprocessorinactiveerror) If the processing
+  pipeline is not running
+- [VideoProcessorInvalidBackgroundError](/reference/web-sdk-v-5/video-processor/errors/videoprocessorinvalidbackgrounderror) If
+  [VideoProcessingMode.ReplaceBackground](/reference/web-sdk-v-5/video-processor/videoprocessingmode#replacebackground) options contain a
+  background image that cannot be decoded
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updateprocessingoptions-parameter-stream">
+
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Original or processed local video stream associated with the pipeline
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updateprocessingoptions-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)</span> Required
+
+New video processing options
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### isVideoProcessingAvailable [#isvideoprocessingavailable]
+
+<a className="sdk-reference-permalink" href="#isvideoprocessingavailable" aria-label="Copy link to isVideoProcessingAvailable" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isVideoProcessingAvailable: boolean
+
+</div>
+
+Whether video processing can run on the current device.
+
+Always false on iPhone and iPad (every browser), including desktop-mode browsing.
+On other devices, requires MediaPipe GPU delegate APIs and
+[VideoFrame](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame).

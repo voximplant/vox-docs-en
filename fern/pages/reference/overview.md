@@ -28,9 +28,9 @@ The OpenAPI-compatible REST API that gives your server complete programmatic con
 
 Embed crystal-clear voice, video, and multi-party conferencing directly into your client applications.
 
-- **[Web SDK](/reference/websdk5/overview)** — Modular, TypeScript-native SDK (v5) designed for modern browsers, React, Vue, Angular, and vanilla web environments.
-- **[iOS & macOS SDK](/reference/iossdk/overview)** — Native Swift SDK (v3) distributed via Swift Package Manager, featuring native CallKit, PushKit, and cross-Apple platform support.
-- **[Android SDK](/reference/androidsdk3/overview)** — Native Kotlin SDK (v3) built with BOM dependency management, Jetpack Compose video rendering, and background audio handling.
+- **[Web SDK](/reference/web-sdk-v-5/overview)** — Modular, TypeScript-native SDK (v5) designed for modern browsers, React, Vue, Angular, and vanilla web environments.
+- **[iOS & macOS SDK](/reference/i-os-sdk-v-3/overview)** — Native Swift SDK (v3) distributed via Swift Package Manager, featuring native CallKit, PushKit, and cross-Apple platform support.
+- **[Android SDK](/reference/android-sdk-v-3/overview)** — Native Kotlin SDK (v3) built with BOM dependency management, Jetpack Compose video rendering, and background audio handling.
 - **[React Native SDK](/sdk/react-native)** — Cross-platform SDK (v2) with separate core and calling packages to deliver native calling experiences from a single codebase.
 - **[Flutter SDK](/sdk/flutter)** — Multi-platform Dart package for building real-time voice and video applications across iOS and Android.
 
