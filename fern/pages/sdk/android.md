@@ -8,7 +8,7 @@ For all new integrations, we recommend using Android SDK v3, which features a mo
 
 ## API reference and migration
 
-- [Android SDK v3 API reference](/reference/androidsdk3/overview)
+- [Android SDK v3 API reference](/reference/android-sdk-v-3/overview)
 - [Migration guide from SDK v2]()
 
 ### Platform requirements
@@ -20,7 +20,7 @@ For all new integrations, we recommend using Android SDK v3, which features a mo
 
 The Voximplant Android SDK is modular and uses a Bill of Materials (BOM) to simplify dependency management. By using the BOM, you only specify the SDK version once, and all other modules automatically resolve to compatible versions.
 
-Add the BOM and the required modules to your module-level build file (`build.gradle.kts` or `build.gradle`). You can find the latest version and library sizes in the [changelog](/reference/androidsdk3/changelog).
+Add the BOM and the required modules to your module-level build file (`build.gradle.kts` or `build.gradle`). You can find the latest version and library sizes in the [changelog](/reference/android-sdk-v-3/changelog).
 
 - `android-sdk-core` — Required for initialization, connection, and user authentication.
 - `android-sdk-calls` — Required to support audio and video calling features.
@@ -79,7 +79,7 @@ You can request these permissions in your Activity or Fragment using standard An
 
 ## Initialize the SDK
 
-Before using any Voximplant features, initialize the SDK core system by calling [VICore.initialize(context)](/reference/androidsdk3/android/sdk/core/vicore#initialize).
+Before using any Voximplant features, initialize the SDK core system by calling [VICore.initialize(context)](/reference/android-sdk-v-3/core/vicore#initialize).
 
 While you can initialize the SDK anywhere in your application (for example, in your `MainActivity` or a custom manager class) as long as you pass a valid [Context](), we recommend doing it once in a custom [Application](/platform/getting-started/create-an-application) class. This ensures the SDK is fully initialized and globally available as soon as your application starts:
 
@@ -96,7 +96,7 @@ class MyApplication : Application() {
 }
 ```
 
-After the core is initialized, connection and user authentication are managed via the singleton [Client](/reference/androidsdk3/android/sdk/core/client) instance. You can obtain this thread-safe client anywhere in your codebase:
+After the core is initialized, connection and user authentication are managed via the singleton [Client](/reference/android-sdk-v-3/core/client) instance. You can obtain this thread-safe client anywhere in your codebase:
 
 ```kotlin title="Obtain Client singleton"
 import com.voximplant.android.sdk.core.Client
@@ -111,9 +111,9 @@ To use Voximplant communication features, your application should first establis
 
 The connection and login flow involves three primary asynchronous listeners and callbacks:
 
-1. [ClientSessionListener](/reference/androidsdk3/android/sdk/core/clientsessionlistener) — Handles global state events such as unexpected disconnections.
-2. [ConnectionCallback](/reference/androidsdk3/android/sdk/core/connectioncallback) — Handles the success or failure of a specific [Client.connect()](/reference/androidsdk3/android/sdk/core/client#connect) attempt.
-3. [LoginCallback](/reference/androidsdk3/android/sdk/core/logincallback) — Handles the success or failure of a specific [Client.login()](/reference/androidsdk3/android/sdk/core/client#login) credential validation attempt.
+1. [ClientSessionListener](/reference/android-sdk-v-3/core/clientsessionlistener) — Handles global state events such as unexpected disconnections.
+2. [ConnectionCallback](/reference/android-sdk-v-3/core/connectioncallback) — Handles the success or failure of a specific [Client.connect()](/reference/android-sdk-v-3/core/client#connect) attempt.
+3. [LoginCallback](/reference/android-sdk-v-3/core/logincallback) — Handles the success or failure of a specific [Client.login()](/reference/android-sdk-v-3/core/client#login) credential validation attempt.
 
 <Info title="Connection node notice">
 When initializing and connecting the SDK to the Voximplant Cloud, you need to specify the node to connect to. Your node is bound to your Voximplant account. To find which node your account belongs to, log in to your control panel and check the **Credentials for working with API, SDK, SIP** section on the main dashboard.

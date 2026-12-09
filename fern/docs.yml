@@ -7,6 +7,7 @@ layout:
   tabs-placement: header
   searchbar-placement: header
   page-width: full
+  mobile-toc: true
 
 tabs:
   overview:
@@ -1045,15 +1046,18 @@ navigation:
             slug: errors
             icon: fa-duotone fa-triangle-exclamation
       - section: Web SDK v5
+        slug: web-sdk-v-5
         contents:
           - page: Overview
             path: ./pages/reference/websdk5/overview.mdx
+            slug: overview
             icon: fa-duotone fa-list-check
           - page: SDK architecture
             path: ./pages/reference/web.md
             icon: fa-duotone fa-layer-group
             slug: architecture
           - section: Calls
+            slug: calls
             icon: fa-duotone fa-phone
             contents:
               - page: Overview
@@ -1222,6 +1226,7 @@ navigation:
                 path: ./pages/reference/websdk5/call/calltoken.mdx
                 slug: calltoken
           - section: Conferences
+            slug: conferences
             icon: fa-duotone fa-people-group
             contents:
               - page: Overview
@@ -1403,6 +1408,7 @@ navigation:
                 slug: conferencetoken
             collapsed: true
           - section: Core
+            slug: core
             icon: fa-duotone fa-cube
             contents:
               - page: Overview
@@ -1645,6 +1651,7 @@ navigation:
                 slug: unknownobject
             collapsed: true
           - section: NoiseSuppressionAggressive
+            slug: noise-suppression-aggressive
             icon: fa-duotone fa-waveform
             contents:
               - page: Overview
@@ -1661,6 +1668,7 @@ navigation:
                 slug: noisesuppressionaggressivetoken
             collapsed: true
           - section: NoiseSuppressionBalanced
+            slug: noise-suppression-balanced
             icon: fa-duotone fa-waveform-lines
             contents:
               - page: Overview
@@ -1677,6 +1685,7 @@ navigation:
                 slug: noisesuppressionbalancedtoken
             collapsed: true
           - section: PushService
+            slug: push-service
             icon: fa-duotone fa-bell
             contents:
               - page: Overview
@@ -1718,6 +1727,7 @@ navigation:
                 slug: pushservicetoken
             collapsed: true
           - section: SmartQueue
+            slug: smart-queue
             icon: fa-duotone fa-list-ol
             contents:
               - page: Overview
@@ -1786,6 +1796,7 @@ navigation:
                 slug: smartqueuestatus
             collapsed: true
           - section: Statistics
+            slug: statistics
             icon: fa-duotone fa-chart-line
             contents:
               - page: Overview
@@ -1829,6 +1840,7 @@ navigation:
                 slug: remotevideostreamstatsreport
             collapsed: true
           - section: Streams
+            slug: streams
             icon: fa-duotone fa-tower-broadcast
             contents:
               - page: Overview
@@ -1849,6 +1861,15 @@ navigation:
                   - page: NotSupportedError
                     path: ./pages/reference/websdk5/stream/errors/notsupportederror.mdx
                     slug: notsupportederror
+                  - page: VideoProcessorAdvancedModelTimeoutError
+                    path: ./pages/reference/websdk5/stream/errors/videoprocessoradvancedmodeltimeouterror.mdx
+                    slug: videoprocessoradvancedmodeltimeouterror
+                  - page: VideoProcessorHelperFailedToProcess
+                    path: ./pages/reference/websdk5/stream/errors/videoprocessorhelperfailedtoprocess.mdx
+                    slug: videoprocessorhelperfailedtoprocess
+                  - page: VideoProcessorHelperNotInitialized
+                    path: ./pages/reference/websdk5/stream/errors/videoprocessorhelpernotinitialized.mdx
+                    slug: videoprocessorhelpernotinitialized
                 collapsed: true
               - section: Events
                 slug: events
@@ -1856,6 +1877,9 @@ navigation:
                   - page: Overview
                     path: ./pages/reference/websdk5/stream/events/overview.mdx
                     slug: overview
+                  - page: DeviceTrackerHelperEvent
+                    path: ./pages/reference/websdk5/stream/events/devicetrackerhelperevent.mdx
+                    slug: devicetrackerhelperevent
                   - page: StreamEvent
                     path: ./pages/reference/websdk5/stream/events/streamevent.mdx
                     slug: streamevent
@@ -1865,6 +1889,9 @@ navigation:
                   - page: StreamEndedPayload
                     path: ./pages/reference/websdk5/stream/events/streamendedpayload.mdx
                     slug: streamendedpayload
+                  - page: AnyDeviceTrackerHelperEvent
+                    path: ./pages/reference/websdk5/stream/events/anydevicetrackerhelperevent.mdx
+                    slug: anydevicetrackerhelperevent
                   - page: AnyStreamEvent
                     path: ./pages/reference/websdk5/stream/events/anystreamevent.mdx
                     slug: anystreamevent
@@ -1893,6 +1920,9 @@ navigation:
               - page: AudioPreset
                 path: ./pages/reference/websdk5/stream/audiopreset.mdx
                 slug: audiopreset
+              - page: AudioProcessingExtendedConfig
+                path: ./pages/reference/websdk5/stream/audioprocessingextendedconfig.mdx
+                slug: audioprocessingextendedconfig
               - page: AudioProcessor
                 path: ./pages/reference/websdk5/stream/audioprocessor.mdx
                 slug: audioprocessor
@@ -1908,6 +1938,9 @@ navigation:
               - page: InputDevice
                 path: ./pages/reference/websdk5/stream/inputdevice.mdx
                 slug: inputdevice
+              - page: LoadImageOptions
+                path: ./pages/reference/websdk5/stream/loadimageoptions.mdx
+                slug: loadimageoptions
               - page: LocalScreenSharingStream
                 path: ./pages/reference/websdk5/stream/localscreensharingstream.mdx
                 slug: localscreensharingstream
@@ -1935,15 +1968,24 @@ navigation:
               - page: VideoConstraints
                 path: ./pages/reference/websdk5/stream/videoconstraints.mdx
                 slug: videoconstraints
+              - page: VideoProcessorHelper
+                path: ./pages/reference/websdk5/stream/videoprocessorhelper.mdx
+                slug: videoprocessorhelper
               - page: VideoResolution
                 path: ./pages/reference/websdk5/stream/videoresolution.mdx
                 slug: videoresolution
               - page: WasmProcessor
                 path: ./pages/reference/websdk5/stream/wasmprocessor.mdx
                 slug: wasmprocessor
+              - page: loadImage
+                path: ./pages/reference/websdk5/stream/loadimage.mdx
+                slug: loadimage
               - page: StreamLoader
                 path: ./pages/reference/websdk5/stream/streamloader.mdx
                 slug: streamloader
+              - page: AudioProcessingPreset
+                path: ./pages/reference/websdk5/stream/audioprocessingpreset.mdx
+                slug: audioprocessingpreset
               - page: AudioProcessingType
                 path: ./pages/reference/websdk5/stream/audioprocessingtype.mdx
                 slug: audioprocessingtype
@@ -1953,6 +1995,9 @@ navigation:
               - page: DeviceKind
                 path: ./pages/reference/websdk5/stream/devicekind.mdx
                 slug: devicekind
+              - page: ExternalNoiseSuppression
+                path: ./pages/reference/websdk5/stream/externalnoisesuppression.mdx
+                slug: externalnoisesuppression
               - page: FrameRate
                 path: ./pages/reference/websdk5/stream/framerate.mdx
                 slug: framerate
@@ -1968,6 +2013,12 @@ navigation:
               - page: StreamType
                 path: ./pages/reference/websdk5/stream/streamtype.mdx
                 slug: streamtype
+              - page: VideoProcessorHelperEvent
+                path: ./pages/reference/websdk5/stream/videoprocessorhelperevent.mdx
+                slug: videoprocessorhelperevent
+              - page: VideoProcessorHelperState
+                path: ./pages/reference/websdk5/stream/videoprocessorhelperstate.mdx
+                slug: videoprocessorhelperstate
               - page: VideoQuality
                 path: ./pages/reference/websdk5/stream/videoquality.mdx
                 slug: videoquality
@@ -1977,15 +2028,24 @@ navigation:
               - page: AnyStreamHelper
                 path: ./pages/reference/websdk5/stream/anystreamhelper.mdx
                 slug: anystreamhelper
+              - page: AnyVideoProcessorHelperEvent
+                path: ./pages/reference/websdk5/stream/anyvideoprocessorhelperevent.mdx
+                slug: anyvideoprocessorhelperevent
               - page: AudioConfig
                 path: ./pages/reference/websdk5/stream/audioconfig.mdx
                 slug: audioconfig
+              - page: AudioProcessingConfig
+                path: ./pages/reference/websdk5/stream/audioprocessingconfig.mdx
+                slug: audioprocessingconfig
               - page: LocalStream
                 path: ./pages/reference/websdk5/stream/localstream.mdx
                 slug: localstream
               - page: PlainStyles
                 path: ./pages/reference/websdk5/stream/plainstyles.mdx
                 slug: plainstyles
+              - page: ProcessVideoStreamOptions
+                path: ./pages/reference/websdk5/stream/processvideostreamoptions.mdx
+                slug: processvideostreamoptions
               - page: StreamSource
                 path: ./pages/reference/websdk5/stream/streamsource.mdx
                 slug: streamsource
@@ -1993,10 +2053,95 @@ navigation:
                 path: ./pages/reference/websdk5/stream/videoconfig.mdx
                 slug: videoconfig
             collapsed: true
+          - section: VideoProcessor
+            slug: video-processor
+            icon: fa-duotone fa-video
+            contents:
+              - page: Overview
+                path: ./pages/reference/websdk5/videoprocessor/overview.mdx
+                slug: overview
+              - section: Errors
+                slug: errors
+                contents:
+                  - page: Overview
+                    path: ./pages/reference/websdk5/videoprocessor/errors/overview.mdx
+                    slug: overview
+                  - page: VideoProcessorAlreadyRunningError
+                    path: ./pages/reference/websdk5/videoprocessor/errors/videoprocessoralreadyrunningerror.mdx
+                    slug: videoprocessoralreadyrunningerror
+                  - page: VideoProcessorInactiveError
+                    path: ./pages/reference/websdk5/videoprocessor/errors/videoprocessorinactiveerror.mdx
+                    slug: videoprocessorinactiveerror
+                  - page: VideoProcessorInvalidBackgroundError
+                    path: ./pages/reference/websdk5/videoprocessor/errors/videoprocessorinvalidbackgrounderror.mdx
+                    slug: videoprocessorinvalidbackgrounderror
+                  - page: VideoProcessorInvalidOptionsError
+                    path: ./pages/reference/websdk5/videoprocessor/errors/videoprocessorinvalidoptionserror.mdx
+                    slug: videoprocessorinvalidoptionserror
+                  - page: VideoProcessorNotInitializedError
+                    path: ./pages/reference/websdk5/videoprocessor/errors/videoprocessornotinitializederror.mdx
+                    slug: videoprocessornotinitializederror
+                  - page: VideoProcessorUnsupportedError
+                    path: ./pages/reference/websdk5/videoprocessor/errors/videoprocessorunsupportederror.mdx
+                    slug: videoprocessorunsupportederror
+                collapsed: true
+              - page: BlurVideoOptions
+                path: ./pages/reference/websdk5/videoprocessor/blurvideooptions.mdx
+                slug: blurvideooptions
+              - page: ReplaceBackgroundOptions
+                path: ./pages/reference/websdk5/videoprocessor/replacebackgroundoptions.mdx
+                slug: replacebackgroundoptions
+              - page: VideoProcessor
+                path: ./pages/reference/websdk5/videoprocessor/videoprocessor.mdx
+                slug: videoprocessor
+              - page: VideoProcessorLoader
+                path: ./pages/reference/websdk5/videoprocessor/videoprocessorloader.mdx
+                slug: videoprocessorloader
+              - page: BackgroundFit
+                path: ./pages/reference/websdk5/videoprocessor/backgroundfit.mdx
+                slug: backgroundfit
+              - page: BlurStrength
+                path: ./pages/reference/websdk5/videoprocessor/blurstrength.mdx
+                slug: blurstrength
+              - page: SegmentationModel
+                path: ./pages/reference/websdk5/videoprocessor/segmentationmodel.mdx
+                slug: segmentationmodel
+              - page: VideoProcessingMode
+                path: ./pages/reference/websdk5/videoprocessor/videoprocessingmode.mdx
+                slug: videoprocessingmode
+              - page: VideoProcessorState
+                path: ./pages/reference/websdk5/videoprocessor/videoprocessorstate.mdx
+                slug: videoprocessorstate
+              - page: videoProcessorToken
+                path: ./pages/reference/websdk5/videoprocessor/videoprocessortoken.mdx
+                slug: videoprocessortoken
+              - page: ProcessVideoStreamOptions
+                path: ./pages/reference/websdk5/videoprocessor/processvideostreamoptions.mdx
+                slug: processvideostreamoptions
+            collapsed: true
+          - section: VideoProcessorAdvancedModel
+            slug: video-processor-advanced-model
+            icon: fa-duotone fa-wand-magic-sparkles
+            contents:
+              - page: Overview
+                path: ./pages/reference/websdk5/videoprocessoradvancedmodel/overview.mdx
+                slug: overview
+              - page: VideoProcessorAdvancedModel
+                path: ./pages/reference/websdk5/videoprocessoradvancedmodel/videoprocessoradvancedmodel.mdx
+                slug: videoprocessoradvancedmodel
+              - page: VideoProcessorAdvancedModelLoader
+                path: ./pages/reference/websdk5/videoprocessoradvancedmodel/videoprocessoradvancedmodelloader.mdx
+                slug: videoprocessoradvancedmodelloader
+              - page: videoProcessorAdvancedModelToken
+                path: ./pages/reference/websdk5/videoprocessoradvancedmodel/videoprocessoradvancedmodeltoken.mdx
+                slug: videoprocessoradvancedmodeltoken
+            collapsed: true
           - page: Changelog
             path: ./pages/reference/websdk5/changelog.mdx
+            slug: changelog
             icon: fa-duotone fa-list-timeline
       - section: iOS SDK v3
+        slug: i-os-sdk-v-3
         contents:
           - page: Overview
             path: ./pages/reference/iossdk/overview.mdx
@@ -2007,6 +2152,7 @@ navigation:
             icon: fa-duotone fa-layer-group
             slug: architecture
           - section: Core
+            slug: core
             icon: fa-duotone fa-cube
             collapsed: true
             contents:
@@ -2014,7 +2160,6 @@ navigation:
                 path: ./pages/reference/iossdk/core/overview.mdx
                 slug: overview
               - section: Classes
-                slug: classes
                 skip-slug: true
                 collapsed: true
                 contents:
@@ -2058,7 +2203,6 @@ navigation:
                     path: ./pages/reference/iossdk/core/vipushtokenerror.mdx
                     slug: vipushtokenerror
               - section: Protocols
-                slug: protocols
                 skip-slug: true
                 collapsed: true
                 contents:
@@ -2075,7 +2219,6 @@ navigation:
                     path: ./pages/reference/iossdk/core/vilogdelegate.mdx
                     slug: vilogdelegate
               - section: Enumerations
-                slug: enumerations
                 skip-slug: true
                 collapsed: true
                 contents:
@@ -2114,6 +2257,7 @@ navigation:
                 slug: videvicetype
                 hidden: true
           - section: Calls
+            slug: calls
             icon: fa-duotone fa-phone
             collapsed: true
             contents:
@@ -2121,7 +2265,6 @@ navigation:
                 path: ./pages/reference/iossdk/calls/overview.mdx
                 slug: overview
               - section: Classes
-                slug: classes
                 skip-slug: true
                 collapsed: true
                 contents:
@@ -2176,6 +2319,9 @@ navigation:
                   - page: VIEndpoint
                     path: ./pages/reference/iossdk/calls/viendpoint.mdx
                     slug: viendpoint
+                  - page: VIEndpointReceiveError
+                    path: ./pages/reference/iossdk/calls/viendpointreceiveerror.mdx
+                    slug: viendpointreceiveerror
                   - page: VIEndpointStats
                     path: ./pages/reference/iossdk/calls/viendpointstats.mdx
                     slug: viendpointstats
@@ -2203,6 +2349,9 @@ navigation:
                   - page: VIRemoteVideoStream
                     path: ./pages/reference/iossdk/calls/viremotevideostream.mdx
                     slug: viremotevideostream
+                  - page: VIVideoFrameProcessingError
+                    path: ./pages/reference/iossdk/calls/vivideoframeprocessingerror.mdx
+                    slug: vivideoframeprocessingerror
                   - page: VIVideoRendererUIView
                     path: ./pages/reference/iossdk/calls/vivideorendereruiview.mdx
                     slug: vivideorendereruiview
@@ -2213,7 +2362,6 @@ navigation:
                     path: ./pages/reference/iossdk/calls/vivideostreamlayerstats.mdx
                     slug: vivideostreamlayerstats
               - section: Protocols
-                slug: protocols
                 skip-slug: true
                 collapsed: true
                 contents:
@@ -2241,6 +2389,9 @@ navigation:
                   - page: VILocalVideoSource
                     path: ./pages/reference/iossdk/calls/vilocalvideosource.mdx
                     slug: vilocalvideosource
+                  - page: VIVideoFrameProcessing
+                    path: ./pages/reference/iossdk/calls/vivideoframeprocessing.mdx
+                    slug: vivideoframeprocessing
                   - page: VIVideoRenderer
                     path: ./pages/reference/iossdk/calls/vivideorenderer.mdx
                     slug: vivideorenderer
@@ -2251,7 +2402,6 @@ navigation:
                     path: ./pages/reference/iossdk/calls/vivideostream.mdx
                     slug: vivideostream
               - section: Enumerations
-                slug: enumerations
                 skip-slug: true
                 collapsed: true
                 contents:
@@ -2291,6 +2441,9 @@ navigation:
                   - page: VICreateConferenceError
                     path: ./pages/reference/iossdk/calls/vicreateconferenceerror.mdx
                     slug: vicreateconferenceerror
+                  - page: VIEndpointReceiveErrorType
+                    path: ./pages/reference/iossdk/calls/viendpointreceiveerrortype.mdx
+                    slug: viendpointreceiveerrortype
                   - page: VILocalVideoSourceStopReason
                     path: ./pages/reference/iossdk/calls/vilocalvideosourcestopreason.mdx
                     slug: vilocalvideosourcestopreason
@@ -2315,6 +2468,9 @@ navigation:
                   - page: VIVideoCodec
                     path: ./pages/reference/iossdk/calls/vivideocodec.mdx
                     slug: vivideocodec
+                  - page: VIVideoFrameProcessingErrorType
+                    path: ./pages/reference/iossdk/calls/vivideoframeprocessingerrortype.mdx
+                    slug: vivideoframeprocessingerrortype
                   - page: VIVideoResizeMode
                     path: ./pages/reference/iossdk/calls/vivideoresizemode.mdx
                     slug: vivideoresizemode
@@ -2331,26 +2487,60 @@ navigation:
                     path: ./pages/reference/iossdk/calls/vivideostreamtype.mdx
                     slug: vivideostreamtype
               - section: Structures
-                slug: structures
                 skip-slug: true
                 collapsed: true
                 contents:
                   - page: VIVideoRendererView
                     path: ./pages/reference/iossdk/calls/vivideorendererview.mdx
                     slug: vivideorendererview
+          - section: VideoEffects
+            slug: video-effects
+            icon: fa-duotone fa-wand-magic-sparkles
+            collapsed: true
+            contents:
+              - page: Overview
+                path: ./pages/reference/iossdk/videoeffects/overview.mdx
+                slug: overview
+              - section: Classes
+                skip-slug: true
+                collapsed: true
+                contents:
+                  - page: VIVideoFrameProcessor
+                    path: ./pages/reference/iossdk/videoeffects/vivideoframeprocessor.mdx
+                    slug: vivideoframeprocessor
+                  - page: VIVideoFrameProcessorError
+                    path: ./pages/reference/iossdk/videoeffects/vivideoframeprocessorerror.mdx
+                    slug: vivideoframeprocessorerror
+              - section: Enumerations
+                skip-slug: true
+                collapsed: true
+                contents:
+                  - page: VIBackgroundImageResizeMode
+                    path: ./pages/reference/iossdk/videoeffects/vibackgroundimageresizemode.mdx
+                    slug: vibackgroundimageresizemode
+                  - page: VIBlurStrength
+                    path: ./pages/reference/iossdk/videoeffects/viblurstrength.mdx
+                    slug: viblurstrength
+                  - page: VIVideoFrameProcessorErrorType
+                    path: ./pages/reference/iossdk/videoeffects/vivideoframeprocessorerrortype.mdx
+                    slug: vivideoframeprocessorerrortype
           - page: Changelog
             path: ./pages/reference/sdk-changelogs/iossdk.mdx
+            slug: changelog
             icon: fa-duotone fa-list-timeline
       - section: Android SDK v3
+        slug: android-sdk-v-3
         contents:
           - page: Overview
             path: ./pages/reference/androidsdk3/overview.mdx
+            slug: overview
             icon: fa-duotone fa-list-check
           - page: SDK architecture
             path: ./pages/reference/android.md
             icon: fa-duotone fa-layer-group
             slug: architecture
           - section: Calls
+            slug: calls
             icon: fa-duotone fa-phone
             contents:
               - page: Overview
@@ -2386,33 +2576,37 @@ navigation:
                   - page: StabilizationMode
                     path: ./pages/reference/androidsdk3/android/sdk/calls/video/stabilizationmode.mdx
                     slug: stabilizationmode
-                  - page: VideoSource
+                  - section: VideoSource
                     path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource.mdx
                     slug: videosource
-                  - page: StopReason
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/stopreason.mdx
-                    slug: videosource/stopreason
-                  - page: EventsListener
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/eventslistener.mdx
-                    slug: videosource/eventslistener
-                  - page: Error
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error.mdx
-                    slug: videosource/error
-                  - page: NotInitialized
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/notinitialized.mdx
-                    slug: videosource/error/notinitialized
-                  - page: CameraError
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/cameraerror.mdx
-                    slug: videosource/error/cameraerror
-                  - page: CameraNotFound
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/cameranotfound.mdx
-                    slug: videosource/error/cameranotfound
-                  - page: CameraPermissionRequired
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/camerapermissionrequired.mdx
-                    slug: videosource/error/camerapermissionrequired
-                  - page: Interrupted
-                    path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/interrupted.mdx
-                    slug: videosource/error/interrupted
+                    collapsed: true
+                    contents:
+                      - page: StopReason
+                        path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/stopreason.mdx
+                        slug: stopreason
+                      - page: EventsListener
+                        path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/eventslistener.mdx
+                        slug: eventslistener
+                      - section: Error
+                        path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error.mdx
+                        slug: error
+                        collapsed: true
+                        contents:
+                          - page: NotInitialized
+                            path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/notinitialized.mdx
+                            slug: notinitialized
+                          - page: CameraError
+                            path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/cameraerror.mdx
+                            slug: cameraerror
+                          - page: CameraNotFound
+                            path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/cameranotfound.mdx
+                            slug: cameranotfound
+                          - page: CameraPermissionRequired
+                            path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/camerapermissionrequired.mdx
+                            slug: camerapermissionrequired
+                          - page: Interrupted
+                            path: ./pages/reference/androidsdk3/android/sdk/calls/video/videosource/error/interrupted.mdx
+                            slug: interrupted
                 collapsed: true
               - section: stats
                 slug: stats
@@ -2484,15 +2678,17 @@ navigation:
               - page: CallState
                 path: ./pages/reference/androidsdk3/android/sdk/calls/callstate.mdx
                 slug: callstate
-              - page: CallUpgradeDecision
+              - section: CallUpgradeDecision
                 path: ./pages/reference/androidsdk3/android/sdk/calls/callupgradedecision.mdx
                 slug: callupgradedecision
-              - page: Callback
-                path: ./pages/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback.mdx
-                slug: callupgradedecision/callback
-              - page: Error
-                path: ./pages/reference/androidsdk3/android/sdk/calls/callupgradedecision/error.mdx
-                slug: callupgradedecision/error
+                collapsed: true
+                contents:
+                  - page: Callback
+                    path: ./pages/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback.mdx
+                    slug: callback
+                  - page: Error
+                    path: ./pages/reference/androidsdk3/android/sdk/calls/callupgradedecision/error.mdx
+                    slug: error
               - page: CallUpgradeDecisionException
                 path: ./pages/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception.mdx
                 slug: callupgradedecisionexception
@@ -2553,18 +2749,20 @@ navigation:
               - page: VideoCodec
                 path: ./pages/reference/androidsdk3/android/sdk/calls/videocodec.mdx
                 slug: videocodec
-              - page: VideoStream
+              - section: VideoStream
                 path: ./pages/reference/androidsdk3/android/sdk/calls/videostream.mdx
                 slug: videostream
-              - page: Error
-                path: ./pages/reference/androidsdk3/android/sdk/calls/videostream/error.mdx
-                slug: videostream/error
-              - page: RendererCallback
-                path: ./pages/reference/androidsdk3/android/sdk/calls/videostream/renderercallback.mdx
-                slug: videostream/renderercallback
-              - page: OnSizeChangedCallback
-                path: ./pages/reference/androidsdk3/android/sdk/calls/videostream/onsizechangedcallback.mdx
-                slug: videostream/onsizechangedcallback
+                collapsed: true
+                contents:
+                  - page: Error
+                    path: ./pages/reference/androidsdk3/android/sdk/calls/videostream/error.mdx
+                    slug: error
+                  - page: RendererCallback
+                    path: ./pages/reference/androidsdk3/android/sdk/calls/videostream/renderercallback.mdx
+                    slug: renderercallback
+                  - page: OnSizeChangedCallback
+                    path: ./pages/reference/androidsdk3/android/sdk/calls/videostream/onsizechangedcallback.mdx
+                    slug: onsizechangedcallback
               - page: VideoStreamReceiveStopReason
                 path: ./pages/reference/androidsdk3/android/sdk/calls/videostreamreceivestopreason.mdx
                 slug: videostreamreceivestopreason
@@ -2573,30 +2771,12 @@ navigation:
                 slug: videostreamtype
             collapsed: true
           - section: Core
+            slug: core
             icon: fa-duotone fa-cube
             contents:
               - page: Overview
                 path: ./pages/reference/androidsdk3/android/sdk/core/overview.mdx
                 slug: overview
-              - section: logging
-                slug: logging
-                contents:
-                  - page: Overview
-                    path: ./pages/reference/androidsdk3/android/sdk/core/logging/overview.mdx
-                    slug: overview
-                  - page: FileLogger
-                    path: ./pages/reference/androidsdk3/android/sdk/core/logging/filelogger.mdx
-                    slug: filelogger
-                  - page: Logger
-                    path: ./pages/reference/androidsdk3/android/sdk/core/logging/logger.mdx
-                    slug: logger
-                  - page: Logging
-                    path: ./pages/reference/androidsdk3/android/sdk/core/logging/logging.mdx
-                    slug: logging
-                  - page: LogLevel
-                    path: ./pages/reference/androidsdk3/android/sdk/core/logging/loglevel.mdx
-                    slug: loglevel
-                collapsed: true
               - section: audio
                 slug: audio
                 contents:
@@ -2683,7 +2863,28 @@ navigation:
                 path: ./pages/reference/androidsdk3/android/sdk/core/vicore.mdx
                 slug: vicore
             collapsed: true
+          - section: Logging
+            slug: core/logging
+            icon: fa-duotone fa-file-lines
+            contents:
+              - page: Overview
+                path: ./pages/reference/androidsdk3/android/sdk/logging/overview.mdx
+                slug: overview
+              - page: FileLogger
+                path: ./pages/reference/androidsdk3/android/sdk/logging/filelogger.mdx
+                slug: filelogger
+              - page: Logger
+                path: ./pages/reference/androidsdk3/android/sdk/logging/logger.mdx
+                slug: logger
+              - page: Logging
+                path: ./pages/reference/androidsdk3/android/sdk/logging/logging.mdx
+                slug: logging
+              - page: LogLevel
+                path: ./pages/reference/androidsdk3/android/sdk/logging/loglevel.mdx
+                slug: loglevel
+            collapsed: true
           - section: Renderer compose
+            slug: renderer-compose
             icon: fa-duotone fa-display
             contents:
               - page: Overview
@@ -2693,8 +2894,53 @@ navigation:
                 path: ./pages/reference/androidsdk3/android/sdk/renderer/compose/videorenderer.mdx
                 slug: videorenderer
             collapsed: true
+          - section: Video Effects
+            slug: video-effects
+            icon: fa-duotone fa-wand-magic-sparkles
+            contents:
+              - page: Overview
+                path: ./pages/reference/androidsdk3/android/sdk/video/effects/overview.mdx
+                slug: overview
+              - section: Background
+                path: ./pages/reference/androidsdk3/android/sdk/video/effects/background.mdx
+                slug: background
+                collapsed: true
+                contents:
+                  - page: Blur
+                    path: ./pages/reference/androidsdk3/android/sdk/video/effects/background/blur.mdx
+                    slug: blur
+                  - page: Replacement
+                    path: ./pages/reference/androidsdk3/android/sdk/video/effects/background/replacement.mdx
+                    slug: replacement
+              - section: BackgroundSource
+                path: ./pages/reference/androidsdk3/android/sdk/video/effects/backgroundsource.mdx
+                slug: backgroundsource
+                collapsed: true
+                contents:
+                  - page: Image
+                    path: ./pages/reference/androidsdk3/android/sdk/video/effects/backgroundsource/image.mdx
+                    slug: image
+              - page: VideoEffectsProcessor
+                path: ./pages/reference/androidsdk3/android/sdk/video/effects/videoeffectsprocessor.mdx
+                slug: videoeffectsprocessor
+            collapsed: true
+          - section: Video Processor
+            slug: video-processor
+            icon: fa-duotone fa-video
+            contents:
+              - page: Overview
+                path: ./pages/reference/androidsdk3/android/sdk/video/processor/overview.mdx
+                slug: overview
+              - page: VideoFrame
+                path: ./pages/reference/androidsdk3/android/sdk/video/processor/videoframe.mdx
+                slug: videoframe
+              - page: VideoFrameProcessor
+                path: ./pages/reference/androidsdk3/android/sdk/video/processor/videoframeprocessor.mdx
+                slug: videoframeprocessor
+            collapsed: true
           - page: Changelog
             path: ./pages/reference/sdk-changelogs/androidsdk3.mdx
+            slug: changelog
             icon: fa-duotone fa-list-timeline
       - section: React Native SDK
         contents:

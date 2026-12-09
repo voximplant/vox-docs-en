@@ -18,7 +18,7 @@ Conference settings with additional conference parameters, such as the preferred
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">class</span> VIConferenceSettings
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">final</span> <span className="sdk-reference-token-keyword">class</span> VIConferenceSettings
 
 </div>
 
@@ -46,7 +46,7 @@ Creates the conference settings.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">init</span>(<br />&#160;&#160;&#160;&#160;localVideoStream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream)? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;muteAudio: <span className="sdk-reference-token-type">Bool</span> = <span className="sdk-reference-token-keyword">false</span>,<br />&#160;&#160;&#160;&#160;customData: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;extraHeaders: \[<span className="sdk-reference-token-type">String</span> : <span className="sdk-reference-token-type">String</span>\]? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;statsCollectionInterval: <span className="sdk-reference-token-type">TimeInterval</span> = 0,<br />&#160;&#160;&#160;&#160;preferredVideoCodec: [<span className="sdk-reference-token-type">VIVideoCodec</span>](/reference/iossdk/calls/vivideocodec) = .auto,<br />&#160;&#160;&#160;&#160;simulcast: <span className="sdk-reference-token-type">Bool</span> = <span className="sdk-reference-token-keyword">false</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">init</span>(<br />&#160;&#160;&#160;&#160;localVideoStream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream)? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;muteAudio: <span className="sdk-reference-token-type">Bool</span> = <span className="sdk-reference-token-keyword">false</span>,<br />&#160;&#160;&#160;&#160;customData: <span className="sdk-reference-token-type">String</span>? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;extraHeaders: \[<span className="sdk-reference-token-type">String</span> : <span className="sdk-reference-token-type">String</span>\]? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;statsCollectionInterval: <span className="sdk-reference-token-type">TimeInterval</span> = 0,<br />&#160;&#160;&#160;&#160;preferredVideoCodec: [<span className="sdk-reference-token-type">VIVideoCodec</span>](/reference/i-os-sdk-v-3/calls/vivideocodec) = .auto,<br />&#160;&#160;&#160;&#160;simulcast: <span className="sdk-reference-token-type">Bool</span> = <span className="sdk-reference-token-keyword">false</span><br />)
 
 </div>
 
@@ -70,7 +70,7 @@ Custom string associated with the conference session.
 
 It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting) event or [Call History](https://voximplant.com/docs/references/httpapi/history#getcallhistory) via Management API.
 
-Maximum size is 200 bytes. Use the [sendMessage(_:)](/reference/iossdk/calls/vicall#symbol-00b3ae0590e5710f) method to pass a string over the limit; in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/scenarios#startscenarios) on your backend.
+Maximum size is 200 bytes. Use the [sendMessage(_:)](/reference/i-os-sdk-v-3/calls/vicall#symbol-00b3ae0590e5710f) method to pass a string over the limit; in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/scenarios#startscenarios) on your backend.
 
 <a className="sdk-reference-anchor" id="symbol-97c7e94f58463847" />
 
@@ -108,7 +108,7 @@ Optional set of headers to be sent to the Voximplant cloud. Names should begin w
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> localVideoStream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream)?
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> localVideoStream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream)?
 
 </div>
 
@@ -138,11 +138,11 @@ The default value is false.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> preferredVideoCodec: [<span className="sdk-reference-token-type">VIVideoCodec</span>](/reference/iossdk/calls/vivideocodec)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> preferredVideoCodec: [<span className="sdk-reference-token-type">VIVideoCodec</span>](/reference/i-os-sdk-v-3/calls/vivideocodec)
 
 </div>
 
-Preferred video codec for a particular call that these settings are applied to. The default codec is [VIVideoCodec.auto](/reference/iossdk/calls/vivideocodec#symbol-5b8401b82eef932d).
+Preferred video codec for a particular call that these settings are applied to. The default codec is [VIVideoCodec.auto](/reference/i-os-sdk-v-3/calls/vivideocodec#symbol-5b8401b82eef932d).
 
 <a className="sdk-reference-anchor" id="symbol-53e12baf31baeda6" />
 

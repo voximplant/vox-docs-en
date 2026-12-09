@@ -1,37 +1,30 @@
 ---
-title: "ConferenceListener (interface)"
+title: "ConferenceListener"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Interface that handles conference events.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [onConferenceConnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferenceconnected)
-- [onConferenceDisconnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencedisconnected)
-- [onConferenceFailed](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencefailed)
-- [onConferenceReconnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencereconnected)
-- [onConferenceReconnecting](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencereconnecting)
-- [onConferenceStatsReceived](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencestatsreceived)
-- [onEndpointAdded](/reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointadded)
-- [onEndpointRemoved](/reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved)
-- [onInfoReceived](/reference/androidsdk3/android/sdk/calls/conferencelistener#oninforeceived)
-- [onLocalVoiceActivityChanged](/reference/androidsdk3/android/sdk/calls/conferencelistener#onlocalvoiceactivitychanged)
-- [onMessageReceived](/reference/androidsdk3/android/sdk/calls/conferencelistener#onmessagereceived)
+<span className="sdk-reference-token-keyword">interface</span> ConferenceListener
 
 </div>
 
 ## Methods
 
-<h3 id="onconferenceconnected" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConferenceConnected</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onConferenceConnected [#onconferenceconnected]
 
-`fun onConferenceConnected(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, headers: Map<String, String>?): Unit`
+<a className="sdk-reference-permalink" href="#onconferenceconnected" aria-label="Copy link to onConferenceConnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceConnected(conference: [Conference](/reference/android-sdk-v-3/calls/conference), headers: Map&lt;String, String&gt;?): Unit
 
 </div>
 
@@ -39,18 +32,34 @@ Triggered when conference is connected.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onconferenceconnected-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onconferenceconnected-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional SIP headers received with message |
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferenceconnected-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onconferencedisconnected" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConferenceDisconnected</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onConferenceDisconnected(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, headers: Map<String, String>?, disconnectReason: `[`ConferenceDisconnectReason`](/reference/androidsdk3/android/sdk/calls/conferencedisconnectreason)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferenceconnected-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Required
+
+Optional SIP headers received with message
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceDisconnected [#onconferencedisconnected]
+
+<a className="sdk-reference-permalink" href="#onconferencedisconnected" aria-label="Copy link to onConferenceDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceDisconnected(<br />&#160;&#160;&#160;&#160;conference: [Conference](/reference/android-sdk-v-3/calls/conference),<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?,<br />&#160;&#160;&#160;&#160;disconnectReason: [ConferenceDisconnectReason](/reference/android-sdk-v-3/calls/conferencedisconnectreason)<br />): Unit
 
 </div>
 
@@ -58,19 +67,40 @@ Triggered when the conference is disconnected.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onconferencedisconnected-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onconferencedisconnected-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional SIP headers received with message |
-| <a id="onconferencedisconnected-parameter-disconnectreason" className="sdk-reference-anchor" />`disconnectReason` | [`ConferenceDisconnectReason`](/reference/androidsdk3/android/sdk/calls/conferencedisconnectreason) |  |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencedisconnected-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onconferencefailed" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConferenceFailed</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onConferenceFailed(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, code: Int, description: String?, headers: Map<String, String>?): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencedisconnected-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Required
+
+Optional SIP headers received with message
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencedisconnected-parameter-disconnectreason">
+
+**disconnectReason** <span className="sdk-reference-field-type">[ConferenceDisconnectReason](/reference/android-sdk-v-3/calls/conferencedisconnectreason)</span> Required
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceFailed [#onconferencefailed]
+
+<a className="sdk-reference-permalink" href="#onconferencefailed" aria-label="Copy link to onConferenceFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceFailed(<br />&#160;&#160;&#160;&#160;conference: [Conference](/reference/android-sdk-v-3/calls/conference),<br />&#160;&#160;&#160;&#160;code: Int,<br />&#160;&#160;&#160;&#160;description: String?,<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?<br />): Unit
 
 </div>
 
@@ -78,20 +108,50 @@ Triggered if conference is failed.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onconferencefailed-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onconferencefailed-parameter-code" className="sdk-reference-anchor" />`code` | `Int` |  | Status code of the conference failure |
-| <a id="onconferencefailed-parameter-description" className="sdk-reference-anchor" />`description` | `String?` |  | Status message of the conference failure |
-| <a id="onconferencefailed-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional SIP headers received with message |
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onconferencereconnected" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConferenceReconnected</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onConferenceReconnected(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-code">
+
+**code** <span className="sdk-reference-field-type">Int</span> Required
+
+Status code of the conference failure
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-description">
+
+**description** <span className="sdk-reference-field-type">String?</span> Required
+
+Status message of the conference failure
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Required
+
+Optional SIP headers received with message
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceReconnected [#onconferencereconnected]
+
+<a className="sdk-reference-permalink" href="#onconferencereconnected" aria-label="Copy link to onConferenceReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceReconnected(conference: [Conference](/reference/android-sdk-v-3/calls/conference)): Unit
 
 </div>
 
@@ -99,44 +159,62 @@ Triggered when the connection to the Voximplant Cloud is restored and media stre
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onconferencereconnected-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencereconnected-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onconferencereconnecting" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConferenceReconnecting</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onConferenceReconnecting(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`): Unit`
+<div className="sdk-reference-member-title">
+
+### onConferenceReconnecting [#onconferencereconnecting]
+
+<a className="sdk-reference-permalink" href="#onconferencereconnecting" aria-label="Copy link to onConferenceReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceReconnecting(conference: [Conference](/reference/android-sdk-v-3/calls/conference)): Unit
 
 </div>
 
 Triggered when the connection to the Voximplant Cloud is lost due to a network issues and media streams may be interrupted in the conference.
 
-Once the connection to the Voximplant Cloud is restored and media streams are active, [ConferenceListener.onConferenceReconnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencereconnected) event is triggered.
+Once the connection to the Voximplant Cloud is restored and media streams are active, [ConferenceListener.onConferenceReconnected](/reference/android-sdk-v-3/calls/conferencelistener#onconferencereconnected) event is triggered.
 
-Until [ConferenceListener.onConferenceReconnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencereconnected) event is invoked, the following API calls fail with [CallError.InvalidCallState](/reference/androidsdk3/android/sdk/calls/callerror#invalidcallstate) error:
+Until [ConferenceListener.onConferenceReconnected](/reference/android-sdk-v-3/calls/conferencelistener#onconferencereconnected) event is invoked, the following API calls fail with [CallError.InvalidCallState](/reference/android-sdk-v-3/calls/callerror#invalidcallstate) error:
 
-1. [Conference.startScreenSharing](/reference/androidsdk3/android/sdk/calls/conference#startscreensharing)
-1. [Conference.stopScreenSharing](/reference/androidsdk3/android/sdk/calls/conference#stopscreensharing)
-1. [Conference.addVideoStream](/reference/androidsdk3/android/sdk/calls/conference#addvideostream)
-1. [Conference.removeVideoStream](/reference/androidsdk3/android/sdk/calls/conference#removevideostream)
+1. [Conference.startScreenSharing](/reference/android-sdk-v-3/calls/conference#startscreensharing)
+1. [Conference.stopScreenSharing](/reference/android-sdk-v-3/calls/conference#stopscreensharing)
+1. [Conference.addVideoStream](/reference/android-sdk-v-3/calls/conference#addvideostream)
+1. [Conference.removeVideoStream](/reference/android-sdk-v-3/calls/conference#removevideostream)
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onconferencereconnecting-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencereconnecting-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onconferencestatsreceived" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onConferenceStatsReceived</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onConferenceStatsReceived(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, conferenceStats: `[`ConferenceStats`](/reference/androidsdk3/android/sdk/calls/stats/conferencestats)`): Unit`
+<div className="sdk-reference-member-title">
+
+### onConferenceStatsReceived [#onconferencestatsreceived]
+
+<a className="sdk-reference-permalink" href="#onconferencestatsreceived" aria-label="Copy link to onConferenceStatsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceStatsReceived(conference: [Conference](/reference/android-sdk-v-3/calls/conference), conferenceStats: [ConferenceStats](/reference/android-sdk-v-3/calls/stats/conferencestats)): Unit
 
 </div>
 
@@ -144,37 +222,69 @@ Triggered periodically with interval configured with CallManagerConfig.statsColl
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onconferencestatsreceived-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onconferencestatsreceived-parameter-conferencestats" className="sdk-reference-anchor" />`conferenceStats` | [`ConferenceStats`](/reference/androidsdk3/android/sdk/calls/stats/conferencestats) |  | Conference statistics |
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencestatsreceived-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onendpointadded" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onEndpointAdded</h3>
-
-<div className="sdk-reference-signature">
-
-`fun onEndpointAdded(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`): Unit`
+Conference object that invoked the event
 
 </div>
 
-Triggered when new endpoint is added to the conference. It is recommended to set [Endpoint.setEndpointListener](/reference/androidsdk3/android/sdk/calls/endpoint#setendpointlistener) for the new endpoint, when this event is triggered.
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencestatsreceived-parameter-conferencestats">
+
+**conferenceStats** <span className="sdk-reference-field-type">[ConferenceStats](/reference/android-sdk-v-3/calls/stats/conferencestats)</span> Required
+
+Conference statistics
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEndpointAdded [#onendpointadded]
+
+<a className="sdk-reference-permalink" href="#onendpointadded" aria-label="Copy link to onEndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onEndpointAdded(conference: [Conference](/reference/android-sdk-v-3/calls/conference), endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint)): Unit
+
+</div>
+
+Triggered when new endpoint is added to the conference. It is recommended to set [Endpoint.setEndpointListener](/reference/android-sdk-v-3/calls/endpoint#setendpointlistener) for the new endpoint, when this event is triggered.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onendpointadded-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onendpointadded-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | New endpoint |
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointadded-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onendpointremoved" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onEndpointRemoved</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onEndpointRemoved(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, endpoint: `[`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint)`): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointadded-parameter-endpoint">
+
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
+
+New endpoint
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEndpointRemoved [#onendpointremoved]
+
+<a className="sdk-reference-permalink" href="#onendpointremoved" aria-label="Copy link to onEndpointRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onEndpointRemoved(conference: [Conference](/reference/android-sdk-v-3/calls/conference), endpoint: [Endpoint](/reference/android-sdk-v-3/calls/endpoint)): Unit
 
 </div>
 
@@ -182,18 +292,34 @@ Triggered after endpoint is removed from the conference. Event is not triggered 
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onendpointremoved-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onendpointremoved-parameter-endpoint" className="sdk-reference-anchor" />`endpoint` | [`Endpoint`](/reference/androidsdk3/android/sdk/calls/endpoint) |  | Removed endpoint |
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointremoved-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="oninforeceived" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onInfoReceived</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onInfoReceived(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, type: String, content: String, headers: Map<String, String>?): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointremoved-parameter-endpoint">
+
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/reference/android-sdk-v-3/calls/endpoint)</span> Required
+
+Removed endpoint
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onInfoReceived [#oninforeceived]
+
+<a className="sdk-reference-permalink" href="#oninforeceived" aria-label="Copy link to onInfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onInfoReceived(<br />&#160;&#160;&#160;&#160;conference: [Conference](/reference/android-sdk-v-3/calls/conference),<br />&#160;&#160;&#160;&#160;type: String,<br />&#160;&#160;&#160;&#160;content: String,<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?<br />): Unit
 
 </div>
 
@@ -201,20 +327,50 @@ Triggered when an INFO message is received.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="oninforeceived-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="oninforeceived-parameter-type" className="sdk-reference-anchor" />`type` | `String` |  | MIME type of INFO message |
-| <a id="oninforeceived-parameter-content" className="sdk-reference-anchor" />`content` | `String` |  | Body of INFO message |
-| <a id="oninforeceived-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional SIP headers received with message |
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onlocalvoiceactivitychanged" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onLocalVoiceActivityChanged</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onLocalVoiceActivityChanged(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, voiceDetected: Boolean): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-type">
+
+**type** <span className="sdk-reference-field-type">String</span> Required
+
+MIME type of INFO message
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-content">
+
+**content** <span className="sdk-reference-field-type">String</span> Required
+
+Body of INFO message
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Required
+
+Optional SIP headers received with message
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onLocalVoiceActivityChanged [#onlocalvoiceactivitychanged]
+
+<a className="sdk-reference-permalink" href="#onlocalvoiceactivitychanged" aria-label="Copy link to onLocalVoiceActivityChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onLocalVoiceActivityChanged(conference: [Conference](/reference/android-sdk-v-3/calls/conference), voiceDetected: Boolean): Unit
 
 </div>
 
@@ -222,18 +378,32 @@ Triggered when a voice activity is detected from the current participant.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onlocalvoiceactivitychanged-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onlocalvoiceactivitychanged-parameter-voicedetected" className="sdk-reference-anchor" />`voiceDetected` | `Boolean` |  |  |
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvoiceactivitychanged-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
 
-<h3 id="onmessagereceived" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onMessageReceived</h3>
+Conference object that invoked the event
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onMessageReceived(conference: `[`Conference`](/reference/androidsdk3/android/sdk/calls/conference)`, text: String): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvoiceactivitychanged-parameter-voicedetected">
+
+**voiceDetected** <span className="sdk-reference-field-type">Boolean</span> Required
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onMessageReceived [#onmessagereceived]
+
+<a className="sdk-reference-permalink" href="#onmessagereceived" aria-label="Copy link to onMessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onMessageReceived(conference: [Conference](/reference/android-sdk-v-3/calls/conference), text: String): Unit
 
 </div>
 
@@ -241,9 +411,18 @@ Triggered when a message is received within the conference.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onmessagereceived-parameter-conference" className="sdk-reference-anchor" />`conference` | [`Conference`](/reference/androidsdk3/android/sdk/calls/conference) |  | Conference object that invoked the event |
-| <a id="onmessagereceived-parameter-text" className="sdk-reference-anchor" />`text` | `String` |  | Content of the message |
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-conference">
 
-**Returns:** Unit
+**conference** <span className="sdk-reference-field-type">[Conference](/reference/android-sdk-v-3/calls/conference)</span> Required
+
+Conference object that invoked the event
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-text">
+
+**text** <span className="sdk-reference-field-type">String</span> Required
+
+Content of the message
+
+</div>

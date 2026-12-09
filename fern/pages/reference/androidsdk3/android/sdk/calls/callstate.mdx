@@ -1,65 +1,73 @@
 ---
-title: "CallState (enum)"
+title: "CallState"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Enum representing call or conference states.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Values**
-
-- [Connected](/reference/androidsdk3/android/sdk/calls/callstate#connected)
-- [Connecting](/reference/androidsdk3/android/sdk/calls/callstate#connecting)
-- [Created](/reference/androidsdk3/android/sdk/calls/callstate#created)
-- [Disconnected](/reference/androidsdk3/android/sdk/calls/callstate#disconnected)
-- [Disconnecting](/reference/androidsdk3/android/sdk/calls/callstate#disconnecting)
-- [Failed](/reference/androidsdk3/android/sdk/calls/callstate#failed)
-- [Reconnecting](/reference/androidsdk3/android/sdk/calls/callstate#reconnecting)
+<span className="sdk-reference-token-keyword">enum</span> <span className="sdk-reference-token-keyword">class</span> CallState
 
 </div>
 
 ## Values
 
-<h3 id="connected" className="sdk-reference-member-heading">Connected</h3>
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-member-title">
 
-`Connected`
+### Connected [#connected]
+
+<a className="sdk-reference-permalink" href="#connected" aria-label="Copy link to Connected" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
 Call or the conference is connected.
 
-<h3 id="connecting" className="sdk-reference-member-heading">Connecting</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Connecting`
+<div className="sdk-reference-member-title">
+
+### Connecting [#connecting]
+
+<a className="sdk-reference-permalink" href="#connecting" aria-label="Copy link to Connecting" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
 Call or the conference is connecting.
 
-The call is in the connecting state since it is started via [Call.start](/reference/androidsdk3/android/sdk/calls/call#start) or [Call.answer](/reference/androidsdk3/android/sdk/calls/call#answer) API til it is connected or failed to connect.
+The call is in the connecting state since it is started via [Call.start](/reference/android-sdk-v-3/calls/call#start) or [Call.answer](/reference/android-sdk-v-3/calls/call#answer) API til it is connected or failed to connect.
 
-<h3 id="created" className="sdk-reference-member-heading">Created</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Created`
+<div className="sdk-reference-member-title">
+
+### Created [#created]
+
+<a className="sdk-reference-permalink" href="#created" aria-label="Copy link to Created" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
 Initial state of a call or a conference that is created, but not started.
 
-<h3 id="disconnected" className="sdk-reference-member-heading">Disconnected</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Disconnected`
+<div className="sdk-reference-member-title">
+
+### Disconnected [#disconnected]
+
+<a className="sdk-reference-permalink" href="#disconnected" aria-label="Copy link to Disconnected" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
@@ -67,25 +75,35 @@ Call or the conference has ended.
 
 After reaching this state, you cannot use the current call's features.
 
-<h3 id="disconnecting" className="sdk-reference-member-heading">Disconnecting</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Disconnecting`
+<div className="sdk-reference-member-title">
+
+### Disconnecting [#disconnecting]
+
+<a className="sdk-reference-permalink" href="#disconnecting" aria-label="Copy link to Disconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
 Call or the conference is disconnecting.
 
-The call is in the disconnecting state after [Call.hangup](/reference/androidsdk3/android/sdk/calls/call#hangup) or [Conference.hangup](/reference/androidsdk3/android/sdk/calls/conference#hangup) is called.
+The call is in the disconnecting state after [Call.hangup](/reference/android-sdk-v-3/calls/call#hangup) or [Conference.hangup](/reference/android-sdk-v-3/calls/conference#hangup) is called.
 
-The call state is changed to [Disconnected](/reference/androidsdk3/android/sdk/calls/callstate#disconnected) when [CallListener.onCallDisconnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) or [ConferenceListener.onConferenceDisconnected](/reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencedisconnected) events are triggered.
+The call state is changed to [Disconnected](/reference/android-sdk-v-3/calls/callstate#disconnected) when [CallListener.onCallDisconnected](/reference/android-sdk-v-3/calls/calllistener#oncalldisconnected) or [ConferenceListener.onConferenceDisconnected](/reference/android-sdk-v-3/calls/conferencelistener#onconferencedisconnected) events are triggered.
 
-<h3 id="failed" className="sdk-reference-member-heading">Failed</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Failed`
+<div className="sdk-reference-member-title">
+
+### Failed [#failed]
+
+<a className="sdk-reference-permalink" href="#failed" aria-label="Copy link to Failed" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
@@ -93,11 +111,16 @@ Call or the conference has failed.
 
 After reaching this state, you cannot use the current call's features.
 
-<h3 id="reconnecting" className="sdk-reference-member-heading">Reconnecting</h3>
+</div>
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-enum-case sdk-reference-typed">
 
-`Reconnecting`
+<div className="sdk-reference-member-title">
+
+### Reconnecting [#reconnecting]
+
+<a className="sdk-reference-permalink" href="#reconnecting" aria-label="Copy link to Reconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
@@ -108,3 +131,5 @@ Transfer to the Reconnecting state can happen from all states except Disconnecti
 If the reconnect is successful, the state returns to the state before reconnect.
 
 If the reconnect is not successful, the state becomes Failed if the call has not been established or Disconnected if the call has been established.
+
+</div>

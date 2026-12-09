@@ -18,11 +18,11 @@ Represents a decision for handling a call upgrade request from audio to video.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">class</span> VICallUpgradeDecision
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">final</span> <span className="sdk-reference-token-keyword">class</span> VICallUpgradeDecision
 
 </div>
 
-Create an instance, configure it by calling one of [accept()](/reference/iossdk/calls/vicallupgradedecision#symbol-e42376a92ceee6af), [acceptAndSend(localVideoStream:completion:)](/reference/iossdk/calls/vicallupgradedecision#symbol-1745cea1f091cc96), or [reject()](/reference/iossdk/calls/vicallupgradedecision#symbol-8d46a7f1018f543d), and pass it to the callback provided by [callUpgradeHandler](/reference/iossdk/calls/vicall#symbol-116c25a32daa1d14).
+Create an instance, configure it by calling one of [accept()](/reference/i-os-sdk-v-3/calls/vicallupgradedecision#symbol-e42376a92ceee6af), [acceptAndSend(localVideoStream:completion:)](/reference/i-os-sdk-v-3/calls/vicallupgradedecision#symbol-1745cea1f091cc96), or [reject()](/reference/i-os-sdk-v-3/calls/vicallupgradedecision#symbol-8d46a7f1018f543d), and pass it to the callback provided by [callUpgradeHandler](/reference/i-os-sdk-v-3/calls/vicall#symbol-116c25a32daa1d14).
 
 Each instance can be configured only once. After a decision method is called, calling another decision method on the same instance has no effect.
 
@@ -64,7 +64,7 @@ Accepts the call upgrade and begins receiving the remote video.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> acceptAndSend(<br />&#160;&#160;&#160;&#160;localVideoStream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallUpgradeDecisionError</span>](/reference/iossdk/calls/vicallupgradedecisionerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> acceptAndSend(<br />&#160;&#160;&#160;&#160;localVideoStream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallUpgradeDecisionError</span>](/reference/i-os-sdk-v-3/calls/vicallupgradedecisionerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -74,7 +74,7 @@ Accepts the call upgrade and begins both receiving the remote video and sending 
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**localVideoStream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/iossdk/calls/vilocalvideostream)</span>
+**localVideoStream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/i-os-sdk-v-3/calls/vilocalvideostream)</span>
 
 Local video stream to send to the remote participant.
 
@@ -82,9 +82,9 @@ Local video stream to send to the remote participant.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallUpgradeDecisionError](/reference/iossdk/calls/vicallupgradedecisionerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallUpgradeDecisionError](/reference/i-os-sdk-v-3/calls/vicallupgradedecisionerror)?) -&gt; Void</span>
 
-Completion handler to call when the call upgrade is complete. This handler is executed on the delegate queue. The SDK passes a [VICallUpgradeDecisionError](/reference/iossdk/calls/vicallupgradedecisionerror) object if the operation has failed; otherwise nil is passed.
+Completion handler to call when the call upgrade is complete. This handler is executed on the delegate queue. The SDK passes a [VICallUpgradeDecisionError](/reference/i-os-sdk-v-3/calls/vicallupgradedecisionerror) object if the operation has failed; otherwise nil is passed.
 
 </div>
 

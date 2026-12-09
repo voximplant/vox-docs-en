@@ -1,38 +1,30 @@
 ---
-title: "AudioProcessor (interface)"
+title: "AudioProcessor"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Stream](/reference/websdk5/stream/overview)
-
 Interface that represents an audio processor.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [setProcessor](/reference/websdk5/stream/audioprocessor#setprocessor)
-- [startProcessing](/reference/websdk5/stream/audioprocessor#startprocessing)
-- [stop](/reference/websdk5/stream/audioprocessor#stop)
-- [updateSourceStream](/reference/websdk5/stream/audioprocessor#updatesourcestream)
-
-**Properties**
-
-- [bypass](/reference/websdk5/stream/audioprocessor#bypass)
-- [id](/reference/websdk5/stream/audioprocessor#id)
-- [originalStream](/reference/websdk5/stream/audioprocessor#originalstream)
-- [processedStream](/reference/websdk5/stream/audioprocessor#processedstream)
-- [state](/reference/websdk5/stream/audioprocessor#state)
+<span className="sdk-reference-token-keyword">interface</span> AudioProcessor
 
 </div>
 
 ## Methods
 
-<h3 id="setprocessor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setProcessor</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### setProcessor [#setprocessor]
 
-`setProcessor(processor: `[`WasmProcessor`](/reference/websdk5/stream/wasmprocessor)`): void`
+<a className="sdk-reference-permalink" href="#setprocessor" aria-label="Copy link to setProcessor" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+setProcessor(processor: [WasmProcessor](/reference/web-sdk-v-5/streams/wasmprocessor)): void
 
 </div>
 
@@ -40,17 +32,26 @@ Sets a WASM processor.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="setprocessor-parameter-processor" className="sdk-reference-anchor" />`processor` | [`WasmProcessor`](/reference/websdk5/stream/wasmprocessor) | Required | WASM processor |
+<div className="sdk-reference-field sdk-reference-field-row" id="setprocessor-parameter-processor">
 
-**Returns:** void
+**processor** <span className="sdk-reference-field-type">[WasmProcessor](/reference/web-sdk-v-5/streams/wasmprocessor)</span> Required
 
-<h3 id="startprocessing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startProcessing</h3>
+WASM processor
 
-<div className="sdk-reference-signature">
+</div>
 
-`startProcessing(streamToProcess: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+<div className="sdk-reference-member-title">
+
+### startProcessing [#startprocessing]
+
+<a className="sdk-reference-permalink" href="#startprocessing" aria-label="Copy link to startProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startProcessing(streamToProcess: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 
@@ -58,94 +59,145 @@ Starts processing audio in the provided local audio stream.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="startprocessing-parameter-streamtoprocess" className="sdk-reference-anchor" />`streamToProcess` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Local audio stream |
+<div className="sdk-reference-field sdk-reference-field-row" id="startprocessing-parameter-streamtoprocess">
 
-**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
+**streamToProcess** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
 
-<h3 id="stop" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stop</h3>
+Local audio stream
 
-<div className="sdk-reference-signature">
+</div>
 
-`stop(): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### stop [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stop(): Promise&lt;void&gt;
 
 </div>
 
 Stops the audio processor.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="updatesourcestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> updateSourceStream</h3>
+### updateSourceStream [#updatesourcestream]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#updatesourcestream" aria-label="Copy link to updateSourceStream" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`updateSourceStream(streamToProcess: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<`[`LocalStream`](/reference/websdk5/stream/localstream)`>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+updateSourceStream(streamToProcess: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
 
 </div>
 
 Updates the local audio stream.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="updatesourcestream-parameter-streamtoprocess" className="sdk-reference-anchor" />`streamToProcess` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Local audio stream |
-
-**Returns:** Promise&lt;[LocalStream](/reference/websdk5/stream/localstream)>
-
 **Throws**
 
-[AudioProcessorNotInitialized](/reference/websdk5/stream/errors/audioprocessornotinitialized)
+[AudioProcessorNotInitialized](/reference/web-sdk-v-5/streams/errors/audioprocessornotinitialized)
 
-## Properties
+**Parameters**
 
-<h3 id="bypass" className="sdk-reference-member-heading">bypass</h3>
+<div className="sdk-reference-field sdk-reference-field-row" id="updatesourcestream-parameter-streamtoprocess">
 
-<div className="sdk-reference-signature">
+**streamToProcess** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
 
-`bypass: boolean`
+Local audio stream
 
 </div>
 
-Whether the audio processor should pass [AudioProcessor.originalStream](/reference/websdk5/stream/audioprocessor#originalstream) directy to
-[AudioProcessor.processedStream](/reference/websdk5/stream/audioprocessor#processedstream) without any processing.
+## Properties
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### bypass [#bypass]
 
-`id: string`
+<a className="sdk-reference-permalink" href="#bypass" aria-label="Copy link to bypass" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+bypass: boolean
+
+</div>
+
+Whether the audio processor should pass [AudioProcessor.originalStream](/reference/web-sdk-v-5/streams/audioprocessor#originalstream) directy to
+[AudioProcessor.processedStream](/reference/web-sdk-v-5/streams/audioprocessor#processedstream) without any processing.
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+id: string
 
 </div>
 
 Audio processor id.
 
-<h3 id="originalstream" className="sdk-reference-member-heading">originalStream</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### originalStream [#originalstream]
 
-`originalStream: null | `[`LocalStream`](/reference/websdk5/stream/localstream)
+<a className="sdk-reference-permalink" href="#originalstream" aria-label="Copy link to originalStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+originalStream: null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)
 
 </div>
 
 Local audio stream with unprocessed audio.
 
-<h3 id="processedstream" className="sdk-reference-member-heading">processedStream</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### processedStream [#processedstream]
 
-`processedStream: null | `[`LocalStream`](/reference/websdk5/stream/localstream)
+<a className="sdk-reference-permalink" href="#processedstream" aria-label="Copy link to processedStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+processedStream: null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)
 
 </div>
 
 Local audio stream with processed audio.
 
-<h3 id="state" className="sdk-reference-member-heading">state</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### state [#state]
 
-`state: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`AudioProcessorState`](/reference/websdk5/stream/audioprocessorstate)`>`
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+state: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[AudioProcessorState](/reference/web-sdk-v-5/streams/audioprocessorstate)&gt;
 
 </div>
 

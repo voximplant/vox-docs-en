@@ -5,24 +5,57 @@ subtitle: "Web SDK v5 API reference"
 
 Voximplant Web SDK changelog
 
-## 5.4.0 (Sep 21, 2026)
+## 5.4.0 (Nov 26, 2026)
 
-### Core Module
+### General
+
+- Improved SDK packaging: reduced bundle size by removing unused dependencies and optimizing module imports, and eliminated duplicate TypeScript type declarations
+
+### Core module
+
+- Fix: reconnection could take longer than 30 seconds before timing out
+
+- Fix: calling [Client.disconnect](/reference/web-sdk-v-5/core/client#disconnect) during reconnection did not properly clean up the connection
+
+- Fix: subsequent login calls could fail or return a stale result after a disconnect or reconnect
+
+- Improved resource cleanup and memory management for [Watchable](/reference/web-sdk-v-5/core/watchable/watchable) subscriptions and login state handling
 
 - Bug fixes and stability improvements
 
-### Call Module
+### Call module
 
-- New API: the [CallStatsReportPayload](/reference/websdk5/call/callevents/callstatsreportpayload) statistics report includes a `mos` object with `mosG107Avg` (cumulative counters from the current report) and `mosG107Moment` (per-interval packet loss) mean opinion scores for call audio, calculated using E-Model (G.107) over active incoming and outgoing audio streams.
+- New API: [CallStatsReportPayload.mos](/reference/web-sdk-v-5/calls/callevents/callstatsreportpayload#mos) provides call audio Mean Opinion Score (MOS) metrics calculated using the ITU-T G.107 E-Model, including cumulative (mosG107Avg) and per-interval (mosG107Moment) scores
+
+- Bug fixes and stability improvements
+
+### Conference module
+
 - Bug fixes and stability improvements
 
 ### Statistics module
 
-- New API: [LocalAudioStatsReport](/reference/websdk5/statistics/localaudiostatsreport), [LocalVideoStatsReport](/reference/websdk5/statistics/localvideostatsreport), and [LocalVideoLayerStats](/reference/websdk5/statistics/localvideolayerstats) include a `packetsLost` field for outgoing audio and video streams.
+- New API: [LocalAudioStatsReport.packetsLost](/reference/web-sdk-v-5/statistics/localaudiostatsreport#packetslost), [LocalVideoStatsReport.packetsLost](/reference/web-sdk-v-5/statistics/localvideostatsreport#packetslost), and [LocalVideoLayerStats.packetsLost](/reference/web-sdk-v-5/statistics/localvideolayerstats#packetslost) to report packet loss for outgoing audio and video streams
 
-### Conference Module
+### SmartQueue module
 
-- Bug fixes and stability improvements
+- New API: [CallStatusUpdatedPayload.deferredStatus](/reference/web-sdk-v-5/smart-queue/events/callstatusupdatedpayload#deferredstatus) and [MessagingStatusUpdatedPayload.deferredStatus](/reference/web-sdk-v-5/smart-queue/events/messagingstatusupdatedpayload#deferredstatus) event properties that represent the SmartQueue status set after an active SmartQueue task is completed
+
+### Stream module
+
+- New API: [StreamHelper.VideoProcessor](/reference/web-sdk-v-5/streams/streamhelper#videoprocessor), [VideoProcessorHelper](/reference/web-sdk-v-5/streams/videoprocessorhelper), and [DeviceTrackerHelper.videoProcessing](/reference/web-sdk-v-5/streams/devicetrackerhelper#videoprocessing) to apply [VideoProcessor](/reference/web-sdk-v-5/video-processor/overview) effects to local preview and outbound video streams
+
+- New API: video processing error and timeout handling via [DeviceTrackerHelperEvent.VideoProcessingFailed](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent#videoprocessingfailed), [DeviceTrackerHelperEvent.VideoProcessingAdvancedModelTimeout](/reference/web-sdk-v-5/streams/events/devicetrackerhelperevent#videoprocessingadvancedmodeltimeout), [VideoProcessorHelperEvent.AdvancedModelTimeout](/reference/web-sdk-v-5/streams/videoprocessorhelperevent#advancedmodeltimeout), [Stream.Errors.VideoProcessorHelperFailedToProcess](/reference/web-sdk-v-5/streams/errors/videoprocessorhelperfailedtoprocess), and [Stream.Errors.VideoProcessorAdvancedModelTimeoutError](/reference/web-sdk-v-5/streams/errors/videoprocessoradvancedmodeltimeouterror)
+
+- New API: [AudioProcessingConfig](/reference/web-sdk-v-5/streams/audioprocessingconfig) to configure audio processing options in [DeviceTrackerHelper](/reference/web-sdk-v-5/streams/devicetrackerhelper)
+
+### Video Processor module
+
+- Introduce the [VideoProcessor](/reference/web-sdk-v-5/video-processor/overview) module for local video processing effects such as background blur and replacement
+
+### Video Processor Advanced Model module
+
+- Introduce the optional [VideoProcessorAdvancedModel](/reference/web-sdk-v-5/video-processor-advanced-model/videoprocessoradvancedmodel) module for higher-quality background segmentation in [VideoProcessor](/reference/web-sdk-v-5/video-processor/overview)
 
 ## 5.3.0 (Sep 9, 2026)
 
@@ -42,7 +75,7 @@ Voximplant Web SDK changelog
 
 ### Streams module
 
-- Introduce the [VideoRenderer.enablePIPControl](/reference/websdk5/stream/videorenderer#enablepipcontrol) API to enable or disable the browser native Picture-in-Picture control for a video renderer. Picture-in-Picture control is disabled by default, including Firefox.
+- Introduce the [VideoRenderer.enablePIPControl](/reference/web-sdk-v-5/streams/videorenderer#enablepipcontrol) API to enable or disable the browser native Picture-in-Picture control for a video renderer. Picture-in-Picture control is disabled by default, including Firefox.
 
 - Fix: Connecting an HDMI monitor incorrectly switches the current audio output to the monitor
 
@@ -52,11 +85,11 @@ Voximplant Web SDK changelog
 
 ### Core module
 
-- Introduce the [Watchable.reset](/reference/websdk5/core/watchable/watchable#reset) API
+- Introduce the [Watchable.reset](/reference/web-sdk-v-5/core/watchable/watchable#reset) API
 
 ### Statistics module
 
-- Introduce the [LocalVideoLayerStats.qualityLimitationReason](/reference/websdk5/statistics/localvideolayerstats#qualitylimitationreason) API and the [QualityLimitationReason](/reference/websdk5/statistics/qualitylimitationreason) enum to indicate whether the quality of an outgoing video stream layer is currently limited and, if so, the reason
+- Introduce the [LocalVideoLayerStats.qualityLimitationReason](/reference/web-sdk-v-5/statistics/localvideolayerstats#qualitylimitationreason) API and the [QualityLimitationReason](/reference/web-sdk-v-5/statistics/qualitylimitationreason) enum to indicate whether the quality of an outgoing video stream layer is currently limited and, if so, the reason
 
 - Fix: Statistics report types cannot be imported
 
@@ -68,14 +101,14 @@ Voximplant Web SDK changelog
 
 ### Core module
 
-- Introduce [ConnectionNode.NODE_13](/reference/websdk5/core/connectionnode#node_13)
-- API changes: the options parameter in the [Core.init](/reference/websdk5/core/core#init) API is now optional.
-- Fix: the [Client.connect](/reference/websdk5/core/client#connect) API may unexpectedly throw TypeError in
+- Introduce [ConnectionNode.NODE_13](/reference/web-sdk-v-5/core/connectionnode#node_13)
+- API changes: the options parameter in the [Core.init](/reference/web-sdk-v-5/core/core#init) API is now optional.
+- Fix: the [Client.connect](/reference/web-sdk-v-5/core/client#connect) API may unexpectedly throw TypeError in
 
 ### Call module
 
 - New APIs to handle upgrading an audio-only call to a video call. These APIs provide full control to accept incoming
-- The [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) event payload now includes a new videoSendingStatus parameter.
+- The [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) event payload now includes a new videoSendingStatus parameter.
 - Fix: a call is not connected if it is answered during or immediately after a client reconnection.
 - Fix: a call cannot be rejected in a reconnecting state
 - Stability improvements
@@ -86,7 +119,7 @@ Voximplant Web SDK changelog
 
 ### Stream module
 
-- Major internal refactoring of [DeviceTrackerHelper](/reference/websdk5/stream/devicetrackerhelper) that
+- Major internal refactoring of [DeviceTrackerHelper](/reference/web-sdk-v-5/streams/devicetrackerhelper) that
 - Improvements to device permission requests to more accurately handle browser-specific behaviors
 - Fix: rapid hardware audio device changes (plug/unplug cycles) blocked proper audio routing, resulting in no audio in a call
 
@@ -96,8 +129,8 @@ Voximplant Web SDK changelog
 
 ### SmartQueue module
 
-- Introduce the [SetSmartQueueStatusOptions](/reference/websdk5/smartqueue/setsmartqueuestatusoptions) API
-- API change: the [SmartQueue.setCallStatus](/reference/websdk5/smartqueue/smartqueue#setcallstatus)  and [SmartQueue.setMessagingStatus](/reference/websdk5/smartqueue/smartqueue#setmessagingstatus) APIs accept an optional options parameter.
+- Introduce the [SetSmartQueueStatusOptions](/reference/web-sdk-v-5/smart-queue/setsmartqueuestatusoptions) API
+- API change: the [SmartQueue.setCallStatus](/reference/web-sdk-v-5/smart-queue/smartqueue#setcallstatus)  and [SmartQueue.setMessagingStatus](/reference/web-sdk-v-5/smart-queue/smartqueue#setmessagingstatus) APIs accept an optional options parameter.
 
 ### Push service module
 
@@ -107,28 +140,28 @@ Voximplant Web SDK changelog
 
 ### Core module
 
-- Introduce [ConnectionNode.NODE_12](/reference/websdk5/core/connectionnode#node_12)
-- New API to customize the [Watchable](/reference/websdk5/core/watchable/watchable) behavior: introduce
-- New API to customize event listeners behavior: introduce the [ListenerOptions.signal](/reference/websdk5/core/listeneroptions#signal) and [ListenerOptions.guard](/reference/websdk5/core/listeneroptions#guard) API
+- Introduce [ConnectionNode.NODE_12](/reference/web-sdk-v-5/core/connectionnode#node_12)
+- New API to customize the [Watchable](/reference/web-sdk-v-5/core/watchable/watchable) behavior: introduce
+- New API to customize event listeners behavior: introduce the [ListenerOptions.signal](/reference/web-sdk-v-5/core/listeneroptions#signal) and [ListenerOptions.guard](/reference/web-sdk-v-5/core/listeneroptions#guard) API
 - Stability improvements for the Voximplant cloud connection
 
 ### Call module
 
-- Fix: [CallSettings.customData](/reference/websdk5/call/callsettings#customdata) is not correctly sent to a VoxEngine scenario
-- Fix: [Call.hangup](/reference/websdk5/call/call#hangup) for an incoming call that has not been answered yet  behaves now as [Call.reject](/reference/websdk5/call/call#reject) with the [RejectMode.Decline](/reference/websdk5/call/rejectmode#decline)
-- Fix: [CallEvent.Disconnected.reason](/reference/websdk5/call/callevents/callevent#disconnected) is not correct in several cases
+- Fix: [CallSettings.customData](/reference/web-sdk-v-5/calls/callsettings#customdata) is not correctly sent to a VoxEngine scenario
+- Fix: [Call.hangup](/reference/web-sdk-v-5/calls/call#hangup) for an incoming call that has not been answered yet  behaves now as [Call.reject](/reference/web-sdk-v-5/calls/call#reject) with the [RejectMode.Decline](/reference/web-sdk-v-5/calls/rejectmode#decline)
+- Fix: [CallEvent.Disconnected.reason](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected) is not correct in several cases
 - Handle the case when a camera device is disconnected while a call is in a reconnecting state
 - Stability improvements
 
 ### Conference module
 
-- Fix: [ConferenceEvent.Disconnected.reason](/reference/websdk5/conference/events/conferenceevent#disconnected) is not correct in several cases
+- Fix: [ConferenceEvent.Disconnected.reason](/reference/web-sdk-v-5/conferences/events/conferenceevent#disconnected) is not correct in several cases
 - Stability improvements
 
 ### Streams module
 
-- Introduce the [ScreenSharingVideoQuality](/reference/websdk5/stream/screensharingvideoquality) API
-- Introduce the [DevicePermission.requestPermissions](/reference/websdk5/stream/devicepermission#requestpermissions) API
+- Introduce the [ScreenSharingVideoQuality](/reference/web-sdk-v-5/streams/screensharingvideoquality) API
+- Introduce the [DevicePermission.requestPermissions](/reference/web-sdk-v-5/streams/devicepermission#requestpermissions) API
 - Improvements for handling browsers responses for permissions requests
 
 ## 5.0.0 (Oct 22, 2025)

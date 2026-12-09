@@ -1,51 +1,28 @@
 ---
-title: "Conference (interface)"
+title: "Conference"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Conference](/reference/websdk5/conference/overview)
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Methods**
-
-- [addEventListener](/reference/websdk5/conference/conference#addeventlistener)
-- [addStream](/reference/websdk5/conference/conference#addstream)
-- [hangup](/reference/websdk5/conference/conference#hangup)
-- [join](/reference/websdk5/conference/conference#join)
-- [muteMicrophone](/reference/websdk5/conference/conference#mutemicrophone)
-- [removeEventListener](/reference/websdk5/conference/conference#removeeventlistener)
-- [removeStream](/reference/websdk5/conference/conference#removestream)
-- [replaceStream](/reference/websdk5/conference/conference#replacestream)
-- [sendInfo](/reference/websdk5/conference/conference#sendinfo)
-- [sendMessage](/reference/websdk5/conference/conference#sendmessage)
-- [startScreenSharing](/reference/websdk5/conference/conference#startscreensharing)
-- [stopScreenSharing](/reference/websdk5/conference/conference#stopscreensharing)
-- [unmuteMicrophone](/reference/websdk5/conference/conference#unmutemicrophone)
-
-**Properties**
-
-- [conferenceName](/reference/websdk5/conference/conference#conferencename)
-- [duration](/reference/websdk5/conference/conference#duration)
-- [endpointId](/reference/websdk5/conference/conference#endpointid)
-- [endpoints](/reference/websdk5/conference/conference#endpoints)
-- [hasScreenSharing](/reference/websdk5/conference/conference#hasscreensharing)
-- [id](/reference/websdk5/conference/conference#id)
-- [isMicrophoneMuted](/reference/websdk5/conference/conference#ismicrophonemuted)
-- [isSimulcast](/reference/websdk5/conference/conference#issimulcast)
-- [localStreams](/reference/websdk5/conference/conference#localstreams)
-- [state](/reference/websdk5/conference/conference#state)
-- [voiceActivityDetected](/reference/websdk5/conference/conference#voiceactivitydetected)
+<span className="sdk-reference-token-keyword">interface</span> Conference
 
 </div>
 
 ## Methods
 
-<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`addEventListener(eventName: `[`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent)`, listener: (event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;eventName: [ConferenceEvent](/reference/web-sdk-v-5/conferences/events/conferenceevent),<br />&#160;&#160;&#160;&#160;listener: (event: [AnyConferenceEvent](/reference/web-sdk-v-5/conferences/events/anyconferenceevent)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -55,19 +32,42 @@ One event can have more than one handler; handlers are executed in order of regi
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent) | Required | Event name |
-| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[ConferenceEvent](/reference/web-sdk-v-5/conferences/events/conferenceevent)</span> Required
 
-<h3 id="addstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addStream</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`addStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [AnyConferenceEvent](/reference/web-sdk-v-5/conferences/events/anyconferenceevent)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### addStream [#addstream]
+
+<a className="sdk-reference-permalink" href="#addstream" aria-label="Copy link to addStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addStream(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
 
 </div>
 
@@ -75,30 +75,39 @@ Starts sending an audio or video stream to the conference.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addstream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Audio or video stream |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-• [ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/websdk5/conference/conferencestate#failed),
-[ConferenceState.Disconnecting](/reference/websdk5/conference/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/websdk5/conference/conferencestate#disconnected) state
+• [ConferenceWrongStateError](/reference/web-sdk-v-5/conferences/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/web-sdk-v-5/conferences/conferencestate#failed),
+[ConferenceState.Disconnecting](/reference/web-sdk-v-5/conferences/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/web-sdk-v-5/conferences/conferencestate#disconnected) state
 
 
-• [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) if the operation has failed
+• [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) if the operation has failed
 
 
-• [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) if the stream is not active
+• [InactiveStreamError](/reference/web-sdk-v-5/core/sharederrors/inactivestreamerror) if the stream is not active
 
-<h3 id="hangup" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hangup</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="addstream-parameter-stream">
 
-`hangup(headers?: Record<string, string>): void`
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Audio or video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+hangup(headers?: Record&lt;string, string&gt;): void
 
 </div>
 
@@ -106,45 +115,65 @@ Terminates the conference on the current user.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="hangup-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional set of headers to be sent. Names should begin with “X-” to be processed by the SDK. |
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
 
-**Returns:** void
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
 
-<h3 id="join" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> join</h3>
+Optional set of headers to be sent.
+Names should begin with “X-” to be processed by the SDK.
 
-<div className="sdk-reference-signature">
+</div>
 
-`join(): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### join [#join]
+
+<a className="sdk-reference-permalink" href="#join" aria-label="Copy link to join" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+join(): Promise&lt;void&gt;
 
 </div>
 
 Joins a conference.
 
 Returns a promise that is resolved if the conference connection process has started successfully. A resolved promise
-does not mean that the conference is connected. You should subscribe to [ConferenceEvent.Connected](/reference/websdk5/conference/events/conferenceevent#connected)
+does not mean that the conference is connected. You should subscribe to [ConferenceEvent.Connected](/reference/web-sdk-v-5/conferences/events/conferenceevent#connected)
 to be notified that the current user has joined the conference.
 
-**Returns:** Promise&lt;void>
+<div className="sdk-reference-member-title">
 
-<h3 id="mutemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> muteMicrophone</h3>
+### muteMicrophone [#mutemicrophone]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#mutemicrophone" aria-label="Copy link to muteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`muteMicrophone(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+muteMicrophone(): void
 
 </div>
 
 Mutes the audio in the conference.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+### removeEventListener [#removeeventlistener]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`removeEventListener(eventName: `[`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent)`, listener: (event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void | Promise<void>): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;eventName: [ConferenceEvent](/reference/web-sdk-v-5/conferences/events/conferenceevent),<br />&#160;&#160;&#160;&#160;listener: (event: [AnyConferenceEvent](/reference/web-sdk-v-5/conferences/events/anyconferenceevent)) =&gt; void | Promise&lt;void&gt;<br />): void
 
 </div>
 
@@ -152,18 +181,34 @@ Removes a previously registered handler for the specified event.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`ConferenceEvent`](/reference/websdk5/conference/events/conferenceevent) | Required | Event name |
-| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyConferenceEvent`](/reference/websdk5/conference/events/anyconferenceevent)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[ConferenceEvent](/reference/web-sdk-v-5/conferences/events/conferenceevent)</span> Required
 
-<h3 id="removestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeStream</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`removeStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [AnyConferenceEvent](/reference/web-sdk-v-5/conferences/events/anyconferenceevent)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function to remove from the event target
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeStream [#removestream]
+
+<a className="sdk-reference-permalink" href="#removestream" aria-label="Copy link to removeStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeStream(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
 
 </div>
 
@@ -171,27 +216,36 @@ Stops sending audio or video stream to the conference.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removestream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Audio or video stream |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-• [ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/websdk5/conference/conferencestate#failed),
-[ConferenceState.Disconnecting](/reference/websdk5/conference/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/websdk5/conference/conferencestate#disconnected) state
+• [ConferenceWrongStateError](/reference/web-sdk-v-5/conferences/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/web-sdk-v-5/conferences/conferencestate#failed),
+[ConferenceState.Disconnecting](/reference/web-sdk-v-5/conferences/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/web-sdk-v-5/conferences/conferencestate#disconnected) state
 
 
-• [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) if the operation has failed
+• [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) if the operation has failed
 
-<h3 id="replacestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> replaceStream</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="removestream-parameter-stream">
 
-`replaceStream(newStream: `[`LocalStream`](/reference/websdk5/stream/localstream)`, oldStream?: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Audio or video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### replaceStream [#replacestream]
+
+<a className="sdk-reference-permalink" href="#replacestream" aria-label="Copy link to replaceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+replaceStream(newStream: [LocalStream](/reference/web-sdk-v-5/streams/localstream), oldStream?: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
 
 </div>
 
@@ -199,55 +253,95 @@ Replaces the local audio or video stream that is currently being sent to the con
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="replacestream-parameter-newstream" className="sdk-reference-anchor" />`newStream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | New local stream |
-| <a id="replacestream-parameter-oldstream" className="sdk-reference-anchor" />`oldStream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Optional | Stream to replace |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-• [ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/websdk5/conference/conferencestate#failed),
-[ConferenceState.Disconnecting](/reference/websdk5/conference/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/websdk5/conference/conferencestate#disconnected) state
+• [ConferenceWrongStateError](/reference/web-sdk-v-5/conferences/errors/conferencewrongstateerror) if the conference is in [ConferenceState.Failed](/reference/web-sdk-v-5/conferences/conferencestate#failed),
+[ConferenceState.Disconnecting](/reference/web-sdk-v-5/conferences/conferencestate#disconnecting), or [ConferenceState.Disconnected](/reference/web-sdk-v-5/conferences/conferencestate#disconnected) state
 
 
-• [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+• [InactiveStreamError](/reference/web-sdk-v-5/core/sharederrors/inactivestreamerror) if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
 
 
-• [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) if the operation has failed
+• [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) if the operation has failed
 
-<h3 id="sendinfo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendInfo</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="replacestream-parameter-newstream">
 
-`sendInfo(mimeType: ${string}/${string}, body: string, extraHeaders?: Record<string, string>): void`
+**newStream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+New local stream
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="replacestream-parameter-oldstream">
+
+**oldStream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Optional
+
+Stream to replace
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+sendInfo(<br />&#160;&#160;&#160;&#160;mimeType: $&#123;string&#125;/$&#123;string&#125;,<br />&#160;&#160;&#160;&#160;body: string,<br />&#160;&#160;&#160;&#160;extraHeaders?: Record&lt;string, string&gt;<br />): void
 
 </div>
 
 Sends an INFO message within the conference.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="sendinfo-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `${string}/${string}` | Required | MIME type of the info |
-| <a id="sendinfo-parameter-body" className="sdk-reference-anchor" />`body` | `string` | Required | Custom string data |
-| <a id="sendinfo-parameter-extraheaders" className="sdk-reference-anchor" />`extraHeaders` | `Record<string, string>` | Optional | Optional set of headers to be sent with the message. Names should begin with “X-” to be processed by the SDK. |
-
-**Returns:** void
-
 **Throws**
 
-[InvalidMimeTypeError](/reference/websdk5/core/sharederrors/invalidmimetypeerror) if the provided mimeType is in an invalid format
+[InvalidMimeTypeError](/reference/web-sdk-v-5/core/sharederrors/invalidmimetypeerror) if the provided mimeType is in an invalid format
 
-<h3 id="sendmessage" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendMessage</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
 
-`sendMessage(message: string): void`
+**mimeType** <span className="sdk-reference-field-type">$&#123;string&#125;/$&#123;string&#125;</span> Required
+
+MIME type of the info
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+**body** <span className="sdk-reference-field-type">string</span> Required
+
+Custom string data
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-extraheaders">
+
+**extraHeaders** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
+
+Optional set of headers to be sent with the message.
+Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+sendMessage(message: string): void
 
 </div>
 
@@ -257,168 +351,266 @@ Implemented atop of SIP INFO for communication between the conference endpoint a
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="sendmessage-parameter-message" className="sdk-reference-anchor" />`message` | `string` | Required | Message text |
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-message">
 
-**Returns:** void
+**message** <span className="sdk-reference-field-type">string</span> Required
 
-<h3 id="startscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startScreenSharing</h3>
+Message text
 
-<div className="sdk-reference-signature">
+</div>
 
-`startScreenSharing(stream: `[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### startScreenSharing [#startscreensharing]
+
+<a className="sdk-reference-permalink" href="#startscreensharing" aria-label="Copy link to startScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startScreenSharing(stream: [LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream)\[\]): Promise&lt;void&gt;
 
 </div>
 
 Starts sending a screen sharing stream to the conference.
 
-Other conference participants receive the [ConferenceEvent.EndpointAdded](/reference/websdk5/conference/events/conferenceevent#endpointadded) event.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="startscreensharing-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]` | Required | Array of screen sharing streams |
-
-**Returns:** Promise&lt;void>
+Other conference participants receive the [ConferenceEvent.EndpointAdded](/reference/web-sdk-v-5/conferences/events/conferenceevent#endpointadded) event.
 
 **Throws**
 
-[ConferenceWrongStateError](/reference/websdk5/conference/errors/conferencewrongstateerror) if the conference is not in the [ConferenceState.Connected](/reference/websdk5/conference/conferencestate#connected) state
+[ConferenceWrongStateError](/reference/web-sdk-v-5/conferences/errors/conferencewrongstateerror) if the conference is not in the [ConferenceState.Connected](/reference/web-sdk-v-5/conferences/conferencestate#connected) state
 
-<h3 id="stopscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopScreenSharing</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-stream">
 
-`stopScreenSharing(): void`
+**stream** <span className="sdk-reference-field-type">[LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream)\[\]</span> Required
+
+Array of screen sharing streams
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopScreenSharing [#stopscreensharing]
+
+<a className="sdk-reference-permalink" href="#stopscreensharing" aria-label="Copy link to stopScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopScreenSharing(): void
 
 </div>
 
 Stops sending a screen sharing stream to the conference.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="unmutemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> unmuteMicrophone</h3>
+### unmuteMicrophone [#unmutemicrophone]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#unmutemicrophone" aria-label="Copy link to unmuteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`unmuteMicrophone(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+unmuteMicrophone(): void
 
 </div>
 
 Unmutes the audio in the conference.
 
-**Returns:** void
-
 ## Properties
 
-<h3 id="conferencename" className="sdk-reference-member-heading">conferenceName</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### conferenceName [#conferencename]
 
-`conferenceName: string`
+<a className="sdk-reference-permalink" href="#conferencename" aria-label="Copy link to conferenceName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+conferenceName: string
 
 </div>
 
 Conference name.
 
-<h3 id="duration" className="sdk-reference-member-heading">duration</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### duration [#duration]
 
-`duration: number`
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+duration: number
 
 </div>
 
 Conference duration in milliseconds.
 
-<h3 id="endpointid" className="sdk-reference-member-heading">endpointId</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### endpointId [#endpointid]
 
-`endpointId: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | string>`
+<a className="sdk-reference-permalink" href="#endpointid" aria-label="Copy link to endpointId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+endpointId: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;null | string&gt;
 
 </div>
 
 Conference endpoint id of this client.
 
-<h3 id="endpoints" className="sdk-reference-member-heading">endpoints</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### endpoints [#endpoints]
 
-`endpoints: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Map<string, `[`Endpoint`](/reference/websdk5/conference/endpoint)`>>`
+<a className="sdk-reference-permalink" href="#endpoints" aria-label="Copy link to endpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+endpoints: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;Map&lt;string, [Endpoint](/reference/web-sdk-v-5/conferences/endpoint)&gt;&gt;
 
 </div>
 
 Watchable property that allows getting the array of the endpoints associated with the conference and observing
 its changes.
 
-<h3 id="hasscreensharing" className="sdk-reference-member-heading">hasScreenSharing</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### hasScreenSharing [#hasscreensharing]
 
-`hasScreenSharing: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#hasscreensharing" aria-label="Copy link to hasScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+hasScreenSharing: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows getting the screen sharing sending status and observing its changes.
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### id [#id]
 
-`id: string`
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+id: string
 
 </div>
 
 Conference id.
 
-<h3 id="ismicrophonemuted" className="sdk-reference-member-heading">isMicrophoneMuted</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isMicrophoneMuted [#ismicrophonemuted]
 
-`isMicrophoneMuted: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#ismicrophonemuted" aria-label="Copy link to isMicrophoneMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isMicrophoneMuted: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows getting the audio mute status and observing its changes.
 
-<h3 id="issimulcast" className="sdk-reference-member-heading">isSimulcast</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isSimulcast [#issimulcast]
 
-`isSimulcast: boolean`
+<a className="sdk-reference-permalink" href="#issimulcast" aria-label="Copy link to isSimulcast" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isSimulcast: boolean
 
 </div>
 
 Whether the simulcast feature is enabled in the conference call.
 
-<h3 id="localstreams" className="sdk-reference-member-heading">localStreams</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### localStreams [#localstreams]
 
-`localStreams: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Set<`[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`  |  `[`LocalStream`](/reference/websdk5/stream/localstream)`>>`
+<a className="sdk-reference-permalink" href="#localstreams" aria-label="Copy link to localStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+localStreams: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;Set&lt;[LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream) | [LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;&gt;
 
 </div>
 
 Watchable property that allows getting the local audio and video streams that are currently being sent.
 
-<h3 id="state" className="sdk-reference-member-heading">state</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### state [#state]
 
-`state: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`ConferenceState`](/reference/websdk5/conference/conferencestate)`>`
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+state: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[ConferenceState](/reference/web-sdk-v-5/conferences/conferencestate)&gt;
 
 </div>
 
 Watchable property that allows getting the current conference state and observing its changes.
 
-<h3 id="voiceactivitydetected" className="sdk-reference-member-heading">voiceActivityDetected</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### voiceActivityDetected [#voiceactivitydetected]
 
-`voiceActivityDetected: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#voiceactivitydetected" aria-label="Copy link to voiceActivityDetected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+voiceActivityDetected: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
 
 </div>
 

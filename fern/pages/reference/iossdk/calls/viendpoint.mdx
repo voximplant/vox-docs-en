@@ -18,7 +18,7 @@ Class that represents a remote participant in a conference.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">class</span> VIEndpoint
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">final</span> <span className="sdk-reference-token-keyword">class</span> VIEndpoint
 
 </div>
 
@@ -32,7 +32,7 @@ Class that represents a remote participant in a conference.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIEndpointDelegate</span>](/reference/iossdk/calls/viendpointdelegate)?
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIEndpointDelegate</span>](/reference/i-os-sdk-v-3/calls/viendpointdelegate)?
 
 </div>
 
@@ -88,7 +88,7 @@ Whether the endpoint is currently talking.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteAudioStreams: \[[<span className="sdk-reference-token-type">VIRemoteAudioStream</span>](/reference/iossdk/calls/viremoteaudiostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteAudioStreams: \[[<span className="sdk-reference-token-type">VIRemoteAudioStream</span>](/reference/i-os-sdk-v-3/calls/viremoteaudiostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -102,7 +102,7 @@ Array of the remote audio streams associated with the endpoint.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteVideoStreams: \[[<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/iossdk/calls/viremotevideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> remoteVideoStreams: \[[<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/i-os-sdk-v-3/calls/viremotevideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -160,7 +160,7 @@ Endpoint user display name.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> requestVideoSize(<br />&#160;&#160;&#160;&#160;\_ size: <span className="sdk-reference-token-type">CGSize</span>,<br />&#160;&#160;&#160;&#160;for remoteVideoStream: [<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/iossdk/calls/viremotevideostream),<br />&#160;&#160;&#160;&#160;completion: (([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)?<br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> requestVideoSize(<br />&#160;&#160;&#160;&#160;\_ size: <span className="sdk-reference-token-type">CGSize</span>,<br />&#160;&#160;&#160;&#160;for remoteVideoStream: [<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/i-os-sdk-v-3/calls/viremotevideostream),<br />&#160;&#160;&#160;&#160;completion: (([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)?<br />)
 
 </div>
 
@@ -178,7 +178,7 @@ Requested size
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**remoteVideoStream** <span className="sdk-reference-field-type">[VIRemoteVideoStream](/reference/iossdk/calls/viremotevideostream)</span>
+**remoteVideoStream** <span className="sdk-reference-field-type">[VIRemoteVideoStream](/reference/i-os-sdk-v-3/calls/viremotevideostream)</span>
 
 Remote video stream
 
@@ -186,9 +186,9 @@ Remote video stream
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">(([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void)?</span>
+**completion** <span className="sdk-reference-field-type">(([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void)?</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -204,7 +204,7 @@ It only makes an impact if the endpoint has enabled simulcast feature.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startReceiving(from remoteVideoStream: [<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/iossdk/calls/viremotevideostream))
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startReceiving(from remoteVideoStream: [<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/i-os-sdk-v-3/calls/viremotevideostream)) <span className="sdk-reference-token-keyword">throws</span>
 
 </div>
 
@@ -214,15 +214,17 @@ Starts receiving video on the remote video stream.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**remoteVideoStream** <span className="sdk-reference-field-type">[VIRemoteVideoStream](/reference/iossdk/calls/viremotevideostream)</span>
+**remoteVideoStream** <span className="sdk-reference-field-type">[VIRemoteVideoStream](/reference/i-os-sdk-v-3/calls/viremotevideostream)</span>
 
-Remote video stream
+Remote video stream to start receiving
 
 </div>
 
-If the video is already receiving, this method call is ignored.
+If the request is processed successfully, the [endpoint(_:didStartReceivingVideoStream:)](/reference/i-os-sdk-v-3/calls/viendpointdelegate#symbol-ba5eedb19bdd4849) event is triggered.
 
-If the request is processed successfully,  the [endpoint(_:didStartReceivingVideoStream:)](/reference/iossdk/calls/viendpointdelegate#symbol-ba5eedb19bdd4849) event is triggered.
+**Throws**
+
+[VIEndpointReceiveError](/reference/i-os-sdk-v-3/calls/viendpointreceiveerror) if the operation fails.
 
 <a className="sdk-reference-anchor" id="symbol-04e195883e8481dd" />
 
@@ -232,7 +234,7 @@ If the request is processed successfully,  the [endpoint(_:didStartReceivingVide
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopReceiving(from remoteVideoStream: [<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/iossdk/calls/viremotevideostream))
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopReceiving(from remoteVideoStream: [<span className="sdk-reference-token-type">VIRemoteVideoStream</span>](/reference/i-os-sdk-v-3/calls/viremotevideostream)) <span className="sdk-reference-token-keyword">throws</span>
 
 </div>
 
@@ -242,13 +244,17 @@ Stops receiving video on the remote video stream.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**remoteVideoStream** <span className="sdk-reference-field-type">[VIRemoteVideoStream](/reference/iossdk/calls/viremotevideostream)</span>
+**remoteVideoStream** <span className="sdk-reference-field-type">[VIRemoteVideoStream](/reference/i-os-sdk-v-3/calls/viremotevideostream)</span>
 
-Remote video stream
+Remote video stream to stop receiving
 
 </div>
 
-If the request is processed successfully, the [endpoint(_:didStopReceivingVideoStream:reason:)](/reference/iossdk/calls/viendpointdelegate#symbol-8b21b295ff96d52e) event is triggered with the [VIVideoStreamReceiveStopReason.manual](/reference/iossdk/calls/vivideostreamreceivestopreason#symbol-3503d80d179f2914) reason.
+If the request is processed successfully, the [endpoint(_:didStopReceivingVideoStream:reason:)](/reference/i-os-sdk-v-3/calls/viendpointdelegate#symbol-8b21b295ff96d52e) event is triggered with the [VIVideoStreamReceiveStopReason.manual](/reference/i-os-sdk-v-3/calls/vivideostreamreceivestopreason#symbol-3503d80d179f2914) reason.
+
+**Throws**
+
+[VIEndpointReceiveError](/reference/i-os-sdk-v-3/calls/viendpointreceiveerror) if the operation fails.
 
 ## Relationships
 

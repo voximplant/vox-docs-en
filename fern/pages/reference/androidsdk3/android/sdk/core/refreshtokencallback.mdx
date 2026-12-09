@@ -1,28 +1,30 @@
 ---
-title: "RefreshTokenCallback (interface)"
+title: "RefreshTokenCallback"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.core](/reference/androidsdk3/android/sdk/core/overview)
-
 Interface that the application implements to receive the result of a token refresh.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [onFailure](/reference/androidsdk3/android/sdk/core/refreshtokencallback#onfailure)
-- [onSuccess](/reference/androidsdk3/android/sdk/core/refreshtokencallback#onsuccess)
+<span className="sdk-reference-token-keyword">interface</span> RefreshTokenCallback
 
 </div>
 
 ## Methods
 
-<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onFailure [#onfailure]
 
-`fun onFailure(error: `[`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror)`): Unit`
+<a className="sdk-reference-permalink" href="#onfailure" aria-label="Copy link to onFailure" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onFailure(error: [LoginError](/reference/android-sdk-v-3/core/loginerror)): Unit
 
 </div>
 
@@ -30,17 +32,26 @@ Reports token refresh failure.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onfailure-parameter-error" className="sdk-reference-anchor" />`error` | [`LoginError`](/reference/androidsdk3/android/sdk/core/loginerror) |  | Failure reason |
+<div className="sdk-reference-field sdk-reference-field-row" id="onfailure-parameter-error">
 
-**Returns:** Unit
+**error** <span className="sdk-reference-field-type">[LoginError](/reference/android-sdk-v-3/core/loginerror)</span> Required
 
-<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
+Failure reason
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun onSuccess(authParams: `[`AuthParams`](/reference/androidsdk3/android/sdk/core/authparams)`): Unit`
+<div className="sdk-reference-member-title">
+
+### onSuccess [#onsuccess]
+
+<a className="sdk-reference-permalink" href="#onsuccess" aria-label="Copy link to onSuccess" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onSuccess(authParams: [AuthParams](/reference/android-sdk-v-3/core/authparams)): Unit
 
 </div>
 
@@ -48,8 +59,10 @@ Reports successful token refresh.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onsuccess-parameter-authparams" className="sdk-reference-anchor" />`authParams` | [`AuthParams`](/reference/androidsdk3/android/sdk/core/authparams) |  | that can be used to login via access token |
+<div className="sdk-reference-field sdk-reference-field-row" id="onsuccess-parameter-authparams">
 
-**Returns:** Unit
+**authParams** <span className="sdk-reference-field-type">[AuthParams](/reference/android-sdk-v-3/core/authparams)</span> Required
+
+that can be used to login via access token
+
+</div>

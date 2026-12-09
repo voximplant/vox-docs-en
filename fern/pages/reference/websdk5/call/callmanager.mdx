@@ -1,29 +1,28 @@
 ---
-title: "CallManager (interface)"
+title: "CallManager"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Call](/reference/websdk5/call/overview)
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Methods**
-
-- [addEventListener](/reference/websdk5/call/callmanager#addeventlistener)
-- [createCall](/reference/websdk5/call/callmanager#createcall)
-- [getCalls](/reference/websdk5/call/callmanager#getcalls)
-- [removeEventListener](/reference/websdk5/call/callmanager#removeeventlistener)
-- [transferCall](/reference/websdk5/call/callmanager#transfercall)
+<span className="sdk-reference-token-keyword">interface</span> CallManager
 
 </div>
 
 ## Methods
 
-<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`addEventListener(eventName: `[`CallManagerEvent.IncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerevent#incomingcall)`, listener: (event: `[`CallManagerIncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerincomingcall)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;eventName: [CallManagerEvent.IncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerevent#incomingcall),<br />&#160;&#160;&#160;&#160;listener: (event: [CallManagerIncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerincomingcall)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -33,56 +32,100 @@ One event can have more than one handler; handlers are executed in order of thei
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`CallManagerEvent.IncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerevent#incomingcall) | Required | Event name |
-| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`CallManagerIncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerincomingcall)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[CallManagerEvent.IncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerevent#incomingcall)</span> Required
 
-<h3 id="createcall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> createCall</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`createCall(destination: string, settings?: `[`CallSettings`](/reference/websdk5/call/callsettings)`): `[`Call`](/reference/websdk5/call/call)
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [CallManagerIncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerincomingcall)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### createCall [#createcall]
+
+<a className="sdk-reference-permalink" href="#createcall" aria-label="Copy link to createCall" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+createCall(destination: string, settings?: [CallSettings](/reference/web-sdk-v-5/calls/callsettings)): [Call](/reference/web-sdk-v-5/calls/call)
 
 </div>
 
 Creates a new call instance.
 
-The call should be started via the [Call.start](/reference/websdk5/call/call#start) method.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="createcall-parameter-destination" className="sdk-reference-anchor" />`destination` | `string` | Required | SIP URI, username or phone number to make call to. Actual routing is then performed by a VoxEngine scenario |
-| <a id="createcall-parameter-settings" className="sdk-reference-anchor" />`settings` | [`CallSettings`](/reference/websdk5/call/callsettings) | Optional | Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc. |
-
-**Returns:** [Call](/reference/websdk5/call/call)
+The call should be started via the [Call.start](/reference/web-sdk-v-5/calls/call#start) method.
 
 **Throws**
 
-[RequiredParameterError](/reference/websdk5/core/sharederrors/requiredparametererror) if the destination parameter is undefined or an empty string
+[RequiredParameterError](/reference/web-sdk-v-5/core/sharederrors/requiredparametererror) if the destination parameter is undefined or an empty string
 
-<h3 id="getcalls" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getCalls</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="createcall-parameter-destination">
 
-`getCalls(): Map<string, `[`Call`](/reference/websdk5/call/call)`>`
+**destination** <span className="sdk-reference-field-type">string</span> Required
+
+SIP URI, username or phone number to make call to. Actual routing is then performed by a VoxEngine scenario.
 
 </div>
 
-Returns a map of actual calls with their ids.
+<div className="sdk-reference-field sdk-reference-field-row" id="createcall-parameter-settings">
 
-**Returns:** Map&lt;string, [Call](/reference/websdk5/call/call)>
+**settings** <span className="sdk-reference-field-type">[CallSettings](/reference/web-sdk-v-5/calls/callsettings)</span> Optional
 
-<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
 
-<div className="sdk-reference-signature">
+</div>
 
-`removeEventListener(eventName: `[`CallManagerEvent.IncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerevent#incomingcall)`, listener: (event: `[`CallManagerIncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerincomingcall)`) => void | Promise<void>): void`
+<div className="sdk-reference-member-title">
+
+### getCalls [#getcalls]
+
+<a className="sdk-reference-permalink" href="#getcalls" aria-label="Copy link to getCalls" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getCalls(): Map&lt;string, [Call](/reference/web-sdk-v-5/calls/call)&gt;
+
+</div>
+
+Returns a map of actual calls with their ids
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;eventName: [CallManagerEvent.IncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerevent#incomingcall),<br />&#160;&#160;&#160;&#160;listener: (event: [CallManagerIncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerincomingcall)) =&gt; void | Promise&lt;void&gt;<br />): void
 
 </div>
 
@@ -90,18 +133,34 @@ Removes a previously registered handler for the specified event.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`CallManagerEvent.IncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerevent#incomingcall) | Required | Event name |
-| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`CallManagerIncomingCall`](/reference/websdk5/call/callmanagerevents/callmanagerincomingcall)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[CallManagerEvent.IncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerevent#incomingcall)</span> Required
 
-<h3 id="transfercall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> transferCall</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`transferCall(call1Id: string, call2Id: string): Promise<void>`
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [CallManagerIncomingCall](/reference/web-sdk-v-5/calls/callmanagerevents/callmanagerincomingcall)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function to remove from the event target
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### transferCall [#transfercall]
+
+<a className="sdk-reference-permalink" href="#transfercall" aria-label="Copy link to transferCall" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+transferCall(call1Id: string, call2Id: string): Promise&lt;void&gt;
 
 </div>
 
@@ -109,18 +168,27 @@ Transfers a call.
 
 Returns a promise that is resolved when the call transfer is completed successfully.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="transfercall-parameter-call1id" className="sdk-reference-anchor" />`call1Id` | `string` | Required | Call to transfer |
-| <a id="transfercall-parameter-call2id" className="sdk-reference-anchor" />`call2Id` | `string` | Required | Destination call where the call1 needs to be transferred |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallNotFoundError](/reference/websdk5/call/errors/callnotfounderror) — if there are no call(s) with the provided call ids
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call(s) with the provided id is not in the [CallState.Connected](/reference/websdk5/call/callstate#connected) state
-- [CallTransferTimeoutError](/reference/websdk5/call/errors/calltransfertimeouterror) — if the operation is not completed in time
-- [CallTransferFailedError](/reference/websdk5/call/errors/calltransferfailederror) — if the operation has failed
+- [CallNotFoundError](/reference/web-sdk-v-5/calls/errors/callnotfounderror) — if there are no call(s) with the provided call ids
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call(s) with the provided id is not in the [CallState.Connected](/reference/web-sdk-v-5/calls/callstate#connected) state
+- [CallTransferTimeoutError](/reference/web-sdk-v-5/calls/errors/calltransfertimeouterror) — if the operation is not completed in time
+- [CallTransferFailedError](/reference/web-sdk-v-5/calls/errors/calltransferfailederror) — if the operation has failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="transfercall-parameter-call1id">
+
+**call1Id** <span className="sdk-reference-field-type">string</span> Required
+
+Call to transfer
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="transfercall-parameter-call2id">
+
+**call2Id** <span className="sdk-reference-field-type">string</span> Required
+
+Destination call where the call1 needs to be transferred
+
+</div>

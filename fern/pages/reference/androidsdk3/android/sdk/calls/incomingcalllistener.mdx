@@ -1,19 +1,30 @@
 ---
-title: "IncomingCallListener (interface)"
+title: "IncomingCallListener"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
-
 Interface that handles incoming calls.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IncomingCallListener
+
+</div>
 
 ## Methods
 
-<h3 id="onincomingcall" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onIncomingCall</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onIncomingCall [#onincomingcall]
 
-`fun onIncomingCall(call: `[`Call`](/reference/androidsdk3/android/sdk/calls/call)`, hasIncomingVideo: Boolean, headers: Map<String, String>?): Unit`
+<a className="sdk-reference-permalink" href="#onincomingcall" aria-label="Copy link to onIncomingCall" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onIncomingCall(call: [Call](/reference/android-sdk-v-3/calls/call), hasIncomingVideo: Boolean, headers: Map&lt;String, String&gt;?): Unit
 
 </div>
 
@@ -21,10 +32,26 @@ Triggered when there is a new incoming call to current user.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onincomingcall-parameter-call" className="sdk-reference-anchor" />`call` | [`Call`](/reference/androidsdk3/android/sdk/calls/call) |  | Incoming call instance |
-| <a id="onincomingcall-parameter-hasincomingvideo" className="sdk-reference-anchor" />`hasIncomingVideo` | `Boolean` |  | Whether the caller is the video call initiator |
-| <a id="onincomingcall-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional SIP headers received with the message |
+<div className="sdk-reference-field sdk-reference-field-row" id="onincomingcall-parameter-call">
 
-**Returns:** Unit
+**call** <span className="sdk-reference-field-type">[Call](/reference/android-sdk-v-3/calls/call)</span> Required
+
+Incoming call instance
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onincomingcall-parameter-hasincomingvideo">
+
+**hasIncomingVideo** <span className="sdk-reference-field-type">Boolean</span> Required
+
+Whether the caller is the video call initiator
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onincomingcall-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Required
+
+Optional SIP headers received with the message
+
+</div>

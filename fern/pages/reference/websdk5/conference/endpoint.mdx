@@ -1,48 +1,30 @@
 ---
-title: "Endpoint (interface)"
+title: "Endpoint"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Conference](/reference/websdk5/conference/overview)
-
 Interface that represents a remote participant in a conference.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [addEventListener](/reference/websdk5/conference/endpoint#addeventlistener)
-- [getAnyAudioStreams](/reference/websdk5/conference/endpoint#getanyaudiostreams)
-- [getAnyVideoStreams](/reference/websdk5/conference/endpoint#getanyvideostreams)
-- [getAudioStreams](/reference/websdk5/conference/endpoint#getaudiostreams)
-- [getScreenSharingStreams](/reference/websdk5/conference/endpoint#getscreensharingstreams)
-- [getVideoStreams](/reference/websdk5/conference/endpoint#getvideostreams)
-- [removeEventListener](/reference/websdk5/conference/endpoint#removeeventlistener)
-- [requestVideoSize](/reference/websdk5/conference/endpoint#requestvideosize)
-- [startReceivingAudio](/reference/websdk5/conference/endpoint#startreceivingaudio)
-- [startReceivingVideo](/reference/websdk5/conference/endpoint#startreceivingvideo)
-- [stopReceivingAudio](/reference/websdk5/conference/endpoint#stopreceivingaudio)
-- [stopReceivingVideo](/reference/websdk5/conference/endpoint#stopreceivingvideo)
-
-**Properties**
-
-- [displayName](/reference/websdk5/conference/endpoint#displayname)
-- [id](/reference/websdk5/conference/endpoint#id)
-- [isMicrophoneMuted](/reference/websdk5/conference/endpoint#ismicrophonemuted)
-- [isScreenSharing](/reference/websdk5/conference/endpoint#isscreensharing)
-- [streams](/reference/websdk5/conference/endpoint#streams)
-- [userName](/reference/websdk5/conference/endpoint#username)
-- [voiceActivityDetected](/reference/websdk5/conference/endpoint#voiceactivitydetected)
+<span className="sdk-reference-token-keyword">interface</span> Endpoint
 
 </div>
 
 ## Methods
 
-<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`addEventListener(eventName: `[`EndpointEvent`](/reference/websdk5/conference/endpointevents/endpointevent)`, listener: (event: `[`AnyEndpointEvent`](/reference/websdk5/conference/endpointevents/anyendpointevent)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;eventName: [EndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent),<br />&#160;&#160;&#160;&#160;listener: (event: [AnyEndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/anyendpointevent)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -52,79 +34,127 @@ One event can have more than one handler; handlers are executed in order of regi
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`EndpointEvent`](/reference/websdk5/conference/endpointevents/endpointevent) | Required | Event name |
-| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyEndpointEvent`](/reference/websdk5/conference/endpointevents/anyendpointevent)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[EndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent)</span> Required
 
-<h3 id="getanyaudiostreams" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getAnyAudioStreams</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`getAnyAudioStreams(): `[`RemoteStream`](/reference/websdk5/stream/remotestream)`[]`
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [AnyEndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/anyendpointevent)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getAnyAudioStreams [#getanyaudiostreams]
+
+<a className="sdk-reference-permalink" href="#getanyaudiostreams" aria-label="Copy link to getAnyAudioStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getAnyAudioStreams(): [RemoteStream](/reference/web-sdk-v-5/streams/remotestream)\[\]
 
 </div>
 
 Returns the array of all the remote audio streams associated with the endpoint.
 
-**Returns:** [RemoteStream](/reference/websdk5/stream/remotestream)[]
+<div className="sdk-reference-member-title">
 
-<h3 id="getanyvideostreams" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getAnyVideoStreams</h3>
+### getAnyVideoStreams [#getanyvideostreams]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#getanyvideostreams" aria-label="Copy link to getAnyVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`getAnyVideoStreams(): `[`RemoteStream`](/reference/websdk5/stream/remotestream)`[]`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getAnyVideoStreams(): [RemoteStream](/reference/web-sdk-v-5/streams/remotestream)\[\]
 
 </div>
 
 Returns the array of all the remote audio streams associated with the endpoint.
 
-**Returns:** [RemoteStream](/reference/websdk5/stream/remotestream)[]
+<div className="sdk-reference-member-title">
 
-<h3 id="getaudiostreams" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getAudioStreams</h3>
+### getAudioStreams [#getaudiostreams]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#getaudiostreams" aria-label="Copy link to getAudioStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`getAudioStreams(): `[`RemoteStream`](/reference/websdk5/stream/remotestream)`[]`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getAudioStreams(): [RemoteStream](/reference/web-sdk-v-5/streams/remotestream)\[\]
 
 </div>
 
 Returns  array of the remote audio streams associated with the endpoint.
 
-**Returns:** [RemoteStream](/reference/websdk5/stream/remotestream)[]
+<div className="sdk-reference-member-title">
 
-<h3 id="getscreensharingstreams" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getScreenSharingStreams</h3>
+### getScreenSharingStreams [#getscreensharingstreams]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#getscreensharingstreams" aria-label="Copy link to getScreenSharingStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`getScreenSharingStreams(): `[`RemoteStream`](/reference/websdk5/stream/remotestream)`[]`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getScreenSharingStreams(): [RemoteStream](/reference/web-sdk-v-5/streams/remotestream)\[\]
 
 </div>
 
 Returns the array of the screen sharing video streams associated with the endpoint.
 
-**Returns:** [RemoteStream](/reference/websdk5/stream/remotestream)[]
+<div className="sdk-reference-member-title">
 
-<h3 id="getvideostreams" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> getVideoStreams</h3>
+### getVideoStreams [#getvideostreams]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#getvideostreams" aria-label="Copy link to getVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`getVideoStreams(): `[`RemoteStream`](/reference/websdk5/stream/remotestream)`[]`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+getVideoStreams(): [RemoteStream](/reference/web-sdk-v-5/streams/remotestream)\[\]
 
 </div>
 
 Returns the array of the remote video streams associated with the endpoint.
 
-**Returns:** [RemoteStream](/reference/websdk5/stream/remotestream)[]
+<div className="sdk-reference-member-title">
 
-<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+### removeEventListener [#removeeventlistener]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`removeEventListener(eventName: `[`EndpointEvent`](/reference/websdk5/conference/endpointevents/endpointevent)`, listener: (event: `[`AnyEndpointEvent`](/reference/websdk5/conference/endpointevents/anyendpointevent)`) => void | Promise<void>): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;eventName: [EndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent),<br />&#160;&#160;&#160;&#160;listener: (event: [AnyEndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/anyendpointevent)) =&gt; void | Promise&lt;void&gt;<br />): void
 
 </div>
 
@@ -132,18 +162,34 @@ Removes a previously registered handler for the specified event.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`EndpointEvent`](/reference/websdk5/conference/endpointevents/endpointevent) | Required | Event name |
-| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyEndpointEvent`](/reference/websdk5/conference/endpointevents/anyendpointevent)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[EndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent)</span> Required
 
-<h3 id="requestvideosize" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> requestVideoSize</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`requestVideoSize(width: number, height: number): void`
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [AnyEndpointEvent](/reference/web-sdk-v-5/conferences/endpointevents/anyendpointevent)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function to remove from the event target
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestVideoSize [#requestvideosize]
+
+<a className="sdk-reference-permalink" href="#requestvideosize" aria-label="Copy link to requestVideoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+requestVideoSize(width: number, height: number): void
 
 </div>
 
@@ -155,18 +201,34 @@ It only makes an impact if the endpoint has enabled the simulcast feature.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="requestvideosize-parameter-width" className="sdk-reference-anchor" />`width` | `number` | Required | Requested video frame width |
-| <a id="requestvideosize-parameter-height" className="sdk-reference-anchor" />`height` | `number` | Required | Requested video frame height |
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-width">
 
-**Returns:** void
+**width** <span className="sdk-reference-field-type">number</span> Required
 
-<h3 id="startreceivingaudio" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startReceivingAudio</h3>
+Requested video frame width
 
-<div className="sdk-reference-signature">
+</div>
 
-`startReceivingAudio(): void`
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-height">
+
+**height** <span className="sdk-reference-field-type">number</span> Required
+
+Requested video frame height
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startReceivingAudio [#startreceivingaudio]
+
+<a className="sdk-reference-permalink" href="#startreceivingaudio" aria-label="Copy link to startReceivingAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startReceivingAudio(): void
 
 </div>
 
@@ -174,15 +236,20 @@ Starts receiving audio from the endpoint.
 
 If the video has been already receiving, this method call is ignored.
 
-If the request is processed successfully, the [EndpointEvent.StartReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingaudiostream) event is triggered.
+If the request is processed successfully, the [EndpointEvent.StartReceivingAudioStream](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent#startreceivingaudiostream) event is triggered.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="startreceivingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startReceivingVideo</h3>
+### startReceivingVideo [#startreceivingvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#startreceivingvideo" aria-label="Copy link to startReceivingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`startReceivingVideo(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startReceivingVideo(): void
 
 </div>
 
@@ -190,107 +257,164 @@ Starts receiving video from the endpoint.
 
 If the video has been already receiving, this method call is ignored.
 
-If the request is processed successfully, the [EndpointEvent.StartReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#startreceivingvideostream) event is triggered.
+If the request is processed successfully, the [EndpointEvent.StartReceivingVideoStream](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent#startreceivingvideostream) event is triggered.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="stopreceivingaudio" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopReceivingAudio</h3>
+### stopReceivingAudio [#stopreceivingaudio]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#stopreceivingaudio" aria-label="Copy link to stopReceivingAudio" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`stopReceivingAudio(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopReceivingAudio(): void
 
 </div>
 
 Stops receiving audio from the endpoint.
 
-If the request is processed successfully, the [EndpointEvent.StopReceivingAudioStream](/reference/websdk5/conference/endpointevents/endpointevent#stopreceivingaudiostream) event is triggered
-with the [StreamReceiveStopReason.Manual](/reference/websdk5/conference/streamreceivestopreason#manual) reason.
+If the request is processed successfully, the [EndpointEvent.StopReceivingAudioStream](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent#stopreceivingaudiostream) event is triggered
+with the [StreamReceiveStopReason.Manual](/reference/web-sdk-v-5/conferences/streamreceivestopreason#manual) reason.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="stopreceivingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopReceivingVideo</h3>
+### stopReceivingVideo [#stopreceivingvideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#stopreceivingvideo" aria-label="Copy link to stopReceivingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`stopReceivingVideo(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopReceivingVideo(): void
 
 </div>
 
 Stops receiving video from the endpoint.
 
-If the request is processed successfully, the [EndpointEvent.StopReceivingVideoStream](/reference/websdk5/conference/endpointevents/endpointevent#stopreceivingvideostream) event is triggered
-with the [StreamReceiveStopReason.Manual](/reference/websdk5/conference/streamreceivestopreason#manual) reason.
-
-**Returns:** void
+If the request is processed successfully, the [EndpointEvent.StopReceivingVideoStream](/reference/web-sdk-v-5/conferences/endpointevents/endpointevent#stopreceivingvideostream) event is triggered
+with the [StreamReceiveStopReason.Manual](/reference/web-sdk-v-5/conferences/streamreceivestopreason#manual) reason.
 
 ## Properties
 
-<h3 id="displayname" className="sdk-reference-member-heading">displayName</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### displayName [#displayname]
 
-`displayName: string`
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+displayName: string
 
 </div>
 
 Endpoint user display name.
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### id [#id]
 
-`id: string`
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+id: string
 
 </div>
 
 Endpoint id.
 
-<h3 id="ismicrophonemuted" className="sdk-reference-member-heading">isMicrophoneMuted</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isMicrophoneMuted [#ismicrophonemuted]
 
-`isMicrophoneMuted: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#ismicrophonemuted" aria-label="Copy link to isMicrophoneMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isMicrophoneMuted: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;boolean&gt;
 
 </div>
 
 Watchable property that allows getting the remote participant mute status and observing its changes.
 
-<h3 id="isscreensharing" className="sdk-reference-member-heading">isScreenSharing</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### isScreenSharing [#isscreensharing]
 
-`isScreenSharing: boolean`
+<a className="sdk-reference-permalink" href="#isscreensharing" aria-label="Copy link to isScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isScreenSharing: boolean
 
 </div>
 
 Whether the endpoint represents the remote participant screen sharing.
 
-<h3 id="streams" className="sdk-reference-member-heading">streams</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### streams [#streams]
 
-`streams: Map<string, `[`RemoteStream`](/reference/websdk5/stream/remotestream)`>`
+<a className="sdk-reference-permalink" href="#streams" aria-label="Copy link to streams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+streams: Map&lt;string, [RemoteStream](/reference/web-sdk-v-5/streams/remotestream)&gt;
 
 </div>
 
 Map of the remote audio and video streams associated with the endpoint.
 
-<h3 id="username" className="sdk-reference-member-heading">userName</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### userName [#username]
 
-`userName: string`
+<a className="sdk-reference-permalink" href="#username" aria-label="Copy link to userName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+userName: string
 
 </div>
 
 Endpoint user name.
 
-<h3 id="voiceactivitydetected" className="sdk-reference-member-heading">voiceActivityDetected</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### voiceActivityDetected [#voiceactivitydetected]
 
-`voiceActivityDetected: `[`Watchable`](/reference/websdk5/core/watchable/watchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#voiceactivitydetected" aria-label="Copy link to voiceActivityDetected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+voiceActivityDetected: [Watchable](/reference/web-sdk-v-5/core/watchable/watchable)&lt;boolean&gt;
 
 </div>
 

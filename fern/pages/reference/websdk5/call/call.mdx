@@ -1,61 +1,30 @@
 ---
-title: "Call (interface)"
+title: "Call"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Call](/reference/websdk5/call/overview)
-
 Interface that represents a call and provides the API to manage it.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Methods**
-
-- [addEventListener](/reference/websdk5/call/call#addeventlistener)
-- [addStream](/reference/websdk5/call/call#addstream)
-- [answer](/reference/websdk5/call/call#answer)
-- [hangup](/reference/websdk5/call/call#hangup)
-- [hold](/reference/websdk5/call/call#hold)
-- [muteMicrophone](/reference/websdk5/call/call#mutemicrophone)
-- [reject](/reference/websdk5/call/call#reject)
-- [removeEventListener](/reference/websdk5/call/call#removeeventlistener)
-- [removeStream](/reference/websdk5/call/call#removestream)
-- [replaceStream](/reference/websdk5/call/call#replacestream)
-- [sendDTMF](/reference/websdk5/call/call#senddtmf)
-- [sendInfo](/reference/websdk5/call/call#sendinfo)
-- [sendMessage](/reference/websdk5/call/call#sendmessage)
-- [start](/reference/websdk5/call/call#start)
-- [startScreenSharing](/reference/websdk5/call/call#startscreensharing)
-- [stopScreenSharing](/reference/websdk5/call/call#stopscreensharing)
-- [toggleMicrophone](/reference/websdk5/call/call#togglemicrophone)
-- [unmuteMicrophone](/reference/websdk5/call/call#unmutemicrophone)
-
-**Properties**
-
-- [destination](/reference/websdk5/call/call#destination)
-- [direction](/reference/websdk5/call/call#direction)
-- [duration](/reference/websdk5/call/call#duration)
-- [hasScreenSharing](/reference/websdk5/call/call#hasscreensharing)
-- [id](/reference/websdk5/call/call#id)
-- [isMicrophoneMuted](/reference/websdk5/call/call#ismicrophonemuted)
-- [isOnHold](/reference/websdk5/call/call#isonhold)
-- [isVideoEnabled](/reference/websdk5/call/call#isvideoenabled)
-- [localStreams](/reference/websdk5/call/call#localstreams)
-- [remoteDisplayName](/reference/websdk5/call/call#remotedisplayname)
-- [remoteSipUri](/reference/websdk5/call/call#remotesipuri)
-- [remoteStreams](/reference/websdk5/call/call#remotestreams)
-- [state](/reference/websdk5/call/call#state)
-- [videoSendingStatus](/reference/websdk5/call/call#videosendingstatus)
+<span className="sdk-reference-token-keyword">interface</span> Call
 
 </div>
 
 ## Methods
 
-<h3 id="addeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addEventListener</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### addEventListener [#addeventlistener]
 
-`addEventListener(eventName: `[`CallEvent`](/reference/websdk5/call/callevents/callevent)`, listener: (event: `[`AnyCallEvent`](/reference/websdk5/call/callevents/anycallevent)`) => void | Promise<void>, options: `[`ListenerOptions`](/reference/websdk5/core/listeneroptions)`): void`
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;eventName: [CallEvent](/reference/web-sdk-v-5/calls/callevents/callevent),<br />&#160;&#160;&#160;&#160;listener: (event: [AnyCallEvent](/reference/web-sdk-v-5/calls/callevents/anycallevent)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
 
 </div>
 
@@ -65,52 +34,84 @@ One event can have more than one handler; handlers are executed in order of thei
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`CallEvent`](/reference/websdk5/call/callevents/callevent) | Required | Event name |
-| <a id="addeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyCallEvent`](/reference/websdk5/call/callevents/anycallevent)`) => void \| Promise<void>` | Required | Handler function that is triggered when an event of the specified type occurs |
-| <a id="addeventlistener-parameter-options" className="sdk-reference-anchor" />`options` | [`ListenerOptions`](/reference/websdk5/core/listeneroptions) | Required | Object that specifies characteristics about the event listener |
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[CallEvent](/reference/web-sdk-v-5/calls/callevents/callevent)</span> Required
 
-<h3 id="addstream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> addStream</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`addStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [AnyCallEvent](/reference/web-sdk-v-5/calls/callevents/anycallevent)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Required
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### addStream [#addstream]
+
+<a className="sdk-reference-permalink" href="#addstream" aria-label="Copy link to addStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addStream(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
 
 </div>
 
 Starts sending an audio or video stream to the call.
 
 If a video stream is added to a call that was originally started as audio only,
-the remote participant receives the [CallEvent.CallUpgrade](/reference/websdk5/call/callevents/callevent#callupgrade) event
+the remote participant receives the [CallEvent.CallUpgrade](/reference/web-sdk-v-5/calls/callevents/callevent#callupgrade) event
 and can accept or reject the request to switch the call to video.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="addstream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | Audio or video stream |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/reference/websdk5/call/callstate#failed),
-[CallState.Disconnecting](/reference/websdk5/call/callstate#disconnecting), or [CallState.Disconnected](/reference/websdk5/call/callstate#disconnected) state
-- [StreamTypeMismatchError](/reference/websdk5/core/sharederrors/streamtypemismatcherror) — if the stream is of the [StreamType.ScreenVideo](/reference/websdk5/stream/streamtype#screenvideo) type
-- [CallOnHoldError](/reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
-- [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
-- [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/reference/web-sdk-v-5/calls/callstate#failed),
+[CallState.Disconnecting](/reference/web-sdk-v-5/calls/callstate#disconnecting), or [CallState.Disconnected](/reference/web-sdk-v-5/calls/callstate#disconnected) state
+- [StreamTypeMismatchError](/reference/web-sdk-v-5/core/sharederrors/streamtypemismatcherror) — if the stream is of the [StreamType.ScreenVideo](/reference/web-sdk-v-5/streams/streamtype#screenvideo) type
+- [CallOnHoldError](/reference/web-sdk-v-5/calls/errors/callonholderror) — if the call is currently on hold
+- [InactiveStreamError](/reference/web-sdk-v-5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+- [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) — if the operation has failed
 
-<h3 id="answer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> answer</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="addstream-parameter-stream">
 
-`answer(settings?: `[`CallSettings`](/reference/websdk5/call/callsettings)`): Promise<void>`
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Audio or video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+answer(settings?: [CallSettings](/reference/web-sdk-v-5/calls/callsettings)): Promise&lt;void&gt;
 
 </div>
 
@@ -118,56 +119,75 @@ Answers the call. This method should be used only for incoming calls.
 
 Calling this method initiates the connection process. One of the following events
 is triggered as a result:
-- [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) is triggered when the call connects successfully.
-- [CallEvent.Failed](/reference/websdk5/call/callevents/callevent#failed) is triggered if the call fails to connect.
+- [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) is triggered when the call connects successfully.
+- [CallEvent.Failed](/reference/web-sdk-v-5/calls/callevents/callevent#failed) is triggered if the call fails to connect.
 
 Returns a promise that is resolved if the call connection process has started successfully. A resolved promise
-does not mean that the call is connected. You should subscribe to [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) to be
+does not mean that the call is connected. You should subscribe to [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) to be
 notified that the call is established.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="answer-parameter-settings" className="sdk-reference-anchor" />`settings` | [`CallSettings`](/reference/websdk5/call/callsettings) | Optional | Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc. |
-
-**Returns:** Promise&lt;void>
 
 **Throws**
 
-- [CallWrongDirectionError](/reference/websdk5/call/errors/callwrongdirectionerror) — if the method is called for an outgoing call
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is in a state different from [CallState.Created](/reference/websdk5/call/callstate#created) or [CallState.Reconnecting](/reference/websdk5/call/callstate#reconnecting)
-- [CallInternalError](/reference/websdk5/call/errors/callinternalerror) — if the operation has failed
+- [CallWrongDirectionError](/reference/web-sdk-v-5/calls/errors/callwrongdirectionerror) — if the method is called for an outgoing call
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is in a state different from [CallState.Created](/reference/web-sdk-v-5/calls/callstate#created) or [CallState.Reconnecting](/reference/web-sdk-v-5/calls/callstate#reconnecting)
+- [CallInternalError](/reference/web-sdk-v-5/calls/errors/callinternalerror) — if the operation has failed
 
-<h3 id="hangup" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hangup</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-settings">
 
-`hangup(headers?: Record<string, string>): void`
+**settings** <span className="sdk-reference-field-type">[CallSettings](/reference/web-sdk-v-5/calls/callsettings)</span> Optional
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+hangup(headers?: Record&lt;string, string&gt;): void
 
 </div>
 
 Terminates the call.
 
 The following events are triggered depending on the call state:
-- [CallEvent.Disconnected](/reference/websdk5/call/callevents/callevent#disconnected) is triggered on this call.
-- [CallEvent.Disconnected](/reference/websdk5/call/callevents/callevent#disconnected) is triggered on the remote participant side if the call has connected.
-- [CallEvent.Disconnected](/reference/websdk5/call/callevents/callevent#disconnected) is triggered on the callee side if an outgoing call is still connecting.
-- [CallEvent.Failed](/reference/websdk5/call/callevents/callevent#failed) is triggered on the caller side if an incoming call has not been answered.
+- [CallEvent.Disconnected](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected) is triggered on this call.
+- [CallEvent.Disconnected](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected) is triggered on the remote participant side if the call has connected.
+- [CallEvent.Disconnected](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected) is triggered on the callee side if an outgoing call is still connecting.
+- [CallEvent.Failed](/reference/web-sdk-v-5/calls/callevents/callevent#failed) is triggered on the caller side if an incoming call has not been answered.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="hangup-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional set of headers to send to the Voximplant Cloud. Names should begin with “X-” to be processed by the SDK. |
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
 
-**Returns:** void
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
 
-<h3 id="hold" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hold</h3>
+Optional set of headers to send to the Voximplant Cloud.
+Names should begin with “X-” to be processed by the SDK.
 
-<div className="sdk-reference-signature">
+</div>
 
-`hold(enable: boolean): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+hold(enable: boolean): Promise&lt;void&gt;
 
 </div>
 
@@ -175,65 +195,96 @@ Holds or unholds the call.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="hold-parameter-enable" className="sdk-reference-anchor" />`enable` | `boolean` | Required | Whether to hold or unhold the call |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/reference/websdk5/call/callstate#connected) state
-- [CallOnHoldError](/reference/websdk5/call/errors/callonholderror) on the attempt to hold the call that is already on hold
-- [CallNotOnHoldError](/reference/websdk5/call/errors/callnotonholderror) on the attempt to resume the call that is currently not on hold
-- [CallInternalError](/reference/websdk5/call/errors/callinternalerror) — if the operation has failed
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/reference/web-sdk-v-5/calls/callstate#connected) state
+- [CallOnHoldError](/reference/web-sdk-v-5/calls/errors/callonholderror) on the attempt to hold the call that is already on hold
+- [CallNotOnHoldError](/reference/web-sdk-v-5/calls/errors/callnotonholderror) on the attempt to resume the call that is currently not on hold
+- [CallInternalError](/reference/web-sdk-v-5/calls/errors/callinternalerror) — if the operation has failed
 
-<h3 id="mutemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> muteMicrophone</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
 
-`muteMicrophone(): void`
+**enable** <span className="sdk-reference-field-type">boolean</span> Required
+
+Whether to hold or unhold the call
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### muteMicrophone [#mutemicrophone]
+
+<a className="sdk-reference-permalink" href="#mutemicrophone" aria-label="Copy link to muteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+muteMicrophone(): void
 
 </div>
 
 Mutes the audio in the call.
 
-**Returns:** void
+<div className="sdk-reference-member-title">
 
-<h3 id="reject" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> reject</h3>
+### reject [#reject]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`reject(rejectMode: `[`RejectMode`](/reference/websdk5/call/rejectmode)`, headers?: Record<string, string>): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+reject(rejectMode: [RejectMode](/reference/web-sdk-v-5/calls/rejectmode), headers?: Record&lt;string, string&gt;): void
 
 </div>
 
 Rejects an incoming call.
 
 Calling this method terminates the incoming call attempt. The following events are triggered as a result:
-- [CallEvent.Disconnected](/reference/websdk5/call/callevents/callevent#disconnected) is triggered on the callee side.
-- [CallEvent.Failed](/reference/websdk5/call/callevents/callevent#failed) is triggered on the caller side.
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="reject-parameter-rejectmode" className="sdk-reference-anchor" />`rejectMode` | [`RejectMode`](/reference/websdk5/call/rejectmode) | Required | Call rejection mode |
-| <a id="reject-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional set of headers to send to the Voximplant Cloud. Names should begin with “X-” to be processed by the SDK. |
-
-**Returns:** void
+- [CallEvent.Disconnected](/reference/web-sdk-v-5/calls/callevents/callevent#disconnected) is triggered on the callee side.
+- [CallEvent.Failed](/reference/web-sdk-v-5/calls/callevents/callevent#failed) is triggered on the caller side.
 
 **Throws**
 
-[CallWrongDirectionError](/reference/websdk5/call/errors/callwrongdirectionerror) If the method is called for an outgoing call.
+[CallWrongDirectionError](/reference/web-sdk-v-5/calls/errors/callwrongdirectionerror) If the method is called for an outgoing call
 
-<h3 id="removeeventlistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeEventListener</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-rejectmode">
 
-`removeEventListener(eventName: `[`CallEvent`](/reference/websdk5/call/callevents/callevent)`, listener: (event: `[`AnyCallEvent`](/reference/websdk5/call/callevents/anycallevent)`) => void | Promise<void>): void`
+**rejectMode** <span className="sdk-reference-field-type">[RejectMode](/reference/web-sdk-v-5/calls/rejectmode)</span> Required
+
+Call rejection mode
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
+
+Optional set of headers to send to the Voximplant Cloud.
+Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(eventName: [CallEvent](/reference/web-sdk-v-5/calls/callevents/callevent), listener: (event: [AnyCallEvent](/reference/web-sdk-v-5/calls/callevents/anycallevent)) =&gt; void | Promise&lt;void&gt;): void
 
 </div>
 
@@ -241,18 +292,34 @@ Removes a previously registered handler for the specified event.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removeeventlistener-parameter-eventname" className="sdk-reference-anchor" />`eventName` | [`CallEvent`](/reference/websdk5/call/callevents/callevent) | Required | Event name |
-| <a id="removeeventlistener-parameter-listener" className="sdk-reference-anchor" />`listener` | `(event: `[`AnyCallEvent`](/reference/websdk5/call/callevents/anycallevent)`) => void \| Promise<void>` | Required | Handler function to remove from the event target |
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
 
-**Returns:** void
+**eventName** <span className="sdk-reference-field-type">[CallEvent](/reference/web-sdk-v-5/calls/callevents/callevent)</span> Required
 
-<h3 id="removestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> removeStream</h3>
+Event name
 
-<div className="sdk-reference-signature">
+</div>
 
-`removeStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [AnyCallEvent](/reference/web-sdk-v-5/calls/callevents/anycallevent)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+Handler function to remove from the event target
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeStream [#removestream]
+
+<a className="sdk-reference-permalink" href="#removestream" aria-label="Copy link to removeStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeStream(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
 
 </div>
 
@@ -260,27 +327,34 @@ Stops sending audio or video stream to the call.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="removestream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required |  |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/reference/websdk5/call/callstate#failed),
-[CallState.Disconnecting](/reference/websdk5/call/callstate#disconnecting), or [CallState.Disconnected](/reference/websdk5/call/callstate#disconnected) state
-- [StreamTypeMismatchError](/reference/websdk5/core/sharederrors/streamtypemismatcherror) — if the stream is of the [StreamType.ScreenAudio](/reference/websdk5/stream/streamtype#screenaudio) or [StreamType.ScreenVideo](/reference/websdk5/stream/streamtype#screenvideo) type
-- [CallOnHoldError](/reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
-- [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/reference/web-sdk-v-5/calls/callstate#failed),
+[CallState.Disconnecting](/reference/web-sdk-v-5/calls/callstate#disconnecting), or [CallState.Disconnected](/reference/web-sdk-v-5/calls/callstate#disconnected) state
+- [StreamTypeMismatchError](/reference/web-sdk-v-5/core/sharederrors/streamtypemismatcherror) — if the stream is of the [StreamType.ScreenAudio](/reference/web-sdk-v-5/streams/streamtype#screenaudio) or [StreamType.ScreenVideo](/reference/web-sdk-v-5/streams/streamtype#screenvideo) type
+- [CallOnHoldError](/reference/web-sdk-v-5/calls/errors/callonholderror) — if the call is currently on hold
+- [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) — if the operation has failed
 
-<h3 id="replacestream" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> replaceStream</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="removestream-parameter-stream">
 
-`replaceStream(stream: `[`LocalStream`](/reference/websdk5/stream/localstream)`, oldStream?: `[`LocalStream`](/reference/websdk5/stream/localstream)`): Promise<void>`
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### replaceStream [#replacestream]
+
+<a className="sdk-reference-permalink" href="#replacestream" aria-label="Copy link to replaceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+replaceStream(stream: [LocalStream](/reference/web-sdk-v-5/streams/localstream), oldStream?: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;void&gt;
 
 </div>
 
@@ -288,74 +362,123 @@ Replaces the local audio or video stream that is currently being sent to the cal
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="replacestream-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Required | New local stream |
-| <a id="replacestream-parameter-oldstream" className="sdk-reference-anchor" />`oldStream` | [`LocalStream`](/reference/websdk5/stream/localstream) | Optional | Stream to replace |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/reference/websdk5/call/callstate#failed),
-[CallState.Disconnecting](/reference/websdk5/call/callstate#disconnecting), or [CallState.Disconnected](/reference/websdk5/call/callstate#disconnected) state
-- [StreamTypeMismatchError](/reference/websdk5/core/sharederrors/streamtypemismatcherror) — if the stream is of [StreamType.ScreenAudio](/reference/websdk5/stream/streamtype#screenaudio) or [StreamType.ScreenVideo](/reference/websdk5/stream/streamtype#screenvideo) type
-- [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
-- [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/reference/web-sdk-v-5/calls/callstate#failed),
+[CallState.Disconnecting](/reference/web-sdk-v-5/calls/callstate#disconnecting), or [CallState.Disconnected](/reference/web-sdk-v-5/calls/callstate#disconnected) state
+- [StreamTypeMismatchError](/reference/web-sdk-v-5/core/sharederrors/streamtypemismatcherror) — if the stream is of [StreamType.ScreenAudio](/reference/web-sdk-v-5/streams/streamtype#screenaudio) or [StreamType.ScreenVideo](/reference/web-sdk-v-5/streams/streamtype#screenvideo) type
+- [InactiveStreamError](/reference/web-sdk-v-5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+- [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) — if the operation has failed
 
-<h3 id="senddtmf" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendDTMF</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="replacestream-parameter-stream">
 
-`sendDTMF(tones: string): void`
+**stream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+New local stream
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="replacestream-parameter-oldstream">
+
+**oldStream** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Optional
+
+Stream to replace
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendDTMF [#senddtmf]
+
+<a className="sdk-reference-permalink" href="#senddtmf" aria-label="Copy link to sendDTMF" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+sendDTMF(tones: string): void
 
 </div>
 
 Sends DTMF(s) within the call.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="senddtmf-parameter-tones" className="sdk-reference-anchor" />`tones` | `string` | Required | DTMF(s) |
-
-**Returns:** void
-
 **Throws**
 
-[InvalidArgumentsError](/reference/websdk5/core/sharederrors/invalidargumentserror) if the tones parameter is an empty string
+[InvalidArgumentsError](/reference/web-sdk-v-5/core/sharederrors/invalidargumentserror) if the tones parameter is an empty string
 
-<h3 id="sendinfo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendInfo</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="senddtmf-parameter-tones">
 
-`sendInfo(mimeType: ${string}/${string}, body: string, headers?: Record<string, string>): void`
+**tones** <span className="sdk-reference-field-type">string</span> Required
+
+DTMF(s)
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+sendInfo(mimeType: $&#123;string&#125;/$&#123;string&#125;, body: string, headers?: Record&lt;string, string&gt;): void
 
 </div>
 
 Sends an INFO message within the call.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="sendinfo-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `${string}/${string}` | Required | MIME type of the info |
-| <a id="sendinfo-parameter-body" className="sdk-reference-anchor" />`body` | `string` | Required | Custom string data |
-| <a id="sendinfo-parameter-headers" className="sdk-reference-anchor" />`headers` | `Record<string, string>` | Optional | Optional set of headers to be sent with the message. Names should begin with “X-” to be processed by the SDK. |
-
-**Returns:** void
-
 **Throws**
 
-[InvalidMimeTypeError](/reference/websdk5/core/sharederrors/invalidmimetypeerror) if the provided mimeType is in an invalid format
+[InvalidMimeTypeError](/reference/web-sdk-v-5/core/sharederrors/invalidmimetypeerror) if the provided mimeType is in an invalid format
 
-<h3 id="sendmessage" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendMessage</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
 
-`sendMessage(message: string): void`
+**mimeType** <span className="sdk-reference-field-type">$&#123;string&#125;/$&#123;string&#125;</span> Required
+
+MIME type of the info
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+**body** <span className="sdk-reference-field-type">string</span> Required
+
+Custom string data
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Record&lt;string, string&gt;</span> Optional
+
+Optional set of headers to be sent with the message.
+Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+sendMessage(message: string): void
 
 </div>
 
@@ -365,43 +488,57 @@ Implemented atop of SIP INFO for communication between the call endpoint and the
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="sendmessage-parameter-message" className="sdk-reference-anchor" />`message` | `string` | Required | Message text |
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-message">
 
-**Returns:** void
+**message** <span className="sdk-reference-field-type">string</span> Required
 
-<h3 id="start" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> start</h3>
+Message text
 
-<div className="sdk-reference-signature">
+</div>
 
-`start(): Promise<void>`
+<div className="sdk-reference-member-title">
+
+### start [#start]
+
+<a className="sdk-reference-permalink" href="#start" aria-label="Copy link to start" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+start(): Promise&lt;void&gt;
 
 </div>
 
 Starts the call. This method should be used only for outgoing calls.
 
 Calling this method initiates the call setup. The following events may be triggered as a result:
-- [CallEvent.StartRinging](/reference/websdk5/call/callevents/callevent#startringing) is triggered when the remote participant's device starts ringing.
-- [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) is triggered when the call connects successfully.
-- [CallEvent.Failed](/reference/websdk5/call/callevents/callevent#failed) is triggered if the call fails to connect, including when the callee rejects the call.
+- [CallEvent.StartRinging](/reference/web-sdk-v-5/calls/callevents/callevent#startringing) is triggered when the remote participant's device starts ringing.
+- [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) is triggered when the call connects successfully.
+- [CallEvent.Failed](/reference/web-sdk-v-5/calls/callevents/callevent#failed) is triggered if the call fails to connect, including when the callee rejects the call.
 
 Returns a promise that is resolved if the call connection process has started successfully. A resolved promise
-does not mean that the call is connected. You should subscribe to [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) to be
+does not mean that the call is connected. You should subscribe to [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) to be
 notified that the call is established.
-
-**Returns:** Promise&lt;void>
 
 **Throws**
 
-- [CallWrongDirectionError](/reference/websdk5/call/errors/callwrongdirectionerror) — if the method is called for an incoming call
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is in a state different from [CallState.Created](/reference/websdk5/call/callstate#created) or [CallState.Reconnecting](/reference/websdk5/call/callstate#reconnecting)
+- [CallWrongDirectionError](/reference/web-sdk-v-5/calls/errors/callwrongdirectionerror) — if the method is called for an incoming call
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is in a state different from [CallState.Created](/reference/web-sdk-v-5/calls/callstate#created) or [CallState.Reconnecting](/reference/web-sdk-v-5/calls/callstate#reconnecting)
 
-<h3 id="startscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startScreenSharing</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### startScreenSharing [#startscreensharing]
 
-`startScreenSharing(stream: `[`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]): Promise<void>`
+<a className="sdk-reference-permalink" href="#startscreensharing" aria-label="Copy link to startScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startScreenSharing(stream: [LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream)\[\]): Promise&lt;void&gt;
 
 </div>
 
@@ -409,26 +546,35 @@ Starts sending a screen sharing stream to the call.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="startscreensharing-parameter-stream" className="sdk-reference-anchor" />`stream` | [`LocalScreenSharingStream`](/reference/websdk5/stream/localscreensharingstream)`[]` | Required | Array of screen sharing streams |
-
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/reference/websdk5/call/callstate#connected) state
-- [CallOnHoldError](/reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
-- [InactiveStreamError](/reference/websdk5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
-- [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed or the screen sharing is already being sent to the call
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/reference/web-sdk-v-5/calls/callstate#connected) state
+- [CallOnHoldError](/reference/web-sdk-v-5/calls/errors/callonholderror) — if the call is currently on hold
+- [InactiveStreamError](/reference/web-sdk-v-5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+- [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) — if the operation has failed or the screen sharing is already being sent to the call
 
-<h3 id="stopscreensharing" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopScreenSharing</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-stream">
 
-`stopScreenSharing(): Promise<void>`
+**stream** <span className="sdk-reference-field-type">[LocalScreenSharingStream](/reference/web-sdk-v-5/streams/localscreensharingstream)\[\]</span> Required
+
+Array of screen sharing streams
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopScreenSharing [#stopscreensharing]
+
+<a className="sdk-reference-permalink" href="#stopscreensharing" aria-label="Copy link to stopScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stopScreenSharing(): Promise&lt;void&gt;
 
 </div>
 
@@ -436,191 +582,297 @@ Stops sending a screen sharing stream to the call.
 
 Returns a promise that is resolved when the operation is completed.
 
-**Returns:** Promise&lt;void>
-
 **Throws**
 
-- [CallWrongStateError](/reference/websdk5/call/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/reference/websdk5/call/callstate#connected) state
-- [CallOnHoldError](/reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
-- [StreamUpdateFailedError](/reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed or the screen sharing is not currently being sent
+- [CallWrongStateError](/reference/web-sdk-v-5/calls/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/reference/web-sdk-v-5/calls/callstate#connected) state
+- [CallOnHoldError](/reference/web-sdk-v-5/calls/errors/callonholderror) — if the call is currently on hold
+- [StreamUpdateFailedError](/reference/web-sdk-v-5/core/sharederrors/streamupdatefailederror) — if the operation has failed or the screen sharing is not currently being sent
 
-<h3 id="togglemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toggleMicrophone</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### toggleMicrophone [#togglemicrophone]
 
-`toggleMicrophone(): boolean`
+<a className="sdk-reference-permalink" href="#togglemicrophone" aria-label="Copy link to toggleMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+toggleMicrophone(): boolean
 
 </div>
 
 Toggles the audio mute status in the call.
 
-**Returns:** boolean
+<div className="sdk-reference-member-title">
 
-<h3 id="unmutemicrophone" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> unmuteMicrophone</h3>
+### unmuteMicrophone [#unmutemicrophone]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#unmutemicrophone" aria-label="Copy link to unmuteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`unmuteMicrophone(): void`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+unmuteMicrophone(): void
 
 </div>
 
 Unmutes the audio in the call.
 
-**Returns:** void
-
 ## Properties
 
-<h3 id="destination" className="sdk-reference-member-heading">destination</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### destination [#destination]
 
-`destination: string`
-
-</div>
-
-Destination that the call has been created with.
-
-<h3 id="direction" className="sdk-reference-member-heading">direction</h3>
-
-<div className="sdk-reference-signature">
-
-`direction: `[`CallDirection`](/reference/websdk5/call/calldirection)
+<a className="sdk-reference-permalink" href="#destination" aria-label="Copy link to destination" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Call direction.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="duration" className="sdk-reference-member-heading">duration</h3>
-
-<div className="sdk-reference-signature">
-
-`duration: number`
+destination: string
 
 </div>
 
-Call duration in milliseconds.
+Destination that the call has been created with
 
-<h3 id="hasscreensharing" className="sdk-reference-member-heading">hasScreenSharing</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### direction [#direction]
 
-`hasScreenSharing: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
-
-</div>
-
-Watchable property that allows getting the screen sharing sending status and observing its changes.
-
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
-
-<div className="sdk-reference-signature">
-
-`id: string`
+<a className="sdk-reference-permalink" href="#direction" aria-label="Copy link to direction" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Call id.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="ismicrophonemuted" className="sdk-reference-member-heading">isMicrophoneMuted</h3>
-
-<div className="sdk-reference-signature">
-
-`isMicrophoneMuted: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+direction: [CallDirection](/reference/web-sdk-v-5/calls/calldirection)
 
 </div>
 
-Watchable property that allows getting the audio mute status and observing its changes.
+Call direction
 
-<h3 id="isonhold" className="sdk-reference-member-heading">isOnHold</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### duration [#duration]
 
-`isOnHold: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
-
-</div>
-
-Watchable property that allows getting whether the call is on hold.
-
-<h3 id="isvideoenabled" className="sdk-reference-member-heading">isVideoEnabled</h3>
-
-<div className="sdk-reference-signature">
-
-`isVideoEnabled: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<boolean>`
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Watchable property that indicates whether the video is enabled and allows observing its changes.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="localstreams" className="sdk-reference-member-heading">localStreams</h3>
-
-<div className="sdk-reference-signature">
-
-`localStreams: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Set<`[`LocalStream`](/reference/websdk5/stream/localstream)`>>`
+duration: number
 
 </div>
 
-Watchable property that allows getting the array of the local audio and video streams that are currently being sent.
+Call duration in milliseconds
 
-<h3 id="remotedisplayname" className="sdk-reference-member-heading">remoteDisplayName</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### hasScreenSharing [#hasscreensharing]
 
-`remoteDisplayName: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | string>`
+<a className="sdk-reference-permalink" href="#hasscreensharing" aria-label="Copy link to hasScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+hasScreenSharing: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
+
+</div>
+
+Watchable property that allows getting the screen sharing sending status and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+id: string
+
+</div>
+
+Call id
+
+<div className="sdk-reference-member-title">
+
+### isMicrophoneMuted [#ismicrophonemuted]
+
+<a className="sdk-reference-permalink" href="#ismicrophonemuted" aria-label="Copy link to isMicrophoneMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isMicrophoneMuted: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
+
+</div>
+
+Watchable property that allows getting the audio mute status and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### isOnHold [#isonhold]
+
+<a className="sdk-reference-permalink" href="#isonhold" aria-label="Copy link to isOnHold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isOnHold: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
+
+</div>
+
+Watchable property that allows getting whether the call is on hold
+
+<div className="sdk-reference-member-title">
+
+### isVideoEnabled [#isvideoenabled]
+
+<a className="sdk-reference-permalink" href="#isvideoenabled" aria-label="Copy link to isVideoEnabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+isVideoEnabled: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;boolean&gt;
+
+</div>
+
+Watchable property that indicates whether the video is enabled and allows observing its changes
+
+<div className="sdk-reference-member-title">
+
+### localStreams [#localstreams]
+
+<a className="sdk-reference-permalink" href="#localstreams" aria-label="Copy link to localStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+localStreams: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;Set&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;&gt;
+
+</div>
+
+Watchable property that allows getting the array of the local audio and video streams that are currently being sent
+
+<div className="sdk-reference-member-title">
+
+### remoteDisplayName [#remotedisplayname]
+
+<a className="sdk-reference-permalink" href="#remotedisplayname" aria-label="Copy link to remoteDisplayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+remoteDisplayName: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;null | string&gt;
 
 </div>
 
 Watchable property that allows getting the call participant user display name and observing its changes.
 
-Null for outgoing calls until the [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) event is triggered.
+Null for outgoing calls until the [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) event is triggered.
 
-<h3 id="remotesipuri" className="sdk-reference-member-heading">remoteSipUri</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### remoteSipUri [#remotesipuri]
 
-`remoteSipUri: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<null | string>`
+<a className="sdk-reference-permalink" href="#remotesipuri" aria-label="Copy link to remoteSipUri" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+remoteSipUri: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;null | string&gt;
 
 </div>
 
 Watchable property that allows getting the call participant sip URI and observing its changes.
 
-Null for outgoing calls until the [CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) event is triggered.
+Null for outgoing calls until the [CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) event is triggered.
 
-<h3 id="remotestreams" className="sdk-reference-member-heading">remoteStreams</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### remoteStreams [#remotestreams]
 
-`remoteStreams: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<Set<`[`RemoteStream`](/reference/websdk5/stream/remotestream)`>>`
-
-</div>
-
-Watchable property that allows getting the array of the remote audio and video streams that are currently being received.
-
-<h3 id="state" className="sdk-reference-member-heading">state</h3>
-
-<div className="sdk-reference-signature">
-
-`state: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`CallState`](/reference/websdk5/call/callstate)`>`
+<a className="sdk-reference-permalink" href="#remotestreams" aria-label="Copy link to remoteStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Watchable property that allows getting the current call state and observing its changes.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="videosendingstatus" className="sdk-reference-member-heading">videoSendingStatus</h3>
+remoteStreams: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;Set&lt;[RemoteStream](/reference/web-sdk-v-5/streams/remotestream)&gt;&gt;
 
-<div className="sdk-reference-signature">
+</div>
 
-`videoSendingStatus: `[`ReadonlyWatchable`](/reference/websdk5/core/watchable/readonlywatchable)`<`[`VideoSendingStatus`](/reference/websdk5/call/videosendingstatus)`>`
+Watchable property that allows getting the array of the remote audio and video streams that are currently being received
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+state: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[CallState](/reference/web-sdk-v-5/calls/callstate)&gt;
+
+</div>
+
+Watchable property that allows getting the current call state and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### videoSendingStatus [#videosendingstatus]
+
+<a className="sdk-reference-permalink" href="#videosendingstatus" aria-label="Copy link to videoSendingStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+videoSendingStatus: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[VideoSendingStatus](/reference/web-sdk-v-5/calls/videosendingstatus)&gt;
 
 </div>
 
 Watchable property indicating the current sending status of the local video stream.
 
 This property holds one of the following values:
-- [VideoSendingStatus.Sending](/reference/websdk5/call/videosendingstatus#sending): A local video stream is being sent.
-- [VideoSendingStatus.NotSending](/reference/websdk5/call/videosendingstatus#notsending): No local video is being sent.
-- [VideoSendingStatus.Pending](/reference/websdk5/call/videosendingstatus#pending): A video stream is currently being added, removed, or replaced via the
-[Call.addStream](/reference/websdk5/call/call#addstream), [Call.removeStream](/reference/websdk5/call/call#removestream), or [Call.replaceStream](/reference/websdk5/call/call#replacestream) API.
+- [VideoSendingStatus.Sending](/reference/web-sdk-v-5/calls/videosendingstatus#sending): A local video stream is being sent.
+- [VideoSendingStatus.NotSending](/reference/web-sdk-v-5/calls/videosendingstatus#notsending): No local video is being sent.
+- [VideoSendingStatus.Pending](/reference/web-sdk-v-5/calls/videosendingstatus#pending): A video stream is currently being added, removed, or replaced via the
+[Call.addStream](/reference/web-sdk-v-5/calls/call#addstream), [Call.removeStream](/reference/web-sdk-v-5/calls/call#removestream), or [Call.replaceStream](/reference/web-sdk-v-5/calls/call#replacestream) API.
 
 The initial status when the call is connected is available in the
-[CallEvent.Connected](/reference/websdk5/call/callevents/callevent#connected) event payload.
+[CallEvent.Connected](/reference/web-sdk-v-5/calls/callevents/callevent#connected) event payload.
 
 **Since:** 5.2.0

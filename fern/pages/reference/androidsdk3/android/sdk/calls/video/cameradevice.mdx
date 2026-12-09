@@ -1,149 +1,190 @@
 ---
-title: "CameraDevice (interface)"
+title: "CameraDevice"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[video](/reference/androidsdk3/android/sdk/calls/video/overview)
-
 Provides information about the camera device.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Properties**
-
-- [autoFocus](/reference/androidsdk3/android/sdk/calls/video/cameradevice#autofocus)
-- [flash](/reference/androidsdk3/android/sdk/calls/video/cameradevice#flash)
-- [id](/reference/androidsdk3/android/sdk/calls/video/cameradevice#id)
-- [isAutoFocusSupported](/reference/androidsdk3/android/sdk/calls/video/cameradevice#isautofocussupported)
-- [isFlashSupported](/reference/androidsdk3/android/sdk/calls/video/cameradevice#isflashsupported)
-- [resolution](/reference/androidsdk3/android/sdk/calls/video/cameradevice#resolution)
-- [stabilizationMode](/reference/androidsdk3/android/sdk/calls/video/cameradevice#stabilizationmode)
-- [supportedResolutions](/reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedresolutions)
-- [supportedStabilizationModes](/reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedstabilizationmodes)
-- [type](/reference/androidsdk3/android/sdk/calls/video/cameradevice#type)
+<span className="sdk-reference-token-keyword">interface</span> CameraDevice
 
 </div>
 
 ## Properties
 
-<h3 id="autofocus" className="sdk-reference-member-heading">autoFocus</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### autoFocus [#autofocus]
 
-`var autoFocus: Boolean`
+<a className="sdk-reference-permalink" href="#autofocus" aria-label="Copy link to autoFocus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> autoFocus: Boolean
 
 </div>
 
 Whether autofocus is enabled. The default value is true if supported.
 
-<h3 id="flash" className="sdk-reference-member-heading">flash</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### flash [#flash]
 
-`var flash: Boolean`
+<a className="sdk-reference-permalink" href="#flash" aria-label="Copy link to flash" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> flash: Boolean = <span className="sdk-reference-token-keyword">false</span>
 
 </div>
 
 Whether flash is enabled.
 
-The default value is false.
+<div className="sdk-reference-member-title">
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+### id [#id]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val id: String`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> id: String
 
 </div>
 
 Human-readable ID of the camera device.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="isautofocussupported" className="sdk-reference-member-heading">isAutoFocusSupported</h3>
+### isAutoFocusSupported [#isautofocussupported]
 
-<div className="sdk-reference-signature">
-
-`val isAutoFocusSupported: Boolean`
-
-</div>
-
-Whether autofocus is supported. Applications should call this before attempting to set [autoFocus](/reference/androidsdk3/android/sdk/calls/video/cameradevice#autofocus).
-
-**Read-only.**
-
-<h3 id="isflashsupported" className="sdk-reference-member-heading">isFlashSupported</h3>
-
-<div className="sdk-reference-signature">
-
-`val isFlashSupported: Boolean`
+<a className="sdk-reference-permalink" href="#isautofocussupported" aria-label="Copy link to isAutoFocusSupported" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Whether flash is supported. Applications should call this before attempting to set [flash](/reference/androidsdk3/android/sdk/calls/video/cameradevice#flash).
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-**Read-only.**
+<span className="sdk-reference-token-keyword">val</span> isAutoFocusSupported: Boolean
 
-<h3 id="resolution" className="sdk-reference-member-heading">resolution</h3>
+</div>
 
-<div className="sdk-reference-signature">
+Whether autofocus is supported. Applications should call this before attempting to set [autoFocus](/reference/android-sdk-v-3/calls/video/cameradevice#autofocus).
 
-`val resolution: `[`CameraResolution`](/reference/androidsdk3/android/sdk/calls/video/cameraresolution)
+<div className="sdk-reference-member-title">
+
+### isFlashSupported [#isflashsupported]
+
+<a className="sdk-reference-permalink" href="#isflashsupported" aria-label="Copy link to isFlashSupported" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> isFlashSupported: Boolean
+
+</div>
+
+Whether flash is supported. Applications should call this before attempting to set [flash](/reference/android-sdk-v-3/calls/video/cameradevice#flash).
+
+<div className="sdk-reference-member-title">
+
+### resolution [#resolution]
+
+<a className="sdk-reference-permalink" href="#resolution" aria-label="Copy link to resolution" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> resolution: [CameraResolution](/reference/android-sdk-v-3/calls/video/cameraresolution)
 
 </div>
 
 Camera device resolution.
 
-Selected resolution from available [supportedResolutions](/reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedresolutions). Can be changed later if camera permission is not granted when using Camera 1.
+Selected resolution from available [supportedResolutions](/reference/android-sdk-v-3/calls/video/cameradevice#supportedresolutions). Can be changed later if camera permission is not granted when using Camera 1.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="stabilizationmode" className="sdk-reference-member-heading">stabilizationMode</h3>
+### stabilizationMode [#stabilizationmode]
 
-<div className="sdk-reference-signature">
-
-`var stabilizationMode: `[`StabilizationMode`](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode)
-
-</div>
-
-Stabilization mode value. The default value is [StabilizationMode.Optical](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode#optical) if supported, otherwise [StabilizationMode.Off](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode#off).
-
-<h3 id="supportedresolutions" className="sdk-reference-member-heading">supportedResolutions</h3>
-
-<div className="sdk-reference-signature">
-
-`val supportedResolutions: List<`[`CameraResolution`](/reference/androidsdk3/android/sdk/calls/video/cameraresolution)`>`
+<a className="sdk-reference-permalink" href="#stabilizationmode" aria-label="Copy link to stabilizationMode" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Returns a list of supported [CameraResolution](/reference/androidsdk3/android/sdk/calls/video/cameraresolution)s.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> stabilizationMode: [StabilizationMode](/reference/android-sdk-v-3/calls/video/stabilizationmode)
+
+</div>
+
+Stabilization mode value. The default value is [StabilizationMode.Optical](/reference/android-sdk-v-3/calls/video/stabilizationmode#optical) if supported, otherwise [StabilizationMode.Off](/reference/android-sdk-v-3/calls/video/stabilizationmode#off).
+
+<div className="sdk-reference-member-title">
+
+### supportedResolutions [#supportedresolutions]
+
+<a className="sdk-reference-permalink" href="#supportedresolutions" aria-label="Copy link to supportedResolutions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> supportedResolutions: List&lt;[CameraResolution](/reference/android-sdk-v-3/calls/video/cameraresolution)&gt;
+
+</div>
+
+Returns a list of supported [CameraResolution](/reference/android-sdk-v-3/calls/video/cameraresolution)s.
 
 Is empty if camera permission not granted when using Camera 1.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="supportedstabilizationmodes" className="sdk-reference-member-heading">supportedStabilizationModes</h3>
+### supportedStabilizationModes [#supportedstabilizationmodes]
 
-<div className="sdk-reference-signature">
-
-`val supportedStabilizationModes: List<`[`StabilizationMode`](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode)`>`
+<a className="sdk-reference-permalink" href="#supportedstabilizationmodes" aria-label="Copy link to supportedStabilizationModes" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Returns the list of supported [StabilizationMode](/reference/androidsdk3/android/sdk/calls/video/stabilizationmode)s.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-Empty if stabilization mode is not supported. Applications should call this before attempting to set [stabilizationMode](/reference/androidsdk3/android/sdk/calls/video/cameradevice#stabilizationmode).
+<span className="sdk-reference-token-keyword">val</span> supportedStabilizationModes: List&lt;[StabilizationMode](/reference/android-sdk-v-3/calls/video/stabilizationmode)&gt;
 
-**Read-only.**
+</div>
 
-<h3 id="type" className="sdk-reference-member-heading">type</h3>
+Returns the list of supported [StabilizationMode](/reference/android-sdk-v-3/calls/video/stabilizationmode)s.
 
-<div className="sdk-reference-signature">
+Empty if stabilization mode is not supported. Applications should call this before attempting to set [stabilizationMode](/reference/android-sdk-v-3/calls/video/cameradevice#stabilizationmode).
 
-`val type: `[`CameraDeviceType`](/reference/androidsdk3/android/sdk/calls/video/cameradevicetype)
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> type: [CameraDeviceType](/reference/android-sdk-v-3/calls/video/cameradevicetype)
 
 </div>
 
 Camera device type.
-
-**Read-only.**

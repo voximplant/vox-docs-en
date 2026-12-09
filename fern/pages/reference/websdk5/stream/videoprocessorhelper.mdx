@@ -1,0 +1,291 @@
+---
+title: "VideoProcessorHelper"
+subtitle: "Web SDK v5 API reference"
+---
+
+Helper for managing real-time video processing on local video streams.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> VideoProcessorHelper
+
+</div>
+
+**Since:** 5.4.0
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+addEventListener(<br />&#160;&#160;&#160;&#160;event: [VideoProcessorHelperEvent](/reference/web-sdk-v-5/streams/videoprocessorhelperevent),<br />&#160;&#160;&#160;&#160;listener: (event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;,<br />&#160;&#160;&#160;&#160;options?: [ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)<br />): void
+
+</div>
+
+Adds a listener for video processor helper events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-event">
+
+**event** <span className="sdk-reference-field-type">[VideoProcessorHelperEvent](/reference/web-sdk-v-5/streams/videoprocessorhelperevent)</span> Required
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ListenerOptions](/reference/web-sdk-v-5/core/listeneroptions)</span> Optional
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+removeEventListener(<br />&#160;&#160;&#160;&#160;event: [VideoProcessorHelperEvent](/reference/web-sdk-v-5/streams/videoprocessorhelperevent),<br />&#160;&#160;&#160;&#160;listener: (event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;<br />): void
+
+</div>
+
+Removes a listener for video processor helper events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-event">
+
+**event** <span className="sdk-reference-field-type">[VideoProcessorHelperEvent](/reference/web-sdk-v-5/streams/videoprocessorhelperevent)</span> Required
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+**listener** <span className="sdk-reference-field-type">(event: [Errors](/reference/web-sdk-v-5/video-processor/errors/overview)) =&gt; void | Promise&lt;void&gt;</span> Required
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setOptions [#setoptions]
+
+<a className="sdk-reference-permalink" href="#setoptions" aria-label="Copy link to setOptions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+setOptions(options: [ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)): void
+
+</div>
+
+Sets video processing options.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setoptions-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)</span> Required
+
+Video processing options
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startProcessing [#startprocessing]
+
+<a className="sdk-reference-permalink" href="#startprocessing" aria-label="Copy link to startProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+startProcessing(streamToProcess: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
+
+</div>
+
+Starts processing video in the provided local video stream.
+
+**Throws**
+
+- [VideoProcessorHelperNotInitialized](/reference/web-sdk-v-5/streams/errors/videoprocessorhelpernotinitialized) If the [VideoProcessor](/reference/web-sdk-v-5/video-processor/videoprocessor) module is not registered or processing options are not set
+- [VideoProcessorHelperFailedToProcess](/reference/web-sdk-v-5/streams/errors/videoprocessorhelperfailedtoprocess) If starting video processing fails
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startprocessing-parameter-streamtoprocess">
+
+**streamToProcess** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Local video stream
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stop [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+stop(): Promise&lt;void&gt;
+
+</div>
+
+Stops the video processor helper.
+
+<div className="sdk-reference-member-title">
+
+### updateOptions [#updateoptions]
+
+<a className="sdk-reference-permalink" href="#updateoptions" aria-label="Copy link to updateOptions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+updateOptions(options: [ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)): Promise&lt;boolean&gt;
+
+</div>
+
+**Throws**
+
+[VideoProcessorHelperNotInitialized](/reference/web-sdk-v-5/streams/errors/videoprocessorhelpernotinitialized) If processing has not been started
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updateoptions-parameter-options">
+
+**options** <span className="sdk-reference-field-type">[ProcessVideoStreamOptions](/reference/web-sdk-v-5/streams/processvideostreamoptions)</span> Required
+
+Video processing options
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateSourceStream [#updatesourcestream]
+
+<a className="sdk-reference-permalink" href="#updatesourcestream" aria-label="Copy link to updateSourceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+updateSourceStream(streamToProcess: [LocalStream](/reference/web-sdk-v-5/streams/localstream)): Promise&lt;[LocalStream](/reference/web-sdk-v-5/streams/localstream)&gt;
+
+</div>
+
+Replaces the source local video stream and restarts processing with the current options, returning a new processed stream.
+
+**Throws**
+
+- [VideoProcessorHelperNotInitialized](/reference/web-sdk-v-5/streams/errors/videoprocessorhelpernotinitialized) If the [VideoProcessor](/reference/web-sdk-v-5/video-processor/videoprocessor) module is not registered or processing options are not set
+- [VideoProcessorHelperFailedToProcess](/reference/web-sdk-v-5/streams/errors/videoprocessorhelperfailedtoprocess) If restarting video processing fails
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatesourcestream-parameter-streamtoprocess">
+
+**streamToProcess** <span className="sdk-reference-field-type">[LocalStream](/reference/web-sdk-v-5/streams/localstream)</span> Required
+
+Local video stream
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+id: string
+
+</div>
+
+Video processor helper id
+
+<div className="sdk-reference-member-title">
+
+### originalStream [#originalstream]
+
+<a className="sdk-reference-permalink" href="#originalstream" aria-label="Copy link to originalStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+originalStream: null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)
+
+</div>
+
+Local video stream with unprocessed video
+
+<div className="sdk-reference-member-title">
+
+### processedStream [#processedstream]
+
+<a className="sdk-reference-permalink" href="#processedstream" aria-label="Copy link to processedStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+processedStream: null | [LocalStream](/reference/web-sdk-v-5/streams/localstream)
+
+</div>
+
+Local video stream with processed video
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+state: [ReadonlyWatchable](/reference/web-sdk-v-5/core/watchable/readonlywatchable)&lt;[VideoProcessorHelperState](/reference/web-sdk-v-5/streams/videoprocessorhelperstate)&gt;
+
+</div>
+
+Watchable property that allows getting the video processor helper state

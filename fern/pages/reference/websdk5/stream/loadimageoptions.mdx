@@ -1,0 +1,67 @@
+---
+title: "LoadImageOptions"
+subtitle: "Web SDK v5 API reference"
+---
+
+Options for [loadImage](/reference/web-sdk-v-5/streams/loadimage).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> LoadImageOptions
+
+</div>
+
+**Since:** 5.4.0
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### headers [#headers]
+
+<a className="sdk-reference-permalink" href="#headers" aria-label="Copy link to headers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+headers?: HeadersInit
+
+</div>
+
+Maps fetch API headers of the request
+
+<div className="sdk-reference-member-title">
+
+### maxRetries [#maxretries]
+
+<a className="sdk-reference-permalink" href="#maxretries" aria-label="Copy link to maxRetries" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+maxRetries?: number
+
+</div>
+
+Retry attempts on fetch failure. The default value is 2. In case of failure with the status code 401 or 403, no retry is performed for the request.
+
+<div className="sdk-reference-member-title">
+
+### signal [#signal]
+
+<a className="sdk-reference-permalink" href="#signal" aria-label="Copy link to signal" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+signal?: AbortSignal
+
+</div>
+
+AbortSignal to cancel the request and any pending retries

@@ -32,7 +32,7 @@ Class that represents a conference and provides the API to manage it.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIConferenceDelegate</span>](/reference/iossdk/calls/viconferencedelegate)?
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">weak</span> <span className="sdk-reference-token-keyword">var</span> delegate: [<span className="sdk-reference-token-type">VIConferenceDelegate</span>](/reference/i-os-sdk-v-3/calls/viconferencedelegate)?
 
 </div>
 
@@ -66,7 +66,7 @@ Conference duration in seconds.
 
 Conference endpoint id of this client.
 
-Available after [conference(_:didConnectWithHeaders:)](/reference/iossdk/calls/viconferencedelegate#symbol-6b847368f6548c7f).
+Available after [conference(_:didConnectWithHeaders:)](/reference/i-os-sdk-v-3/calls/viconferencedelegate#symbol-6b847368f6548c7f).
 
 <a className="sdk-reference-anchor" id="symbol-3156109c36f2e33a" />
 
@@ -76,7 +76,7 @@ Available after [conference(_:didConnectWithHeaders:)](/reference/iossdk/calls/v
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> endpoints: \[[<span className="sdk-reference-token-type">VIEndpoint</span>](/reference/iossdk/calls/viendpoint)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> endpoints: \[[<span className="sdk-reference-token-type">VIEndpoint</span>](/reference/i-os-sdk-v-3/calls/viendpoint)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -132,7 +132,7 @@ Whether the audio is muted.
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> localVideoStreams: \[[<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> localVideoStreams: \[[<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream)\] &#123; <span className="sdk-reference-token-keyword">get</span> &#125;
 
 </div>
 
@@ -148,7 +148,7 @@ This array can contain the local video stream instance before a connection to a 
 
 <div className="sdk-reference-signature sdk-reference-swift sdk-reference-signature-compact">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> state: [<span className="sdk-reference-token-type">VICallState</span>](/reference/iossdk/calls/vicallstate) &#123; get &#125;
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">var</span> state: [<span className="sdk-reference-token-type">VICallState</span>](/reference/i-os-sdk-v-3/calls/vicallstate) &#123; get &#125;
 
 </div>
 
@@ -202,7 +202,7 @@ Joins a conference.
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> muteAudio(\_ mute: <span className="sdk-reference-token-type">Bool</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> muteAudio(\_ mute: <span className="sdk-reference-token-type">Bool</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -220,13 +220,13 @@ Whether the audio should be muted
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes a [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
-Other conference endpoints receive [endpoint(_:didChangeMuteStatus:)](/reference/iossdk/calls/viendpointdelegate#symbol-7806c21f6cb0237c) event.
+Other conference endpoints receive [endpoint(_:didChangeMuteStatus:)](/reference/i-os-sdk-v-3/calls/viendpointdelegate#symbol-7806c21f6cb0237c) event.
 
 <a className="sdk-reference-anchor" id="symbol-b75e0c943fad7962" />
 
@@ -236,7 +236,7 @@ Other conference endpoints receive [endpoint(_:didChangeMuteStatus:)](/reference
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> replaceSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> replaceSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -246,7 +246,7 @@ Replaces the local video stream that is currently sending in the conference with
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/iossdk/calls/vilocalvideostream)</span>
+**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/i-os-sdk-v-3/calls/vilocalvideostream)</span>
 
 New local video stream.
 
@@ -254,9 +254,9 @@ New local video stream.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -268,7 +268,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> sendDTMF(\_ dtmf: <span className="sdk-reference-token-type">String</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> sendDTMF(\_ dtmf: <span className="sdk-reference-token-type">String</span>, completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -286,9 +286,9 @@ DTMF(s)
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -366,7 +366,7 @@ Implemented atop of SIP INFO for communication between the call endpoint and the
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startInAppScreensharing(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startInAppScreensharing(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -376,21 +376,21 @@ Starts sending in-app screen sharing to the conference.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/iossdk/calls/vilocalvideostream)</span>
+**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/i-os-sdk-v-3/calls/vilocalvideostream)</span>
 
-Local video stream with [VIInAppSharingVideoSource](/reference/iossdk/calls/viinappsharingvideosource)
+Local video stream with [VIInAppSharingVideoSource](/reference/i-os-sdk-v-3/calls/viinappsharingvideosource)
 
 </div>
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
-Other conference participants receive  the[conference(_:didAddEndpoint:)](/reference/iossdk/calls/viconferencedelegate#symbol-d081a1fa25984624) event.
+Other conference participants receive  the[conference(_:didAddEndpoint:)](/reference/i-os-sdk-v-3/calls/viconferencedelegate#symbol-d081a1fa25984624) event.
 
 <a className="sdk-reference-anchor" id="symbol-421f34c0c134b729" />
 
@@ -400,7 +400,7 @@ Other conference participants receive  the[conference(_:didAddEndpoint:)](/refer
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/iossdk/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> startSendingVideo(<br />&#160;&#160;&#160;&#160;with stream: [<span className="sdk-reference-token-type">VILocalVideoStream</span>](/reference/i-os-sdk-v-3/calls/vilocalvideostream),<br />&#160;&#160;&#160;&#160;completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span><br />)
 
 </div>
 
@@ -410,17 +410,17 @@ Starts sending video to the conference.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/iossdk/calls/vilocalvideostream)</span>
+**stream** <span className="sdk-reference-field-type">[VILocalVideoStream](/reference/i-os-sdk-v-3/calls/vilocalvideostream)</span>
 
-Local video stream with [VICameraVideoSource](/reference/iossdk/calls/vicameravideosource) or [VICustomVideoSource](/reference/iossdk/calls/vicustomvideosource).
+Local video stream with [VICameraVideoSource](/reference/i-os-sdk-v-3/calls/vicameravideosource) or [VICustomVideoSource](/reference/i-os-sdk-v-3/calls/vicustomvideosource).
 
 </div>
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
@@ -432,7 +432,7 @@ Completion handler to call when the operation is complete. This handler is execu
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopInAppScreensharing(completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopInAppScreensharing(completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -442,13 +442,13 @@ Stops sending in-app screen sharing in the conference.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 
-Other conference participants receive the[conference(_:didRemoveEndpoint:)](/reference/iossdk/calls/viconferencedelegate#symbol-fe6d7d58aae0e6e0) event.
+Other conference participants receive the[conference(_:didRemoveEndpoint:)](/reference/i-os-sdk-v-3/calls/viconferencedelegate#symbol-fe6d7d58aae0e6e0) event.
 
 <a className="sdk-reference-anchor" id="symbol-ab7e6ae657dea783" />
 
@@ -458,7 +458,7 @@ Other conference participants receive the[conference(_:didRemoveEndpoint:)](/ref
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopSendingVideo(completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/iossdk/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">func</span> stopSendingVideo(completion: <span className="sdk-reference-token-attribute">@escaping</span> ([<span className="sdk-reference-token-type">VICallError</span>](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; <span className="sdk-reference-token-type">Void</span>)
 
 </div>
 
@@ -468,9 +468,9 @@ Stops sending video in the conference.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/iossdk/calls/vicallerror)?) -&gt; Void</span>
+**completion** <span className="sdk-reference-field-type">@escaping ([VICallError](/reference/i-os-sdk-v-3/calls/vicallerror)?) -&gt; Void</span>
 
-Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/iossdk/calls/vicallerror) object if the operation has failed.
+Completion handler to call when the operation is complete. This handler is executed on the delegate queue. The SDK passes the [VICallError](/reference/i-os-sdk-v-3/calls/vicallerror) object if the operation has failed.
 
 </div>
 

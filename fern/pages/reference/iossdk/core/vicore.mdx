@@ -50,7 +50,7 @@ The queue should be serial (the main queue is applicable). Voximplant serial que
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">func</span> configureFileLogger(\_ configuration: [<span className="sdk-reference-token-type">VIFileLoggerConfiguration</span>](/reference/iossdk/core/vifileloggerconfiguration)) -&gt; <span className="sdk-reference-token-type">Bool</span>
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">func</span> configureFileLogger(\_ configuration: [<span className="sdk-reference-token-type">VIFileLoggerConfiguration</span>](/reference/i-os-sdk-v-3/core/vifileloggerconfiguration)) -&gt; <span className="sdk-reference-token-type">Bool</span>
 
 </div>
 
@@ -60,9 +60,9 @@ Configures the SDK file logger.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**configuration** <span className="sdk-reference-field-type">[VIFileLoggerConfiguration](/reference/iossdk/core/vifileloggerconfiguration)</span>
+**configuration** <span className="sdk-reference-field-type">[VIFileLoggerConfiguration](/reference/i-os-sdk-v-3/core/vifileloggerconfiguration)</span>
 
-File logger configuration. Any changes to the [VIFileLoggerConfiguration](/reference/iossdk/core/vifileloggerconfiguration) object after calling this method have no effect.
+File logger configuration. Any changes to the [VIFileLoggerConfiguration](/reference/i-os-sdk-v-3/core/vifileloggerconfiguration) object after calling this method have no effect.
 
 </div>
 
@@ -76,7 +76,7 @@ If the file logger is not configured, the SDK does not write logs to a file.
 
 <Note>
 
-This method is provided for Objective-C compatibility and returns a boolean status without detailed error context. For the Swift code, prefer using [tryConfigureFileLogger(_:)](/reference/iossdk/core/vicore#symbol-e5d996352a1b15b9), which throws errors with detailed information.
+This method is provided for Objective-C compatibility and returns a boolean status without detailed error context. For the Swift code, prefer using [tryConfigureFileLogger(_:)](/reference/i-os-sdk-v-3/core/vicore#symbol-e5d996352a1b15b9), which throws errors with detailed information.
 
 </Note>
 
@@ -90,7 +90,7 @@ This method is provided for Objective-C compatibility and returns a boolean stat
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">func</span> configureLogger(<br />&#160;&#160;&#160;&#160;logDelegate: [<span className="sdk-reference-token-type">VILogDelegate</span>](/reference/iossdk/core/vilogdelegate)? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;logLevel: [<span className="sdk-reference-token-type">VILogLevel</span>](/reference/iossdk/core/viloglevel),<br />&#160;&#160;&#160;&#160;withTimestamps: <span className="sdk-reference-token-type">Bool</span> = <span className="sdk-reference-token-keyword">true</span><br />)
+<span className="sdk-reference-token-attribute">@objc</span> <span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">func</span> configureLogger(<br />&#160;&#160;&#160;&#160;logDelegate: [<span className="sdk-reference-token-type">VILogDelegate</span>](/reference/i-os-sdk-v-3/core/vilogdelegate)? = <span className="sdk-reference-token-keyword">nil</span>,<br />&#160;&#160;&#160;&#160;logLevel: [<span className="sdk-reference-token-type">VILogLevel</span>](/reference/i-os-sdk-v-3/core/viloglevel),<br />&#160;&#160;&#160;&#160;withTimestamps: <span className="sdk-reference-token-type">Bool</span> = <span className="sdk-reference-token-keyword">true</span><br />)
 
 </div>
 
@@ -100,7 +100,7 @@ Configures the SDK logger.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**logDelegate** <span className="sdk-reference-field-type">[VILogDelegate](/reference/iossdk/core/vilogdelegate)?</span>
+**logDelegate** <span className="sdk-reference-field-type">[VILogDelegate](/reference/i-os-sdk-v-3/core/vilogdelegate)?</span>
 
 Logging delegate. If nil, the configuration applies only for Xcode output logs. The default value is nil.
 
@@ -108,7 +108,7 @@ Logging delegate. If nil, the configuration applies only for Xcode output logs. 
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**logLevel** <span className="sdk-reference-field-type">[VILogLevel](/reference/iossdk/core/viloglevel)</span>
+**logLevel** <span className="sdk-reference-field-type">[VILogLevel](/reference/i-os-sdk-v-3/core/viloglevel)</span>
 
 Log level
 
@@ -122,7 +122,7 @@ Whether a log message should include the timestamp. Timestamp includes date and 
 
 </div>
 
-If the SDK logger is not configured or the API is called after [VIClient](/reference/iossdk/core/viclient) is initialized, [VILogLevel.info](/reference/iossdk/core/viloglevel#symbol-c0039ad98550f5e6) is used for Xcode output.
+If the SDK logger is not configured or the API is called after [VIClient](/reference/i-os-sdk-v-3/core/viclient) is initialized, [VILogLevel.info](/reference/i-os-sdk-v-3/core/viloglevel#symbol-c0039ad98550f5e6) is used for Xcode output.
 
 <a className="sdk-reference-anchor" id="symbol-e5d996352a1b15b9" />
 
@@ -132,7 +132,7 @@ If the SDK logger is not configured or the API is called after [VIClient](/refer
 
 <div className="sdk-reference-signature sdk-reference-swift">
 
-<span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">func</span> tryConfigureFileLogger(<br />&#160;&#160;&#160;&#160;\_ configuration: [<span className="sdk-reference-token-type">VIFileLoggerConfiguration</span>](/reference/iossdk/core/vifileloggerconfiguration)<br />) <span className="sdk-reference-token-keyword">throws</span>([<span className="sdk-reference-token-type">VIFileLoggerError</span>](/reference/iossdk/core/vifileloggererror))
+<span className="sdk-reference-token-keyword">static</span> <span className="sdk-reference-token-keyword">func</span> tryConfigureFileLogger(<br />&#160;&#160;&#160;&#160;\_ configuration: [<span className="sdk-reference-token-type">VIFileLoggerConfiguration</span>](/reference/i-os-sdk-v-3/core/vifileloggerconfiguration)<br />) <span className="sdk-reference-token-keyword">throws</span>([<span className="sdk-reference-token-type">VIFileLoggerError</span>](/reference/i-os-sdk-v-3/core/vifileloggererror))
 
 </div>
 
@@ -142,9 +142,9 @@ Configures the SDK file logger.
 
 <div className="sdk-reference-field sdk-reference-swift-field">
 
-**configuration** <span className="sdk-reference-field-type">[VIFileLoggerConfiguration](/reference/iossdk/core/vifileloggerconfiguration)</span>
+**configuration** <span className="sdk-reference-field-type">[VIFileLoggerConfiguration](/reference/i-os-sdk-v-3/core/vifileloggerconfiguration)</span>
 
-File logger configuration. Any changes to the [VIFileLoggerConfiguration](/reference/iossdk/core/vifileloggerconfiguration) object after calling this method have no effect.
+File logger configuration. Any changes to the [VIFileLoggerConfiguration](/reference/i-os-sdk-v-3/core/vifileloggerconfiguration) object after calling this method have no effect.
 
 </div>
 
@@ -152,7 +152,7 @@ If the file logger is not configured, the SDK does not write logs to a file.
 
 **Throws**
 
-[VIFileLoggerError](/reference/iossdk/core/vifileloggererror) if file logger configuration fails.
+[VIFileLoggerError](/reference/i-os-sdk-v-3/core/vifileloggererror) if file logger configuration fails.
 
 ## Relationships
 

@@ -1,0 +1,296 @@
+---
+title: "FileLogger"
+subtitle: "Android SDK v3 API reference"
+---
+
+Writes SDK log messages to a file.
+
+The caller should add an instance to [Logging.loggers](/reference/android-sdk-v-3/core/logging/logging#loggers). Messages below [Logging.level](/reference/android-sdk-v-3/core/logging/logging#level) are discarded. When a new message would make the file larger than [sizeBytes](/reference/android-sdk-v-3/core/logging/filelogger#sizebytes), older lines are removed before that message is appended. Writing stops after repeated failures to write the file.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> FileLogger
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#ctor]
+
+<a className="sdk-reference-permalink" href="#ctor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### Overload 1 [#ctor-420a57ff6d]
+
+<a className="sdk-reference-permalink" href="#ctor-420a57ff6d" aria-label="Copy link to Overload 1" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">constructor</span>(<br />&#160;&#160;&#160;&#160;filePath: File,<br />&#160;&#160;&#160;&#160;fileName: String = "voximplant\_sdk\_logs.txt",<br />&#160;&#160;&#160;&#160;sizeBytes: Long = 2097152,<br />&#160;&#160;&#160;&#160;level: [LogLevel](/reference/android-sdk-v-3/core/logging/loglevel) = [LogLevel.Info](/reference/android-sdk-v-3/core/logging/loglevel#info)<br />)
+
+</div>
+
+**Parameters**
+
+{/* Compatibility with the first snapshot on the unified docs site. */}
+<a id="ctor-parameter-filepath" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-420a57ff6d-parameter-filepath">
+
+**filePath** <span className="sdk-reference-field-type">File</span> Required
+
+Directory that contains the log file.
+
+</div>
+
+<a id="ctor-parameter-filename" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-420a57ff6d-parameter-filename">
+
+**fileName** <span className="sdk-reference-field-type">String</span> Optional
+
+Log file name.
+
+</div>
+
+<a id="ctor-parameter-sizebytes" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-420a57ff6d-parameter-sizebytes">
+
+**sizeBytes** <span className="sdk-reference-field-type">Long</span> Optional
+
+Maximum file size, in bytes.
+
+</div>
+
+<a id="ctor-parameter-level" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-420a57ff6d-parameter-level">
+
+**level** <span className="sdk-reference-field-type">[LogLevel](/reference/android-sdk-v-3/core/logging/loglevel)</span> Optional
+
+Log level supplied at construction.
+
+File output follows [Logging.level](/reference/android-sdk-v-3/core/logging/logging#level).
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### Overload 2 [#ctor-186a7bb2ab]
+
+<a className="sdk-reference-permalink" href="#ctor-186a7bb2ab" aria-label="Copy link to Overload 2" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">constructor</span>(<br />&#160;&#160;&#160;&#160;applicationContext: Context,<br />&#160;&#160;&#160;&#160;fileName: String = "voximplant\_sdk\_logs.txt",<br />&#160;&#160;&#160;&#160;sizeBytes: Long = 2097152,<br />&#160;&#160;&#160;&#160;level: [LogLevel](/reference/android-sdk-v-3/core/logging/loglevel) = [LogLevel.Info](/reference/android-sdk-v-3/core/logging/loglevel#info)<br />)
+
+</div>
+
+Writes SDK log messages to a file in the application files directory.
+
+Uses Context.getFilesDir as the directory.
+
+**Throws**
+
+IllegalArgumentException If [sizeBytes](/reference/android-sdk-v-3/core/logging/filelogger#sizebytes) is outside 1..[MAX_ALLOWED_SIZE](/reference/android-sdk-v-3/core/logging/filelogger#companion_max_allowed_size), or [fileName](/reference/android-sdk-v-3/core/logging/filelogger#filename) is blank or contains a character other than ASCII letters, digits, and `-._+!*'(),:@=$`.
+
+SecurityException If the file cannot be created because of a security restriction.
+
+IOException If the file cannot be created.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-186a7bb2ab-parameter-applicationcontext">
+
+**applicationContext** <span className="sdk-reference-field-type">Context</span> Required
+
+Context whose files directory contains the log file
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-186a7bb2ab-parameter-filename">
+
+**fileName** <span className="sdk-reference-field-type">String</span> Optional
+
+Log file name.
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-186a7bb2ab-parameter-sizebytes">
+
+**sizeBytes** <span className="sdk-reference-field-type">Long</span> Optional
+
+Maximum file size, in bytes.
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-186a7bb2ab-parameter-level">
+
+**level** <span className="sdk-reference-field-type">[LogLevel](/reference/android-sdk-v-3/core/logging/loglevel)</span> Optional
+
+Log level supplied at construction. File output follows [Logging.level](/reference/android-sdk-v-3/core/logging/logging#level).
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### log [#log]
+
+<a className="sdk-reference-permalink" href="#log" aria-label="Copy link to log" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> log(<br />&#160;&#160;&#160;&#160;level: [LogLevel](/reference/android-sdk-v-3/core/logging/loglevel),<br />&#160;&#160;&#160;&#160;threadId: Int,<br />&#160;&#160;&#160;&#160;time: Date,<br />&#160;&#160;&#160;&#160;message: String,<br />&#160;&#160;&#160;&#160;throwable: Throwable?<br />): Unit
+
+</div>
+
+Log message with the specified level.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="log-parameter-level">
+
+**level** <span className="sdk-reference-field-type">[LogLevel](/reference/android-sdk-v-3/core/logging/loglevel)</span> Required
+
+Log level
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="log-parameter-threadid">
+
+**threadId** <span className="sdk-reference-field-type">Int</span> Required
+
+Thread id of the thread that logged the message
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="log-parameter-time">
+
+**time** <span className="sdk-reference-field-type">Date</span> Required
+
+Time of the log message
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="log-parameter-message">
+
+**message** <span className="sdk-reference-field-type">String</span> Required
+
+Log message
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="log-parameter-throwable">
+
+**throwable** <span className="sdk-reference-field-type">Throwable?</span> Optional
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### fileName [#filename]
+
+<a className="sdk-reference-permalink" href="#filename" aria-label="Copy link to fileName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> fileName: String = "voximplant\_sdk\_logs.txt"
+
+</div>
+
+Log file name.
+
+<div className="sdk-reference-member-title">
+
+### filePath [#filepath]
+
+<a className="sdk-reference-permalink" href="#filepath" aria-label="Copy link to filePath" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> filePath: File
+
+</div>
+
+Directory that contains the log file.
+
+<div className="sdk-reference-member-title">
+
+### level [#level]
+
+<a className="sdk-reference-permalink" href="#level" aria-label="Copy link to level" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> level: [LogLevel](/reference/android-sdk-v-3/core/logging/loglevel) = [LogLevel.Info](/reference/android-sdk-v-3/core/logging/loglevel#info)
+
+</div>
+
+Log level supplied at construction.
+
+File output follows [Logging.level](/reference/android-sdk-v-3/core/logging/logging#level).
+
+<div className="sdk-reference-member-title">
+
+### sizeBytes [#sizebytes]
+
+<a className="sdk-reference-permalink" href="#sizebytes" aria-label="Copy link to sizeBytes" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> sizeBytes: Long = 2097152
+
+</div>
+
+Maximum file size, in bytes.
+
+## Companion
+
+<div className="sdk-reference-member-title">
+
+### MAX_ALLOWED_SIZE [#companion_max_allowed_size]
+
+<a className="sdk-reference-permalink" href="#companion_max_allowed_size" aria-label="Copy link to MAX_ALLOWED_SIZE" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> MAX\_ALLOWED\_SIZE: Long
+
+</div>
+
+Largest [sizeBytes](/reference/android-sdk-v-3/core/logging/filelogger#sizebytes) the constructor accepts, in bytes.

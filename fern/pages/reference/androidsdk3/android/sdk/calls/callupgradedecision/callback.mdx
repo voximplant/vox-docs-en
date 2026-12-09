@@ -1,53 +1,62 @@
 ---
-title: "Callback (interface)"
+title: "Callback"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[CallUpgradeDecision](/reference/androidsdk3/android/sdk/calls/callupgradedecision)
+Interface to receive the result of [CallUpgradeDecision.acceptReceiveAndSend](/reference/android-sdk-v-3/calls/callupgradedecision#acceptreceiveandsend).
 
-Interface to receive the result of [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend).
+Methods are invoked on [VICore.callbackExecutor](/reference/android-sdk-v-3/core/vicore#callbackexecutor).
 
-Methods are invoked on [VICore.callbackExecutor](/reference/androidsdk3/android/sdk/core/vicore#callbackexecutor).
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Methods**
-
-- [onFailure](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback#onfailure)
-- [onSuccess](/reference/androidsdk3/android/sdk/calls/callupgradedecision/callback#onsuccess)
+<span className="sdk-reference-token-keyword">interface</span> Callback
 
 </div>
 
 ## Methods
 
-<h3 id="onfailure" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onFailure</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### onFailure [#onfailure]
 
-`fun onFailure(exception: `[`CallUpgradeDecisionException`](/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception)`): Unit`
+<a className="sdk-reference-permalink" href="#onfailure" aria-label="Copy link to onFailure" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Reports that [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) has failed.
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onFailure(exception: [CallUpgradeDecisionException](/reference/android-sdk-v-3/calls/callupgradedecisionexception)): Unit
+
+</div>
+
+Reports that [CallUpgradeDecision.acceptReceiveAndSend](/reference/android-sdk-v-3/calls/callupgradedecision#acceptreceiveandsend) has failed.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="onfailure-parameter-exception" className="sdk-reference-anchor" />`exception` | [`CallUpgradeDecisionException`](/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception) |  | Exception with [CallUpgradeDecisionException.error](/reference/androidsdk3/android/sdk/calls/callupgradedecisionexception#error) details |
+<div className="sdk-reference-field sdk-reference-field-row" id="onfailure-parameter-exception">
 
-**Returns:** Unit
+**exception** <span className="sdk-reference-field-type">[CallUpgradeDecisionException](/reference/android-sdk-v-3/calls/callupgradedecisionexception)</span> Required
 
-<h3 id="onsuccess" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> onSuccess</h3>
-
-<div className="sdk-reference-signature">
-
-`fun onSuccess(): Unit`
+Exception with [CallUpgradeDecisionException.error](/reference/android-sdk-v-3/calls/callupgradedecisionexception#error) details
 
 </div>
 
-Reports that [CallUpgradeDecision.acceptReceiveAndSend](/reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) has been completed successfully.
+<div className="sdk-reference-member-title">
 
-After this callback, the [CallListener.onRemoteVideoStreamAdded](/reference/androidsdk3/android/sdk/calls/calllistener#onremotevideostreamadded) event may be triggered to provide the remote video. The local video may also become available via [Call.localVideoStream](/reference/androidsdk3/android/sdk/calls/call#localvideostream).
+### onSuccess [#onsuccess]
 
-**Returns:** Unit
+<a className="sdk-reference-permalink" href="#onsuccess" aria-label="Copy link to onSuccess" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onSuccess(): Unit
+
+</div>
+
+Reports that [CallUpgradeDecision.acceptReceiveAndSend](/reference/android-sdk-v-3/calls/callupgradedecision#acceptreceiveandsend) has been completed successfully.
+
+After this callback, the [CallListener.onRemoteVideoStreamAdded](/reference/android-sdk-v-3/calls/calllistener#onremotevideostreamadded) event may be triggered to provide the remote video. The local video may also become available via [Call.localVideoStream](/reference/android-sdk-v-3/calls/call#localvideostream).

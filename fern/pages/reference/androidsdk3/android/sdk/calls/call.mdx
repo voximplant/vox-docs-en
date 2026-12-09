@@ -1,108 +1,98 @@
 ---
-title: "Call (class)"
+title: "Call"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[com.voximplant.android.sdk.calls](/reference/androidsdk3/android/sdk/calls/overview)
+<div className="sdk-reference-signature sdk-reference-typed">
 
-<div className="sdk-reference-member-index">
-
-**Methods**
-
-- [answer](/reference/androidsdk3/android/sdk/calls/call#answer)
-- [hangup](/reference/androidsdk3/android/sdk/calls/call#hangup)
-- [hold](/reference/androidsdk3/android/sdk/calls/call#hold)
-- [muteAudio](/reference/androidsdk3/android/sdk/calls/call#muteaudio)
-- [reject](/reference/androidsdk3/android/sdk/calls/call#reject)
-- [sendDTMF](/reference/androidsdk3/android/sdk/calls/call#senddtmf)
-- [sendInfo](/reference/androidsdk3/android/sdk/calls/call#sendinfo)
-- [sendMessage](/reference/androidsdk3/android/sdk/calls/call#sendmessage)
-- [setCallListener](/reference/androidsdk3/android/sdk/calls/call#setcalllistener)
-- [setQualityIssueListener](/reference/androidsdk3/android/sdk/calls/call#setqualityissuelistener)
-- [start](/reference/androidsdk3/android/sdk/calls/call#start)
-- [startSendingVideo](/reference/androidsdk3/android/sdk/calls/call#startsendingvideo)
-- [stopSendingVideo](/reference/androidsdk3/android/sdk/calls/call#stopsendingvideo)
-- [toString](/reference/androidsdk3/android/sdk/calls/call#tostring)
-
-**Properties**
-
-- [currentQualityIssues](/reference/androidsdk3/android/sdk/calls/call#currentqualityissues)
-- [direction](/reference/androidsdk3/android/sdk/calls/call#direction)
-- [duration](/reference/androidsdk3/android/sdk/calls/call#duration)
-- [id](/reference/androidsdk3/android/sdk/calls/call#id)
-- [isMuted](/reference/androidsdk3/android/sdk/calls/call#ismuted)
-- [isOnHold](/reference/androidsdk3/android/sdk/calls/call#isonhold)
-- [isVideoEnabled](/reference/androidsdk3/android/sdk/calls/call#isvideoenabled)
-- [localVideoStream](/reference/androidsdk3/android/sdk/calls/call#localvideostream)
-- [number](/reference/androidsdk3/android/sdk/calls/call#number)
-- [remoteDisplayName](/reference/androidsdk3/android/sdk/calls/call#remotedisplayname)
-- [remoteSipUri](/reference/androidsdk3/android/sdk/calls/call#remotesipuri)
-- [remoteVideoStreams](/reference/androidsdk3/android/sdk/calls/call#remotevideostreams)
-- [state](/reference/androidsdk3/android/sdk/calls/call#state)
+<span className="sdk-reference-token-keyword">class</span> Call
 
 </div>
 
 ## Methods
 
-<h3 id="answer" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> answer</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### answer [#answer]
 
-`fun answer(callSettings: `[`CallSettings`](/reference/androidsdk3/android/sdk/calls/callsettings)`): Unit`
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-attribute">@Suppress(…)</span><br /><span className="sdk-reference-token-attribute">@Throws(CallException::class)</span><br /><span className="sdk-reference-token-keyword">fun</span> answer(callSettings: [CallSettings](/reference/android-sdk-v-3/calls/callsettings)): Unit
 
 </div>
 
 Answers the call. This method should be used only for incoming calls.
 
-Calling this method initiates the connection process. One of the following [CallListener](/reference/androidsdk3/android/sdk/calls/calllistener) events is triggered as a result:
+Calling this method initiates the connection process. One of the following [CallListener](/reference/android-sdk-v-3/calls/calllistener) events is triggered as a result:
 
-- [CallListener.onCallConnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncallconnected) is triggered when the call connects successfully.
-- [CallListener.onCallFailed](/reference/androidsdk3/android/sdk/calls/calllistener#oncallfailed) is triggered if the call fails to connect.
-
-**Annotations:** `Throws(CallException)`
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="answer-parameter-callsettings" className="sdk-reference-anchor" />`callSettings` | [`CallSettings`](/reference/androidsdk3/android/sdk/calls/callsettings) |  | Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc. |
-
-**Returns:** Unit
+- [CallListener.onCallConnected](/reference/android-sdk-v-3/calls/calllistener#oncallconnected) is triggered when the call connects successfully.
+- [CallListener.onCallFailed](/reference/android-sdk-v-3/calls/calllistener#oncallfailed) is triggered if the call fails to connect.
 
 **Throws**
 
-[CallException](/reference/androidsdk3/android/sdk/calls/callexception) if the call is already answered or RECORD_AUDIO permission is not granted.
+[CallException](/reference/android-sdk-v-3/calls/callexception) if the call is already answered or RECORD_AUDIO permission is not granted.
 
-<h3 id="hangup" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hangup</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-callsettings">
 
-`fun hangup(headers: Map<String, String>?): Unit`
+**callSettings** <span className="sdk-reference-field-type">[CallSettings](/reference/android-sdk-v-3/calls/callsettings)</span> Required
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> hangup(headers: Map&lt;String, String&gt;?): Unit
 
 </div>
 
 Hangs up the call.
 
-Calling this method terminates the call. The following [CallListener](/reference/androidsdk3/android/sdk/calls/calllistener) events are triggered depending on the call state:
+Calling this method terminates the call. The following [CallListener](/reference/android-sdk-v-3/calls/calllistener) events are triggered depending on the call state:
 
-- [CallListener.onCallDisconnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) is triggered on the local call instance.
-- [CallListener.onCallDisconnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) is triggered on the remote participant side if the call has connected.
-- [CallListener.onCallDisconnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) is triggered on the callee side if an outgoing call is still connecting.
-- [CallListener.onCallFailed](/reference/androidsdk3/android/sdk/calls/calllistener#oncallfailed) is triggered on the caller side if an incoming call has not been answered.
+- [CallListener.onCallDisconnected](/reference/android-sdk-v-3/calls/calllistener#oncalldisconnected) is triggered on the local call instance.
+- [CallListener.onCallDisconnected](/reference/android-sdk-v-3/calls/calllistener#oncalldisconnected) is triggered on the remote participant side if the call has connected.
+- [CallListener.onCallDisconnected](/reference/android-sdk-v-3/calls/calllistener#oncalldisconnected) is triggered on the callee side if an outgoing call is still connecting.
+- [CallListener.onCallFailed](/reference/android-sdk-v-3/calls/calllistener#oncallfailed) is triggered on the caller side if an incoming call has not been answered.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="hangup-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` | Optional | Optional set of headers to send to the Voximplant Cloud. Names should begin with "X-" to be processed by the SDK. |
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
 
-**Returns:** Unit
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Optional
 
-<h3 id="hold" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> hold</h3>
+Optional set of headers to send to the Voximplant Cloud. Names should begin with "X-" to be processed by the SDK.
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun hold(enable: Boolean, callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> hold(enable: Boolean, callback: [CallCallback](/reference/android-sdk-v-3/calls/callcallback)?): Unit
 
 </div>
 
@@ -110,18 +100,34 @@ Holds or unholds the call.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="hold-parameter-enable" className="sdk-reference-anchor" />`enable` | `Boolean` |  | Whether to put the call on hold |
-| <a id="hold-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
 
-**Returns:** Unit
+**enable** <span className="sdk-reference-field-type">Boolean</span> Required
 
-<h3 id="muteaudio" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> muteAudio</h3>
+Whether to put the call on hold
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun muteAudio(muted: Boolean): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-callback">
+
+**callback** <span className="sdk-reference-field-type">[CallCallback](/reference/android-sdk-v-3/calls/callcallback)?</span> Required
+
+Object to receive the result of this operation
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### muteAudio [#muteaudio]
+
+<a className="sdk-reference-permalink" href="#muteaudio" aria-label="Copy link to muteAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> muteAudio(muted: Boolean): Unit
 
 </div>
 
@@ -129,47 +135,70 @@ Enables or disables audio from microphone into the call.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="muteaudio-parameter-muted" className="sdk-reference-anchor" />`muted` | `Boolean` |  | Whether to mute the microphone |
+<div className="sdk-reference-field sdk-reference-field-row" id="muteaudio-parameter-muted">
 
-**Returns:** Unit
+**muted** <span className="sdk-reference-field-type">Boolean</span> Required
 
-<h3 id="reject" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> reject</h3>
+Whether to mute the microphone
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun reject(mode: `[`RejectMode`](/reference/androidsdk3/android/sdk/calls/rejectmode)`, headers: Map<String, String>?): Unit`
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-attribute">@Throws(CallException::class)</span><br /><span className="sdk-reference-token-keyword">fun</span> reject(mode: [RejectMode](/reference/android-sdk-v-3/calls/rejectmode), headers: Map&lt;String, String&gt;?): Unit
 
 </div>
 
 Rejects the call. This method should be used only for incoming calls.
 
-Calling this method terminates the incoming call attempt. The following [CallListener](/reference/androidsdk3/android/sdk/calls/calllistener) events are triggered as a result:
+Calling this method terminates the incoming call attempt. The following [CallListener](/reference/android-sdk-v-3/calls/calllistener) events are triggered as a result:
 
-- [CallListener.onCallDisconnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) is triggered on the callee side.
-- [CallListener.onCallFailed](/reference/androidsdk3/android/sdk/calls/calllistener#oncallfailed) is triggered on the caller side.
-
-**Annotations:** `Throws(CallException)`
-
-**Parameters**
-
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="reject-parameter-mode" className="sdk-reference-anchor" />`mode` | [`RejectMode`](/reference/androidsdk3/android/sdk/calls/rejectmode) |  | Reject mode for the incoming call |
-| <a id="reject-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` | Optional | Optional set of headers to send to the Voximplant Cloud. Names should begin with "X-" to be processed by the SDK. |
-
-**Returns:** Unit
+- [CallListener.onCallDisconnected](/reference/android-sdk-v-3/calls/calllistener#oncalldisconnected) is triggered on the callee side.
+- [CallListener.onCallFailed](/reference/android-sdk-v-3/calls/calllistener#oncallfailed) is triggered on the caller side.
 
 **Throws**
 
-[CallException](/reference/androidsdk3/android/sdk/calls/callexception) if the call is already answered or ended.
+[CallException](/reference/android-sdk-v-3/calls/callexception) if the call is already answered or ended.
 
-<h3 id="senddtmf" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendDTMF</h3>
+**Parameters**
 
-<div className="sdk-reference-signature">
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-mode">
 
-`fun sendDTMF(tone: String): Unit`
+**mode** <span className="sdk-reference-field-type">[RejectMode](/reference/android-sdk-v-3/calls/rejectmode)</span> Required
+
+Reject mode for the incoming call
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Optional
+
+Optional set of headers to send to the Voximplant Cloud. Names should begin with "X-" to be processed by the SDK.
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendDTMF [#senddtmf]
+
+<a className="sdk-reference-permalink" href="#senddtmf" aria-label="Copy link to sendDTMF" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> sendDTMF(tone: String): Unit
 
 </div>
 
@@ -177,17 +206,26 @@ Sends DTMF tones to the call.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="senddtmf-parameter-tone" className="sdk-reference-anchor" />`tone` | `String` |  | DTMF tones |
+<div className="sdk-reference-field sdk-reference-field-row" id="senddtmf-parameter-tone">
 
-**Returns:** Unit
+**tone** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="sendinfo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendInfo</h3>
+DTMF tones
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun sendInfo(mimeType: String, content: String, headers: Map<String, String>?): Unit`
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> sendInfo(mimeType: String, content: String, headers: Map&lt;String, String&gt;?): Unit
 
 </div>
 
@@ -195,19 +233,42 @@ Sends an INFO message within the call.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="sendinfo-parameter-mimetype" className="sdk-reference-anchor" />`mimeType` | `String` |  | MIME type of info |
-| <a id="sendinfo-parameter-content" className="sdk-reference-anchor" />`content` | `String` |  | Custom string data |
-| <a id="sendinfo-parameter-headers" className="sdk-reference-anchor" />`headers` | `Map<String, String>?` |  | Optional set of headers to be sent with message. Names should begin with "X-" to be processed by SDK |
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
 
-**Returns:** Unit
+**mimeType** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="sendmessage" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> sendMessage</h3>
+MIME type of info
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun sendMessage(text: String): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-content">
+
+**content** <span className="sdk-reference-field-type">String</span> Required
+
+Custom string data
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span> Required
+
+Optional set of headers to be sent with message. Names should begin with "X-" to be processed by SDK
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> sendMessage(text: String): Unit
 
 </div>
 
@@ -217,17 +278,26 @@ Implemented atop SIP INFO for communication between call endpoint and Voximplant
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="sendmessage-parameter-text" className="sdk-reference-anchor" />`text` | `String` |  | Message text |
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-text">
 
-**Returns:** Unit
+**text** <span className="sdk-reference-field-type">String</span> Required
 
-<h3 id="setcalllistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setCallListener</h3>
+Message text
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun setCallListener(listener: `[`CallListener`](/reference/androidsdk3/android/sdk/calls/calllistener)`?): Unit`
+<div className="sdk-reference-member-title">
+
+### setCallListener [#setcalllistener]
+
+<a className="sdk-reference-permalink" href="#setcalllistener" aria-label="Copy link to setCallListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setCallListener(listener: [CallListener](/reference/android-sdk-v-3/calls/calllistener)?): Unit
 
 </div>
 
@@ -235,59 +305,80 @@ Sets a listener to be notified of the call events.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="setcalllistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`CallListener`](/reference/androidsdk3/android/sdk/calls/calllistener)`?` |  | Listener to be notified of call events. If null, previously set listener is removed. |
+<div className="sdk-reference-field sdk-reference-field-row" id="setcalllistener-parameter-listener">
 
-**Returns:** Unit
+**listener** <span className="sdk-reference-field-type">[CallListener](/reference/android-sdk-v-3/calls/calllistener)?</span> Required
 
-<h3 id="setqualityissuelistener" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> setQualityIssueListener</h3>
-
-<div className="sdk-reference-signature">
-
-`fun setQualityIssueListener(listener: `[`QualityIssueListener`](/reference/androidsdk3/android/sdk/calls/qualityissuelistener)`?): Unit`
+Listener to be notified of call events. If null, previously set listener is removed.
 
 </div>
 
-Sets [QualityIssueListener](/reference/androidsdk3/android/sdk/calls/qualityissuelistener) to monitor issues that affect call quality.
+<div className="sdk-reference-member-title">
+
+### setQualityIssueListener [#setqualityissuelistener]
+
+<a className="sdk-reference-permalink" href="#setqualityissuelistener" aria-label="Copy link to setQualityIssueListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setQualityIssueListener(listener: [QualityIssueListener](/reference/android-sdk-v-3/calls/qualityissuelistener)?): Unit
+
+</div>
+
+Sets [QualityIssueListener](/reference/android-sdk-v-3/calls/qualityissuelistener) to monitor issues that affect call quality.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="setqualityissuelistener-parameter-listener" className="sdk-reference-anchor" />`listener` | [`QualityIssueListener`](/reference/androidsdk3/android/sdk/calls/qualityissuelistener)`?` |  | [QualityIssueListener](/reference/androidsdk3/android/sdk/calls/qualityissuelistener) instance or null |
+<div className="sdk-reference-field sdk-reference-field-row" id="setqualityissuelistener-parameter-listener">
 
-**Returns:** Unit
+**listener** <span className="sdk-reference-field-type">[QualityIssueListener](/reference/android-sdk-v-3/calls/qualityissuelistener)?</span> Required
 
-<h3 id="start" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> start</h3>
+[QualityIssueListener](/reference/android-sdk-v-3/calls/qualityissuelistener) instance or null
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun start(): Unit`
+<div className="sdk-reference-member-title">
+
+### start [#start]
+
+<a className="sdk-reference-permalink" href="#start" aria-label="Copy link to start" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-attribute">@Throws(CallException::class)</span><br /><span className="sdk-reference-token-keyword">fun</span> start(): Unit
 
 </div>
 
 Starts the call. This method should be used only for outgoing calls.
 
-Calling this method initiates the call setup. The following [CallListener](/reference/androidsdk3/android/sdk/calls/calllistener) events may be triggered as a result:
+Calling this method initiates the call setup. The following [CallListener](/reference/android-sdk-v-3/calls/calllistener) events may be triggered as a result:
 
-- [CallListener.onStartRinging](/reference/androidsdk3/android/sdk/calls/calllistener#onstartringing) is triggered when the remote participant's device starts ringing.
-- [CallListener.onCallConnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncallconnected) is triggered when the call connects successfully.
-- [CallListener.onCallFailed](/reference/androidsdk3/android/sdk/calls/calllistener#oncallfailed) is triggered if the call fails to connect, including when the callee rejects the call.
-
-**Annotations:** `Throws(CallException)`
-
-**Returns:** Unit
+- [CallListener.onStartRinging](/reference/android-sdk-v-3/calls/calllistener#onstartringing) is triggered when the remote participant's device starts ringing.
+- [CallListener.onCallConnected](/reference/android-sdk-v-3/calls/calllistener#oncallconnected) is triggered when the call connects successfully.
+- [CallListener.onCallFailed](/reference/android-sdk-v-3/calls/calllistener#oncallfailed) is triggered if the call fails to connect, including when the callee rejects the call.
 
 **Throws**
 
-[CallException](/reference/androidsdk3/android/sdk/calls/callexception) if the call is already started, if RECORD_AUDIO (for audio and video calls) or CAMERA (for video calls) permissions are not granted, if the method is called for an incoming call.
+[CallException](/reference/android-sdk-v-3/calls/callexception) if the call is already started, if RECORD_AUDIO (for audio and video calls) or CAMERA (for video calls) permissions are not granted, if the method is called for an incoming call.
 
-<h3 id="startsendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> startSendingVideo</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### startSendingVideo [#startsendingvideo]
 
-`fun startSendingVideo(videoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`, callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+<a className="sdk-reference-permalink" href="#startsendingvideo" aria-label="Copy link to startSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> startSendingVideo(videoStream: [LocalVideoStream](/reference/android-sdk-v-3/calls/localvideostream), callback: [CallCallback](/reference/android-sdk-v-3/calls/callcallback)?): Unit
 
 </div>
 
@@ -295,18 +386,34 @@ Starts sending video in the call.
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="startsendingvideo-parameter-videostream" className="sdk-reference-anchor" />`videoStream` | [`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream) |  | Video stream to be sent within the call |
-| <a id="startsendingvideo-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+<div className="sdk-reference-field sdk-reference-field-row" id="startsendingvideo-parameter-videostream">
 
-**Returns:** Unit
+**videoStream** <span className="sdk-reference-field-type">[LocalVideoStream](/reference/android-sdk-v-3/calls/localvideostream)</span> Required
 
-<h3 id="stopsendingvideo" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> stopSendingVideo</h3>
+Video stream to be sent within the call
 
-<div className="sdk-reference-signature">
+</div>
 
-`fun stopSendingVideo(callback: `[`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?): Unit`
+<div className="sdk-reference-field sdk-reference-field-row" id="startsendingvideo-parameter-callback">
+
+**callback** <span className="sdk-reference-field-type">[CallCallback](/reference/android-sdk-v-3/calls/callcallback)?</span> Required
+
+Object to receive the result of this operation
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopSendingVideo [#stopsendingvideo]
+
+<a className="sdk-reference-permalink" href="#stopsendingvideo" aria-label="Copy link to stopSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> stopSendingVideo(callback: [CallCallback](/reference/android-sdk-v-3/calls/callcallback)?): Unit
 
 </div>
 
@@ -316,178 +423,252 @@ If the operation is completed successfully, the caller should close the local vi
 
 **Parameters**
 
-| Parameter | Type | Requirement | Description |
-| --- | --- | --- | --- |
-| <a id="stopsendingvideo-parameter-callback" className="sdk-reference-anchor" />`callback` | [`CallCallback`](/reference/androidsdk3/android/sdk/calls/callcallback)`?` |  | Object to receive the result of this operation |
+<div className="sdk-reference-field sdk-reference-field-row" id="stopsendingvideo-parameter-callback">
 
-**Returns:** Unit
+**callback** <span className="sdk-reference-field-type">[CallCallback](/reference/android-sdk-v-3/calls/callcallback)?</span> Required
 
-<h3 id="tostring" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> toString</h3>
-
-<div className="sdk-reference-signature">
-
-`fun toString(): String`
+Object to receive the result of this operation
 
 </div>
 
-**Returns:** String
+<div className="sdk-reference-member-title">
+
+### toString [#tostring]
+
+<a className="sdk-reference-permalink" href="#tostring" aria-label="Copy link to toString" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> toString(): String
+
+</div>
 
 ## Properties
 
-<h3 id="currentqualityissues" className="sdk-reference-member-heading">currentQualityIssues</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### currentQualityIssues [#currentqualityissues]
 
-`val currentQualityIssues: Map<`[`QualityIssue`](/reference/androidsdk3/android/sdk/calls/qualityissue)`, `[`QualityIssueLevel`](/reference/androidsdk3/android/sdk/calls/qualityissuelevel)`>`
+<a className="sdk-reference-permalink" href="#currentqualityissues" aria-label="Copy link to currentQualityIssues" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> currentQualityIssues: Map&lt;[QualityIssue](/reference/android-sdk-v-3/calls/qualityissue), [QualityIssueLevel](/reference/android-sdk-v-3/calls/qualityissuelevel)&gt;
 
 </div>
 
 Current status for all quality issues.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="direction" className="sdk-reference-member-heading">direction</h3>
+### direction [#direction]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#direction" aria-label="Copy link to direction" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val direction: `[`CallDirection`](/reference/androidsdk3/android/sdk/calls/calldirection)
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> direction: [CallDirection](/reference/android-sdk-v-3/calls/calldirection)
 
 </div>
 
 Whether the call is incoming or outgoing.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="duration" className="sdk-reference-member-heading">duration</h3>
+### duration [#duration]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val duration: Long`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> duration: Long
 
 </div>
 
 Call duration in milliseconds.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="id" className="sdk-reference-member-heading">id</h3>
+### id [#id]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val id: String`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> id: String
 
 </div>
 
 Call id.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="ismuted" className="sdk-reference-member-heading">isMuted</h3>
+### isMuted [#ismuted]
 
-<div className="sdk-reference-signature">
-
-`val isMuted: Boolean`
-
-</div>
-
-Whether the user's microphone is muted. You can change this state via [Call.muteAudio](/reference/androidsdk3/android/sdk/calls/call#muteaudio).
-
-**Read-only.**
-
-<h3 id="isonhold" className="sdk-reference-member-heading">isOnHold</h3>
-
-<div className="sdk-reference-signature">
-
-`var isOnHold: Boolean`
+<a className="sdk-reference-permalink" href="#ismuted" aria-label="Copy link to isMuted" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Whether the call is on hold. You can change this state via [Call.hold](/reference/androidsdk3/android/sdk/calls/call#hold).
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-<h3 id="isvideoenabled" className="sdk-reference-member-heading">isVideoEnabled</h3>
+<span className="sdk-reference-token-keyword">val</span> isMuted: Boolean
 
-<div className="sdk-reference-signature">
+</div>
 
-`val isVideoEnabled: Boolean`
+Whether the user's microphone is muted. You can change this state via [Call.muteAudio](/reference/android-sdk-v-3/calls/call#muteaudio).
+
+<div className="sdk-reference-member-title">
+
+### isOnHold [#isonhold]
+
+<a className="sdk-reference-permalink" href="#isonhold" aria-label="Copy link to isOnHold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> isOnHold: Boolean
+
+</div>
+
+Whether the call is on hold. You can change this state via [Call.hold](/reference/android-sdk-v-3/calls/call#hold).
+
+<div className="sdk-reference-member-title">
+
+### isVideoEnabled [#isvideoenabled]
+
+<a className="sdk-reference-permalink" href="#isvideoenabled" aria-label="Copy link to isVideoEnabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> isVideoEnabled: Boolean
 
 </div>
 
 Whether video is enabled in the call. True if video send or receive is enabled by current user, false otherwise.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="localvideostream" className="sdk-reference-member-heading">localVideoStream</h3>
+### localVideoStream [#localvideostream]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#localvideostream" aria-label="Copy link to localVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val localVideoStream: `[`LocalVideoStream`](/reference/androidsdk3/android/sdk/calls/localvideostream)`?`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> localVideoStream: [LocalVideoStream](/reference/android-sdk-v-3/calls/localvideostream)?
 
 </div>
 
 Outgoing video stream during the call or null if the local video is disabled.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="number" className="sdk-reference-member-heading">number</h3>
+### number [#number]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#number" aria-label="Copy link to number" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val number: String`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> number: String
 
 </div>
 
 Specifies the number used to make outgoing call.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="remotedisplayname" className="sdk-reference-member-heading">remoteDisplayName</h3>
+### remoteDisplayName [#remotedisplayname]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#remotedisplayname" aria-label="Copy link to remoteDisplayName" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val remoteDisplayName: String?`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> remoteDisplayName: String?
 
 </div>
 
 Participant's display name.
 
-For incoming calls it is available immediately, for outgoing calls it is available after the [CallListener.onCallConnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncallconnected) event.
+For incoming calls it is available immediately, for outgoing calls it is available after the [CallListener.onCallConnected](/reference/android-sdk-v-3/calls/calllistener#oncallconnected) event.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="remotesipuri" className="sdk-reference-member-heading">remoteSipUri</h3>
+### remoteSipUri [#remotesipuri]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#remotesipuri" aria-label="Copy link to remoteSipUri" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val remoteSipUri: String?`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> remoteSipUri: String?
 
 </div>
 
 Participant's SIP URI.
 
-For incoming calls it is available immediately, for outgoing calls it is available after the [CallListener.onCallConnected](/reference/androidsdk3/android/sdk/calls/calllistener#oncallconnected) event.
+For incoming calls it is available immediately, for outgoing calls it is available after the [CallListener.onCallConnected](/reference/android-sdk-v-3/calls/calllistener#oncallconnected) event.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="remotevideostreams" className="sdk-reference-member-heading">remoteVideoStreams</h3>
+### remoteVideoStreams [#remotevideostreams]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#remotevideostreams" aria-label="Copy link to remoteVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val remoteVideoStreams: List<`[`RemoteVideoStream`](/reference/androidsdk3/android/sdk/calls/remotevideostream)`>`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> remoteVideoStreams: List&lt;[RemoteVideoStream](/reference/android-sdk-v-3/calls/remotevideostream)&gt;
 
 </div>
 
 List of remote video streams.
 
-**Read-only.**
+<div className="sdk-reference-member-title">
 
-<h3 id="state" className="sdk-reference-member-heading">state</h3>
+### state [#state]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`val state: `[`CallState`](/reference/androidsdk3/android/sdk/calls/callstate)
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> state: [CallState](/reference/android-sdk-v-3/calls/callstate)
 
 </div>
 
 Call state.
-
-**Read-only.**

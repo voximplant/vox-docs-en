@@ -1,32 +1,30 @@
 ---
-title: "CallSettings (interface)"
+title: "CallSettings"
 subtitle: "Web SDK v5 API reference"
 ---
 
-[Call](/reference/websdk5/call/overview)
-
 Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Properties**
-
-- [customData](/reference/websdk5/call/callsettings#customdata)
-- [extraHeaders](/reference/websdk5/call/callsettings#extraheaders)
-- [preferredVideoCodec](/reference/websdk5/call/callsettings#preferredvideocodec)
-- [receiveVideo](/reference/websdk5/call/callsettings#receivevideo)
-- [reportStats](/reference/websdk5/call/callsettings#reportstats)
-- [statsReportInterval](/reference/websdk5/call/callsettings#statsreportinterval)
+<span className="sdk-reference-token-keyword">interface</span> CallSettings
 
 </div>
 
 ## Properties
 
-<h3 id="customdata" className="sdk-reference-member-heading">customData</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### customData [#customdata]
 
-`customData?: string`
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+customData?: string
 
 </div>
 
@@ -37,42 +35,58 @@ event or [Call History](https://voximplant.com/docs/references/httpapi/history#g
 
 Maximum size is 200 bytes.
 
-Use the [Call.sendMessage](/reference/websdk5/call/call#sendmessage) method to pass a string over the limit; in order to pass a large data use
+Use the [Call.sendMessage](/reference/web-sdk-v-5/calls/call#sendmessage) method to pass a string over the limit; in order to pass a large data use
 [media_session_access_url](https://voximplant.com/docs/references/httpapi/scenarios#startscenarios) on your backend.
 
-**Optional.**
+<div className="sdk-reference-member-title">
 
-<h3 id="extraheaders" className="sdk-reference-member-heading">extraHeaders</h3>
+### extraHeaders [#extraheaders]
 
-<div className="sdk-reference-signature">
-
-`extraHeaders?: Record<string, string>`
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Optional set of headers to be sent to the Voximplant cloud. Names should begin with “X-” to be processed by SDK.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
 
-**Optional.**
+extraHeaders?: Record&lt;string, string&gt;
 
-<h3 id="preferredvideocodec" className="sdk-reference-member-heading">preferredVideoCodec</h3>
+</div>
 
-<div className="sdk-reference-signature">
+Optional set of headers to be sent to the Voximplant cloud.
+Names should begin with “X-” to be processed by SDK.
 
-`preferredVideoCodec?: `[`VideoCodec`](/reference/websdk5/core/videocodec)
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+preferredVideoCodec?: [VideoCodec](/reference/web-sdk-v-5/core/videocodec)
 
 </div>
 
 Preferred video codec for a particular call that these settings are applied to.
 
-The default value is [VideoCodec.Auto](/reference/websdk5/core/videocodec#auto).
+The default value is [VideoCodec.Auto](/reference/web-sdk-v-5/core/videocodec#auto).
 
-**Optional.**
+<div className="sdk-reference-member-title">
 
-<h3 id="receivevideo" className="sdk-reference-member-heading">receiveVideo</h3>
+### receiveVideo [#receivevideo]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#receivevideo" aria-label="Copy link to receiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`receiveVideo?: boolean`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+receiveVideo?: boolean
 
 </div>
 
@@ -81,29 +95,39 @@ Whether video receiving is enabled in a call.
 The default value is false.
 
 If the call is started without video and the user enables video in an active call
-via the [Call.addStream](/reference/websdk5/call/call#addstream) API, enables video receiving.
+via the [Call.addStream](/reference/web-sdk-v-5/calls/call#addstream) API, enables video receiving.
 
-**Optional.**
+<div className="sdk-reference-member-title">
 
-<h3 id="reportstats" className="sdk-reference-member-heading">reportStats</h3>
+### reportStats [#reportstats]
 
-<div className="sdk-reference-signature">
-
-`reportStats?: boolean`
+<a className="sdk-reference-permalink" href="#reportstats" aria-label="Copy link to reportStats" title="Copy link" />
+<span className="sr-only" role="status" />
 
 </div>
 
-Whether the [CallStatsReport](/reference/websdk5/call/callevents/callstatsreport) event should be triggered for a call.
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+reportStats?: boolean
+
+</div>
+
+Whether the [CallStatsReport](/reference/web-sdk-v-5/calls/callevents/callstatsreport) event should be triggered for a call.
 
 The default value is false.
 
-**Optional.**
+<div className="sdk-reference-member-title">
 
-<h3 id="statsreportinterval" className="sdk-reference-member-heading">statsReportInterval</h3>
+### statsReportInterval [#statsreportinterval]
 
-<div className="sdk-reference-signature">
+<a className="sdk-reference-permalink" href="#statsreportinterval" aria-label="Copy link to statsReportInterval" title="Copy link" />
+<span className="sr-only" role="status" />
 
-`statsReportInterval?: number`
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+statsReportInterval?: number
 
 </div>
 
@@ -113,6 +137,4 @@ The default value is 1000.
 
 The interval value should be multiple of 500, otherwise the provided value is rounded to a less value that is multiple of 500.
 
-To receive the [CallStatsReport](/reference/websdk5/call/callevents/callstatsreport) event, [CallSettings.reportStats](/reference/websdk5/call/callsettings#reportstats) should be set to true.
-
-**Optional.**
+To receive the [CallStatsReport](/reference/web-sdk-v-5/calls/callevents/callstatsreport) event, [CallSettings.reportStats](/reference/web-sdk-v-5/calls/callsettings#reportstats) should be set to true.

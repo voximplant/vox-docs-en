@@ -6,9 +6,9 @@ Use SDK v3 for all new integrations. It features a modular architecture, enhance
 
 ## API reference and migration
 
-- [iOS SDK v3 API reference](/reference/iossdk/overview)
+- [iOS SDK v3 API reference](/reference/i-os-sdk-v-3/overview)
 
-The SDK is distributed as binary XCFrameworks via Swift Package Manager (SPM). Review the [SDK v3 Changelog](/reference/iossdk/changelog) for the latest release notes and framework size details.
+The SDK is distributed as binary XCFrameworks via Swift Package Manager (SPM). Review the [SDK v3 Changelog](/reference/i-os-sdk-v-3/changelog) for the latest release notes and framework size details.
 
 SDK v3 requires the following minimum deployment targets:
 
@@ -21,15 +21,15 @@ The Voximplant iOS SDK features a modular architecture. You only need to import 
 
 SDK Products:
 
-- [VoximplantCore](/reference/iossdk/core/overview): handles cloud connectivity, session management, and user authentication.
-- [VoximplantCalls](/reference/iossdk/calls/overview): provides audio and video calling functionality. Includes WebRTC dependencies automatically.
+- [VoximplantCore](/reference/i-os-sdk-v-3/core/overview): handles cloud connectivity, session management, and user authentication.
+- [VoximplantCalls](/reference/i-os-sdk-v-3/calls/overview): provides audio and video calling functionality. Includes WebRTC dependencies automatically.
 
 ### Integration via Xcode
 
 1. Open your project in Xcode.
 2. Select File → Add Package Dependencies...
 3. In the search field, enter the package repository URL: `https://github.com/voximplant/ios-sdk-releases.git`
-4. Set the Dependency Rule to a 3.x version requirement. Refer to the [SDK Changelog](/reference/iossdk/changelog) for release notes and framework sizes.
+4. Set the Dependency Rule to a 3.x version requirement. Refer to the [SDK Changelog](/reference/i-os-sdk-v-3/changelog) for release notes and framework sizes.
 5. Select the required SDK products and assign them to your project's build target.
 
 ### Integration via SPM Package Manifest
@@ -54,7 +54,7 @@ targets: [
 ```
 
 <Info title="Backward compatibility">
-The Voximplant Swift Package does not strictly follow Semantic Versioning (SemVer), and backward compatibility between minor releases is not guaranteed. Always review the [SDK Changelog](/reference/iossdk/changelog) before updating versions. Use exact or `upToNextMinor` dependency requirements to prevent unexpected breaking changes.
+The Voximplant Swift Package does not strictly follow Semantic Versioning (SemVer), and backward compatibility between minor releases is not guaranteed. Always review the [SDK Changelog](/reference/i-os-sdk-v-3/changelog) before updating versions. Use exact or `upToNextMinor` dependency requirements to prevent unexpected breaking changes.
 </Info>
 
 ## Permissions and capabilities
@@ -114,7 +114,7 @@ If your macOS app uses the [App Sandbox](), configure the following capabilities
 
 ## Initialize the SDK
 
-In Voximplant SDK v3, connection and user authentication are managed via the thread-safe, singleton [VIClient](/reference/iossdk/core/viclient) instance. Obtain the shared instance and assign a session delegate to listen for global connection and session lifecycle events:
+In Voximplant SDK v3, connection and user authentication are managed via the thread-safe, singleton [VIClient](/reference/i-os-sdk-v-3/core/viclient) instance. Obtain the shared instance and assign a session delegate to listen for global connection and session lifecycle events:
 
 ```swift title="Initialize VIClient shared instance"
 import VoximplantCore
@@ -135,9 +135,9 @@ To access Voximplant communication features, your application should first estab
 The connection and authentication flow utilizes two primary asynchronous methods:
 
 1. [connect(to:completion:)]() — Establishes a socket connection to the Voximplant Cloud based on your configuration parameters and returns the connection result via its completion handler.
-2. [login(withPassword:user:completion:)](/reference/iossdk/core/viclient#symbol-4a1c964f51b09d6f) — Validates user credentials against the platform and handles the authentication response.
+2. [login(withPassword:user:completion:)](/reference/i-os-sdk-v-3/core/viclient#symbol-4a1c964f51b09d6f) — Validates user credentials against the platform and handles the authentication response.
 
-In addition to handling method completion callbacks, implement [VIClientSessionDelegate](/reference/iossdk/core/viclientsessiondelegate) to monitor global session state changes, such as unexpected disconnections.
+In addition to handling method completion callbacks, implement [VIClientSessionDelegate](/reference/i-os-sdk-v-3/core/viclientsessiondelegate) to monitor global session state changes, such as unexpected disconnections.
 
 <Info title="Connection node notice">
 When initializing and connecting the SDK to the Voximplant Cloud, you need to specify the node to connect to. Your node is bound to your Voximplant account. To find which node your account belongs to, log in to your control panel and check the **Credentials for working with API, SDK, SIP** section on the main dashboard.

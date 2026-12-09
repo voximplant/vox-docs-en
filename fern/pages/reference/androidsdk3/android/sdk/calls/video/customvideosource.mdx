@@ -1,43 +1,49 @@
 ---
-title: "CustomVideoSource (class)"
+title: "CustomVideoSource"
 subtitle: "Android SDK v3 API reference"
 ---
 
-[video](/reference/androidsdk3/android/sdk/calls/video/overview)
-
 Class that represents alternative video frame source for a call. The class may be used to send video frames from an alternative to camera video source.
 
-Inherits from  [VideoSource](/reference/androidsdk3/android/sdk/calls/video/videosource) interface.
+Inherits from  [VideoSource](/reference/android-sdk-v-3/calls/video/videosource) interface.
 
-<div className="sdk-reference-member-index">
+<div className="sdk-reference-signature sdk-reference-typed">
 
-**Constructors**
-
-- [CustomVideoSource](/reference/androidsdk3/android/sdk/calls/video/customvideosource#ctor)
-
-**Properties**
-
-- [surfaceTextureHelper](/reference/androidsdk3/android/sdk/calls/video/customvideosource#surfacetexturehelper)
+<span className="sdk-reference-token-keyword">class</span> CustomVideoSource
 
 </div>
 
-## Constructors
+<a id="constructors" className="sdk-reference-anchor" />
 
-<h3 id="ctor" className="sdk-reference-member-heading"><Icon icon="fa-duotone fa-function" /> CustomVideoSource</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+## Constructors [#ctor]
 
-`CustomVideoSource()`
+<a className="sdk-reference-permalink" href="#ctor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">constructor</span>()
 
 </div>
 
 ## Properties
 
-<h3 id="surfacetexturehelper" className="sdk-reference-member-heading">surfaceTextureHelper</h3>
+<div className="sdk-reference-member-title">
 
-<div className="sdk-reference-signature">
+### surfaceTextureHelper [#surfacetexturehelper]
 
-`var surfaceTextureHelper: SurfaceTextureHelper?`
+<a className="sdk-reference-permalink" href="#surfacetexturehelper" aria-label="Copy link to surfaceTextureHelper" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> surfaceTextureHelper: SurfaceTextureHelper?
 
 </div>
 
@@ -45,6 +51,6 @@ Sets WebRTC SurfaceTextureHelper created externally on the application side.
 
 SurfaceTextureHelper may be used to send video frames previously rendered to a surface, for example, from external implementation of android Camera and its preview.
 
-SurfaceTextureHelper should be created with shared [VICalls.eglBase](/reference/androidsdk3/android/sdk/calls/vicalls#eglbase) context.
+SurfaceTextureHelper should be created with shared [VICalls.eglBase](/reference/android-sdk-v-3/calls/vicalls#eglbase) context.
 
 Use this context for video encoding/decoding and video rendering.
