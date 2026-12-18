@@ -1,10 +1,7 @@
 ---
-title: Overview
+title: Qwen Cloud overview
 subtitle: Qwen Cloud realtime voice in VoxEngine
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 Qwen Cloud's realtime audio API is available in VoxEngine as a native connector.
 The client streams caller audio to `qwen-audio-3.1-realtime-plus` and plays the model's speech back into the call.
@@ -48,7 +45,7 @@ Tool calls come back as events. The scenario runs the function and sends the res
 - Set `input_audio_transcription.language` and `output_audio.language` for `qwen-audio-3.1-realtime-plus`. Output language steers speech. Also say the reply language in `instructions` if the spoken text should stay in that language.
 - By default, `turn_detection.type` is `server_vad`. Set it to `smart_turn` for semantic turn detection, or set `turn_detection` to `null` for push-to-talk. Push-to-talk then needs `inputAudioBufferCommit` and `responseCreate`.
 - `enable_search` and `tools` cannot be enabled together.
-- Function tools use a nested `function` object. See [Function calling](/voice-ai/qwen/function-calling).
+- Function tools use a nested `function` object. See [Function calling](/voice-ai/qwen-cloud/function-calling).
 
 <Note>
 `server_vad` starts a response when the caller stops speaking. `silence_duration_ms` defaults to `800` and can be set from `200` to `6000`.
@@ -56,9 +53,9 @@ Tool calls come back as events. The scenario runs the function and sends the res
 
 ## Examples
 
-- [Example: Answering an incoming call](/voice-ai/qwen/inbound)
-- [Example: Placing an outgoing call](/voice-ai/qwen/outbound)
-- [Example: Function calling](/voice-ai/qwen/function-calling)
+- [Example: Answering an incoming call](/voice-ai/qwen-cloud/incoming-call)
+- [Example: Placing an outgoing call](/voice-ai/qwen-cloud/outgoing-call)
+- [Example: Function calling](/voice-ai/qwen-cloud/function-calling)
 
 ## Links
 

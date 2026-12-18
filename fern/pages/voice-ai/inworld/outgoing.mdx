@@ -1,10 +1,7 @@
 ---
-title: "Example: Placing an outgoing call"
+title: "Inworld Realtime: Placing an outgoing call"
 description: "This example starts a VoxEngine session, places an outgoing PSTN call, and bridges audio to Inworld Realtime once the callee answers."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example starts a VoxEngine session, places an outgoing PSTN call, and bridges audio to Inworld Realtime once the callee answers.
@@ -13,7 +10,7 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and bridg
 
 ## Prerequisites
 
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) with this scenario attached so you can run it from the Control Panel or trigger it with the Management API.
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) with this scenario attached so you can run it from the Control Panel or trigger it with the Management API.
 - Have a PSTN `destination` number you can dial.
 - Configure a valid outgoing `callerId`, such as a rented Voximplant number or a verified caller ID. See [Phone Numbers & PSTN](/voice-ai/network-options/phone-numbers-pstn).
 - Store your Inworld API key in Voximplant [Secrets](/platform/storage/secret-storage) under `INWORLD_API_KEY`.
@@ -59,7 +56,7 @@ Set up the outgoing call in this order:
 2. Place the PSTN call with `VoxEngine.callPSTN(...)`.
 3. Wait for `CallEvents.Connected`.
 4. Create `Inworld.RealtimeAPIClient`.
-5. Send the same style of `sessionUpdate(...)` payload from the [incoming example](/voice-ai/inworld/inbound) after Inworld emits `SessionCreated`.
+5. Send the same style of `sessionUpdate(...)` payload from the [incoming example](/voice-ai/inworld-realtime/incoming-call) after Inworld emits `SessionCreated`.
 6. Bridge call media to Inworld after `SessionUpdated`.
 7. Seed the first assistant turn with `conversationItemCreate(...)` and `responseCreate(...)`.
 
@@ -75,8 +72,8 @@ call.addEventListener(CallEvents.Connected, async () => {
 });
 ```
 
-The full outgoing scenario keeps the session config intentionally smaller than the [incoming example](/voice-ai/inworld/inbound): it sets the model, prompt, audio input/output models, and the TTS delivery options used by this call flow.
-For the detailed session config walkthrough, including naturalness and responsiveness tuning, see [Answering an incoming call](/voice-ai/inworld/inbound).
+The full outgoing scenario keeps the session config intentionally smaller than the [incoming example](/voice-ai/inworld-realtime/incoming-call): it sets the model, prompt, audio input/output models, and the TTS delivery options used by this call flow.
+For the detailed session config walkthrough, including naturalness and responsiveness tuning, see [Answering an incoming call](/voice-ai/inworld-realtime/incoming-call).
 
 After `SessionUpdated`, connect the PSTN leg to Inworld and trigger the opening turn:
 

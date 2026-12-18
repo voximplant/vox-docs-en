@@ -1,10 +1,7 @@
 ---
-title: "Example: Function calling"
+title: "Inworld Realtime: Function calling"
 description: "This example answers an incoming Voximplant call, connects it to Inworld Realtime, and handles function calls inside VoxEngine."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example answers an incoming Voximplant call, connects it to Inworld Realtime, and handles function calls inside VoxEngine.
@@ -18,7 +15,7 @@ This example answers an incoming Voximplant call, connects it to Inworld Realtim
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user or SIP registration](/voice-ai/network-options/sip)
   - [App user](/voice-ai/network-options/web-mobile)
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination to this scenario.
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination to this scenario.
 - Store your Inworld API key in Voximplant [Secrets](/platform/storage/secret-storage) under `INWORLD_API_KEY`.
 
 ## Tool setup
@@ -60,7 +57,7 @@ tool_choice: "auto",
 The rest of the session config stays focused on the tool flow: model, prompt, audio input/output models, and concise TTS delivery settings.
 The system prompt tells the model not to speak before a tool result is available, so the caller does not hear a filler phrase such as "let me check" before the function result is ready.
 Unlike the richer incoming demo, this example does not force `segmenter_strategy: "full_turn"`; that keeps the tool-result answer more responsive once Inworld starts generating the final spoken response.
-For a broader walkthrough of Inworld voice behavior tuning, see [Answering an incoming call](/voice-ai/inworld/inbound).
+For a broader walkthrough of Inworld voice behavior tuning, see [Answering an incoming call](/voice-ai/inworld-realtime/incoming-call).
 
 ## Handle tool calls
 

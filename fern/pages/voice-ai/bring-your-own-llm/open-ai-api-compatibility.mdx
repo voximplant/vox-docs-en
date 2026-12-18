@@ -14,7 +14,7 @@ Use the *Bring your own LLM capability* when:
 
 The Bring your own LLM capability does have some limitations. Note these caveats:
 - Realtime API support is limited to only a few LLM providers
-- Most model support is via text-based LLMs that require implementing a [cascaded pipeline](/voice-ai/pipeline-options#full-cascade) for Voice AI support.
+- Most model support is via text-based LLMs that require implementing a [cascaded pipeline](/voice-ai/getting-started#full-cascade) for Voice AI support.
 - While the core API interface is the same, event usage, parameters, and payloads may vary by provider.
 
 <Info>
@@ -54,10 +54,10 @@ For Chat Completions and Responses, the main integration requirement is specifyi
 
 | API option | Scenario | Example description |
 | --- | --- | --- |
-| Chat Completions | [Chat Completions with Together AI](/voice-ai/bring-your-own-llm/chat-completions-together) | Together AI through `https://api.together.ai/v1` |
-| Responses API | [Responses: Deepgram-Groq-Inworld](/voice-ai/bring-your-own-llm/full-cascade-groq) | Deepgram STT, Groq Responses API, and Inworld TTS |
-| Responses API | [Responses: Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/grok-full-cascade) | Microsoft STT, xAI Grok Responses API, and Grok Realtime TTS |
-| Realtime API | [Realtime: Azure OpenAI](/voice-ai/bring-your-own-llm/azure-openai-realtime) | Azure OpenAI Realtime deployment |
+| Chat Completions | [Chat Completions with Together AI](/voice-ai/bring-your-own-llm/chat-completions-together-ai) | Together AI through `https://api.together.ai/v1` |
+| Responses API | [Responses: Deepgram-Groq-Inworld](/voice-ai/bring-your-own-llm/responses-deepgram-groq-inworld) | Deepgram STT, Groq Responses API, and Inworld TTS |
+| Responses API | [Responses: Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts) | Microsoft STT, xAI Grok Responses API, and Grok Realtime TTS |
+| Realtime API | [Realtime: Azure OpenAI](/voice-ai/bring-your-own-llm/realtime-azure-open-ai) | Azure OpenAI Realtime deployment |
 
 ## Provider options
 
@@ -96,7 +96,7 @@ Some third-party voice providers advertise OpenAI compatibility, but may use dif
 | Use newer OpenAI-style agent workflows | Responses API |
 | Use built-in tools, structured response items, or response IDs | Responses API, if the provider supports those features |
 | Build a direct OpenAI speech-to-speech voice agent | Realtime API |
-| Use a third-party realtime speech provider | Use the dedicated [Voximplant connector](/voice-ai/client-options) when available |
+| Use a third-party realtime speech provider | Use the dedicated [Voximplant connector](/voice-ai/overview#direct-agent-and-real-time-connectors) when available |
 | Mix independent STT, LLM, and TTS providers | Chat Completions or Responses inside a full cascade |
 
 ## Compatibility checklist
@@ -114,8 +114,8 @@ Before using a third-party provider in production, verify:
 
 ## Related guides
 
-- [Pipeline options](/voice-ai/pipeline-options)
+- [Pipeline options](/voice-ai/getting-started#pipeline-architectures)
 - [OpenAI overview](/voice-ai/openai/overview)
-- [Responses: Deepgram-Groq-Inworld](/voice-ai/bring-your-own-llm/full-cascade-groq)
-- [Responses: Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/grok-full-cascade)
-- [Run TTS in VoxEngine](/voice-ai/enhance-and-deploy/telephony-and-voice-ai#run-tts-in-voxengine)
+- [Responses: Deepgram-Groq-Inworld](/voice-ai/bring-your-own-llm/responses-deepgram-groq-inworld)
+- [Responses: Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts)
+- [Run TTS in VoxEngine](/voice-ai/what-is-next/telephony-and-voice-ai#run-tts-in-voxengine)

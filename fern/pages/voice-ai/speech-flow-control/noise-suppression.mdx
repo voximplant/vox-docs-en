@@ -2,15 +2,12 @@
 title: Noise suppression
 subtitle: Reduce background noise in VoxEngine call audio with Hush
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 ## Overview
 
 Hush noise suppression processes call audio and sends enhanced audio to a destination such as a caller or recorder. It can be useful in regular calls and in Voice AI flows, where background noise can affect recognition and cause false interruptions. For speech boundaries, combine it with [Voice activity detection](/voice-ai/speech-flow-control/voice-activity-detection) or [Turn detection](/voice-ai/speech-flow-control/turn-detection) as needed.
 
-For one connector that combines Hush with VAD and turn detection, see [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voicedsp), which enables noise suppression with optional `noiseSuppressionParameters`. This guide covers the separate Hush media unit.
+For one connector that combines Hush with VAD and turn detection, see [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voice-dsp), which enables noise suppression with optional `noiseSuppressionParameters`. This guide covers the separate Hush media unit.
 
 Create a session with [`Hush.createNoiseSuppression`](/reference/voxengine/hush) and pass parameters such as `attenLimDb`. Bridge audio with [`sendMediaTo`](/reference/voxengine/hush/noise-suppression) and [`stopMediaTo`](/reference/voxengine/hush/noise-suppression). Listen for [`NoiseSuppressionEvents`](/reference/voxengine/hush/noise-suppression-events) such as `ConnectorInformation`, `Error`, and `Reset`.
 

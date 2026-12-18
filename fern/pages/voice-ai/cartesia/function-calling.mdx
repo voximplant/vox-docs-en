@@ -1,10 +1,7 @@
 ---
-title: "Example: Function calling"
+title: "Cartesia Line Agents: Function calling"
 description: "This example answers an incoming call, connects it to Cartesia Line Agents, and uses an HTTP callback for tool actions (end_call, call_transfer)."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example answers an incoming call, connects it to Cartesia Line Agents, and uses an HTTP callback for tool actions (`end_call`, `call_transfer`).
@@ -14,11 +11,11 @@ This example answers an incoming call, connects it to Cartesia Line Agents, and 
 ## Prerequisites
 
 - Set up an incoming entrypoint for the caller:
-  - [Phone number](/platform/getting-started/buy-a-phone-number)
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
-  - [App user](/platform/getting-started/create-users)
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
+  - [App user](/platform/getting-started#create-users)
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Deploy a Cartesia Line Agent script that sends HTTP callbacks to VoxEngine for tool actions (see the [Cartesia agent example](#cartesia-agent-example-python)).
 - Store your [Cartesia API key](https://play.cartesia.ai/keys) in Voximplant [Secrets](/platform/storage/secret-storage) under `CARTESIA_API_KEY`
 - Store your [Cartesia Agent ID](https://play.cartesia.ai/agents) in Voximplant `ApplicationStorage` under `CARTESIA_AGENT_ID` (the agent ID is not sensitive, so it can live in key-value storage)
@@ -43,7 +40,9 @@ Cartesia Line Agent currently provides limited controls over its WebSocket inter
 This allows the Line Agent to orchestrate complex call control flows while VoxEngine retains ownership
 of telephony actions and routing decisions.
 
-![Cartesia Line Agents architecture](../../../assets/diagrams/cartesia-line-agent-architecture.jpg)
+<div className="themed-figure">
+  <img src="../../../assets/diagrams/cartesia-line-agent-architecture.jpg" alt="Cartesia Line Agents architecture" />
+</div>
 
 
 ### HTTP control model

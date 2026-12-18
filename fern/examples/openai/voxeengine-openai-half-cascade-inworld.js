@@ -15,7 +15,7 @@ Always reply in English.
 `;
 
 const INWORLD_VOICE_ID = "Ashley";               // set your preference here
-const INWORLD_MODEL_ID = "inworld-tts-1.5-mini"; // set your preference here, or leave blank to use the default model for the voice
+const INWORLD_MODEL_ID = "inworld-tts-2-flash"; // set your preference here, or leave blank to use the default model for the voice
 
 const SESSION_CONFIG = {
     session: {

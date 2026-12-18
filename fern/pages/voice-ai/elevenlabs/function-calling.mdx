@@ -1,10 +1,7 @@
 ---
-title: "Example: Function calling"
+title: "ElevenLabs Agents: Function calling"
 description: "This example answers an incoming Voximplant call, connects it to ElevenLabs Agents, and handles client-side tool calls inside VoxEngine."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example answers an incoming Voximplant call, connects it to ElevenLabs Agents, and handles client-side tool calls inside VoxEngine.
@@ -14,11 +11,11 @@ This example answers an incoming Voximplant call, connects it to ElevenLabs Agen
 ## Prerequisites
 
 - Set up an incoming entrypoint for the caller:
-  - [Phone number](/platform/getting-started/buy-a-phone-number)
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
-  - [App user](/platform/getting-started/create-users)
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
+  - [App user](/platform/getting-started#create-users)
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Store your ElevenLabs API key in Voximplant [Secrets](/platform/storage/secret-storage) under `ELEVENLABS_API_KEY`.
 - Store your ElevenLabs Agent ID in Voximplant [Secrets](/platform/storage/secret-storage) under `ELEVENLABS_AGENT_ID`.
 - Optional: set `ELEVENLABS_BASE_URL` in the example if your ElevenLabs account should use a custom Agents endpoint - i.e.: `"https://api.eu.residency.elevenlabs.io"`

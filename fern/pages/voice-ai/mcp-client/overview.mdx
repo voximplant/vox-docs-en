@@ -2,9 +2,6 @@
 title: MCP client
 subtitle: Connect VoxEngine voice agents to Model Context Protocol servers.
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 ## Overview
@@ -13,11 +10,13 @@ The VoxEngine MCP Client lets a Voice AI scenario connect to external Model Cont
 
 MCP is an open protocol for exposing tools and context to AI applications. In a Voximplant scenario, the voice AI client can decide when a tool is needed, while VoxEngine keeps control over the MCP connection, validates the request, calls the tool, and returns the result to the model.
 
-The result is a provider-neutral tool layer. You can use the same MCP server with any of Voximplant's [Voice AI Clients](/voice-ai/client-options).
+The result is a provider-neutral tool layer. You can use the same MCP server with any of Voximplant's [Voice AI Clients](/voice-ai/overview#direct-agent-and-real-time-connectors).
 
 ## Architecture
 
-![MCP Client architecture demo](../../../assets/voice-ai/mcp-client/mcp-client-demo.gif)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/mcp-client/mcp-client-demo.gif" alt="MCP Client architecture demo" />
+</div>
 
 The image above shows the typical MCP flow:
 
@@ -43,7 +42,7 @@ In this pattern, the voice AI client handles the conversation and decides when a
 
 ### Does your LLM support MCP?
 
-Many LLMs have MCP client support built in. If your voice AI provider supports attaching MCP servers directly, follow that provider's session configuration requirements and pass the required parameter or configuration object to the Voximplant [Voice AI client](/voice-ai/client-options).
+Many LLMs have MCP client support built in. If your voice AI provider supports attaching MCP servers directly, follow that provider's session configuration requirements and pass the required parameter or configuration object to the Voximplant [Voice AI client](/voice-ai/overview#direct-agent-and-real-time-connectors).
 
 As discussed below, even if your LLM or Voice AI system includes an MCP client, you may still want to leverage a different MCP client, such as the one provided by Voximplant, for increased control and debugging help.
 
@@ -151,7 +150,7 @@ You can filter this list and its contents before passing it to the LLM. The `Too
 
 ### Tool calls
 
-All of Voximplant's [Voice AI clients](/voice-ai/client-options) expose tools or function-call events.
+All of Voximplant's [Voice AI clients](/voice-ai/overview#direct-agent-and-real-time-connectors) expose tools or function-call events.
 The LLM needs to be configured with these available tools as part of the session configuration that you pass to it.
 Typically, the LLM initiates a tool call in response to some input - for example, if a user says "I want to schedule a visit".
 
@@ -209,7 +208,7 @@ openaiClient.sessionUpdate(SESSION_CONFIG);
 
 <Warning>
     The MCP tool to session-defined tool adaptation scheme varies by LLM.
-    See the [Adapt MCP tools](/voice-ai/mcp-client/gemini-zapier-mcp#adapting-mcp-tools) section below for strategies to adjust the tool definitions to better fit your LLM's requirements.
+    See the [Adapt MCP tools](/voice-ai/mcp-client/gemini-zapier-mcp-example#adapting-mcp-tools) section below for strategies to adjust the tool definitions to better fit your LLM's requirements.
 </Warning>
 
 Later, when OpenAI emits function-call events, compare the returned function name with the MCP tool names and use `mcpClient.callTool({name, arguments: args})` to invoke the server.
@@ -294,7 +293,7 @@ mcpClient.addEventListener(MCP.ServerEvents.ToolResult, (event) => {
 ```
 
 <Info>
-    The above flow assumes an agentic approach where the LLM interprets MCP Server's tools and invokes them with the appropriate parameters. It is also possible to hardcode tools and parameters or make adjustments to them. The [Gemini-Zapier-MCP example](/voice-ai/mcp-client/gemini-zapier-mcp) demonstrates that.
+    The above flow assumes an agentic approach where the LLM interprets MCP Server's tools and invokes them with the appropriate parameters. It is also possible to hardcode tools and parameters or make adjustments to them. The [Gemini-Zapier-MCP example](/voice-ai/mcp-client/gemini-zapier-mcp-example) demonstrates that.
 </Info>
 
 ## Links

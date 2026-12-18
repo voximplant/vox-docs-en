@@ -76,7 +76,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({call}) => {
             // Optional Inworld API key: omit it to use Voximplant provider billing.
             ttsPlayer = Inworld.createRealtimeTTSPlayer({
                 createContextParameters: {create: {
-                    voiceId: "Ashley", modelId: "inworld-tts-1.5-mini", speakingRate: 1.1, temperature: 1.3,
+                    voiceId: "Ashley", modelId: "inworld-tts-2-flash", speakingRate: 1.1, temperature: 1.3,
                 }},
             });
             ttsPlayer.addEventListener(PlayerEvents.Error, (event) => {

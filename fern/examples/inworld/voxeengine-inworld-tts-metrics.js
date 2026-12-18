@@ -10,7 +10,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({call}) => {
             // optional: use your own Inworld account via Voximplant Secrets
             // apiKey: VoxEngine.getSecretValue("INWORLD_API_KEY"),
             createContextParameters: {
-                create: {modelId: "inworld-tts-1.5-max", voiceId: "Dennis"},
+                create: {modelId: "inworld-tts-2", voiceId: "Dennis"},
                 contextId,
             },
         });

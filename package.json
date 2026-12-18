@@ -1,0 +1,23 @@
+{
+  "name": "author-docs-checks",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "fern-api": "5.242.0",
+    "remark-math": "6.0.0",
+    "remark-mdx": "3.1.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.8.3"
+  },
+  "scripts": {
+    "docs:style": "node scripts/check-style-guide.mjs",
+    "docs:style:test": "node --test scripts/check-style-guide.test.mjs",
+    "docs:fragments": "node scripts/check-doc-fragments.mjs",
+    "check:author": "npm run docs:style:test && npm run docs:style && npm run docs:fragments && npm run docs:fern",
+    "docs:fern": "node scripts/check-fern-author.mjs"
+  }
+}

@@ -2,9 +2,6 @@
 title: "Example: GPT Live"
 description: "Answer an incoming call with OpenAI GPT Live and delegate tool work to a backend model."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 GPT Live (`gpt-live-1`) is OpenAI's full-duplex voice model. It listens and speaks at the same time, so a caller can interrupt, add a detail, or acknowledge the assistant while it is still talking. GPT Live is the voice layer: it handles the call, the tone, and interruptions. Lookups, tool calls, and longer reasoning go to a separate backend model, so the audio keeps moving while that work runs. The result comes back into the same call.
@@ -31,11 +28,11 @@ On Voximplant, open GPT Live with `OpenAI.createLiveAPIClient`. It returns an `O
 ## Prerequisites
 
 - Set up an incoming entrypoint for the caller:
-  - [Phone number](/platform/getting-started/buy-a-phone-number)
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
-  - [App user](/platform/getting-started/create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
+  - [App user](/platform/getting-started#create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `OPENAI_API_KEY`.
 
 ## Create the client
@@ -171,7 +168,7 @@ voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionClosed, () => {
 ## More information
 
 - [OpenAI connector overview](/voice-ai/openai/overview)
-- [Answering an incoming call with the Realtime API](/voice-ai/openai/inbound)
+- [Answering an incoming call with the Realtime API](/voice-ai/openai/incoming-call)
 - [OpenAI module API reference](/reference/voxengine/openai)
 - [GPT-Live-1 model](https://developers.openai.com/api/docs/models/gpt-live-1)
 - [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live)

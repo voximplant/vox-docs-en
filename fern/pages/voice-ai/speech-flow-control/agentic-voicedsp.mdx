@@ -3,9 +3,6 @@ title: Agentic VoiceDSP
 subtitle: Bundle VAD, turn detection, and noise suppression in one module
 ---
 
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 ## Benefits
 
@@ -19,7 +16,7 @@ Capability highlights:
 
 - One WebSocket connector for VAD, turn detection, and optional noise suppression.
 - Start and stop strategies that emit `TurnStarted`, `TurnInferenceTriggered`, and `TurnStopped`.
-- Optional ASR gating so you can start LLM inference before the final transcript arrives.
+- Optional `ASR` gating so you can start LLM inference before the final transcript arrives.
 - Idle and watchdog timers that follow the Pipecat user-turn model.
 
 ## How it works
@@ -37,7 +34,7 @@ The turn lifecycle follows [Pipecat UserTurnProcessor](https://github.com/pipeca
 ### Smart turn flow
 
 1. VAD detects a pause, and the turn detector runs (`Predict`).
-2. If the model returns **end of turn**, VoiceDSP emits [`TurnInferenceTriggered`](/reference/voxengine/agentic/voice-dsp-events#turninferencetriggered), then [`TurnStopped`](/reference/voxengine/agentic/voice-dsp-events#turnstopped) after transcript gating when ASR is configured.
+2. If the model returns **end of turn**, VoiceDSP emits [`TurnInferenceTriggered`](/reference/voxengine/agentic/voice-dsp-events#turninferencetriggered), then [`TurnStopped`](/reference/voxengine/agentic/voice-dsp-events#turnstopped) after transcript gating when `ASR` is configured.
 3. If the model returns **incomplete**, silence has to continue for [`stopSecs`](/reference/voxengine/agentic#turndetectorparameters-stopsecs) seconds. VoiceDSP then emits [`TurnStopTimeout`](/reference/voxengine/agentic/voice-dsp-events#turnstoptimeout) with `reason: stop_secs`, then `TurnStopped`.
 
 <div className="themed-figure">
@@ -58,24 +55,24 @@ When several stop strategies are configured, they are ranked so one turn always 
 
 A `speech_timeout` fallback does not pre-empt or relabel the model `turn_detector` while that detector is engaged for the current segment. That includes a pending `Predict` verdict, a pending `turn_detector` finalize, and the `stopSecs` fallback armed after an `endOfTurn: false` verdict. When `turn_detector` and `speech_timeout` are both configured, the detector (with its `stopSecs` fallback and the `controller_timeout` watchdog) owns every finalization path. `speech_timeout` fires only when `turn_detector` is not configured.
 
-`TurnInferenceTriggered.strategy` and `TurnStopped.strategy` always match a configured stop strategy. If you omit `turn_detector` from `stopStrategies` (tests, or ASR-only stop logic):
+`TurnInferenceTriggered.strategy` and `TurnStopped.strategy` always match a configured stop strategy. If you omit `turn_detector` from `stopStrategies` (tests, or `ASR`-only stop logic):
 
 - VoiceDSP does not send `Predict`.
 - Connector `Turn.Result` is ignored.
 - Events never report `strategy: 'turn_detector'`. The watchdog still force-stops with `TurnStopTimeout` `reason: controller_timeout`, labeled with the configured fallback (`speech_timeout`).
 
-### ASR transcript gating
+### `ASR` transcript gating
 
-Pass an [ASR](/reference/voxengine/asr) instance to [`Agentic.createVoiceDSP`](/reference/voxengine/agentic#createvoicedsp) when you want transcript-aware turns:
+Pass an [`ASR`](/reference/voxengine/asr) instance to [`Agentic.createVoiceDSP`](/reference/voxengine/agentic#createvoicedsp) when you want transcript-aware turns:
 
 - Transcription-based start strategies ([`transcription`](/reference/voxengine/agentic/voice-dsp-strategies/transcription-start), [`min_words`](/reference/voxengine/agentic/voice-dsp-strategies/min-words-start)) can emit [`TurnStarted`](/reference/voxengine/agentic/voice-dsp-events#turnstarted).
 - `TurnStopped` waits for a **final** transcript when it can.
-- If the turn analyzer finishes before ASR, `TurnInferenceTriggered` fires first so the scenario can start LLM inference early.
-- An ASR grace timer ([`asrGraceTimeout`](/reference/voxengine/agentic#voicedspparameters-asrgracetimeout), default **0.3** seconds) starts at `TurnInferenceTriggered`. Until it expires, later ASR interim or final results update the snapshot that `TurnStopped` uses. A final transcript finalizes the turn immediately. Keep the default shorter than typical ASR final latency so `TurnStopped` does not wait for the ASR final; start the LLM on `TurnInferenceTriggered`. When the timer expires, `TurnStopped` uses the latest snapshot, including interim text.
-- After `TurnStopped`, late ASR interim or final results for the closed utterance are ignored until a new speech segment (VAD speech start) or a new turn start. That prevents a ghost `TurnStarted` and content bleed into the next turn.
+- If the turn analyzer finishes before `ASR`, `TurnInferenceTriggered` fires first so the scenario can start LLM inference early.
+- An `ASR` grace timer ([`asrGraceTimeout`](/reference/voxengine/agentic#voicedspparameters-asrgracetimeout), default **0.3** seconds) starts at `TurnInferenceTriggered`. Until it expires, later `ASR` interim or final results update the snapshot that `TurnStopped` uses. A final transcript finalizes the turn immediately. Keep the default shorter than typical `ASR` final latency so `TurnStopped` does not wait for the `ASR` final; start the LLM on `TurnInferenceTriggered`. When the timer expires, `TurnStopped` uses the latest snapshot, including interim text.
+- After `TurnStopped`, late `ASR` interim or final results for the closed utterance are ignored until a new speech segment (VAD speech start) or a new turn start. That prevents a ghost `TurnStarted` and content bleed into the next turn.
 
 <Info title="Required for transcription and min_words">
-Pass the same ASR instance you send call media to:
+Pass the same `ASR` instance you send call media to:
 
 ```js
 Agentic.createVoiceDSP({
@@ -84,7 +81,7 @@ Agentic.createVoiceDSP({
 });
 ```
 
-Without `asr`, those start strategies never fire. Do not rely on `instanceof` across `Modules.ASR` and `Modules.Agentic`. VoiceDSP accepts any ASR-like object with event listeners.
+Without `asr`, those start strategies never fire. Do not rely on `instanceof` across `Modules.ASR` and `Modules.Agentic`. VoiceDSP accepts any `ASR`-like object with event listeners.
 </Info>
 
 ### User turn stop watchdog
@@ -114,7 +111,7 @@ Pass [`noiseSuppressionParameters`](/reference/voxengine/agentic#voicedspparamet
 
 - Create an [`Agentic.VoiceDSP`](/reference/voxengine/agentic/voice-dsp) instance with [`Agentic.createVoiceDSP`](/reference/voxengine/agentic#createvoicedsp) and your parameters.
 - Send call media to it with `call.sendMediaTo`.
-- Pass an ASR instance when you use transcription-based start strategies (`transcription`, `min_words`).
+- Pass an `ASR` instance when you use transcription-based start strategies (`transcription`, `min_words`).
 - Set `turnDetectorParameters.stopSecs` (default **3.0**).
 - Optionally set `asrGraceTimeout`, `userTurnStopTimeout`, and `userTurnIdleTimeout`.
 - Call `signalAssistantTurnStarted` and `signalAssistantTurnEnded` from your TTS or LLM playback lifecycle.
@@ -127,107 +124,12 @@ Silero VAD and Pipecat turn-detector signals stay inside VoiceDSP. Scenarios see
 
 The scenario below is the reference incoming-call setup: it creates VoiceDSP, sends call media to it, and logs turn events.
 
-```js
-/**
- * Base usage of Agentic Voice DSP (Silero VAD + Pipecat Turn + bundled Hush noise suppression).
- * Omit noiseSuppressionParameters to leave noise suppression disabled.
- */
-
-require(Modules.Agentic);
-
-const VAD_THRESHOLD = 0.5;
-const VAD_MIN_SILENCE_DURATION_MS = 300;
-const VAD_SPEECH_PAD_MS = 0;
-
-const TURN_THRESHOLD = 0.5;
-const TURN_PRE_SPEECH_MS = 0;
-const TURN_MAX_DURATION_SECS = 8;
-const TURN_STOP_SECS = 3.0;
-const ASR_GRACE_TIMEOUT = 0.3;
-const USER_TURN_STOP_TIMEOUT = 5.0;
-const USER_TURN_IDLE_TIMEOUT = 30;
-const NOISE_SUPPRESSION_ATTEN_LIM_DB = 0;
-
-const voiceDSPParameters = {
-  vadParameters: {
-    threshold: VAD_THRESHOLD,
-    minSilenceDurationMs: VAD_MIN_SILENCE_DURATION_MS,
-    speechPadMs: VAD_SPEECH_PAD_MS,
-  },
-  turnDetectorParameters: {
-    threshold: TURN_THRESHOLD,
-    preSpeechMs: TURN_PRE_SPEECH_MS,
-    maxDurationSecs: TURN_MAX_DURATION_SECS,
-    stopSecs: TURN_STOP_SECS,
-  },
-  noiseSuppressionParameters: {
-    attenLimDb: NOISE_SUPPRESSION_ATTEN_LIM_DB,
-  },
-  userTurnIdleTimeout: USER_TURN_IDLE_TIMEOUT,
-  userTurnStopTimeout: USER_TURN_STOP_TIMEOUT,
-  asrGraceTimeout: ASR_GRACE_TIMEOUT,
-  startStrategies: [Agentic.VoiceDSPStrategies.createVADStart()],
-  stopStrategies: [Agentic.VoiceDSPStrategies.createTurnDetectorStop()],
-};
-
-VoxEngine.addEventListener(AppEvents.CallAlerting, async ({ call }) => {
-  let voiceDSP;
-
-  try {
-    const callBaseHandler = () => {
-      voiceDSP?.close();
-      VoxEngine.terminate();
-    };
-
-    call.addEventListener(CallEvents.Disconnected, callBaseHandler);
-    call.addEventListener(CallEvents.Failed, callBaseHandler);
-
-    voiceDSP = await Agentic.createVoiceDSP(voiceDSPParameters);
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.TurnStarted, (event) => {
-      Logger.write('===Agentic.VoiceDSPEvents.TurnStarted===');
-      Logger.write(JSON.stringify(event));
-    });
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.TurnInferenceTriggered, (event) => {
-      Logger.write('===Agentic.VoiceDSPEvents.TurnInferenceTriggered===');
-      Logger.write(JSON.stringify(event));
-    });
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.TurnStopped, (event) => {
-      Logger.write('===Agentic.VoiceDSPEvents.TurnStopped===');
-      Logger.write(JSON.stringify(event));
-      voiceDSP?.signalAssistantTurnEnded();
-    });
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.TurnStopTimeout, (event) => {
-      Logger.write('===Agentic.VoiceDSPEvents.TurnStopTimeout===');
-      Logger.write(JSON.stringify(event));
-    });
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.TurnIdle, () => {
-      Logger.write('===Agentic.VoiceDSPEvents.TurnIdle===');
-    });
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.Error, (event) => {
-      Logger.write('===Agentic.VoiceDSPEvents.Error===');
-      Logger.write(JSON.stringify(event));
-    });
-
-    voiceDSP.addEventListener(Agentic.VoiceDSPEvents.ConnectorInformation, (event) => {
-      Logger.write('===Agentic.VoiceDSPEvents.ConnectorInformation===');
-      Logger.write(JSON.stringify(event));
-    });
-
-    call.answer();
-    call.sendMediaTo(voiceDSP);
-  } catch (error) {
-    Logger.write('===SOMETHING_WENT_WRONG===');
-    Logger.write(error);
-    VoxEngine.terminate();
-  }
-});
-```
+<Code
+  src="../../../examples/shared/agentic-voicedsp.js"
+  title="Agentic VoiceDSP example"
+  language="javascript"
+  maxLines={0}
+/>
 
 ## Links
 

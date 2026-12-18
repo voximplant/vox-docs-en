@@ -2,9 +2,6 @@
 title: "Example: Transcription with manual audio commit"
 description: "Transcribe a Voximplant call with OpenAI Realtime Whisper and commit audio when local turn detection confirms the caller has finished."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 `gpt-realtime-whisper` transcribes live call audio, but does not support OpenAI server VAD. The VoxEngine scenario below uses Silero to detect a pause and Pipecat to decide whether the caller has finished a turn. It then calls `inputAudioBufferCommit()` to finalize that turn's transcript.
 
@@ -12,7 +9,7 @@ This example uses `gpt-realtime-whisper` to match the published VoxEngine scenar
 
 ## Prerequisites
 
-- Set up an [incoming call](/voice-ai/openai/inbound) and a [routing rule](/platform/getting-started/create-a-routing-rule) for this scenario.
+- Set up an [incoming call](/voice-ai/openai/incoming-call) and a [routing rule](/platform/getting-started#create-a-routing-rule) for this scenario.
 - Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) as `OPENAI_API_KEY`.
 
 ## How the turn is committed
