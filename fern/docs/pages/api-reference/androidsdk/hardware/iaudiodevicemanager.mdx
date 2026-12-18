@@ -1,0 +1,376 @@
+---
+title: "IAudioDeviceManager"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to manage audio devices, i.e. see the current active device, select another active device and get the list of available devices.
+
+Voximplant Android SDK supports the following devices:
+1. earpiece
+2. speaker
+3. wired headset
+4. Bluetooth headset
+
+
+### Default audio device
+The earpiece is the default audio device for devices that supports telephony feature (android phones). The speaker is the default audio device for android tablets.
+
+### Before a call
+If the audio device has been not selected via [IAudioDeviceManager.selectAudioDevice(AudioDevice)](/api-reference/androidsdk/hardware/iaudiodevicemanager#selectaudiodevice), it is selected according to the
+following priority order:
+1. Bluetooth (if connected)
+2. wired headset (if connected)
+3. earpiece (if available)
+4. speaker
+
+If audio device has been selected via [IAudioDeviceManager.selectAudioDevice(AudioDevice)](/api-reference/androidsdk/hardware/iaudiodevicemanager#selectaudiodevice) and then a higher priority device
+is connected, the new device is used for a call. For example, speaker has been selected and then
+Bluetooth headset is connected, in this case Bluetooth device is used for a call.
+
+### During the call
+If new audio device (wired headset or Bluetooth headset) is connected, active
+audio device is switched to the new connected audio device.
+
+If the active audio device is disconnected (wired or Bluetooth headset), the active audio device is selected
+according to the priority order.
+
+If the active audio device is selected via [IAudioDeviceManager.selectAudioDevice(AudioDevice)](/api-reference/androidsdk/hardware/iaudiodevicemanager#selectaudiodevice), the active audio device
+is switched to the selected device.
+
+If the active audio device is selected via [IAudioDeviceManager.selectAudioDevice(AudioDevice)](/api-reference/androidsdk/hardware/iaudiodevicemanager#selectaudiodevice) and then new
+audio device is connected (wired or Bluetooth headset), the active audio device is switched to the new
+audio device. If wired or Bluetooth headset is disconnected during the same call,
+previously selected audio device becomes active.
+
+For example:
+- wired headset is connected
+- call is started -> wired headset is active device
+- speaker is selected as active device -> speaker is active device
+- Bluetooth headset is connected -> Bluetooth is active device
+- Bluetooth headset is disconnected -> speaker is active device
+
+### Connection Service
+If an application uses a self-managed [ConnectionService](https://developer.android.com/reference/kotlin/android/telecom/ConnectionService) to integrate Voximplant calls with the Telecom system framework, it is important to consider that there may be the conflicts of audio routing made by the Telecom system framework and the Voximplant SDK.
+
+This conflict may result in a wrong audio device detection (such as Bluetooth or wired headset), incorrect audio device selection and switching.
+
+To avoid unpredictable and undesirable behavior, use [IAudioDeviceManager.setTelecomConnection(Connection)](/api-reference/androidsdk/hardware/iaudiodevicemanager#settelecomconnection) API to provide a new Telecom [Connection](https://developer.android.com/reference/kotlin/android/telecom/Connection) associated with a Voximplant call before the call start/answer.
+
+Find more information about Voximplant SDK and Connection Service integration in [Android: ConnectionService](https://voximplant.com/docs/guides/sdk/android-connectionservice) guide.
+
+### Permissions
+On Android 12 or higher, the [BLUETOOTH_CONNECT](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_CONNECT) permission is required.
+The permission should be granted before a call.
+
+Without granting this permission, Bluetooth audio devices are not available.
+
+[BLUETOOTH_CONNECT](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_CONNECT) permission is not required if:
+1. an application is running on the Android 11 or lower
+2. [IAudioDeviceManager.setTelecomConnection(Connection)](/api-reference/androidsdk/hardware/iaudiodevicemanager#settelecomconnection) API is used
+
+### Limits:
+1. [IAudioDeviceManager](/api-reference/androidsdk/hardware/iaudiodevicemanager) should be used only after IClient initialization via [Voximplant.getClientInstance(Executor, Context, ClientConfig)](/api-reference/androidsdk/voximplant#getclientinstance)
+2. The plug in/out of wired headsets is monitored only if the connection to the Voximplant cloud is active
+3. Bluetooth audio devices can be monitored and used if
+    - Connection to the Voximplant cloud is active
+    - BLUETOOTH_CONNECT permission is granted for an application with targetSdk 31 or higher and running on Android 12 or higher
+4. It is not possible to select earpiece while a wired headset is connected
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IAudioDeviceManager
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addAudioDeviceEventsListener [#addaudiodeviceeventslistener]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.3.4</span></span>
+<a className="sdk-reference-permalink" href="#addaudiodeviceeventslistener" aria-label="Copy link to addAudioDeviceEventsListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">addAudioDeviceEventsListener</span><span className="sdk-reference-token-punctuation">(</span>[IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Adds an [IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener) listener to handle audio device changes events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addaudiodeviceeventslistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getActiveDevice [#getactivedevice]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.3.4</span></span>
+<a className="sdk-reference-permalink" href="#getactivedevice" aria-label="Copy link to getActiveDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[AudioDevice](/api-reference/androidsdk/hardware/audiodevice)&#160;<span className="sdk-reference-token-member">getActiveDevice</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Returns the active audio device during the call or audio device that is to be used in a call.
+if there is no calls at this moment.
+
+Please note that active audio device can be later changed if new device is connected.
+In this case [IAudioDeviceEventsListener.onAudioDeviceChanged(AudioDevice)](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener#onaudiodevicechanged) is triggered
+to notify about new active device.
+
+<div className="sdk-reference-member-title">
+
+### getAudioDevices [#getaudiodevices]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.3.4</span></span>
+<a className="sdk-reference-permalink" href="#getaudiodevices" aria-label="Copy link to getAudioDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[AudioDevice](/api-reference/androidsdk/hardware/audiodevice)&gt;&#160;<span className="sdk-reference-token-member">getAudioDevices</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Returns the list of available audio devices.
+
+<div className="sdk-reference-member-title">
+
+### removeAudioDeviceEventsListener [#removeaudiodeviceeventslistener]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.3.4</span></span>
+<a className="sdk-reference-permalink" href="#removeaudiodeviceeventslistener" aria-label="Copy link to removeAudioDeviceEventsListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">removeAudioDeviceEventsListener</span><span className="sdk-reference-token-punctuation">(</span>[IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Removes an [IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener) listener.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeaudiodeviceeventslistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[IAudioDeviceEventsListener](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### selectAudioDevice [#selectaudiodevice]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.3.4</span></span>
+<a className="sdk-reference-permalink" href="#selectaudiodevice" aria-label="Copy link to selectAudioDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">selectAudioDevice</span><span className="sdk-reference-token-punctuation">(</span>[AudioDevice](/api-reference/androidsdk/hardware/audiodevice)&#160;<span className="sdk-reference-token-param">audioDevice</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Changes selection of the current active audio device. There are two cases:
+1. before a call. The method does not activate an audio device, it just selects (i.e. points to) the audio device to be activated
+2. during a call. If the selected audio device is available, the method activates this audio device.
+
+When the call is ended, selected audio device is reset to the default one.
+
+Please note that active audio device can be later changed if new device is connected.
+
+In this case [IAudioDeviceEventsListener.onAudioDeviceChanged(AudioDevice)](/api-reference/androidsdk/hardware/iaudiodeviceeventslistener#onaudiodevicechanged) is triggered
+to notify about new active device.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="selectaudiodevice-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type">[AudioDevice](/api-reference/androidsdk/hardware/audiodevice)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio device to be set active
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setAudioFocusChangeListener [#setaudiofocuschangelistener]
+
+<a className="sdk-reference-permalink" href="#setaudiofocuschangelistener" aria-label="Copy link to setAudioFocusChangeListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setAudioFocusChangeListener</span><span className="sdk-reference-token-punctuation">(</span>[IAudioFocusChangeListener](/api-reference/androidsdk/hardware/iaudiofocuschangelistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an [IAudioFocusChangeListener](/api-reference/androidsdk/hardware/iaudiofocuschangelistener) listener to handle audio focus change events.
+
+[IAudioFocusChangeListener.onAudioFocusChange(int)](/api-reference/androidsdk/hardware/iaudiofocuschangelistener#onaudiofocuschange) is triggered only when the Voximplant SDK
+manages the audio focus by itself.
+If a non-null Telecom Connection is set via
+[IAudioDeviceManager.setTelecomConnection(Connection)](/api-reference/androidsdk/hardware/iaudiodevicemanager#settelecomconnection), the audio focus is managed by the
+Telecom framework and the callback is not triggered.
+
+**See also**
+
+[IAudioFocusChangeListener](/api-reference/androidsdk/hardware/iaudiofocuschangelistener)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setaudiofocuschangelistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IAudioFocusChangeListener](/api-reference/androidsdk/hardware/iaudiofocuschangelistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IAudioFocusChangeListener listener or null.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setTelecomConnection [#settelecomconnection]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.35.0</span></span>
+<a className="sdk-reference-permalink" href="#settelecomconnection" aria-label="Copy link to setTelecomConnection" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setTelecomConnection</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">Connection</span>&#160;<span className="sdk-reference-token-param">connection</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets a new Telecom [Connection](https://developer.android.com/reference/kotlin/android/telecom/Connection) to manage audio devices if a self-managed [ConnectionService](https://developer.android.com/reference/kotlin/android/telecom/ConnectionService) is integrated with a Voximplant call.
+
+A new [Connection](https://developer.android.com/reference/kotlin/android/telecom/Connection) should be set before each call.
+
+If a non-null connection is set, the audio focus is managed by the Telecom framework.
+In this case the Voximplant SDK does not request the audio focus on its own and
+[IAudioFocusChangeListener.onAudioFocusChange(int)](/api-reference/androidsdk/hardware/iaudiofocuschangelistener#onaudiofocuschange) is not triggered.
+
+Requires Android API 26.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="settelecomconnection-parameter-connection">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**connection** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Connection</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Telecom Connection assosiated with a Voximplant call.
+
+</div>
+
+</div>

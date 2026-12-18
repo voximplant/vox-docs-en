@@ -1,0 +1,258 @@
+---
+title: "VideoProcessor"
+subtitle: "Web SDK v5 API reference"
+---
+
+Module that applies real-time video effects such as background blur and
+background replacement to local video streams.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">VideoProcessor</span>
+
+</div>
+
+<div className="sdk-reference-tags sdk-reference-page-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.4.0</span></div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### processVideoStream [#processvideostream]
+
+<a className="sdk-reference-permalink" href="#processvideostream" aria-label="Copy link to processVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">processVideoStream</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">videoStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ProcessVideoStreamOptions](/api-reference/websdk5/stream/processvideostreamoptions)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">callbacks</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">ProcessVideoStreamCallbacks</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts a video processing pipeline for the given video stream with the given options.
+Returns a new processed stream.
+
+**Throws**
+
+- [VideoProcessorUnsupportedError](/api-reference/websdk5/videoprocessor/errors/videoprocessorunsupportederror) If video processing
+  is not supported in the current browser or environment
+- [VideoProcessorInvalidBackgroundError](/api-reference/websdk5/videoprocessor/errors/videoprocessorinvalidbackgrounderror) If
+  [VideoProcessingMode.ReplaceBackground](/api-reference/websdk5/videoprocessor/videoprocessingmode#replacebackground) options contain a
+  background image that cannot be decoded
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processvideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream to process
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processvideostream-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ProcessVideoStreamOptions](/api-reference/websdk5/stream/processvideostreamoptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video processing options
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processvideostream-parameter-callbacks">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callbacks** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">ProcessVideoStreamCallbacks</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopAll [#stopall]
+
+<a className="sdk-reference-permalink" href="#stopall" aria-label="Copy link to stopAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopAll</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops all processing pipelines and the processed streams.
+Original streams should be stopped manually.
+
+<div className="sdk-reference-member-title">
+
+### stopProcessing [#stopprocessing]
+
+<a className="sdk-reference-permalink" href="#stopprocessing" aria-label="Copy link to stopProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopProcessing</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops the processing pipeline and the processed stream.
+The original stream should be stopped manually.
+
+**Throws**
+
+[VideoProcessorNotInitializedError](/api-reference/websdk5/videoprocessor/errors/videoprocessornotinitializederror) If there is no active processing pipeline for the given stream
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopprocessing-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Original or processed local video stream associated with the pipeline
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateProcessingOptions [#updateprocessingoptions]
+
+<a className="sdk-reference-permalink" href="#updateprocessingoptions" aria-label="Copy link to updateProcessingOptions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateProcessingOptions</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ProcessVideoStreamOptions](/api-reference/websdk5/stream/processvideostreamoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Updates processing options for the given video stream.
+Processing mode can be changed, for example, from
+[VideoProcessingMode.ReplaceBackground](/api-reference/websdk5/videoprocessor/videoprocessingmode#replacebackground) to
+[VideoProcessingMode.Blur](/api-reference/websdk5/videoprocessor/videoprocessingmode#blur), without recreating the pipeline.
+
+**Throws**
+
+- [VideoProcessorNotInitializedError](/api-reference/websdk5/videoprocessor/errors/videoprocessornotinitializederror) If there is no
+  active processing pipeline for the given stream
+- [VideoProcessorInactiveError](/api-reference/websdk5/videoprocessor/errors/videoprocessorinactiveerror) If the processing
+  pipeline is not running
+- [VideoProcessorInvalidBackgroundError](/api-reference/websdk5/videoprocessor/errors/videoprocessorinvalidbackgrounderror) If
+  [VideoProcessingMode.ReplaceBackground](/api-reference/websdk5/videoprocessor/videoprocessingmode#replacebackground) options contain a
+  background image that cannot be decoded
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updateprocessingoptions-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Original or processed local video stream associated with the pipeline
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updateprocessingoptions-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ProcessVideoStreamOptions](/api-reference/websdk5/stream/processvideostreamoptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New video processing options
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### isVideoProcessingAvailable [#isvideoprocessingavailable]
+
+<a className="sdk-reference-permalink" href="#isvideoprocessingavailable" aria-label="Copy link to isVideoProcessingAvailable" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isVideoProcessingAvailable</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether video processing can run on the current device.
+
+Always false on iPhone and iPad (every browser), including desktop-mode browsing.
+On other devices, requires MediaPipe GPU delegate APIs and
+[VideoFrame](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame).

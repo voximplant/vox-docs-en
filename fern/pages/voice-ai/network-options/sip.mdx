@@ -101,7 +101,7 @@ Create one Voximplant user per SIP endpoint (agent seat, extension, or softphone
   </Step>
 </Steps>
 
-If you automate provisioning, you can also create users via the Management API: [AddUser](/reference/management-api/reference/users/add-user).
+If you automate provisioning, you can also create users via the Management API: [AddUser](/api-reference/management-api/reference/users/add-user).
 
 <a id="sip-registration-extension"></a>
 ## <Icon icon="fa-sharp fa-solid fa-circle-3" /> SIP registration (Voximplant as registered extension)
@@ -127,7 +127,7 @@ Use this when Voximplant should register to external SIP infrastructure (such as
     Open `SIP Registrations` in Control Panel and verify the registration shows as connected/active before testing calls.
       You should see a status of `Success` if the registration is active.
     You can also verify status via Management API:
-    [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations).
+    [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations).
   </Step>
     <Step title="Place calls to this registration">
         Now you can place calls to and from this registration the same way you place calls with any other phone or device on your SIP infrastructure.
@@ -140,7 +140,7 @@ Use this when Voximplant should register to external SIP infrastructure (such as
 
 <Note>
     When a SIP registration status changes from Successful to Failed and vice versa, you get an email notification to the contact email addresses and the HTTP callback invokes.
-    Learn more in [HTTP callbacks](/reference/management-api/callbacks).
+    Learn more in [HTTP callbacks](/platform/management-api/callbacks).
 </Note>
 
 
@@ -151,13 +151,13 @@ Use `VoxEngine.callSIP()` for outgoing SIP dialing.
 <Steps>
   <Step title="Check registration status">
     Before placing outgoing calls through a SIP registration, confirm the registration is active in Control Panel (`SIP Registrations`) or via
-    [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations).
+    [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations).
   </Step>
   <Step title="How to make calls with SIP registration">
     To place an outgoing SIP call through a registration, pass `regId` in the third argument of `VoxEngine.callSIP(...)`.
     You can find `regId` in the SIP registration list in Control Panel, or in
-    [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations) and
-    [CreateSipRegistration](/reference/management-api/reference/sip-registration/create-sip-registration) responses.
+    [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations) and
+    [CreateSipRegistration](/api-reference/management-api/reference/sip-registration/create-sip-registration) responses.
     Usually you only need to specify the destination username/number of the called party.
   </Step>
 </Steps>
@@ -182,7 +182,7 @@ SIP Voice AI connector example:
 - [Ultravox SIP trunking guide](/voice-ai/ultravox-realtime/incoming-call)
 
 # <Icon icon="fa-duotone fa-solid fa-link" /> More information:
-- [VoxEngine Call class](/reference/voxengine/call)
+- [VoxEngine Call class](/api-reference/voxengine/call)
 - [SIP calls and registrations guide](/voice-ai/network-options/sip)
 - [Voximplant SIP server IP allow-list FAQ](https://voximplant.com/help/faq/where-can-i-get-ip-information-about-voximplant-servers)
-- [VoxEngine.callSIP](/reference/voxengine/voxengine#callsip)
+- [VoxEngine.callSIP](/api-reference/voxengine/voxengine#callsip)

@@ -137,7 +137,7 @@ function setStatus(newStatus) {
 
 You can configure up to 10 custom statuses with customized display names (`CUSTOM_1` through `CUSTOM_10`). Custom statuses function in DND mode to provide detailed activity tracking (such as Lunch, Training, or Meeting).
 
-To assign a display name to a custom status, call the [SQ_SetAgentCustomStatusMapping](/reference/management-api/reference/smartqueue/sq-set-agent-custom-status-mapping) HTTP API method:
+To assign a display name to a custom status, call the [SQ_SetAgentCustomStatusMapping](/api-reference/management-api/reference/smartqueue/sq-set-agent-custom-status-mapping) HTTP API method:
 
 ```bash title="Set custom status name"
 curl -X POST "https://api.voximplant.com/platform_api/SQ_SetAgentCustomStatusMapping" \
@@ -151,7 +151,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_SetAgentCustomStatusMap
 }
 ```
 
-To inspect existing custom status mappings, use [SQ_GetAgentCustomStatusMapping](/reference/management-api/reference/smartqueue/sq-get-agent-custom-status-mapping):
+To inspect existing custom status mappings, use [SQ_GetAgentCustomStatusMapping](/api-reference/management-api/reference/smartqueue/sq-get-agent-custom-status-mapping):
 
 ```bash title="Get custom status mappings"
 curl -X POST "https://api.voximplant.com/platform_api/SQ_GetAgentCustomStatusMapping" \
@@ -180,7 +180,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_GetAgentCustomStatusMap
 }
 ```
 
-To delete a custom status name mapping, use [SQ_DeleteAgentCustomStatusMapping](/reference/management-api/reference/smartqueue/sq-delete-agent-custom-status-mapping):
+To delete a custom status name mapping, use [SQ_DeleteAgentCustomStatusMapping](/api-reference/management-api/reference/smartqueue/sq-delete-agent-custom-status-mapping):
 
 ```bash title="Delete custom status mapping"
 curl -X POST "https://api.voximplant.com/platform_api/SQ_DeleteAgentCustomStatusMapping" \
@@ -206,10 +206,10 @@ function setLunch() {
 
 In a contact center, the primary role of the VoxEngine [scenario](/platform/getting-started#create-a-scenario) is to receive incoming or outgoing calls and place them into the appropriate SmartQueue.
 
-* For incoming calls, handle the [CallAlerting](/reference/voxengine/app-events#callalerting) event and enqueue the call.
+* For incoming calls, handle the [CallAlerting](/api-reference/voxengine/app-events#callalerting) event and enqueue the call.
 * For outgoing campaigns, initiate the call in the Started event and enqueue it after the customer answers.
 
-Use the [enqueueTask](/reference/voxengine/voxengine#enqueuetask) method to place a call into a queue:
+Use the [enqueueTask](/api-reference/voxengine/voxengine#enqueuetask) method to place a call into a queue:
 
 ```javascript title="Voice contact center scenario"
 require(Modules.SmartQueue);

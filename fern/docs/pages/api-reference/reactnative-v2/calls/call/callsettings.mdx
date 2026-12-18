@@ -1,0 +1,209 @@
+---
+title: "CallSettings"
+subtitle: "React Native SDK v2 API reference"
+---
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">CallSettings</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### callKitSupport [#callkitsupport]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span> <span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#callkitsupport" aria-label="Copy link to callKitSupport" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">callKitSupport</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the CallKit integration is enabled for a call
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">customData</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Custom string associated with a call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting)
+event or [Call History](https://voximplant.com/docs/references/httpapi/history#getcallhistory) via Management API.
+
+Maximum size is 200 bytes.
+
+Use the [Call.sendMessage](/api-reference/reactnative-v2/calls/call/call#sendmessage) method to pass a string over the limit; in order to pass a large data use
+[media_session_access_url](https://voximplant.com/docs/references/httpapi/scenarios#startscenarios) on your backend.
+
+<div className="sdk-reference-member-title">
+
+### extraHeaders [#extraheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with “X-” to be processed by SDK.
+
+<div className="sdk-reference-member-title">
+
+### localVideoStream [#localvideostream]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#localvideostream" aria-label="Copy link to localVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">localVideoStream</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalVideoStream](/api-reference/reactnative-v2/calls/video/localvideostream)</span>
+
+</div>
+
+Local video stream to be sent to a call
+
+<div className="sdk-reference-member-title">
+
+### muteAudio [#muteaudio]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#muteaudio" aria-label="Copy link to muteAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">muteAudio</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether audio is muted in a call
+
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">preferredVideoCodec</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoCodec](/api-reference/reactnative-v2/calls/video/videocodec)</span>
+
+</div>
+
+Preferred video codec for a particular call that these settings are applied to.
+
+The default value is [VideoCodec.Auto](/api-reference/reactnative-v2/calls/video/videocodec#auto).
+
+<div className="sdk-reference-member-title">
+
+### receiveVideo [#receivevideo]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#receivevideo" aria-label="Copy link to receiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">receiveVideo</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether video receiving is enabled in a call.
+
+The default value is false.
+
+If the call is started without video and the user enables video in an active call
+via the [Call.startSendingVideo](/api-reference/reactnative-v2/calls/call/call#startsendingvideo) API, enables video receiving.
+
+<div className="sdk-reference-member-title">
+
+### statsCollectionInterval [#statscollectioninterval]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#statscollectioninterval" aria-label="Copy link to statsCollectionInterval" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">statsCollectionInterval</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Call statistics collection interval in milliseconds.
+
+The default value is 1000.
+
+The interval value should be multiple of 500, otherwise the provided value is rounded to a less value that is multiple of 500.

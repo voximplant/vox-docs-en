@@ -1,0 +1,53 @@
+# International-docs vendor filter (VoxEngine API Reference + Management API).
+# Hide matching surfaces in generated docs. Fail CI when a new match is not
+# listed under reviewed_hidden, so daily typings sync pages Slack.
+
+patterns:
+  - yandex
+  - tinkoff
+  - tbank
+  - t-bank
+  - salute
+  - smartspeech
+  - sber
+  - gigachat
+  - gigaasr
+  - addressru
+  - robokassa
+  - alfabank
+  - yand
+
+# Known surfaces we already hide. A hit is reviewed when its id, or any
+# path segment (split on . / _), case-insensitively matches an entry here.
+reviewed_hidden:
+  - Yandex
+  - YandexV3
+  - TBank
+  - Tinkoff
+  - SaluteSpeech
+  - SmartSpeech
+  - GigaASR
+  - yandexCustomModelName
+  - YANDEXASR
+  - ASR_YANDEX
+  - TTS_YANDEX
+  - TTS_YANDEX_NEURAL
+  - TTS_TINKOFF
+  - ASR_SMARTSPEECH
+  - TTS_SMARTSPEECH
+  - ASRDictionary.ADDRESS
+  - ASRDictionary.NOTES
+  - ASRDictionary.SEARCH_QUERIES
+  - ASRDictionary.MUSIC
+  - ASRDictionary.ECOMMERCE
+  - ASRDictionary.NUMBERS_RU
+  - ASRDictionary.GENERAL_RU
+  - ASRDictionary.DATE_RU
+  - ASRDictionary.NAMES_RU
+  - ASRDictionary.QUESTIONNAIRE_RU
+  - ASRDictionary.ADDRESS_RU
+  - robokassa
+  - VoximplantAPI.AccountInfo.supportRobokassa
+  - ALFABANK_PAYMENT_BY_NOT_RUS_CARD_FORBIDDEN
+  - alfabank
+  - VoxMediaUnitMap.['Yandex.RealtimeAPIClient']

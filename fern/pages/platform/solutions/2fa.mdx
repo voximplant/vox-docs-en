@@ -16,10 +16,10 @@ To place an automated call that dictates an OTP code to your user:
 2. Rent a [phone number](/platform/getting-started#buy-a-phone-number) to serve as your verified outgoing caller ID.
 3. Create a [scenario](/platform/getting-started#create-a-scenario) that:
    * Extracts the destination number and security code from session [custom data](/platform/storage/custom-data).
-   * Places an outgoing call using [callPSTN()](/reference/voxengine/voxengine#callpstn).
-   * Synthesizes and dictates the passcode to the user using [createTTSPlayer()](/reference/voxengine/voxengine#createttsplayer) or `call.say()`.
+   * Places an outgoing call using [callPSTN()](/api-reference/voxengine/voxengine#callpstn).
+   * Synthesizes and dictates the passcode to the user using [createTTSPlayer()](/api-reference/voxengine/voxengine#createttsplayer) or `call.say()`.
 
-Your backend initiates the call remotely via the Management API [StartScenarios](/reference/management-api/reference/scenarios/start-scenarios) method, passing the destination phone number and OTP code in the `script_custom_data` parameter:
+Your backend initiates the call remotely via the Management API [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) method, passing the destination phone number and OTP code in the `script_custom_data` parameter:
 
 ```json title="OTP payload structure"
 {
@@ -70,7 +70,7 @@ VoxEngine.addEventListener(AppEvents.Started, () => {
 
 ### Trigger the call from your backend
 
-Launch the verification call by invoking the [StartScenarios](/reference/management-api/reference/scenarios/start-scenarios) method:
+Launch the verification call by invoking the [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) method:
 
 ```bash title="Trigger 2FA voice call"
 curl -X POST "https://api.voximplant.com/platform_api/StartScenarios" \
@@ -100,7 +100,7 @@ Alternatively, you can deliver passcodes via SMS:
 
 ### Send one-way A2P verification SMS
 
-Use the [A2PSendSms](/reference/management-api/reference/sms/a2p-send-sms) Management API method to dispatch the one-way OTP message from your backend:
+Use the [A2PSendSms](/api-reference/management-api/reference/sms/a2p-send-sms) Management API method to dispatch the one-way OTP message from your backend:
 
 * Specify your SMS-enabled number or an approved alphanumeric Sender ID in `src_number` (contact support to register custom Sender IDs).
 * Pass the destination phone number in `dst_numbers`.

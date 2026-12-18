@@ -1,0 +1,367 @@
+---
+title: "VIConversationParticipant"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Class that represents a participant of a conversation.
+
+In order to apply changes made by setters, you have to call one of the following methods:
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion)
+- [VIConversation.addParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#addparticipantscompletion)
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion)
+
+The default permissions for all participants are: write / edit / remove their own messages.
+
+The creator of any conversation by default:
+- is the owner ([VIConversationParticipant.owner](/api-reference/iossdk2/messaging/viconversationparticipant#owner) is YES)
+- can edit / remove other participants' messages
+- can manage other participants
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIConversationParticipant
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### forIMUserId: [#forimuserid]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-static">Static</span></span>
+<a className="sdk-reference-permalink" href="#forimuserid" aria-label="Copy link to forIMUserId:" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
++ (<span className="sdk-reference-token-type">instancetype</span>)forIMUserId:(<span className="sdk-reference-token-type">NSNumber</span>&#160;\\\*)imUserId;
+
+</div>
+
+Creates a new participant with default permissions.
+
+Use [VIConversationConfig participants](/api-reference/iossdk2/messaging/viconversationconfig#participants)
+or [VIConversation addParticipants:completion:](/api-reference/iossdk2/messaging/viconversation#addparticipantscompletion)
+to add participants to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="forimuserid-parameter-imuserid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imUserId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">NSNumber</span>&#160;\\\*</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM User ID. Can be retrieved from [VIUser imId](/api-reference/iossdk2/messaging/viuser#imid)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### init(imUserId:) [#initwithimuserid]
+
+<a className="sdk-reference-permalink" href="#initwithimuserid" aria-label="Copy link to init(imUserId:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">init</span>(imUserId:&#160;<span className="sdk-reference-token-type">NSNumber</span>)&#160;->&#160;<span className="sdk-reference-token-type">Self</span>
+
+</div>
+
+Creates a new participant with default permissions.
+
+Use [VIConversationConfig.participants](/api-reference/iossdk2/messaging/viconversationconfig#participants)
+or [VIConversation.addParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#addparticipantscompletion)
+to add participants to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithimuserid-parameter-imuserid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imUserId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">NSNumber</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM User ID. Can be retrieved from [VIUser.imId](/api-reference/iossdk2/messaging/viuser#imid)
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### canEditAllMessages [#caneditallmessages]
+
+<a className="sdk-reference-permalink" href="#caneditallmessages" aria-label="Copy link to canEditAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;canEditAllMessages:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant
+can edit messages other than its own.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation
+
+<div className="sdk-reference-member-title">
+
+### canEditMessages [#caneditmessages]
+
+<a className="sdk-reference-permalink" href="#caneditmessages" aria-label="Copy link to canEditMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;canEditMessages:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant
+can edit its own messages.
+
+Once a participant is created, the default value is YES.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation
+
+<div className="sdk-reference-member-title">
+
+### canManageParticipants [#canmanageparticipants]
+
+<a className="sdk-reference-permalink" href="#canmanageparticipants" aria-label="Copy link to canManageParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;canManageParticipants:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant
+can manage other participants in the conversation:
+- add / remove / edit permissions
+- add / remove participants
+
+If YES and isOwner is YES, the participant can manage other owners.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation
+
+<div className="sdk-reference-member-title">
+
+### canRemoveAllMessages [#canremoveallmessages]
+
+<a className="sdk-reference-permalink" href="#canremoveallmessages" aria-label="Copy link to canRemoveAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;canRemoveAllMessages:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant
+can remove messages other than its own.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation
+
+<div className="sdk-reference-member-title">
+
+### canRemoveMessages [#canremovemessages]
+
+<a className="sdk-reference-permalink" href="#canremovemessages" aria-label="Copy link to canRemoveMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;canRemoveMessages:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant
+can remove its own messages.
+
+Once a participant is created, the default value is YES.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation
+
+<div className="sdk-reference-member-title">
+
+### canWrite [#canwrite]
+
+<a className="sdk-reference-permalink" href="#canwrite" aria-label="Copy link to canWrite" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;canWrite:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant
+can send messages to the conversation.
+
+Once a participant is created, the default value is YES.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) permission.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation
+
+<div className="sdk-reference-member-title">
+
+### imUserId [#imuserid]
+
+<a className="sdk-reference-permalink" href="#imuserid" aria-label="Copy link to imUserId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;imUserId:&#160;<span className="sdk-reference-token-type">NSNumber</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+IM user's ID.
+
+<div className="sdk-reference-member-title">
+
+### lastReadEventSequence [#lastreadeventsequence]
+
+<a className="sdk-reference-permalink" href="#lastreadeventsequence" aria-label="Copy link to lastReadEventSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;lastReadEventSequence:&#160;<span className="sdk-reference-token-type">Int64</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Sequence of the event that is last marked as read or 0 if the participant does not mark
+events as read.
+
+Participants mark events as read via [VIConversation.markAsRead(_:completion:)](/api-reference/iossdk2/messaging/viconversation#markasreadcompletion).
+
+<div className="sdk-reference-member-title">
+
+### isOwner [#owner]
+
+<a className="sdk-reference-permalink" href="#owner" aria-label="Copy link to isOwner" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isOwner:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation participant is the owner.
+
+There could be more than one owner in the conversation.
+
+If YES, the participant can edit the conversation. If YES and canManageParticipants is
+YES, the participant can manage other owners.
+
+It could be changed only if the user has
+the [VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) and [VIConversationParticipant.owner](/api-reference/iossdk2/messaging/viconversationparticipant#owner) permissions.
+
+Note that a value change does not apply changes by itself; there are appropriate methods
+for applying:
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion) for an existing conversation
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion) for a new conversation

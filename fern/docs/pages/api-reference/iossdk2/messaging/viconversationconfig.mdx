@@ -1,0 +1,151 @@
+---
+title: "VIConversationConfig"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Configuration either to create a new conversation or restore a previously created conversation:
+- [VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion)
+- [VIMessenger.recreateConversation(_:uuid:lastSequence:lastUpdateTime:createdTime:)](/api-reference/iossdk2/messaging/vimessenger#recreateconversationuuidlastsequencelastupdatetimecreatedtime)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIConversationConfig
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;customData:&#160;\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]
+
+</div>
+
+Custom data of the conversation (up to 5kb).
+
+The custom data can be later changed via [VIConversation.customData](/api-reference/iossdk2/messaging/viconversation#customdata).
+
+<div className="sdk-reference-member-title">
+
+### isDirect [#direct]
+
+<a className="sdk-reference-permalink" href="#direct" aria-label="Copy link to isDirect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isDirect:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation is direct.
+
+There can be only 2 participants in a direct conversation which is unique and the
+only one for these participants. There cannot be more than 1 direct conversation for
+the same 2 users.
+
+If one of these users tries to create
+a new direct conversation with the same participant via
+[VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion),
+the method returns the UUID of the already existing direct conversation.
+
+A direct conversation cannot be uber and/or public.
+
+<div className="sdk-reference-member-title">
+
+### participants [#participants]
+
+<a className="sdk-reference-permalink" href="#participants" aria-label="Copy link to participants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;participants:&#160;\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\]
+
+</div>
+
+Conversation's participants.
+
+The participants array can be later changed via:
+- [VIConversation.addParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#addparticipantscompletion)
+- [VIConversation.removeParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#removeparticipantscompletion)
+
+<div className="sdk-reference-member-title">
+
+### isPublicJoin [#publicjoin]
+
+<a className="sdk-reference-permalink" href="#publicjoin" aria-label="Copy link to isPublicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isPublicJoin:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation is public.
+
+It can be later changed via [VIConversation.publicJoin](/api-reference/iossdk2/messaging/viconversation#publicjoin).
+
+If true, any user can join the conversation via
+[VIMessenger.joinConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#joinconversationcompletion) by specifying
+its UUID. Use the [VIMessenger.getPublicConversations(completion:)](/api-reference/iossdk2/messaging/vimessenger#getpublicconversations)
+method to retrieve all public conversations' UUIDs.
+
+A public conversation cannot be direct.
+
+<div className="sdk-reference-member-title">
+
+### title [#title]
+
+<a className="sdk-reference-permalink" href="#title" aria-label="Copy link to title" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;title:&#160;<span className="sdk-reference-token-type">String</span>?
+
+</div>
+
+Conversation's title.
+
+It can be later changed via [VIConversation.title](/api-reference/iossdk2/messaging/viconversation#title).
+
+<div className="sdk-reference-member-title">
+
+### isUber [#uber]
+
+<a className="sdk-reference-permalink" href="#uber" aria-label="Copy link to isUber" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isUber:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation is uber.
+
+Users in a uber conversation cannot retrieve messages that have been posted to
+the conversation after they quit.
+
+A uber conversation cannot be direct.

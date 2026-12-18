@@ -1,0 +1,192 @@
+---
+title: "ICameraEventsListener"
+subtitle: "Android SDK v2 API reference"
+---
+
+Camera events listener to be notified about camera events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> ICameraEventsListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onCameraClosed [#oncameraclosed]
+
+<a className="sdk-reference-permalink" href="#oncameraclosed" aria-label="Copy link to onCameraClosed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCameraClosed</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a camera is closed.
+
+The event is triggered when a camera is started due to:
+1. stop sending video
+2. camera switch
+3. camera resolution change
+
+<div className="sdk-reference-member-title">
+
+### onCameraDisconnected [#oncameradisconnected]
+
+<a className="sdk-reference-permalink" href="#oncameradisconnected" aria-label="Copy link to onCameraDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCameraDisconnected</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a camera is disconnected.
+
+<div className="sdk-reference-member-title">
+
+### onCameraError [#oncameraerror]
+
+<a className="sdk-reference-permalink" href="#oncameraerror" aria-label="Copy link to onCameraError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCameraError</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">errorDescription</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a camera cannot be opened or any camera exception happens.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncameraerror-parameter-errordescription">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**errorDescription** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Description of error occurred
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCameraOpened [#oncameraopened]
+
+<a className="sdk-reference-permalink" href="#oncameraopened" aria-label="Copy link to onCameraOpened" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCameraOpened</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a camera is opened.
+
+The event is triggered when a camera is started due to:
+1. start sending video
+2. camera switch
+3. camera resolution change
+
+<div className="sdk-reference-member-title">
+
+### onCameraSwitchDone [#oncameraswitchdone]
+
+<a className="sdk-reference-permalink" href="#oncameraswitchdone" aria-label="Copy link to onCameraSwitchDone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCameraSwitchDone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">isFrontCamera</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a camera switch has been successful.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncameraswitchdone-parameter-isfrontcamera">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**isFrontCamera** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether a new camera is a front facing camera
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCameraSwitchError [#oncameraswitcherror]
+
+<a className="sdk-reference-permalink" href="#oncameraswitcherror" aria-label="Copy link to onCameraSwitchError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCameraSwitchError</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">errorDescription</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a camera switch is failed, e.g. camera is stopped or only one camera is available.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncameraswitcherror-parameter-errordescription">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**errorDescription** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Description of error occurred
+
+</div>
+
+</div>

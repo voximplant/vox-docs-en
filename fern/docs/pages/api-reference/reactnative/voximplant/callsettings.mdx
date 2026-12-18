@@ -1,0 +1,150 @@
+---
+title: "CallSettings"
+subtitle: "React Native SDK v1 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">CallSettings</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">customData</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Custom string associated with the call session.
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting) event
+or [Call History](https://voximplant.com/docs/references/httpapi/managing_history#getcallhistory) via the HTTP API.
+Maximum size is 200 bytes. Use the [Call.sendMessage](/api-reference/reactnative/voximplant/call#sendmessage) method to pass a string over the limit;
+in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios) on your backend.
+
+<div className="sdk-reference-member-title">
+
+### enableSimulcast [#enablesimulcast]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#enablesimulcast" aria-label="Copy link to enableSimulcast" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">enableSimulcast</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the simulcast feature should be enabled in a conference call.
+
+<div className="sdk-reference-member-title">
+
+### extraHeaders [#extraheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">key</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Optional custom parameter (SIP headers) that should be passes with call (INVITE) message. Parameter names should start with "X-" to be processed. Headers size limit is 200  bytes
+
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">preferredVideoCodec</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoCodec](/api-reference/reactnative/voximplant/videocodec)</span>
+
+</div>
+
+Preferred video codec for a particular call that this CallSettings are applied to.
+The default codec is [VideoCodec.AUTO](/api-reference/reactnative/voximplant/videocodec#auto).
+For android, overrides [ClientConfig.preferredVideoCodec](/api-reference/reactnative/voximplant/clientconfig#preferredvideocodec) global configuration.
+
+<div className="sdk-reference-member-title">
+
+### setupCallKit [#setupcallkit]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span> <span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#setupcallkit" aria-label="Copy link to setupCallKit" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">setupCallKit</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the outgoing call on iOS is to be made with CallKit. Applicable only for outgoing calls.
+
+<div className="sdk-reference-member-title">
+
+### video [#video]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#video" aria-label="Copy link to video" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">video</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoFlags](/api-reference/reactnative/voximplant/videoflags)</span>
+
+</div>
+
+Whether video should be supported for the call.

@@ -1,0 +1,187 @@
+---
+title: "InboundVideoStats"
+subtitle: "Android SDK v2 API reference"
+---
+
+Class that represents statistics for an incoming [IRemoteVideoStream](/api-reference/androidsdk/call/iremotevideostream). Available in [EndpointStats](/api-reference/androidsdk/call/endpointstats).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> InboundVideoStats
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### bytesReceived [#bytesreceived]
+
+<a className="sdk-reference-permalink" href="#bytesreceived" aria-label="Copy link to bytesReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">bytesReceived</span>
+
+</div>
+
+Total number of bytes received within the video stream.
+
+<div className="sdk-reference-member-title">
+
+### codec [#codec]
+
+<a className="sdk-reference-permalink" href="#codec" aria-label="Copy link to codec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">codec</span>
+
+</div>
+
+Video codec name for the video stream, e.g. "VP8".
+
+<div className="sdk-reference-member-title">
+
+### fps [#fps]
+
+<a className="sdk-reference-permalink" href="#fps" aria-label="Copy link to fps" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">fps</span>
+
+</div>
+
+Number of complete frames in the last second
+
+<div className="sdk-reference-member-title">
+
+### frameHeight [#frameheight]
+
+<a className="sdk-reference-permalink" href="#frameheight" aria-label="Copy link to frameHeight" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">frameHeight</span>
+
+</div>
+
+Video frame height received within the video stream at the moment the statistics are collected.
+
+<div className="sdk-reference-member-title">
+
+### frameWidth [#framewidth]
+
+<a className="sdk-reference-permalink" href="#framewidth" aria-label="Copy link to frameWidth" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">frameWidth</span>
+
+</div>
+
+Video frame width received within the video stream at the moment the statistics are collected.
+
+<div className="sdk-reference-member-title">
+
+### jitterBufferMs [#jitterbufferms]
+
+<a className="sdk-reference-permalink" href="#jitterbufferms" aria-label="Copy link to jitterBufferMs" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">jitterBufferMs</span>
+
+</div>
+
+Temporary storage buffer used to capture incoming data packets.
+ Use it to ensure the continuity of streams by smoothing out packet arrival times during
+ periods of network congestion.
+ Measured in milliseconds.
+
+<div className="sdk-reference-member-title">
+
+### loss [#loss]
+
+<a className="sdk-reference-permalink" href="#loss" aria-label="Copy link to loss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">loss</span>
+
+</div>
+
+Packet loss in the video stream. Values are in the range 0..1, where 0 means no loss and 1 means full loss.
+
+<div className="sdk-reference-member-title">
+
+### packetsLost [#packetslost]
+
+<a className="sdk-reference-permalink" href="#packetslost" aria-label="Copy link to packetsLost" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">packetsLost</span>
+
+</div>
+
+Total number of video packets lost for the video stream.
+
+<div className="sdk-reference-member-title">
+
+### packetsReceived [#packetsreceived]
+
+<a className="sdk-reference-permalink" href="#packetsreceived" aria-label="Copy link to packetsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">packetsReceived</span>
+
+</div>
+
+Total number of packets received within the video stream.
+
+<div className="sdk-reference-member-title">
+
+### timestamp [#timestamp]
+
+<a className="sdk-reference-permalink" href="#timestamp" aria-label="Copy link to timestamp" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">timestamp</span>
+
+</div>
+
+Time at which the call statistics are collected (in UNIX timestamp format).

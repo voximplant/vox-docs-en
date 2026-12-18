@@ -1,0 +1,217 @@
+---
+title: "ConversationParticipant"
+subtitle: "Web SDK v4 API reference"
+---
+
+Interface that represents a participant of the conversation (see [Conversation.participants](/api-reference/websdk4/voximplant/messaging/conversation#participants).
+The default permissions for all participants are: write / edit / remove their own messages.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">ConversationParticipant</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### canEdit [#canedit]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canedit" aria-label="Copy link to canEdit" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canEdit</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user can edit own messages in the conversation. The permission is given by default.
+Could be changed only by the user that has the [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) or the [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner) permission.
+
+<div className="sdk-reference-member-title">
+
+### canEditAll [#caneditall]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#caneditall" aria-label="Copy link to canEditAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canEditAll</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user can edit other users' messages in the conversation.
+Could be changed only by the user that has the [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) or the [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner) permission.
+
+<div className="sdk-reference-member-title">
+
+### canManageParticipants [#canmanageparticipants]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canmanageparticipants" aria-label="Copy link to canManageParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canManageParticipants</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user can manage conversation participants: edit permissions and add/remove participants.
+Could be changed only by the user that has the [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) or the [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner) permission.
+
+<div className="sdk-reference-member-title">
+
+### canRemove [#canremove]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canremove" aria-label="Copy link to canRemove" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canRemove</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user can remove own messages in the conversation. The permission is given by default.
+Could be changed only by the user that has the [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) or the [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner) permission.
+
+<div className="sdk-reference-member-title">
+
+### canRemoveAll [#canremoveall]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canremoveall" aria-label="Copy link to canRemoveAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canRemoveAll</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user can remove other users' messages in the conversation.
+Could be changed only by the user that has the [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) or the [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner) permission.
+
+<div className="sdk-reference-member-title">
+
+### canWrite [#canwrite]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canwrite" aria-label="Copy link to canWrite" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canWrite</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user can write messages in the conversation. The permission is given by default.
+Could be changed only by the user that has the [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) or the [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner) permission.
+
+<div className="sdk-reference-member-title">
+
+### isOwner [#isowner]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#isowner" aria-label="Copy link to isOwner" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isOwner</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Optional. Whether a user is an owner of the conversation. There can be more than one owner in the conversation.
+An owner can edit the conversation and has all other permissions.
+
+<div className="sdk-reference-member-title">
+
+### lastRead [#lastread]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#lastread" aria-label="Copy link to lastRead" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">lastRead</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Optional. The sequence of the message event that is marked as last read by this user in the conversation.
+Participants mark events as read via [Conversation.markAsRead](/api-reference/websdk4/voximplant/messaging/conversation#markasread).
+Is '0' if the participant has not marked any event as read.
+
+<div className="sdk-reference-member-title">
+
+### userId [#userid]
+
+<a className="sdk-reference-permalink" href="#userid" aria-label="Copy link to userId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">userId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Messaging user id.

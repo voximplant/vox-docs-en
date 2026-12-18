@@ -1,0 +1,921 @@
+---
+title: "VIQualityIssueDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface to monitor issues that affect the call quality during a call.
+
+Quality issues are detected only if a call is connected. If a call is reconnecting, all previously detected issues (if any) are reset, their issue level is changed to [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VIQualityIssueDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectCodecMismatch:issueLevel:) [#calldiddetectcodecmismatchissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectcodecmismatchissuelevel" aria-label="Copy link to call(_:didDetectCodecMismatch:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectCodecMismatch&#160;codec:&#160;<span className="sdk-reference-token-type">String</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if the local video is encoded by a codec different from specified in [VICallSettings.preferredVideoCodec](/api-reference/iossdk2/call/vicallsettings#preferredvideocodec).
+
+Issue level is [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) if video is not sent,
+[VIQualityIssueLevel.major](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelmajor) in case of codec mismatch or [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone)
+if the issue is not detected.
+
+Possible reasons:
+1. The video is not sent for some reason. In this case the codec parameter is nil
+2. Different codecs are specified in the call endpoints
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectcodecmismatchissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectcodecmismatchissuelevel-parameter-codec">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**codec** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Codec that is currently used or nil if the video is not sent
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectcodecmismatchissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectHighMediaLatency:issueLevel:) [#calldiddetecthighmedialatencyissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetecthighmedialatencyissuelevel" aria-label="Copy link to call(_:didDetectHighMediaLatency:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectHighMediaLatency&#160;latency:&#160;<span className="sdk-reference-token-type">TimeInterval</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if network-based media latency is detected in the call. Network-based media latency
+is calculated based on rtt (round trip time) and jitter buffer. Latency refers to the time it
+takes a voice/video packet to reach its destination. Sufficient latency causes call participants
+to speak over the top of each other.
+
+Issue level may vary during the call.
+
+Possible reasons:
+1. Network congestion/delays
+2. Lack of bandwidth
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetecthighmedialatencyissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetecthighmedialatencyissuelevel-parameter-latency">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**latency** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">TimeInterval</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Network-based latency measured in milliseconds at the moment the issue triggered
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetecthighmedialatencyissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectIceDisconnected:) [#calldiddetecticedisconnected]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetecticedisconnected" aria-label="Copy link to call(_:didDetectIceDisconnected:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectIceDisconnected&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if the ICE connection is switched to the "disconnected" state during the call.
+
+Issue level is always [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical), because there is no media in the call
+until the issue is resolved.
+
+Event may be triggered intermittently and be resolved just as spontaneously on less reliable networks,
+or during temporary disconnections.
+
+Possible reasons:
+1. Network issues
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetecticedisconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetecticedisconnected-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectLocalVideoDegradation:targetSize:issueLevel:) [#calldiddetectlocalvideodegradationtargetsizeissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectlocalvideodegradationtargetsizeissuelevel" aria-label="Copy link to call(_:didDetectLocalVideoDegradation:targetSize:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectLocalVideoDegradation&#160;actualSize:&#160;<span className="sdk-reference-token-type">CGSize</span>,&#160;targetSize:&#160;<span className="sdk-reference-token-type">CGSize</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if the video resolution sent to the endpoint is lower than a captured video resolution.
+As a result it affects remote video quality on the remote participant side, but do not affect
+the quality of local video preview on the iOS application.
+
+The issue level may vary during the call.
+
+Possible reasons:
+1. High CPU load during the video call
+2. Network issues such as poor internet connection or low bandwidth
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlocalvideodegradationtargetsizeissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlocalvideodegradationtargetsizeissuelevel-parameter-actualsize">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**actualSize** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">CGSize</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sent frame size
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlocalvideodegradationtargetsizeissuelevel-parameter-targetsize">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**targetSize** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">CGSize</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Captured frame size
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlocalvideodegradationtargetsizeissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectLowBandwidth:targetBitrate:issueLevel:) [#calldiddetectlowbandwidthtargetbitrateissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectlowbandwidthtargetbitrateissuelevel" aria-label="Copy link to call(_:didDetectLowBandwidth:targetBitrate:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectLowBandwidth&#160;actualBitrate:&#160;<span className="sdk-reference-token-type">Double</span>,&#160;targetBitrate:&#160;<span className="sdk-reference-token-type">Double</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if the current bitrate is insufficient for sending video with the current resolution.
+
+Issue level may vary during the call. SDK may report [VIQualityIssueLevel.major](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelmajor) or
+[VIQualityIssueLevel.minor](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelminor) while detecting network capabilities right after the call start.
+
+Target bitrate depends on the sent video frame resolution. If the resolution of video frames
+sent is changed, target bitrate can also be changed (increased or degraded).
+
+It is not recommended to change the resolution or other video call parameters once the issue is
+detected; in such case, SDK tries to adapt to the current congestion automatically. Only if the issue level
+is constantly [VIQualityIssueLevel.major](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelmajor) or [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical), you can
+change the video call parameters.
+
+Issue may be triggered and constantly report [VIQualityIssueLevel.major](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelmajor) or
+[VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) if the application is running in the background.
+
+Possible reasons:
+1. Network issues
+2. Background state of an application
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlowbandwidthtargetbitrateissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlowbandwidthtargetbitrateissuelevel-parameter-actualbitrate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**actualBitrate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Double</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Actual bitrate. Measured in bits per second
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlowbandwidthtargetbitrateissuelevel-parameter-targetbitrate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**targetBitrate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Double</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Bitrate required to send video with the current resolution with a good quality.
+Measured in bits per second.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectlowbandwidthtargetbitrateissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectNoAudioReceiveOnStream:fromEndpoint:issueLevel:) [#calldiddetectnoaudioreceiveonstreamfromendpointissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectnoaudioreceiveonstreamfromendpointissuelevel" aria-label="Copy link to call(_:didDetectNoAudioReceiveOnStream:fromEndpoint:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectNoAudioReceiveOnStream&#160;audioStream:&#160;<span className="sdk-reference-token-type">[VIRemoteAudioStream](/api-reference/iossdk2/call/viremoteaudiostream)</span>,&#160;fromEndpoint&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if no audio is received on a remote audio stream.
+
+Issue level can be only [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) if the issue is detected or
+[VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) if the issue is not detected or resolved.
+
+If no audio receive is detected on several remote audio streams, the event is invoked
+for each of the remote audio streams with the issue.
+
+If the issue level is [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical), the event is not invoked with
+the level [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) in cases:
+1. The (conference) call ended
+2. The endpoint left the conference call - [VIEndpointDelegate.endpointDidRemove(_:)](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremove) is invoked
+
+The issue is not detected for the following cases:
+1. The endpoint put the call on hold via [VICall.setHold(_:completion:)](/api-reference/iossdk2/call/vicall#setholdcompletion)
+2. The endpoint stopped sending audio during a call via [VICall.sendAudio](/api-reference/iossdk2/call/vicall#sendaudio)
+
+Possible reasons:
+1. Poor internet connection on the client or the endpoint
+2. Connection lost on the endpoint
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnoaudioreceiveonstreamfromendpointissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnoaudioreceiveonstreamfromendpointissuelevel-parameter-audiostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRemoteAudioStream](/api-reference/iossdk2/call/viremoteaudiostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote audio stream the issue occured on
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnoaudioreceiveonstreamfromendpointissuelevel-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnoaudioreceiveonstreamfromendpointissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectNoAudioSignal:) [#calldiddetectnoaudiosignal]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectnoaudiosignal" aria-label="Copy link to call(_:didDetectNoAudioSignal:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectNoAudioSignal&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if no audio is captured by the microphone.
+
+Issue level can be only [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) if the issue is detected or
+[VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) if the issue is not detected or resolved.
+
+Possible reasons:
+1. Access to microphone is denied
+2. Category of AVAudioSession is not AVAudioSessionCategoryPlayAndRecord
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnoaudiosignal-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnoaudiosignal-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectNoVideoReceiveOnStream:fromEndpoint:issueLevel:) [#calldiddetectnovideoreceiveonstreamfromendpointissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectnovideoreceiveonstreamfromendpointissuelevel" aria-label="Copy link to call(_:didDetectNoVideoReceiveOnStream:fromEndpoint:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectNoVideoReceiveOnStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span>,&#160;fromEndpoint&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered if no video is received on a remote video stream.
+
+Issue level can be only [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) if the issue is detected or
+[VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) if the issue is not detected or resolved.
+
+If no receiving video is detected on several remote video streams, the event is invoked
+for each of the remote video streams with the issue.
+
+If the issue level is [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical), the event is not invoked with
+the level [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) in cases:
+1. The (conference) call ended
+2. The remote video stream has been removed - [VIEndpointDelegate.endpoint(_:didRemoveRemoteVideoStream:)](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream) is invoked
+3. The endpoint left the conference call  - [VIEndpointDelegate.endpointDidRemove(_:)](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremove) is invoked
+
+The issue is not detected for the following cases:
+1. The endpoint put the call on hold via [VICall.setHold(_:completion:)](/api-reference/iossdk2/call/vicall#setholdcompletion)
+2. The endpoint stopped sending video during a call via [VICall.setSendVideo(_:completion:)](/api-reference/iossdk2/call/vicall#setsendvideocompletion)
+3. Receiving video has been stopped on the remote video stream via [VIRemoteVideoStream.stopReceiving(completion:)](/api-reference/iossdk2/call/viremotevideostream#stopreceiving)
+
+Possible reasons:
+1. Poor internet connection on the client or the endpoint
+2. Connection lost on the endpoint
+3. The endpoint's application has been moved to the background state on an iOS device
+(camera usage is prohibited while in the background on iOS)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnovideoreceiveonstreamfromendpointissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnovideoreceiveonstreamfromendpointissuelevel-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream the issue occured on
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnovideoreceiveonstreamfromendpointissuelevel-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectnovideoreceiveonstreamfromendpointissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDetectPacketLoss:issueLevel:) [#calldiddetectpacketlossissuelevel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddetectpacketlossissuelevel" aria-label="Copy link to call(_:didDetectPacketLoss:issueLevel:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDetectPacketLoss&#160;packetLoss:&#160;<span className="sdk-reference-token-type">Double</span>,&#160;issueLevel&#160;level:&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>)
+
+</div>
+
+Triggered on packet loss detection. Packet loss can lead to missing of entire sentences,
+awkward pauses in the middle of a conversation or robotic voice during the call.
+
+Issue level may vary during the call.
+
+Possible reasons:
+1. Network congestion
+2. Bad hardware (parts of the network infrastructure)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectpacketlossissuelevel-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectpacketlossissuelevel-parameter-packetloss">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**packetLoss** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Double</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Average packet loss for 2.5 seconds
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddetectpacketlossissuelevel-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>

@@ -1,0 +1,865 @@
+---
+title: "Events"
+subtitle: "Web SDK v4 API reference"
+---
+
+The events that are triggered by [Client](/api-reference/websdk4/voximplant/client) instance. See the [getInstance](/api-reference/websdk4/voximplant/getinstance) method.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">const</span>&#160;<span className="sdk-reference-token-member">Events</span>
+
+</div>
+
+## Events
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ACDError [#acderror]
+
+<a className="sdk-reference-permalink" href="#acderror" aria-label="Copy link to ACDError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the Web SDK detects incorrect usage of the ACD module, e.g., usage of the same credentials in the different browsers or multiple browser windows. This event can also trigger when you make a request, reload the page and receive response after the page reloads.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acderror-parameter-action">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**action** <span className="sdk-reference-field-type"><span className="sdk-reference-token-member">getStatus</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-member">setStatus</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acderror-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ACDErrorCode](/api-reference/websdk4/voximplant/acderrorcode)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acderror-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acderror-parameter-status">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**status** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OperatorACDStatuses](/api-reference/websdk4/voximplant/operatoracdstatuses)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ACDStatusUpdated [#acdstatusupdated]
+
+<a className="sdk-reference-permalink" href="#acdstatusupdated" aria-label="Copy link to ACDStatusUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a contact center agent's status changes via SDK or within the contact center. Works both for SmartQueue and ACD v1.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acdstatusupdated-parameter-deferredstatus">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**deferredStatus** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OperatorACDStatuses](/api-reference/websdk4/voximplant/operatoracdstatuses)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acdstatusupdated-parameter-description">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**description** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acdstatusupdated-parameter-id">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**id** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="acdstatusupdated-parameter-status">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**status** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OperatorACDStatuses](/api-reference/websdk4/voximplant/operatoracdstatuses)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### AuthResult [#authresult]
+
+<a className="sdk-reference-permalink" href="#authresult" aria-label="Copy link to AuthResult" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after the [Client.login](/api-reference/websdk4/voximplant/client#login), [Client.loginWithOneTimeKey](/api-reference/websdk4/voximplant/client#loginwithonetimekey) and [Client.loginWithToken](/api-reference/websdk4/voximplant/client#loginwithtoken) methods call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="authresult-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AuthResultCode](/api-reference/websdk4/voximplant/authresultcode)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. Authentication result code.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="authresult-parameter-displayname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**displayName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. Authorized user's display name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="authresult-parameter-key">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**key** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. Use to calculate the hash parameter for [Client.loginWithOneTimeKey](/api-reference/websdk4/voximplant/client#loginwithonetimekey) method.
+Triggers the AuthResult event with the key after the [Client.requestOneTimeLoginKey](/api-reference/websdk4/voximplant/client#requestonetimeloginkey) method is called.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="authresult-parameter-result">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**result** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the refresh is successful
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="authresult-parameter-tokens">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**tokens** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LoginTokens](/api-reference/websdk4/voximplant/logintokens)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. New tokens structure
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ConnectionClosed [#connectionclosed]
+
+<a className="sdk-reference-permalink" href="#connectionclosed" aria-label="Copy link to ConnectionClosed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if a connection to Voximplant Cloud has been closed because of network problems or the [Client.disconnect](/api-reference/websdk4/voximplant/client#disconnect) function call.
+
+**See:** [Client.connect](/api-reference/websdk4/voximplant/client#connect), [Client.disconnect](/api-reference/websdk4/voximplant/client#disconnect)
+
+**See also**
+
+[Client.connect](/api-reference/websdk4/voximplant/client#connect), [Client.disconnect](/api-reference/websdk4/voximplant/client#disconnect)
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ConnectionEstablished [#connectionestablished]
+
+<a className="sdk-reference-permalink" href="#connectionestablished" aria-label="Copy link to ConnectionEstablished" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after connection to the Voximplant Cloud has been established successfully.
+
+**See:** [Client.connect](/api-reference/websdk4/voximplant/client#connect)
+
+**See also**
+
+[Client.connect](/api-reference/websdk4/voximplant/client#connect)
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ConnectionFailed [#connectionfailed]
+
+<a className="sdk-reference-permalink" href="#connectionfailed" aria-label="Copy link to ConnectionFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if a connection to the Voximplant cloud could not be established.
+
+**See:** [Client.connect](/api-reference/websdk4/voximplant/client#connect)
+
+**See also**
+
+[Client.connect](/api-reference/websdk4/voximplant/client#connect)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connectionfailed-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Failure reason description
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### IncomingCall [#incomingcall]
+
+<a className="sdk-reference-permalink" href="#incomingcall" aria-label="Copy link to IncomingCall" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when there is a new incoming call to current user
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="incomingcall-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Incoming call instance.
+See the [Call](/api-reference/websdk4/voximplant/call) interface for details
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="incomingcall-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. SIP headers received with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="incomingcall-parameter-video">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**video** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. Whether the caller initiated a video call
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MicAccessResult [#micaccessresult]
+
+<a className="sdk-reference-permalink" href="#micaccessresult" aria-label="Copy link to MicAccessResult" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="micaccessresult-parameter-fallback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**fallback** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="micaccessresult-parameter-result">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**result** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether access is granted
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="micaccessresult-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">MediaStream</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MediaStream object
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### PlaybackError [#playbackerror]
+
+<a className="sdk-reference-permalink" href="#playbackerror" aria-label="Copy link to PlaybackError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### PlaybackFinished [#playbackfinished]
+
+<a className="sdk-reference-permalink" href="#playbackfinished" aria-label="Copy link to PlaybackFinished" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after sound playback has been stopped.
+
+**See:** [Client.playToneScript](/api-reference/websdk4/voximplant/client#playtonescript), [Client.stopPlayback](/api-reference/websdk4/voximplant/client#stopplayback)
+
+**See also**
+
+[Client.playToneScript](/api-reference/websdk4/voximplant/client#playtonescript), [Client.stopPlayback](/api-reference/websdk4/voximplant/client#stopplayback)
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Reconnected [#reconnected]
+
+<a className="sdk-reference-permalink" href="#reconnected" aria-label="Copy link to Reconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when reconnection to the server is successful.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Reconnecting [#reconnecting]
+
+<a className="sdk-reference-permalink" href="#reconnecting" aria-label="Copy link to Reconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the SDK client loses connection with the Voximplant cloud and tries to reconnect, for example, when a customer's internet connection fails.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RefreshTokenResult [#refreshtokenresult]
+
+<a className="sdk-reference-permalink" href="#refreshtokenresult" aria-label="Copy link to RefreshTokenResult" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after the [LoginTokens.refreshToken](/api-reference/websdk4/voximplant/logintokens#refreshtoken) call
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokenresult-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AuthResultCode](/api-reference/websdk4/voximplant/authresultcode)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. Authentication result code.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokenresult-parameter-result">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**result** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the refresh is successful
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokenresult-parameter-tokens">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**tokens** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LoginTokens](/api-reference/websdk4/voximplant/logintokens)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. New tokens structure
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### SDKReady [#sdkready]
+
+<a className="sdk-reference-permalink" href="#sdkready" aria-label="Copy link to SDKReady" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after SDK has been successfully initialized after the [Client.init](/api-reference/websdk4/voximplant/client#init) function call
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sdkready-parameter-version">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**version** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+SDK version
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### SQError [#sqerror]
+
+<a className="sdk-reference-permalink" href="#sqerror" aria-label="Copy link to SQError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the Web SDK detects incorrect use of the SmartQueue module, e.g.,
+Using the same credentials in the different browsers or multiple browser's windows.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqerror-parameter-action">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**action** <span className="sdk-reference-field-type"><span className="sdk-reference-token-member">getStatus</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-member">setStatus</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqerror-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ACDErrorCode](/api-reference/websdk4/voximplant/acderrorcode)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqerror-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqerror-parameter-status">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**status** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OperatorACDStatuses](/api-reference/websdk4/voximplant/operatoracdstatuses)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### SQMessagingStatusUpdated [#sqmessagingstatusupdated]
+
+<a className="sdk-reference-permalink" href="#sqmessagingstatusupdated" aria-label="Copy link to SQMessagingStatusUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when SmartQueue messaging status of current user changed from SDK or from inside the SmartQueue messaging service.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqmessagingstatusupdated-parameter-deferredstatus">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**deferredStatus** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OperatorACDStatuses](/api-reference/websdk4/voximplant/operatoracdstatuses)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqmessagingstatusupdated-parameter-description">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**description** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqmessagingstatusupdated-parameter-id">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**id** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sqmessagingstatusupdated-parameter-status">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**status** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OperatorACDStatuses](/api-reference/websdk4/voximplant/operatoracdstatuses)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

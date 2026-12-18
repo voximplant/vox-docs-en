@@ -16,7 +16,7 @@ Manage incoming and outgoing SIP traffic between Voximplant and external PBXs, s
 
 ## How to call a third-party PBX
 
-To dial an external SIP address from your cloud scenario, use the [callSIP](/reference/voxengine/voxengine#callsip) method:
+To dial an external SIP address from your cloud scenario, use the [callSIP](/api-reference/voxengine/voxengine#callsip) method:
 
 ```javascript title="SIP call transport options"
 // Use default UDP transport
@@ -129,11 +129,11 @@ You can monitor registration health in the control panel:
 * **In progress**: Provisioning is underway (typically completes within 2 minutes).
 * **Failed**: The remote SIP proxy rejected registration. Check the error code in the control panel tooltip.
 
-Status change notifications can be dispatched via email or HTTP callbacks. Learn more in [Management API callbacks](/reference/management-api/callbacks).
+Status change notifications can be dispatched via email or HTTP callbacks. Learn more in [Management API callbacks](/platform/management-api/callbacks).
 
 ### Placing calls through a SIP registration
 
-To place an outgoing call through an active SIP registration, pass its `regId` to [VoxEngine.callSIP](/reference/voxengine/voxengine#callsip):
+To place an outgoing call through an active SIP registration, pass its `regId` to [VoxEngine.callSIP](/api-reference/voxengine/voxengine#callsip):
 
 ```javascript title="Outgoing call via SIP registration"
 const call = VoxEngine.callSIP("12125550199", {
@@ -141,7 +141,7 @@ const call = VoxEngine.callSIP("12125550199", {
 });
 ```
 
-You can obtain the `regId` from the control panel or via the [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations) Management API method.
+You can obtain the `regId` from the control panel or via the [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations) Management API method.
 
 ### Processing incoming calls from a SIP registration
 
@@ -159,8 +159,8 @@ Calls arriving via this registration automatically execute the scenario bound to
 
 Voximplant supports the following media codecs across SIP connections:
 
-* **Audio codecs**: G.729, G.722, G.711 (u-law and a-law), [Opus](/reference/voxengine/websocket-audio-encoding#opus), ILBC
-* **Video codecs**: H.264, [VP8](/reference/voxengine/video-codecs#vp8)
+* **Audio codecs**: G.729, G.722, G.711 (u-law and a-law), [Opus](/api-reference/voxengine/websocket-audio-encoding#opus), ILBC
+* **Video codecs**: H.264, [VP8](/api-reference/voxengine/video-codecs#vp8)
 
 The platform supports the following OpenSSL cipher suites for TLS encryption:
 
@@ -174,7 +174,7 @@ Blind transfers allow a callee to transfer an active call to another party witho
 
 In traditional telephony setups, a blind transfer (SIP `REFER`) requested by a third-party SIP endpoint initiated a separate call in a new session, where the transfer target always saw the transferor's number as the caller ID.
 
-With Voximplant's [handleBlindTransfer()](/reference/voxengine/call#handleblindtransfer) mode, you can control the third call leg directly within your existing cloud scenario session. This provides complete programmatic control over the transfer: you can customize the caller ID displayed to the transfer target (for example, setting [displayName](/reference/voxengine/call#displayname)), pass custom SIP headers, and handle failure fallbacks.
+With Voximplant's [handleBlindTransfer()](/api-reference/voxengine/call#handleblindtransfer) mode, you can control the third call leg directly within your existing cloud scenario session. This provides complete programmatic control over the transfer: you can customize the caller ID displayed to the transfer target (for example, setting [displayName](/api-reference/voxengine/call#displayname)), pass custom SIP headers, and handle failure fallbacks.
 
 ---
 
@@ -191,8 +191,8 @@ The CallEvents.BlindTransferRequested event provides the following parameters:
 
 To inform the transferor of the transfer status, invoke one of the following methods on the transferor's call object:
 
-* [notifyBlindTransferSuccess()](/reference/voxengine/call#notifyblindtransfersuccess): Signals that the transfer target has answered.
-* [notifyBlindTransferFailed()](/reference/voxengine/call#notifyblindtransferfailed): Signals that the transfer failed, passing a status code and reason description.
+* [notifyBlindTransferSuccess()](/api-reference/voxengine/call#notifyblindtransfersuccess): Signals that the transfer target has answered.
+* [notifyBlindTransferFailed()](/api-reference/voxengine/call#notifyblindtransferfailed): Signals that the transfer failed, passing a status code and reason description.
 
 ```javascript title="Handle blind transfer in existing session"
 VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
@@ -229,7 +229,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
 
 ### Transferring to a SIP address
 
-If you need to bridge the transfer to an external SIP URI using [callSIP](/reference/voxengine/voxengine#callsip) instead of routing to an application user with [callUser](/reference/voxengine/voxengine#calluser), extract the target destination from the incoming SIP headers:
+If you need to bridge the transfer to an external SIP URI using [callSIP](/api-reference/voxengine/voxengine#callsip) instead of routing to an application user with [callUser](/api-reference/voxengine/voxengine#calluser), extract the target destination from the incoming SIP headers:
 
 ```javascript title="Transfer call to a SIP endpoint"
 VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {

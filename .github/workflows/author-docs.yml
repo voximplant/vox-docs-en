@@ -1,4 +1,4 @@
-name: Author documentation
+name: Documentation checks
 on:
   pull_request:
   push:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  author-checks:
+  docs-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run check:reference
       - run: npm run check:author
         env:
           FERN_TOKEN: ${{ secrets.FERN_TOKEN }}

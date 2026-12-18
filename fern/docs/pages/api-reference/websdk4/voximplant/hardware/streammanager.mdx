@@ -1,0 +1,262 @@
+---
+title: "StreamManager"
+subtitle: "Web SDK v4 API reference"
+---
+
+Interface for extended management of local audio/video streams.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">StreamManager</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### get [#get]
+
+<a className="sdk-reference-permalink" href="#get" aria-label="Copy link to get" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">get</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamManager](/api-reference/websdk4/voximplant/hardware/streammanager)</span>
+
+</div>
+
+Gets the StreamManager instance
+
+<div className="sdk-reference-member-title">
+
+### getLocalMediaRenderers [#getlocalmediarenderers]
+
+<a className="sdk-reference-permalink" href="#getlocalmediarenderers" aria-label="Copy link to getLocalMediaRenderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getLocalMediaRenderers</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MediaRenderer](/api-reference/websdk4/voximplant/mediarenderer)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>
+
+</div>
+
+Lists the currently used containers for local audio and video streams.
+
+<div className="sdk-reference-member-title">
+
+### hideLocalVideo [#hidelocalvideo]
+
+<a className="sdk-reference-permalink" href="#hidelocalvideo" aria-label="Copy link to hideLocalVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hideLocalVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Turns off the local video. Use the [showLocalVideo](/api-reference/websdk4/voximplant/hardware/streammanager#showlocalvideo) method to turn on the local video.
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[HardwareEvents](/api-reference/websdk4/voximplant/hardware/hardwareevents)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Remove a handler for the specified event. The method is a shorter equivalent for *removeEventListener*. If a number of events has the same function as a handler, the method can be called multiple times with the same handler argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[HardwareEvents](/api-reference/websdk4/voximplant/hardware/hardwareevents)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[HardwareEvents](/api-reference/websdk4/voximplant/hardware/hardwareevents)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">EventListenerOption</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Register a handler for the specified event. The method is a shorter equivalent for *addEventListener*. One event can have more than one handler; handlers are executed in order of registration.
+Use the [StreamManager.off](/api-reference/websdk4/voximplant/hardware/streammanager#off) method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[HardwareEvents](/api-reference/websdk4/voximplant/hardware/hardwareevents)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">EventListenerOption</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### showLocalVideo [#showlocalvideo]
+
+<a className="sdk-reference-permalink" href="#showlocalvideo" aria-label="Copy link to showLocalVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">showLocalVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">placeOnDom</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MediaRenderer](/api-reference/websdk4/voximplant/mediarenderer)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Turns on the local video. The container for the local video elements should be specified in the
+[Config.localVideoContainerId](/api-reference/websdk4/voximplant/config#localvideocontainerid) field in the [Client.init](/api-reference/websdk4/voximplant/client#init) config.
+If not specified, local videos are appended to end of the *&lt;body>* element.
+Use the [hideLocalVideo](/api-reference/websdk4/voximplant/hardware/streammanager#hidelocalvideo) method to turn off local video.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="showlocalvideo-parameter-placeondom">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**placeOnDom** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateStreamSettings [#updatestreamsettings]
+
+<a className="sdk-reference-permalink" href="#updatestreamsettings" aria-label="Copy link to updateStreamSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateStreamSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatestreamsettings-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### isLocalVideoRequested [#islocalvideorequested]
+
+<a className="sdk-reference-permalink" href="#islocalvideorequested" aria-label="Copy link to isLocalVideoRequested" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isLocalVideoRequested</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>

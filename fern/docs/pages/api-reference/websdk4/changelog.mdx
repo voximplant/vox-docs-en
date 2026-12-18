@@ -1,0 +1,772 @@
+---
+title: "Changelog"
+subtitle: "Web SDK v4 API reference"
+---
+
+Voximplant Web SDK changelog
+
+<a className="sdk-reference-anchor" id="release-4-15-0-3039" />
+
+## [4.15.0-3039](https://www.npmjs.com/package/voximplant-websdk/v/4.15.0-3039) (latest)
+
+### New:
+
+- Introduce the [ACDStatusUpdated.deferredStatus](/api-reference/websdk4/voximplant/events#acdstatusupdated) and [SQMessagingStatusUpdated.deferredStatus](/api-reference/websdk4/voximplant/events#acdstatusupdated) event properties that represent the SQ status set after an active SQ task is completed
+
+- The following ACD / SQ errors are deprecated: [ACDErrorCode.StatusWillBeIgnored](/api-reference/websdk4/voximplant/acderrorcode#statuswillbeignored), [ACDErrorCode.MultipleOperations](/api-reference/websdk4/voximplant/acderrorcode#multipleoperations), [ACDErrorCode.MultipleCredentials](/api-reference/websdk4/voximplant/acderrorcode#multiplecredentials)
+
+### Fixes:
+
+- Calling [Client.getOperatorACDStatus](/api-reference/websdk4/voximplant/client#getoperatoracdstatus), [Client.setOperatorACDStatus](/api-reference/websdk4/voximplant/client#setoperatoracdstatus), [Client.getOperatorSQMessagingStatus](/api-reference/websdk4/voximplant/client#getoperatorsqmessagingstatus), or [Client.setOperatorSQMessagingStatus](/api-reference/websdk4/voximplant/client#setoperatorsqmessagingstatus) while a previous call is still in progress no longer rejects the original promise; earlier promises now remain pending until their operations complete
+
+- [Events.ACDStatusUpdated](/api-reference/websdk4/voximplant/events#acdstatusupdated) and [Events.SQMessagingStatusUpdated](/api-reference/websdk4/voximplant/events#sqmessagingstatusupdated) are now triggered correctly when a status change occurs from a separate Web SDK instance
+
+
+
+<a className="sdk-reference-anchor" id="release-4-14-0-3018" />
+
+## [4.14.0-3018](https://www.npmjs.com/package/voximplant-websdk/v/4.14.0-3018)
+
+### New:
+
+- Introduce [CallError.INTERNAL_ERROR](/api-reference/websdk4/voximplant/callerror#internal_error) and [CallError.FAILED_TO_CREATE_PEER_CONNECTION](/api-reference/websdk4/voximplant/callerror#failed_to_create_peer_connection) error codes
+
+### Improvements:
+
+- Improved error handling and throwing logic for calls and conferences
+
+
+
+<a className="sdk-reference-anchor" id="release-4-13-4-3014" />
+
+## [4.13.4-3014](https://www.npmjs.com/package/voximplant-websdk/v/4.13.4-3014)
+
+### Fixes:
+
+- Resolved an issue in Chrome 151 and later that prevented starting calls or performing mid-call actions (such as holding/resuming a call or toggling video)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-13-3-3012" />
+
+## [4.13.3-3012](https://www.npmjs.com/package/voximplant-websdk/v/4.13.3-3012)
+
+### Fixes:
+
+- Type error is thrown when a call is put on or off hold
+
+
+
+<a className="sdk-reference-anchor" id="release-4-13-2-3008" />
+
+## [4.13.2-3008](https://www.npmjs.com/package/voximplant-websdk/v/4.13.2-3008)
+
+### Improvements:
+
+- Internal audio settings improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-13-1-3005" />
+
+## [4.13.1-3005](https://www.npmjs.com/package/voximplant-websdk/v/4.13.1-3005)
+
+### Fixes:
+
+- The [Events.ConnectionClosed](/api-reference/websdk4/voximplant/events#connectionclosed) event is unexpectedly invoked
+
+
+
+<a className="sdk-reference-anchor" id="release-4-13-0-2998" />
+
+## [4.13.0-2998](https://www.npmjs.com/package/voximplant-websdk/v/4.13.0-2998)
+
+### New:
+
+- Introduce [ConnectionNode.NODE_13](/api-reference/websdk4/voximplant/connectionnode#node_13)
+
+### Improvements:
+
+- Internal audio settings improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-12-2-2994" />
+
+## [4.12.2-2994](https://www.npmjs.com/package/voximplant-websdk/v/4.12.2-2994)
+
+### Improvements:
+
+- Logs improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-12-1-2992" />
+
+## [4.12.1-2992](https://www.npmjs.com/package/voximplant-websdk/v/4.12.1-2992)
+
+### Improvements:
+
+- Bandwidth optimization for [SharingCall](/api-reference/websdk4/voximplant/sharingcall)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-12-0-2990" />
+
+## [4.12.0-2990](https://www.npmjs.com/package/voximplant-websdk/v/4.12.0-2990)
+
+### New:
+
+- Introduce the [SetOperatorACDStatusOptions](/api-reference/websdk4/voximplant/setoperatoracdstatusoptions) API
+
+### Improvements:
+
+- Reconnect stability enhancements
+
+- Stability improvements for calls establishment
+
+
+
+<a className="sdk-reference-anchor" id="release-4-11-2-2978" />
+
+## [4.11.2-2978](https://www.npmjs.com/package/voximplant-websdk/v/4.11.2-2978)
+
+### Fixes:
+
+- [MediaRender](/api-reference/websdk4/voximplant/mediarenderer) prints error logs on a call termination
+- Type error is thrown on a call termination
+- Video is not sent to a conference call after a camera device has changed
+
+### Improvements:
+
+- Stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-11-1-2965" />
+
+## [4.11.1-2965](https://www.npmjs.com/package/voximplant-websdk/v/4.11.1-2965)
+
+### Improvements:
+
+- Stability improvements for conference calls (Firefox browser)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-11-0-2960" />
+
+## [4.11.0-2960](https://www.npmjs.com/package/voximplant-websdk/v/4.11.0-2960)
+
+### New:
+
+- Introduce the [StatsReport.mos](/api-reference/websdk4/voximplant/statsreport#mos) API that provides the Mean Opinion Score (MOS) metric for audio in a call
+- Introduce the [Client.audioMediaTrackTransform](/api-reference/websdk4/voximplant/client#audiomediatracktransform) and [Client.videoMediaTrackTransform](/api-reference/websdk4/voximplant/client#videomediatracktransform) API to apply audio/video preprocessing for calls
+- Introduce the [ACDErrorCode](/api-reference/websdk4/voximplant/acderrorcode) API to differentiate ACD/SQ errors
+- Introduce [ConnectionNode.NODE_12](/api-reference/websdk4/voximplant/connectionnode#node_12)
+
+### Fixes:
+
+- Add ability to make calls from Chrome extensions
+- Connection stability improvements: if the connection to the first server has failed, the SDK tries to connect to other servers
+- [Events.ACDError](/api-reference/websdk4/voximplant/events#acderror) and [Events.SQError](/api-reference/websdk4/voximplant/events#sqerror) now provide more information about the failure ([ACDErrorCode](/api-reference/websdk4/voximplant/acderrorcode), action, and status)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-10-3-2934" />
+
+## [4.10.3-2934](https://www.npmjs.com/package/voximplant-websdk/v/4.10.3-2934)
+
+### Fixes:
+
+- Connection with the Voximplant Cloud is closed if multiple users/conversations/messaging events are requested within 5 seconds
+
+
+
+<a className="sdk-reference-anchor" id="release-4-10-2-2930" />
+
+## [4.10.2-2930](https://www.npmjs.com/package/voximplant-websdk/v/4.10.2-2930)
+
+### Fixes:
+
+- [CallEvents.InfoReceived](/api-reference/websdk4/voximplant/callevents#inforeceived) is not invoked
+
+
+
+<a className="sdk-reference-anchor" id="release-4-10-1-2927" />
+
+## [4.10.1-2927](https://www.npmjs.com/package/voximplant-websdk/v/4.10.1-2927)
+
+### Fixes:
+
+- No audio in calls in some cases
+
+
+
+<a className="sdk-reference-anchor" id="release-4-10-0-2922" />
+
+## [4.10.0-2922](https://www.npmjs.com/package/voximplant-websdk/v/4.10.0-2922)
+
+### Fixes:
+
+- Security enhancements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-9-1-2918" />
+
+## [4.9.1-2918](https://www.npmjs.com/package/voximplant-websdk/v/4.9.1-2918)
+
+### Improvements:
+
+- Allow to use a Proxy object with the [Call](/api-reference/websdk4/voximplant/call), [SharingCall](/api-reference/websdk4/voximplant/sharingcall), and [ViewerCall](/api-reference/websdk4/voximplant/viewercall) instances
+
+
+
+<a className="sdk-reference-anchor" id="release-4-9-0-2915" />
+
+## [4.9.0-2915](https://www.npmjs.com/package/voximplant-websdk/v/4.9.0-2915)
+
+### New:
+
+- Introduce the [AuthResultCode.InvalidState](/api-reference/websdk4/voximplant/authresultcode#invalidstate) error code
+- Introduce the [Conversation.retransmitEventsFrom](/api-reference/websdk4/voximplant/messaging/conversation#retransmiteventsfrom) and [Conversation.retransmitEventsTo](/api-reference/websdk4/voximplant/messaging/conversation#retransmiteventsto) API to request a number of conversation events
+- Introduce the [MessengerError.Error_10001](/api-reference/websdk4/voximplant/messaging/messengererror#error_10001) — invalid argument(s) error. The [Messaging](/api-reference/websdk4/voximplant/messaging/overview) API throws this error if the API parameter types mismatch
+
+### Fixes:
+
+- The [CallEvents.MessageReceived](/api-reference/websdk4/voximplant/callevents#messagereceived) event is invoked with the SDK internal messages
+- Conference calls are not established in the Firefox browser with a [CallSettings.simulcast](/api-reference/websdk4/voximplant/callsettings#simulcast) configuration
+- The [Call.sendVideo](/api-reference/websdk4/voximplant/call#sendvideo) and [Call.shareScreen](/api-reference/websdk4/voximplant/call#sharescreen) API fail in conference calls with a [CallSettings.simulcast](/api-reference/websdk4/voximplant/callsettings#simulcast) configuration in the Firefox browser
+- Stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-10-2896" />
+
+## [4.8.10-2896](https://www.npmjs.com/package/voximplant-websdk/v/4.8.10-2896)
+
+### Fixes:
+
+- No audio during calls caused by default audio device detection in Chrome
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-9-2892" />
+
+## [4.8.9-2892](https://www.npmjs.com/package/voximplant-websdk/v/4.8.9-2892)
+
+### Fixes:
+
+- Browser tab crash (Chrome, Safari) on start sending video in a video conference with simulcast enabled
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-8-2884" />
+
+## [4.8.8-2884](https://www.npmjs.com/package/voximplant-websdk/v/4.8.8-2884)
+
+### Fixes:
+
+- Audio stops sending if AirPods are disconnected during a call or conference
+
+- [HardwareEvents.DevicesUpdated](/api-reference/websdk4/voximplant/hardware/hardwareevents#devicesupdated) event is now triggered after the default and call audio devices are updated. It reduces the races in audio device management and allows to get the current audio device via [AudioDeviceManager.getCallAudioSettings](/api-reference/websdk4/voximplant/hardware/audiodevicemanager#getcallaudiosettings) or [AudioDeviceManager.getDefaultAudioSettings](/api-reference/websdk4/voximplant/hardware/audiodevicemanager#getdefaultaudiosettings) APIs when the event is triggered.
+
+- Stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-7-2871" />
+
+## [4.8.7-2871](https://www.npmjs.com/package/voximplant-websdk/v/4.8.7-2871)
+
+### Improvements:
+
+- Stability improvements for conference calls
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-6-2864" />
+
+## [4.8.6-2864](https://www.npmjs.com/package/voximplant-websdk/v/4.8.6-2864)
+
+### Improvements:
+
+- Stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-5-2860" />
+
+## [4.8.5-2860](https://www.npmjs.com/package/voximplant-websdk/v/4.8.5-2860)
+
+### Fixes:
+
+- Reconnection stability enhancements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-4-2849" />
+
+## [4.8.4-2849](https://www.npmjs.com/package/voximplant-websdk/v/4.8.4-2849)
+
+### Fixes:
+
+- Security enhancements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-3-2844" />
+
+## [4.8.3-2844](https://www.npmjs.com/package/voximplant-websdk/v/4.8.3-2844)
+
+### Fixes:
+
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-2-2841" />
+
+## [4.8.2-2841](https://www.npmjs.com/package/voximplant-websdk/v/4.8.2-2841)
+
+### Fixes:
+
+- [Client.requestOneTimeLoginKey](/api-reference/websdk4/voximplant/client#requestonetimeloginkey) promise is not rejected if a Voximplant username is incorrect
+- [Client.connect](/api-reference/websdk4/voximplant/client#connect) promise is not rejected if the connection to a specified server is failed
+
+### Improvements:
+
+- SDK logs improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-1-2819" />
+
+## [4.8.1-2819](https://www.npmjs.com/package/voximplant-websdk/v/4.8.1-2819)
+
+### Fixes:
+
+- [ConnectionNode](/api-reference/websdk4/voximplant/connectionnode) validation error for [Client.init](/api-reference/websdk4/voximplant/client#init) API is now correctly handled in Promise.catch
+- Improvements and bugfix for the process of restoring the connection to the Voximplant Cloud
+
+
+
+<a className="sdk-reference-anchor" id="release-4-8-0-2803" />
+
+## [4.8.0-2803](https://www.npmjs.com/package/voximplant-websdk/v/4.8.0-2803)
+
+### BREAKING CHANGES
+
+- [ClientConfig.node](/api-reference/websdk4/voximplant/config#node) parameter is now required for SDK initialization
+
+### Fixes:
+
+- Promises for the [Client.setOperatorACDStatus](/api-reference/websdk4/voximplant/client#setoperatoracdstatus), [Client.setOperatorSQMessagingStatus](/api-reference/websdk4/voximplant/client#setoperatorsqmessagingstatus), [Client.getOperatorACDStatus](/api-reference/websdk4/voximplant/client#getoperatoracdstatus), and [Client.getOperatorSQMessagingStatus](/api-reference/websdk4/voximplant/client#getoperatorsqmessagingstatus) APIs are in pending state if the connection to the Voximplant Cloud is lost and cannot be restored
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-8-2795" />
+
+## [4.7.8-2795](https://www.npmjs.com/package/voximplant-websdk/v/4.7.8-2795)
+
+### Improvements:
+
+- Logs improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-7-2788" />
+
+## [4.7.7-2788](https://www.npmjs.com/package/voximplant-websdk/v/4.7.7-2788)
+
+### Fixes:
+
+- [HardwareEvents.DevicesUpdated](/api-reference/websdk4/voximplant/hardware/hardwareevents#devicesupdated) is not triggered on audio/video devices change
+- [Events.IncomingCall](/api-reference/websdk4/voximplant/events#incomingcall) is triggered with the call parameter undefined if the call has been ended quickly
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-6-2772" />
+
+## [4.7.6-2772](https://www.npmjs.com/package/voximplant-websdk/v/4.7.6-2772)
+
+### New:
+
+- Introduce [ClientState.RECONNECTING](/api-reference/websdk4/voximplant/clientstate#reconnecting)
+- Introduce [ConnectionNode.NODE_11](/api-reference/websdk4/voximplant/connectionnode#node_11)
+- Introduce [AuthResultCode](/api-reference/websdk4/voximplant/authresultcode) enum that describes error codes for [AuthResult](/api-reference/websdk4/voximplant/events#authresult) event
+
+### Fixes:
+
+- [Client.getClientState](/api-reference/websdk4/voximplant/client#getclientstate) returns incorrect client state in some cases
+- Promise for the following methods is not rejected if connection to the Voximplant Cloud is lost in logging in state and the connection cannot be restored: [Client.login](/api-reference/websdk4/voximplant/client#login), [Client.loginWithOneTimeKey](/api-reference/websdk4/voximplant/client#loginwithonetimekey), [Client.loginWithToken](/api-reference/websdk4/voximplant/client#loginwithtoken), [Client.requestOneTimeLoginKey](/api-reference/websdk4/voximplant/client#requestonetimeloginkey)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-5-2713" />
+
+## [4.7.5-2713](https://www.npmjs.com/package/voximplant-websdk/v/4.7.5-2713)
+
+### Fixes:
+
+- Audio or video devices change after a call or conference end leads to microphone and/or camera activation
+- Error log “404 (Not found)” appears in the console after a call or conference has ended.
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-4-2701" />
+
+## [4.7.4-2701](https://www.npmjs.com/package/voximplant-websdk/v/4.7.4-2701)
+
+### Fixes:
+
+- Local video rendering stops on camera change in iPhone Safari/iPhone Chrome
+- SDK logs improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-3-2693" />
+
+## [4.7.3-2693](https://www.npmjs.com/package/voximplant-websdk/v/4.7.3-2693)
+
+### Fixes:
+
+- Safari: Changing an audio device during an active call/conference causes no audio for the client
+- [CallState](/api-reference/websdk4/voximplant/callstate) enum is not available
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-2-2685" />
+
+## [4.7.2-2685](https://www.npmjs.com/package/voximplant-websdk/v/4.7.2-2685)
+
+### Fixes:
+
+- Changing the audio device in a call or a conference while the microphone is muted causes the microphone to be unmuted
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-1-2672" />
+
+## [4.7.1-2672](https://www.npmjs.com/package/voximplant-websdk/v/4.7.1-2672)
+
+### Fixes:
+
+- SDK initialization error caused a new [Config.node](/api-reference/websdk4/voximplant/config#node) parameter
+
+- [Config](/api-reference/websdk4/voximplant/config) parameter for [Client.init](/api-reference/websdk4/voximplant/client#init) API is now optional to match JS and TS signatures
+
+
+
+<a className="sdk-reference-anchor" id="release-4-7-0-2665" />
+
+## [4.7.0-2665](https://www.npmjs.com/package/voximplant-websdk/v/4.7.0-2665)
+
+### New:
+
+- Introduce [ConnectionNode](/api-reference/websdk4/voximplant/connectionnode) enum to specify the account node on SDK initialization via [Config.node](/api-reference/websdk4/voximplant/config#node)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2654" />
+
+## [4.6.3-2654](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2654)
+
+### Fixes:
+
+- SDK throws an error if [Client.disconnect](/api-reference/websdk4/voximplant/client#disconnect) is called while a call is ending (but not ended)
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2632" />
+
+## [4.6.3-2632](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2632) (beta), [4.6.3-2641](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2641)
+
+### New
+
+- [OperatorACDStatuses.Banned](/api-reference/websdk4/voximplant/operatoracdstatuses#banned) and [OperatorACDStatuses.Dialing](/api-reference/websdk4/voximplant/operatoracdstatuses#dialing) are added
+
+### Fixes
+
+- One way audio in a call or conference call after a participant has connected or disconnected the audio device previously used
+- Logs improvements
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2619" />
+
+## [4.6.3-2619](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2619) (beta)
+
+### New:
+
+- Introduce [Call.isMicrophoneMuted](/api-reference/websdk4/voximplant/call#ismicrophonemuted) API to get the mute status of the current user in a call/conference
+
+### Fixes
+
+- Camera indicator is active if enable video is failed for some reason during a call or a conference
+
+- [Config.rtcStatsCollectionInterval](/api-reference/websdk4/voximplant/config#rtcstatscollectioninterval) does not affect the interval for call statistics collection
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2609" />
+
+## [4.6.3-2609](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2609) (beta)
+
+### Fixes
+
+- Additional logs and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2605" />
+
+## [4.6.3-2605](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2605) (beta)
+
+### Fixes
+
+- Call statistics is empty or incomplete in conference calls
+- Echo cancellation, noise suppression, and automatic gain control are now enabled by default
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2602" />
+
+## [4.6.3-2602](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2602)
+
+### Fixes
+
+- [Call.hangup](/api-reference/websdk4/voximplant/call#hangup) does not end the call/conference if it is called just after [Client.call](/api-reference/websdk4/voximplant/client#call) or [Client.callConference](/api-reference/websdk4/voximplant/client#callconference)
+- [Call.sendVideo](/api-reference/websdk4/voximplant/call#sendvideo) is failed sometimes in a video conference with simulcast enabled
+- Payload parameter is now optional for [Conversation.sendMessage](/api-reference/websdk4/voximplant/messaging/conversation#sendmessage) API
+- Improvements for audio and video device change during an active call/conference
+- [CallEvents.SharingStopped](/api-reference/websdk4/voximplant/callevents#sharingstopped) is not invoked, if [Call.stopSharingScreen](/api-reference/websdk4/voximplant/call#stopsharingscreen) is completed successfully
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2575" />
+
+## [4.6.3-2575](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2575) (beta)
+
+### Fixes
+
+- Bugfixes and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2571" />
+
+## [4.6.3-2571](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2571) (beta)
+
+### Fixes
+
+- Bugfixes and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2560" />
+
+## [4.6.3-2560](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2560) (beta)
+
+### Fixes
+
+- Promise returned by [Call.stopSharingScreen](/api-reference/websdk4/voximplant/call#stopsharingscreen) is always in the pending state if the screen sharing has been started in a video conference.
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2556" />
+
+## [4.6.3-2556](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2556) (beta)
+
+### New
+
+- Add ability to [Call.answer](/api-reference/websdk4/voximplant/call#answer) with H264 codec.
+
+### Fixes
+
+- [CallEvents.MessageReceived](/api-reference/websdk4/voximplant/callevents#messagereceived) is not invoked if a message is sent in a conference call
+- [Client.getClientState](/api-reference/websdk4/voximplant/client#getclientstate) returns incorrect client state in some cases
+- Stop sending video on web does not trigger the event on mobile SDK
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-3-2538" />
+
+## [4.6.3-2538](https://www.npmjs.com/package/voximplant-websdk/v/4.6.3-2538) (beta)
+
+### New
+
+- [Client.init](/api-reference/websdk4/voximplant/client#init) throws an error if the web application is running on insecure origin.
+
+### Fixes
+
+- Setting [outputId](/api-reference/websdk4/voximplant/audioparams#outputid) with other paramaters along via [AudioDeviceManager.setCallAudioSettings](/api-reference/websdk4/voximplant/hardware/audiodevicemanager#setcallaudiosettings) can cause an error
+- Information about ICE servers appears in the console logs regardless of [showDebugInfo](/api-reference/websdk4/voximplant/config#showdebuginfo)
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-2" />
+
+## [4.6.2](https://www.npmjs.com/package/voximplant-websdk/v/4.6.2-2519)
+
+### BREAKING CHANGES
+
+- [MediaRenderer.enable](/api-reference/websdk4/voximplant/mediarenderer#enable) and [MediaRenderer.disable](/api-reference/websdk4/voximplant/mediarenderer#disable) return type `void` instead of `Promise<void>`
+
+### New
+
+- New API for to specify the audio and video codecs that can be used for calls:
+  * [Client.limitAudioCodecs()](/api-reference/websdk4/voximplant/client#limitaudiocodecs)
+  * [Client.limitVideoCodecs()](/api-reference/websdk4/voximplant/client#limitvideocodecs).
+- New events [EndpointEvents.MediaRendererDisabled](/api-reference/websdk4/voximplant/endpointevents#mediarenderdisabled) and [EndpointEvents.MediaRendererEnabled](/api-reference/websdk4/voximplant/endpointevents#mediarenderenabled) to handle remote video receive stop and start in the conference calls. Remote video receive can be stopped:
+  * manually by [MediaRenderer.disable](/api-reference/websdk4/voximplant/mediarenderer#disable) API
+  * automatically by the Voximplant Cloud if the Voximplant Cloud has detected a network issue on the client
+- [MediaRendererDisablingReason](/api-reference/websdk4/voximplant/mediarenderdisablingreason) enum provides the information about the reason why remote video receive is stopped.
+
+### Fixes
+
+- Auto gain control, echo cancellation, and noise suppresion cannot be disabled via [AudioDeviceManager.setCallAudioSettings](/api-reference/websdk4/voximplant/hardware/audiodevicemanager#setcallaudiosettings) or [AudioDeviceManager.setDefaultAudioSettings()](/api-reference/websdk4/voximplant/hardware/audiodevicemanager#setdefaultaudiosettings).
+- [CallEvents.Connected](/api-reference/websdk4/voximplant/callevents#connected) event is not triggered for transferred calls.
+- If multiple calls are connected at the same and one of the call is ended, local video is no more sending in other active calls.
+- [Viewers](/api-reference/websdk4/voximplant/client#joinasviewer) in [mixed](https://voximplant.com/docs/references/voxengine/endpointoptions#mode) audio conferences cannot hear each other.
+- Audio is not sent in a conference call initiated via [Client.joinAsSharing()](/api-reference/websdk4/voximplant/client#joinassharing) with audio send enabled.
+- [MediaRenderer.requestVideoSize()](/api-reference/websdk4/voximplant/mediarenderer#requestvideosize) now returns `Promise<void>`.
+- If screen sharing is enabled in a call and a call is put on hold via [Call.setActive()](/api-reference/websdk4/voximplant/call#setactive), screen sharing video is still sending.
+- Local video cannot be sent in a call after previously being stopped in several browsers.
+- Local video is not sent in a call if [VideoFlags.receiveVideo](/api-reference/websdk4/voximplant/videoflags#receivevideo) or [VideoFlags.sendVideo](/api-reference/websdk4/voximplant/videoflags#sendvideo) are not set for [Call.answer()](/api-reference/websdk4/voximplant/call#answer) API.
+- Failed to resume a call via [Call.setActive()](/api-reference/websdk4/voximplant/call#setactive) API in a Firefox browser.
+- [Call.sendVideo()](/api-reference/websdk4/voximplant/call#sendvideo) rejects the promise if the API is called with non-boolean argument.
+- Bugfix and stability improvements
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-1" />
+
+## [4.6.1](https://www.npmjs.com/package/voximplant-websdk/v/4.6.1-2394)
+
+### BREAKING CHANGES
+
+- The `Call.shareScreen` method now has no arguments. Screen sharing now replaces user video by default. To share device screen simultaneously with user video in a conference, use the `Client.joinAsSharing` method
+
+### New
+
+- Added `EndpointEvents` for `ViewerCall`
+
+### Fixes
+
+- Server reinvites messages caused a held call to unhold
+- Toggling `Call.sendVideo` crashed calls in iPad Chrome
+- The last video frame remained after the call ended
+- Setting `Call.sendVideo` to true after screen sharing didn't work in call with sendVideo set to false
+- Could not change camera on mobile devices
+- Unmute didn't work on iPad
+- Camera was not released after hangup if the SDK was disconnected immediately
+- A sharing call didn't hang up via the native browser component
+- Firefox users received 'peerConnection.setConfiguration is not a function' error
+- Trying to play/load an html media element without checking load media state caused a conflict
+- DTLS issues with incoming calls
+- Getting wrong state from `Client.getClientState()`
+- The caller didn't see the remote video after the call was transferred
+- Clients didn't hear sound from PSTN call after sending dial tones
+- `Events.SQMessagingStatusUpdated` event didn't trigger
+- Calls didn't hang up after calling `Client.disconnect()`
+- No sound in mixed audio conferences
+- `CameraManager.setCallVideoSettings` and `AudioDeviceManager.setCallAudioSettings` promises resolved before completion
+- The statistics module crashed after camera change in Chrome
+- Duplicated existing `MediaRenderer`s in the `ViewerCall`
+- Changing acd/smartqueue status caused an error
+- Prevent ICE restart for p2p incoming call
+
+
+
+<a className="sdk-reference-anchor" id="release-4-6-0" />
+
+## [4.6.0](https://www.npmjs.com/package/voximplant-websdk/v/4.6.0-2340)
+
+### BREAKING CHANGES
+
+- `Client.init` feature does not require media devices access anymore. SDK now requests microphone and camera access only at the call/conference start
+- Removed [callstats.io](https://callstats.io/) integration
+- Removed `CallEvents`: `QualityIssueCodecMismatch`, `QualityIssueHighMediaLatency`, `QualityIssueICEDisconnected`, `QualityIssueLocalVideoDegradation`, `QualityIssuePacketLoss`
+- New Statistics module
+
+### New
+
+- Added a fallback flag to the `Events.MicAccessResult` event that shows when SDK fails to get user device configuration and loads defaults
+- Added Insertable streams support for `MediaStreamTrack`
+- Added the `CallEvent.SharingStopped` for tracking when the screen sharing stopped
+- Added enabling/disabling an incoming media stream from the server in the conference simulcast mode
+- Added automatic reconnection when a user lost connection or switched between networks
+- Added the `Client.joinAsSharing` method that allows users to connect to a conference as a separate screen sharing member
+- Reduced the simulcast lowest quality layer to 320p
+- Added voice activity detection for the conference simulcast mode
+
+### Fixes
+
+- Extra spaces in SDP MediaAttribute led to problems with video on MacOS
+- Added an error notification when creating a call/conference via a non-secured (http) connection
+- `Client.init` resolved before completion
+- `Call.sendVideo` resolved before the server accepted the new video state
+- MediaStreamTracks didn't stop after the peer connection was closed
+- After `Client.disconnect` a user got an error that login operation is already in progress
+- serverIP parameter usage for `Client.init` was unavailable
+- Inability to change audio devices during the call
+- The video didn't restore after minimizing the browser window
+- iPhone users got black frame instead of the remote video during calls with desktop Safari
+- `Call.unmuteMicrophone` in Safari didn't work if called shortly with `Call.sendVideo(true)`
+- `Client.joinAsSharing` caused infinite reinvites in Firefox
+- The `SharingStopped` event didn't work if the screen sharing had `showLocalVideo` flag
+- `Call.stopSharingScreen` didn't work when the screen sharing was initiated by the side that answered the call
+- Re-enable video for calls didn't work in a Safari + Chrome call
+- `CallEvents.MessageReceived` event didn't trigger if a user joined as a viewer
+- Camera was not released after the conference
+- Calls with video:false generated extra SDP sections
+- There was no dtmf tones on the remote side
+- Dial tones were not audible, though after the answer the voice is audible from both sides
+- Screen sharing didn't work if a call started without video
+- Users had black frame when an iPhone Safari user toggled video
+- `Call.shareScreen` with replaceTrack flag resolved before the track was replaced
+- In Android Chrome incoming video didn't play if the h264 codec was used
+- Simulcast mode didn't work if users join the conference without sending video
+- `Endpoint.displayName` displayed incorrectly for the `ViewerCall`
+- Changing camera didn't work for the local video
+- Join a conference in the simulcast mode as a viewer crashed the conference
+- Toggling video in the iPhone Safari crashed the conference in the simulcast mode
+
+
+
+<a className="sdk-reference-anchor" id="release-4-5-0" />
+
+## [4.5.0](https://www.npmjs.com/package/voximplant-websdk/v/4.5.0-2227)
+
+### New
+
+- Simulcast support for conference calls
+- WebRTC Insertable Streams support
+- Ability to join a conference as a viewer without audio/video requests
+- aspectRatio constraint for `CameraParams`
+- Ability to use existing video and audio HTML elements as render targets
+
+### Fixes
+
+- Had a highlighted camera icon even after the conference was over
+- Had an unnecessary video sdp section for `Client.call({video:false})`
+- Didn't have DTMF tones on the remote side
+- Progress tone couldn't be heard when calling PSTN
+- Audio/video streams couldn't be updated for iPhone because of IOSCacheManager
+- Didn't have necessary restrictions on shareScreen for simulcast
+- Wasn't possible to change the camera for local video
+- Had an issue with voiceActivityDetection
+- Re-enabling video didn't work for iPhone
+- sendVideo didn't work for a regular call
+- Had bitrate limits on the high layer for simulcast
+- Had an error in maxLayersCount
+- `Call.scaleVideoResolutionDownBy` and safari PN were disabled
+- Codecs on different devices for simulcast were incompatible
+- `Endpoint`s were added before receiving notifications from `MediaRenderer`
+- Didn't have reinvite when replacing a track

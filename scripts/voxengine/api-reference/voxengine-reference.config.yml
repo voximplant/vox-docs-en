@@ -1,0 +1,2076 @@
+# Source of truth for the generated VoxEngine API Reference navigation.
+# `npm run api-ref:voxengine` copies these groups, slug overrides, and page
+# overrides into `fern/docs.yml`. Edit this file instead of the generated
+# VoxEngine navigation block in `fern/docs.yml`.
+#
+# Empty branded classes (`declare class X {}`) have no members. Treat them
+# explicitly instead of emitting a title-only page:
+#   see-also  — keep the type page, always render JSDoc + a Card to `target`
+#   redirect  — drop the page, nav link + public redirect to `target`
+emptyTypePages:
+  ASRModel:
+    mode: see-also
+    target: ASRModelList
+  ASRProfile:
+    mode: see-also
+    target: ASRProfileList
+  Voice:
+    mode: see-also
+    target: VoiceList
+# Top-level `declare function` / `declare type` have no class host. One Runtime
+# page instead of a nav item per helper. Nav token: ScenarioGlobals.
+globalFunctionsPage:
+  title: Scenario globals
+  slug: scenario-globals
+  subtitle: Top-level functions and type aliases available in every VoxEngine scenario.
+# Cards on auto-generated namespace indexes. Keys are qualified names
+# (`Sarvam`, not a nested `ASRModelList.Sarvam`). A full `pages:` entry would
+# replace the namespace renderer, so guide links for an otherwise generated page live here.
+namespaceRelatedGuides:
+  Sarvam:
+    - title: Sarvam realtime STT
+      icon: fa-duotone fa-microphone
+      href: /feature-guides/speech/sarvam-stt
+      body: Transcribe a live call with Sarvam speech recognition.
+    - title: Sarvam realtime TTS
+      icon: fa-duotone fa-volume-high
+      href: /feature-guides/speech/sarvam-tts
+      body: Stream text into a call with the Sarvam TTS player.
+enumValueDescriptions:
+  ASREvents:
+    InterimResult: >-
+      Triggers when speech-to-text returns a partial transcript. With Sarvam, set
+      `request.stream_type` to `fast` or `balanced` (the default) to receive this
+      event. For other providers that support interim results, set
+      `ASRParameters.interimResults` to **true**.
+navigation:
+  overviewIcon: fa-duotone fa-list-check
+  overrides:
+    Cartesia:
+      section: Cartesia
+      slug: cartesia
+      path: docs/pages/api-reference/voxengine/cartesia/index.mdx
+      contents:
+        - page: RealtimeTTSPlayer
+          path: docs/pages/api-reference/voxengine/cartesia/realtime-tts-player.mdx
+    Deepgram:
+      section: Deepgram
+      slug: deepgram
+      contents:
+        - page: Overview
+          path: docs/pages/api-reference/voxengine/deepgram/index.mdx
+        - page: RealtimeTTSPlayer
+          path: docs/pages/api-reference/voxengine/deepgram/realtime-tts-player.mdx
+    ElevenLabs:
+      section: ElevenLabs
+      slug: elevenlabs
+      contents:
+        - page: Overview
+          path: docs/pages/api-reference/voxengine/elevenlabs/index.mdx
+        - page: RealtimeTTSPlayer
+          path: docs/pages/api-reference/voxengine/elevenlabs/realtime-tts-player.mdx
+    Inworld:
+      section: Inworld
+      slug: inworld
+      path: docs/pages/api-reference/voxengine/inworld/index.mdx
+      contents:
+        - page: Events
+          path: docs/pages/api-reference/voxengine/inworld/events.mdx
+        - page: RealtimeAPIClient
+          path: docs/pages/api-reference/voxengine/inworld/realtime-api-client.mdx
+        - page: RealtimeAPIEvents
+          path: docs/pages/api-reference/voxengine/inworld/realtime-api-events.mdx
+    OpenAI:
+      section: OpenAI
+      slug: openai
+      contents:
+        - page: Overview
+          path: docs/pages/api-reference/voxengine/openai/index.mdx
+        - page: RealtimeAPIClientType
+          path: docs/pages/api-reference/voxengine/openai/realtime-api-client-type.mdx
+    XAI:
+      section: XAI
+      slug: xai
+      contents:
+        - page: Overview
+          path: docs/pages/api-reference/voxengine/xai/index.mdx
+        - page: RealtimeTTSPlayer
+          path: docs/pages/api-reference/voxengine/xai/realtime-tts-player.mdx
+    WebSocket:
+      slug: websocket
+    WebSocketAudioEncoding:
+      slug: websocket-audio-encoding
+    WebSocketCloseCode:
+      slug: websocket-close-code
+    WebSocketEvents:
+      slug: websocket-events
+    WebSocketReadyState:
+      slug: websocket-ready-state
+  groups:
+    - section: Runtime and modules
+      slug: runtime-and-modules
+      skipSlug: true
+      icon: fa-duotone fa-layer-group
+      items:
+        - VoxEngine
+        - ScenarioGlobals
+        - Modules
+        - AppEvents
+        - TerminationStatus
+        - ApplicationStorage
+        - Logger
+        - Crypto
+        - Net
+        - MeasurementProtocol
+        - VoximplantAPI
+    - section: Calls and telephony
+      slug: calls-and-telephony
+      skipSlug: true
+      icon: fa-duotone fa-phone
+      items:
+        - Call
+        - Endpoint
+        - Conference
+        - ConferenceDirection
+        - ConferenceEvents
+        - ConferenceMode
+        - ConferenceRecorder
+        - PhoneNumber
+        - DTMFType
+        - VideoCodecs
+    - section: Media playback and recording
+      slug: media-playback-and-recording
+      skipSlug: true
+      icon: fa-duotone fa-circle-play
+      items:
+        - Player
+        - PlayerEvents
+        - StreamingAgent
+        - StreamingAgentEvents
+        - SequencePlayer
+        - SequencePlayerEvents
+        - Recorder
+        - RecorderDirection
+        - RecorderEvents
+        - RecorderLabelFont
+        - RecorderLabelPosition
+        - RecorderLabelTextAlign
+        - RecorderLayout
+        - RecorderObjectFit
+        - RecorderProfile
+        - RecordExpireTime
+        - AudioQuality
+        - URLPlayerRequestMethod
+    - section: Speech, STT, and TTS
+      slug: speech-asr-and-tts
+      skipSlug: true
+      icon: fa-duotone fa-microphone
+      items:
+        - ASR
+        - ASRDictionary
+        - ASREvents
+        - ASRLanguage
+        - ASRModel
+        - ASRModelList
+        - ASRProfile
+        - ASRProfileList
+        - Voice
+        - VoiceList
+        - TranscriptionProvider
+        - TTSEffectsProfile
+        - VoxTTS
+        - VoxTTSModelList
+        - VoxTTSVoiceList
+        - Hush
+        - Silero
+        - DialogflowLanguage
+        - DialogflowModel
+        - DialogflowModelVariant
+        - DialogflowSsmlVoiceGender
+    - section: Voice AI
+      slug: voice-ai
+      skipSlug: true
+      icon: fa-duotone fa-sparkles
+      items:
+        - AI
+        - AMD
+        - Agentic
+        - Cartesia
+        - CCAI
+        - Deepgram
+        - ElevenLabs
+        - Gemini
+        - Google
+        - Inworld
+        - Jev
+        - OpenAI
+        - Pipecat
+        - QwenCloud
+        - Sarvam
+        - Ultravox
+        - XAI
+        - MCP
+    - section: WebSocket and protocol integrations
+      slug: websocket-and-protocol-integrations
+      skipSlug: true
+      icon: fa-duotone fa-plug
+      items:
+        - WebSocket
+        - WebSocketAudioEncoding
+        - WebSocketCloseCode
+        - WebSocketEvents
+        - WebSocketReadyState
+    - section: Queues and routing
+      slug: queues-and-routing
+      skipSlug: true
+      icon: fa-duotone fa-list-ol
+      items:
+        - CallList
+        - ACDEvents
+        - ACDRequest
+        - SmartQueueEvents
+        - SmartQueueOperatorSettingsMode
+        - SmartQueueTask
+        - TaskWaitingCode
+
+pages:
+  - symbol: Call
+    title: Call
+    subtitle: Represents an audio or video call.
+    paramsLayout: table
+    simplifySignatures: true
+    inlineSignatureParams: true
+    intro:
+      - The `Call` object represents one audio or video call leg in a VoxEngine scenario. It is typically received from call events or returned by dialing APIs, then methods such as `answer`, `sendMediaTo`, `record`, and `addEventListener` are called on that call instance. Related event names, event payloads, and parameter objects are documented on this page because they describe the same call lifecycle.
+    relatedGuides:
+      - title: Calls and sessions
+        icon: fa-duotone fa-phone-volume
+        href: /platform/voxengine/calls-and-sessions
+        body: Understand call legs, sessions, and media units in VoxEngine.
+      - title: Incoming calls
+        icon: fa-duotone fa-phone-arrow-down-left
+        href: /getting-started/incoming-vs-outgoing/incoming-calls
+        body: Start from the standard incoming call pattern.
+      - title: Outgoing calls
+        icon: fa-duotone fa-phone-arrow-up-right
+        href: /getting-started/incoming-vs-outgoing/outgoing-calls
+        body: Start from the standard outgoing call pattern.
+      - title: SIP calling
+        icon: fa-duotone fa-signal-stream
+        href: /getting-started/network-options/sip
+        body: Route calls through SIP trunks, SIP users, and SIP registrations.
+    contents:
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: answer, reject, bridge media, record, play audio, and control call state.
+      - icon: fa-duotone fa-bolt
+        label: CallEvents
+        href: "#callevents"
+        description: event names and callback payload fields for the call lifecycle.
+      - icon: fa-duotone fa-sliders
+        label: Parameter types
+        href: "#parameter-types"
+        description: option objects used by Call methods.
+    sections:
+      - type: classMethods
+        title: Methods
+        symbol: Call
+      - type: eventEnum
+        title: CallEvents
+        symbol: CallEvents
+        eventMapInterface: _CallEvents
+        collapse: accordion
+        inlineEnumValues:
+          AudioQualityDetected:
+            quality: CallAudioQuality
+        intro: Subscribe with `Call.addEventListener`. Each event callback receives an object with the fields documented below.
+      - type: enumValues
+        title: Related values
+        hidden: true
+        symbols:
+          - CallAudioQuality
+      - type: interfaces
+        title: Parameter types
+        symbols:
+          - CallAnswerParameters
+          - CallEnableBeepDetectionParameters
+          - CallRecordParameters
+          - CallSayParameters
+          - SendMediaParameters
+          - StartPlaybackParameters
+          - TransferToParameters
+          - MonitorMediaStatisticsParameters
+
+  - symbol: XAI
+    title: XAI
+    subtitle: Voice Agent API and Realtime TTS for xAI Grok scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    componentHeadingAnchors: true
+    inlineSignatureParams: true
+    intro:
+      - XAI provides VoxEngine clients for the xAI Grok Voice Agent API and Realtime TTS over WebSocket.
+      - Use `XAI.createVoiceAgentAPIClient(...)` to create a `VoiceAgentAPIClient` for voice-agent scenarios. After the client is created, call methods such as `sendMediaTo`, `responseCreate`, and `addEventListener` on that client instance.
+      - Use `XAI.createRealtimeTTSPlayer(...)` when you only need realtime text-to-speech playback.
+    relatedGuides:
+      - title: Grok TTS
+        icon: fa-duotone fa-waveform-lines
+        href: /feature-guides/speech/grok-tts
+        body: Stream speech with the standalone realtime TTS player.
+      - title: Grok full cascade
+        icon: fa-duotone fa-diagram-project
+        href: /voice-ai-orchestration/bring-your-own-llm/grok-full-cascade
+        body: Combine Microsoft STT, Grok text generation, and Grok TTS.
+      - title: Grok connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/grok/overview
+        body: Learn how Grok Voice Agent fits into a VoxEngine call flow.
+      - title: Answer an incoming call
+        icon: fa-duotone fa-phone-arrow-down-left
+        href: /voice-ai-orchestration/grok/incoming
+        body: Start from a complete incoming Grok Voice Agent scenario.
+      - title: Grok features
+        icon: fa-duotone fa-stars
+        href: /voice-ai-orchestration/grok/features
+        body: See tool calls, context, and event-driven interaction patterns.
+      - title: Place an outgoing call
+        icon: fa-duotone fa-phone-arrow-up-right
+        href: /voice-ai-orchestration/grok/outgoing
+        body: Start from a complete outgoing Grok Voice Agent scenario.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the XAI Voice Agent client or realtime TTS player.
+      - icon: fa-duotone fa-sliders
+        label: VoiceAgentAPIClientParameters
+        href: "#factory-functions"
+        description: API key, tracing, privacy, and WebSocket options.
+      - icon: fa-duotone fa-cube
+        label: VoiceAgentAPIClient
+        href: "#voiceagentapiclient"
+        description: runtime client object returned by the factory.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: media, response, and connection control methods.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media start and end payloads.
+      - icon: fa-duotone fa-bolt
+        label: VoiceAgentAPIEvents
+        href: "#voiceagentapievents"
+        description: xAI Voice Agent API event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: XAI
+        body: Create the client, bridge media, and listen for both WebSocket media events and Voice Agent API events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: XAI
+      - type: interfaces
+        title: VoiceAgentAPIClientParameters
+        symbols:
+          - XAI.VoiceAgentAPIClientParameters
+        flattenSingle: true
+      - type: classMethods
+        title: Methods
+        heading: VoiceAgentAPIClient
+        symbol: XAI.VoiceAgentAPIClient
+      - type: eventEnum
+        title: Events
+        symbol: XAI.Events
+        eventMapInterface: XAI._Events
+        intro: These events describe audio received through the XAI WebSocket media bridge.
+      - type: eventEnum
+        title: VoiceAgentAPIEvents
+        symbol: XAI.VoiceAgentAPIEvents
+        eventMapInterface: XAI._VoiceAgentAPIEvents
+        collapse: accordion
+        commonPayloadFields:
+          - name: client
+            type: XAI.VoiceAgentAPIClient
+            description: The XAI.VoiceAgentAPIClient instance.
+          - name: data
+            type: Object
+            description: Pass-through xAI server event payload.
+        intro: These events mirror server messages from the xAI Voice Agent API. The `data` field contains the provider event payload.
+
+  - symbol: XAI.RealtimeTTSPlayer
+    title: RealtimeTTSPlayer
+    subtitle: Realtime TTS player for xAI Grok text-to-speech in VoxEngine.
+    paramsLayout: table
+    simplifySignatures: true
+    componentHeadingAnchors: true
+    inlineSignatureParams: true
+    intro:
+      - XAI provides a real-time Grok TTS player that streams generated audio to calls, WebSockets, and other VoxEngine media units.
+      - Use `XAI.createRealtimeTTSPlayer(...)` to create a `RealtimeTTSPlayer`. Send `text.delta`, `text.done`, and `text.clear` messages to stream utterances and handle barge-in without reconnecting.
+      - VoxEngine uses PCM audio at 16000 Hz. Keep the adapter audio format when configuring the xAI connection.
+    relatedGuides:
+      - title: Grok TTS
+        icon: fa-duotone fa-waveform-lines
+        href: /feature-guides/speech/grok-tts
+        body: Configure Grok voices, speech tags, streaming text, and barge-in.
+      - title: Grok full cascade
+        icon: fa-duotone fa-diagram-project
+        href: /voice-ai-orchestration/bring-your-own-llm/grok-full-cascade
+        body: Use Grok TTS as the speech output layer in a complete Voice AI pipeline.
+      - title: Realtime TTS pattern
+        icon: fa-duotone fa-bolt
+        href: /getting-started/enhance-and-deploy/telephony-and-voice-ai#run-tts-in-voxengine
+        body: See where realtime text-to-speech fits into VoxEngine call flows.
+    contents:
+      - icon: fa-duotone fa-sliders
+        label: RealtimeTTSPlayerParameters
+        href: /api-reference/voxengine/xai#createrealtimettsplayer
+        description: API key, xAI connection options, and WebSocket controls.
+      - icon: fa-duotone fa-cube
+        label: RealtimeTTSPlayer
+        href: "#realtimettsplayer"
+        description: runtime player object returned by the factory.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: send streaming text and clear the provider buffer.
+      - icon: fa-duotone fa-diagram-project
+        label: Inherited Methods
+        href: "#inherited-methods"
+        description: playback and media methods inherited from the shared player base.
+      - icon: fa-duotone fa-bolt
+        label: PlayerEvents
+        href: "#playerevents"
+        description: player event names, payloads, and playback timing.
+    sections:
+      - type: interfaces
+        title: RealtimeTTSPlayerParameters
+        symbols:
+          - XAI.RealtimeTTSPlayerParameters
+        flattenSingle: true
+      - type: classMethods
+        title: Methods
+        heading: RealtimeTTSPlayer
+        symbol: XAI.RealtimeTTSPlayer
+        includeInherited: false
+      - type: inheritedMethods
+        title: Inherited Methods
+        symbol: XAI.RealtimeTTSPlayer
+        expand: true
+        intro: "`XAI.RealtimeTTSPlayer` extends the shared player base (`BasePlayer` in the typings). Those base methods use the same playback contract documented on the public [Player](/api-reference/voxengine/player) page, and they emit [PlayerEvents](#playerevents)."
+      - type: inheritedEvents
+        title: PlayerEvents
+        symbol: PlayerEvents
+        eventMapInterface: _PlayerEvents
+        ownerType: XAI.RealtimeTTSPlayer
+        collapse: accordion
+        intro: These are inherited [PlayerEvents](/api-reference/voxengine/player-events). Event callbacks receive the shared player event object; `player` is the `XAI.RealtimeTTSPlayer` instance that emitted the event. Some events include additional playback fields noted below.
+
+  - symbol: Inworld
+    title: Inworld
+    subtitle: Realtime TTS player for Inworld text-to-speech in VoxEngine.
+    paramsLayout: table
+    simplifySignatures: true
+    inlineSignatureParams: true
+    intro:
+      - Inworld provides a real-time TTS player that can send generated audio to calls, WebSockets, and other VoxEngine media units.
+      - Use `Inworld.createRealtimeTTSPlayer(...)` to create a `RealtimeTTSPlayer` for the current scenario. After the player is created, call methods such as `send`, `sendMediaTo`, and `addEventListener` on that player instance.
+    relatedGuides:
+      - title: OpenAI with Inworld TTS
+        icon: fa-duotone fa-bolt
+        href: /voice-ai-orchestration/openai/half-cascade-inworld
+        body: Use Inworld as the realtime TTS layer in an OpenAI voice pipeline.
+      - title: Realtime TTS pattern
+        icon: fa-duotone fa-waveform-lines
+        href: /getting-started/enhance-and-deploy/telephony-and-voice-ai#run-tts-in-voxengine
+        body: See where realtime text-to-speech fits into VoxEngine call flows.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the realtime TTS player.
+      - icon: fa-duotone fa-sliders
+        label: RealtimeTTSPlayerParameters
+        href: "#factory-functions"
+        description: API key, provider context, and WebSocket options.
+      - icon: fa-duotone fa-cube
+        label: RealtimeTTSPlayer
+        href: "#realtimettsplayer"
+        description: runtime player object returned by the factory.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: direct Inworld player methods.
+      - icon: fa-duotone fa-diagram-project
+        label: Inherited Methods
+        href: "#inherited-methods"
+        description: playback and media methods inherited from the shared player base.
+      - icon: fa-duotone fa-bolt
+        label: PlayerEvents
+        href: "#playerevents"
+        description: player event names and playback lifecycle events.
+    sections:
+      - type: usage
+        title: Usage
+        module: Inworld
+        body: Create a player, send provider messages, and bridge playback with `sendMediaTo` or `VoxEngine.sendMediaBetween`.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: Inworld
+      - type: interfaces
+        title: RealtimeTTSPlayerParameters
+        symbols:
+          - Inworld.RealtimeTTSPlayerParameters
+        flattenSingle: true
+      - type: classMethods
+        title: Methods
+        heading: RealtimeTTSPlayer
+        symbol: Inworld.RealtimeTTSPlayer
+        includeInherited: false
+      - type: inheritedMethods
+        title: Inherited Methods
+        symbol: Inworld.RealtimeTTSPlayer
+        expand: true
+        intro: "`Inworld.RealtimeTTSPlayer` extends the shared player base (`BasePlayer` in the typings). Those base methods use the same playback contract documented on the public [Player](/api-reference/voxengine/player) page, and they emit [PlayerEvents](#playerevents)."
+      - type: inheritedEvents
+        title: PlayerEvents
+        symbol: PlayerEvents
+        eventMapInterface: _PlayerEvents
+        ownerType: Inworld.RealtimeTTSPlayer
+        collapse: accordion
+        intro: "These are inherited [PlayerEvents](/api-reference/voxengine/player-events). Event callbacks receive the shared player event object; `player` is the `Inworld.RealtimeTTSPlayer` instance that emitted the event. Some events include additional playback fields noted below."
+
+  - symbol: OpenAI
+    title: OpenAI
+    subtitle: API clients for OpenAI chat completions, responses, realtime, and GPT Live voice scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    inlineSignatureParams: true
+    intro:
+      - OpenAI provides VoxEngine clients for chat completions, the Responses API, and the Realtime API. Use this page as the consolidated API surface for creating clients, configuring parameters, sending media, and handling provider events.
+      - For real-time voice scenarios, create an `OpenAI.RealtimeAPIClient`, bridge call media to it, and listen for `OpenAI.Events` plus `OpenAI.RealtimeAPIEvents`.
+      - GPT Live sessions use `OpenAI.createLiveAPIClient(...)`, which returns `OpenAI.LiveAPIClient`. Call `sessionStart` and wait for `OpenAI.LiveAPIEvents.SessionStarted` before sending media.
+    relatedGuides:
+      - title: OpenAI connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/openai/overview
+        body: Learn how OpenAI fits into VoxEngine voice AI scenarios.
+      - title: GPT Live
+        icon: fa-duotone fa-waveform-lines
+        href: /voice-ai-orchestration/openai/gpt-live
+        body: Answer a call with OpenAI GPT Live and delegate tool work to a backend model.
+      - title: Answer an incoming call
+        icon: fa-duotone fa-phone-arrow-down-left
+        href: /voice-ai-orchestration/openai/incoming
+        body: Start from a complete incoming OpenAI realtime scenario.
+      - title: Function calling
+        icon: fa-duotone fa-code
+        href: /voice-ai-orchestration/openai/function-calling
+        body: Use tool calls and function-call events in an OpenAI scenario.
+      - title: Half-cascade with Inworld
+        icon: fa-duotone fa-bolt
+        href: /voice-ai-orchestration/openai/half-cascade-inworld
+        body: Combine OpenAI with a separate realtime TTS provider.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and high-level client flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create chat completions, responses, realtime, or GPT Live clients.
+      - icon: fa-duotone fa-sliders
+        label: Parameter types
+        href: "#parameter-types"
+        description: configuration objects used by OpenAI client factories.
+      - icon: fa-duotone fa-function
+        label: Client methods
+        href: "#client-methods"
+        description: methods grouped by client type.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media bridge events.
+      - icon: fa-duotone fa-bolt
+        label: RealtimeAPIEvents
+        href: "#realtimeapievents"
+        description: OpenAI Realtime server events and provider payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: OpenAI
+        body: Create the client for the API style you need, then call methods on that client instance. Realtime voice scenarios typically use `createRealtimeAPIClient`, `sendMediaTo`, and event listeners for Realtime API server messages. GPT Live scenarios use `createLiveAPIClient` and `sessionStart`.
+      - type: tabbedNamespaceFunctions
+        title: Factory functions
+        symbol: OpenAI
+        intro: "Use the tabs to choose the OpenAI API surface you are creating: Chat Completions for text chat completions, Responses for the newer Responses API, Realtime for voice scenarios over WebSocket, or GPT Live for Live API voice sessions."
+        tabs:
+          - label: Chat Completions
+            functions:
+              - createChatCompletionsAPIClient
+            intro: Creates a client for the Chat Completions API.
+          - label: Responses
+            functions:
+              - createResponsesAPIClient
+            intro: Creates a client for the Responses API.
+          - label: Realtime
+            functions:
+              - createRealtimeAPIClient
+            intro: Creates a client for realtime voice sessions over WebSocket.
+          - label: GPT Live
+            functions:
+              - createLiveAPIClient
+            intro: Creates a client for GPT Live voice sessions.
+      - type: tabbedInterfaces
+        title: Parameter types
+        intro: These parameter objects match the same four API families as the factory functions.
+        tabs:
+          - label: Chat Completions
+            symbols:
+              - OpenAI.ChatCompletionsAPIClientParameters
+          - label: Responses
+            symbols:
+              - OpenAI.ResponsesAPIClientParameters
+          - label: Realtime
+            symbols:
+              - OpenAI.RealtimeAPIClientParameters
+          - label: GPT Live
+            symbols:
+              - OpenAI.LiveAPIClientParameters
+      - type: tabbedClassMethods
+        title: Client methods
+        intro: Use the tabs to switch between Chat Completions, Responses, Realtime, and GPT Live client methods.
+        tabs:
+          - label: Chat Completions
+            symbol: OpenAI.ChatCompletionsAPIClient
+            includeInherited: false
+          - label: Responses
+            symbol: OpenAI.ResponsesAPIClient
+            includeInherited: false
+          - label: Realtime
+            symbol: OpenAI.RealtimeAPIClient
+            includeInherited: false
+          - label: GPT Live
+            symbol: OpenAI.LiveAPIClient
+            includeInherited: false
+      - type: tabbedEventEnums
+        title: Events
+        intro: "Event tabs mirror the same API families: media bridge events apply to realtime WebSocket media, while the API-specific tabs document provider responses for Chat Completions, Responses, Realtime, and GPT Live."
+        tabs:
+          - label: Media bridge
+            title: Media bridge events
+            symbol: OpenAI.Events
+            eventMapInterface: OpenAI._Events
+            intro: These events describe audio received through the OpenAI WebSocket media bridge.
+          - label: Chat Completions
+            title: ChatCompletionsAPIEvents
+            symbol: OpenAI.ChatCompletionsAPIEvents
+            eventMapInterface: OpenAI._ChatCompletionsAPIEvents
+            collapse: accordion
+            commonPayloadFields:
+              - name: client
+                type: OpenAI.ChatCompletionsAPIClient
+                description: The OpenAI.ChatCompletionsAPIClient instance.
+              - name: data
+                type: Object
+                description: Pass-through provider event payload.
+            intro: These events describe responses from the Chat Completions API client.
+          - label: Responses
+            title: ResponsesAPIEvents
+            symbol: OpenAI.ResponsesAPIEvents
+            eventMapInterface: OpenAI._ResponsesAPIEvents
+            collapse: accordion
+            commonPayloadFields:
+              - name: client
+                type: OpenAI.ResponsesAPIClient
+                description: The OpenAI.ResponsesAPIClient instance.
+              - name: data
+                type: Object
+                description: Pass-through provider event payload.
+            intro: These events describe responses from the Responses API client.
+          - label: Realtime
+            title: RealtimeAPIEvents
+            symbol: OpenAI.RealtimeAPIEvents
+            eventMapInterface: OpenAI._RealtimeAPIEvents
+            collapse: accordion
+            commonPayloadFields:
+              - name: client
+                type: OpenAI.RealtimeAPIClient
+                description: The OpenAI.RealtimeAPIClient instance.
+              - name: data
+                type: Object
+                description: Pass-through OpenAI Realtime server event payload.
+            intro: These events mirror server messages from the OpenAI Realtime API. The `data` field contains the provider event payload.
+          - label: GPT Live
+            title: LiveAPIEvents
+            symbol: OpenAI.LiveAPIEvents
+            eventMapInterface: OpenAI._LiveAPIEvents
+            collapse: accordion
+            commonPayloadFields:
+              - name: client
+                type: OpenAI.LiveAPIClient
+                description: The OpenAI.LiveAPIClient instance.
+              - name: data
+                type: Object
+                description: Pass-through OpenAI Live session event payload.
+            intro: These events mirror server messages from the OpenAI Live API. The `data` field contains the provider event payload.
+
+  - symbol: Gemini
+    title: Gemini
+    subtitle: Voice agent client for Google Gemini Live API real-time voice scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - Gemini provides a VoxEngine client for connecting a call or media unit to the Google Gemini Live API over WebSocket.
+      - Use `Gemini.createLiveAPIClient(...)` to create a `LiveAPIClient` for the current scenario.
+    relatedGuides:
+      - title: Gemini connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/gemini/overview
+        body: Learn how Gemini Live fits into a VoxEngine call flow.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the Gemini Live client.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: media, response, and connection control methods.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media bridge events.
+      - icon: fa-duotone fa-bolt
+        label: LiveAPIEvents
+        href: "#liveapievents"
+        description: Gemini Live API event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: Gemini
+        body: Create the client, bridge media, and listen for Live API events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: Gemini
+      - type: classMethods
+        title: Methods
+        heading: LiveAPIClient
+        symbol: Gemini.LiveAPIClient
+      - type: eventEnum
+        title: Events
+        symbol: Gemini.Events
+        eventMapInterface: Gemini._Events
+        intro: These events describe audio received through the Gemini WebSocket media bridge.
+      - type: eventEnum
+        title: LiveAPIEvents
+        symbol: Gemini.LiveAPIEvents
+        eventMapInterface: Gemini._LiveAPIEvents
+        collapse: accordion
+        intro: These events mirror server messages from the Gemini Live API. The `data` field contains the provider event payload.
+
+  - symbol: Deepgram
+    title: Deepgram
+    subtitle: Voice Agent API and Realtime TTS for Deepgram scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - Deepgram provides a VoxEngine client for connecting a call or media unit to the Deepgram Voice Agent API over WebSocket.
+      - Use `Deepgram.createVoiceAgentClient(...)` to create a `VoiceAgentClient` for the current scenario.
+      - Use `Deepgram.createRealtimeTTSPlayer(...)` when you only need realtime text-to-speech playback.
+    relatedGuides:
+      - title: Deepgram connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/deepgram/overview
+        body: Learn how Deepgram Voice Agent fits into a VoxEngine call flow.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the Deepgram Voice Agent client and Realtime TTS player.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: media and conversation control methods.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media bridge events.
+      - icon: fa-duotone fa-bolt
+        label: VoiceAgentEvents
+        href: "#voiceagentevents"
+        description: Deepgram Voice Agent event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: Deepgram
+        body: Create the client, bridge media, and listen for Voice Agent events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: Deepgram
+      - type: classMethods
+        title: Methods
+        heading: VoiceAgentClient
+        symbol: Deepgram.VoiceAgentClient
+      - type: eventEnum
+        title: Events
+        symbol: Deepgram.Events
+        eventMapInterface: Deepgram._Events
+        intro: These events describe audio received through the Deepgram WebSocket media bridge.
+      - type: eventEnum
+        title: VoiceAgentEvents
+        symbol: Deepgram.VoiceAgentEvents
+        eventMapInterface: Deepgram._VoiceAgentEvents
+        collapse: accordion
+        intro: These events mirror server messages from the Deepgram Voice Agent API. The `data` field contains the provider event payload.
+
+  - symbol: Jev
+    title: Jev
+    subtitle: TypeSafe System One client for structured decisions over text.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - Jev provides a VoxEngine client for the TypeSafe System One API. A scenario sends text, and optional images, and receives typed answers for routing, triage, or scoring.
+      - This client does not take call audio. Use `Jev.createSystemOneClient(...)` to keep one connection open, then call `systemOne` for each decision.
+      - Build questions with `noul`, `choice`, `score`, and `box`. Use the `jev-preview` model when a request includes `box`.
+    relatedGuides:
+      - title: Jev overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/jev/overview
+        body: See how System One fits a scenario that needs structured decisions instead of a realtime voice pipeline.
+      - title: System One client
+        icon: fa-duotone fa-code
+        href: /voice-ai-orchestration/jev/system-one-client
+        body: Create the client, send a request, and handle the result.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory and question helpers
+        href: "#factory-and-question-helpers"
+        description: create the client and build System One questions.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: send a System One request and manage the connection.
+      - icon: fa-duotone fa-bolt
+        label: SystemOneEvents
+        href: "#systemoneevents"
+        description: result, error, and connector information events.
+      - icon: fa-duotone fa-sliders
+        label: Parameter types
+        href: "#parameter-types"
+        description: client and request parameters.
+    sections:
+      - type: usage
+        title: Usage
+        module: Jev
+        body: Create the client, wait for ConnectorInformation, then send systemOne requests on the same connection. A failed request does not close the client.
+      - type: namespaceFunctions
+        title: Factory and question helpers
+        symbol: Jev
+      - type: classMethods
+        title: Methods
+        heading: SystemOneClient
+        symbol: Jev.SystemOneClient
+      - type: eventEnum
+        title: SystemOneEvents
+        symbol: Jev.SystemOneEvents
+        eventMapInterface: Jev._SystemOneEvents
+        collapse: accordion
+        intro: These events report each System One result or failure, plus connector session information. The `data` field contains the provider payload.
+      - type: interfaces
+        title: Parameter types
+        symbols:
+          - Jev.SystemOneClientParameters
+          - Jev.SystemOneRequest
+
+  - symbol: Ultravox
+    title: Ultravox
+    subtitle: WebSocket API client for Ultravox real-time agent scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - Ultravox provides a VoxEngine client for connecting a call or media unit to the Ultravox WebSocket API.
+      - Use `Ultravox.createWebSocketAPIClient(...)` to create a `WebSocketAPIClient` for the current scenario.
+    relatedGuides:
+      - title: Ultravox connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/ultravox/overview
+        body: Learn how Ultravox fits into a VoxEngine call flow.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the Ultravox WebSocket API client.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: client-to-server data messages and media helpers.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media bridge events.
+      - icon: fa-duotone fa-bolt
+        label: WebSocketAPIEvents
+        href: "#websocketapievents"
+        description: Ultravox WebSocket API event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: Ultravox
+        body: Create the client, bridge media, and listen for Ultravox WebSocket API events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: Ultravox
+      - type: classMethods
+        title: Methods
+        heading: WebSocketAPIClient
+        symbol: Ultravox.WebSocketAPIClient
+      - type: eventEnum
+        title: Events
+        symbol: Ultravox.Events
+        eventMapInterface: Ultravox._Events
+        intro: These events describe audio received through the Ultravox WebSocket media bridge.
+      - type: eventEnum
+        title: WebSocketAPIEvents
+        symbol: Ultravox.WebSocketAPIEvents
+        eventMapInterface: Ultravox._WebSocketAPIEvents
+        collapse: accordion
+        intro: These events mirror server messages from the Ultravox WebSocket API. The `data` field contains the provider event payload.
+
+  - symbol: ElevenLabs
+    title: ElevenLabs
+    subtitle: Agents WebSocket client for ElevenLabs conversational AI scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - ElevenLabs provides a VoxEngine client for connecting a call or media unit to the ElevenLabs Agents WebSocket API.
+      - Use `ElevenLabs.createAgentsClient(...)` to create an `AgentsClient` for the current scenario.
+    relatedGuides:
+      - title: ElevenLabs connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/elevenlabs/overview
+        body: Learn how ElevenLabs Agents fits into a VoxEngine call flow.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the ElevenLabs Agents client.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: conversation, tools, and contextual client messages.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media bridge events.
+      - icon: fa-duotone fa-bolt
+        label: AgentsEvents
+        href: "#agentsevents"
+        description: ElevenLabs Agents event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: ElevenLabs
+        body: Create the client, bridge media, and listen for ElevenLabs Agents events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: ElevenLabs
+      - type: classMethods
+        title: Methods
+        heading: AgentsClient
+        symbol: ElevenLabs.AgentsClient
+      - type: eventEnum
+        title: Events
+        symbol: ElevenLabs.Events
+        eventMapInterface: ElevenLabs._Events
+        intro: These events describe audio received through the ElevenLabs WebSocket media bridge.
+      - type: eventEnum
+        title: AgentsEvents
+        symbol: ElevenLabs.AgentsEvents
+        eventMapInterface: ElevenLabs._AgentsEvents
+        collapse: accordion
+        intro: These events mirror server messages from the ElevenLabs Agents WebSocket API. The `data` field contains the provider event payload.
+
+  - symbol: Cartesia
+    title: Cartesia
+    subtitle: Agents WebSocket client for Cartesia Line voice agent scenarios.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - Cartesia provides a VoxEngine client for connecting a call or media unit to the Cartesia Agents WebSocket API.
+      - Use `Cartesia.createAgentsClient(...)` to create an `AgentsClient` for the current scenario.
+    relatedGuides:
+      - title: Cartesia connector overview
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/cartesia/overview
+        body: Learn how Cartesia Line fits into a VoxEngine call flow.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the Cartesia Agents client.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: start, DTMF, and custom agent messages.
+      - icon: fa-duotone fa-waveform-lines
+        label: Events
+        href: "#events"
+        description: WebSocket media bridge events.
+      - icon: fa-duotone fa-bolt
+        label: AgentsEvents
+        href: "#agentsevents"
+        description: Cartesia Agents event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: Cartesia
+        body: Create the client, bridge media, and listen for Cartesia Agents events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: Cartesia
+      - type: classMethods
+        title: Methods
+        heading: AgentsClient
+        symbol: Cartesia.AgentsClient
+      - type: eventEnum
+        title: Events
+        symbol: Cartesia.Events
+        eventMapInterface: Cartesia._Events
+        intro: These events describe audio received through the Cartesia WebSocket media bridge.
+      - type: eventEnum
+        title: AgentsEvents
+        symbol: Cartesia.AgentsEvents
+        eventMapInterface: Cartesia._AgentsEvents
+        collapse: accordion
+        intro: These events mirror server messages from the Cartesia Agents WebSocket API. The `data` field contains the provider event payload.
+
+  - symbol: Pipecat
+    title: Pipecat
+    subtitle: Turn detector client for Pipecat Cloud WebSocket turn prediction.
+    paramsLayout: table
+    simplifySignatures: true
+    intro:
+      - Pipecat provides a VoxEngine client for streaming audio to Pipecat Cloud and receiving turn-taking predictions.
+      - Use `Pipecat.createTurnDetector(...)` to create a `TurnDetector` for the current scenario.
+    relatedGuides:
+      - title: Pipecat turn detection guide
+        icon: fa-duotone fa-circle-info
+        href: /voice-ai-orchestration/speech-flow-control/turn-detection
+        body: Learn how turn detection fits into a VoxEngine call flow.
+    contents:
+      - icon: fa-duotone fa-terminal
+        label: Usage
+        href: "#usage"
+        description: required module import and basic flow.
+      - icon: fa-duotone fa-brackets-curly
+        label: Factory functions
+        href: "#factory-functions"
+        description: create the Pipecat turn detector.
+      - icon: fa-duotone fa-function
+        label: Methods
+        href: "#methods"
+        description: reset, predict, and WebSocket lifecycle methods.
+      - icon: fa-duotone fa-bolt
+        label: TurnEvents
+        href: "#turnevents"
+        description: Pipecat turn detector event names and payload fields.
+    sections:
+      - type: usage
+        title: Usage
+        module: Pipecat
+        body: Create the detector, stream audio, and listen for turn prediction events.
+      - type: namespaceFunctions
+        title: Factory functions
+        symbol: Pipecat
+      - type: classMethods
+        title: Methods
+        heading: TurnDetector
+        symbol: Pipecat.TurnDetector
+      - type: eventEnum
+        title: TurnEvents
+        symbol: Pipecat.TurnEvents
+        eventMapInterface: Pipecat._TurnEvents
+        collapse: accordion
+        intro: These events describe Pipecat Cloud turn detector responses.
+
+providerPayloads:
+  XAI.VoiceAgentAPI.ConversationItemInputAudioTranscriptionCompleted:
+    partnerEvent: conversation.item.input_audio_transcription.completed
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#conversation.item.input_audio_transcription.completed
+    description: Audio transcription for the user's input has been completed.
+    sourceChecks:
+      - conversation.item.input_audio_transcription.completed
+      - event_id
+      - item_id
+      - transcript
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: '"conversation.item.input_audio_transcription.completed"'
+        description: Event type.
+      - name: item_id
+        type: string
+        description: ID of the conversation item whose audio was transcribed.
+      - name: transcript
+        type: string
+        description: The transcribed text.
+    example:
+      event_id: event_2122
+      type: conversation.item.input_audio_transcription.completed
+      item_id: msg_003
+      transcript: Hello, how are you?
+  OpenAI.RealtimeAPI.ConversationItemInputAudioTranscriptionCompleted:
+    partnerEvent: conversation.item.input_audio_transcription.completed
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events/#conversation-item-input-audio-transcription-completed
+    description: OpenAI Realtime input audio transcription for a user audio item has completed.
+    sourceChecks:
+      - conversation.item.input_audio_transcription.completed
+      - content_index
+      - transcript
+      - usage
+    fields:
+      - name: event_id
+        type: string
+        description: Unique server event identifier.
+      - name: type
+        type: '"conversation.item.input_audio_transcription.completed"'
+        description: Event type.
+      - name: item_id
+        type: string
+        description: ID of the item containing the audio being transcribed.
+      - name: content_index
+        type: number
+        description: Index of the content part containing the audio.
+      - name: transcript
+        type: string
+        description: The transcribed text.
+      - name: usage
+        type: object
+        description: Usage statistics for the transcription, billed according to the speech-to-text model pricing.
+    example:
+      event_id: event_2122
+      type: conversation.item.input_audio_transcription.completed
+      item_id: msg_003
+      content_index: 0
+      transcript: Hello, how are you?
+      usage:
+        type: tokens
+        total_tokens: 42
+
+  # --- Manual providerPayload stubs (TODO review) ---
+  Deepgram.VoiceAgent.Unknown:
+    partnerEvent: Unknown
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent
+    description: TODO — manual review needed
+    sourceChecks:
+      - Voice
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: Unknown
+  Deepgram.VoiceAgent.UserStartedSpeaking:
+    partnerEvent: UserStartedSpeaking
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1UserStartedSpeaking
+    description: TODO — manual review needed
+    sourceChecks:
+      - UserStartedSpeaking
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: UserStartedSpeaking
+  Deepgram.VoiceAgent.Welcome:
+    partnerEvent: Welcome
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1Welcome
+    description: TODO — manual review needed
+    sourceChecks:
+      - Welcome
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: Welcome
+  Deepgram.VoiceAgent.SettingsApplied:
+    partnerEvent: SettingsApplied
+    docsUrl: https://developers.deepgram.com/docs/voice-agent-events
+    description: TODO — manual review needed
+    sourceChecks:
+      - SettingsApplied
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: SettingsApplied
+  Deepgram.VoiceAgent.ConversationText:
+    partnerEvent: ConversationText
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent
+    description: TODO — manual review needed
+    sourceChecks:
+      - Conversation
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: ConversationText
+  ElevenLabs.Agents.Unknown:
+    partnerEvent: Unknown
+    docsUrl: https://elevenlabs.io/docs/agents-platform/api-reference/agents-platform/websocket
+    description: TODO — manual review needed
+    sourceChecks:
+      - websocket
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: unknown
+  ElevenLabs.Agents.HTTPResponse:
+    partnerEvent: HTTPResponse
+    docsUrl: https://elevenlabs.io/docs/agents-platform/api-reference/agents-platform/websocket
+    description: TODO — manual review needed
+    sourceChecks:
+      - websocket
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: http_response
+  ElevenLabs.Agents.ConversationInitiationMetadata:
+    partnerEvent: ConversationInitiationMetadata
+    docsUrl: https://elevenlabs.io/docs/agents-platform/customization/events/client-events#conversation_initiation_metadata
+    description: TODO — manual review needed
+    sourceChecks:
+      - conversation_initiation_metadata
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: conversation_initiation_metadata
+  ElevenLabs.Agents.Ping:
+    partnerEvent: Ping
+    docsUrl: https://elevenlabs.io/docs/agents-platform/customization/events/client-events#ping
+    description: TODO — manual review needed
+    sourceChecks:
+      - ping
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: ping
+  ElevenLabs.Agents.UserTranscript:
+    partnerEvent: UserTranscript
+    docsUrl: https://elevenlabs.io/docs/agents-platform/customization/events/client-events#user_transcript
+    description: TODO — manual review needed
+    sourceChecks:
+      - user_transcript
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: user_transcript
+  Cartesia.Agents.Unknown:
+    partnerEvent: Unknown
+    docsUrl: https://docs.cartesia.ai/line/integrations/websocket-api
+    description: TODO — manual review needed
+    sourceChecks:
+      - web-calls
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: unknown
+  Cartesia.Agents.HTTPResponse:
+    partnerEvent: HTTPResponse
+    docsUrl: https://docs.cartesia.ai/line/integrations/websocket-api
+    description: TODO — manual review needed
+    sourceChecks:
+      - web-calls
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: http_response
+  Cartesia.Agents.ACK:
+    partnerEvent: ACK
+    docsUrl: https://docs.cartesia.ai/line/integrations/websocket-api#ack-event
+    description: TODO — manual review needed
+    sourceChecks:
+      - ack
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: ack
+  Cartesia.Agents.Clear:
+    partnerEvent: Clear
+    docsUrl: https://docs.cartesia.ai/line/integrations/websocket-api#clear-event
+    description: TODO — manual review needed
+    sourceChecks:
+      - clear
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: clear
+  Cartesia.Agents.DTMF:
+    partnerEvent: DTMF
+    docsUrl: https://docs.cartesia.ai/line/integrations/websocket-api#dtmf-event-2
+    description: TODO — manual review needed
+    sourceChecks:
+      - dtmf
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: dtmf
+  Ultravox.WebSocketAPI.Unknown:
+    partnerEvent: Unknown
+    docsUrl: https://docs.ultravox.ai/apps/datamessages
+    description: TODO — manual review needed
+    sourceChecks:
+      - datamessages
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: unknown
+  Ultravox.WebSocketAPI.HTTPResponse:
+    partnerEvent: HTTPResponse
+    docsUrl: https://docs.ultravox.ai/apps/datamessages
+    description: TODO — manual review needed
+    sourceChecks:
+      - datamessages
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: http_response
+  Ultravox.WebSocketAPI.State:
+    partnerEvent: State
+    docsUrl: https://docs.ultravox.ai/apps/datamessages#state
+    description: TODO — manual review needed
+    sourceChecks:
+      - state
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: state
+  Ultravox.WebSocketAPI.Transcript:
+    partnerEvent: Transcript
+    docsUrl: https://docs.ultravox.ai/apps/datamessages#transcript
+    description: TODO — manual review needed
+    sourceChecks:
+      - transcript
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: transcript
+  Ultravox.WebSocketAPI.ClientToolInvocation:
+    partnerEvent: ClientToolInvocation
+    docsUrl: https://docs.ultravox.ai/apps/datamessages
+    description: TODO — manual review needed
+    sourceChecks:
+      - tool
+    fields:
+      - name: type
+        type: string
+        description: TODO
+    example:
+      type: client_tool_invocation
+  XAI.VoiceAgentAPI.ConversationCreated:
+    partnerEvent: conversation.created
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#conversation.created
+    description: The first message on connection. Notifies the client that a conversation session has been created.
+    sourceChecks:
+      - conversation.created
+      - event_id
+      - conversation
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `conversation.created`.
+      - name: conversation
+        type: object
+        description: The conversation object.
+    example:
+      event_id: event_9101
+      type: conversation.created
+      conversation:
+        id: conv_001
+        object: realtime.conversation
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.SessionUpdated:
+    partnerEvent: session.updated
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#session.updated
+    description: Acknowledges the client's session.update message that the session has been configured.
+    sourceChecks:
+      - session.updated
+      - event_id
+      - session
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `session.updated`.
+      - name: session
+        type: object
+        description: The updated session configuration.
+    example:
+      event_id: event_123
+      type: session.updated
+      session:
+        model: grok-voice-fast-1.0
+        instructions: You are a helpful assistant.
+        voice: Eve
+        turn_detection:
+          type: server_vad
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.InputAudioBufferSpeechStarted:
+    partnerEvent: input_audio_buffer.speech_started
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.speech_started
+    description: Notifies that the server's VAD detected the start of speech. Only available with server_vad turn detection.
+    sourceChecks:
+      - input_audio_buffer.speech_started
+      - event_id
+      - item_id
+      - audio_start_ms
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `input_audio_buffer.speech_started`.
+      - name: item_id
+        type: string
+        description: ID of the associated message item.
+      - name: audio_start_ms
+        type: integer
+        description: Millisecond offset in the audio buffer where speech was detected.
+    example:
+      event_id: event_1516
+      type: input_audio_buffer.speech_started
+      item_id: msg_003
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.InputAudioBufferSpeechStopped:
+    partnerEvent: input_audio_buffer.speech_stopped
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.speech_stopped
+    description: Notifies that the server's VAD detected the end of speech. Only available with server_vad turn detection.
+    sourceChecks:
+      - input_audio_buffer.speech_stopped
+      - event_id
+      - item_id
+      - audio_end_ms
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `input_audio_buffer.speech_stopped`.
+      - name: item_id
+        type: string
+        description: ID of the associated message item.
+      - name: audio_end_ms
+        type: integer
+        description: Millisecond offset in the audio buffer where speech ended.
+    example:
+      event_id: event_1516
+      type: input_audio_buffer.speech_stopped
+      item_id: msg_003
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.InputAudioBufferCommitted:
+    partnerEvent: input_audio_buffer.committed
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.committed
+    description: Input audio buffer has been committed as a user message.
+    sourceChecks:
+      - input_audio_buffer.committed
+      - event_id
+      - previous_item_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `input_audio_buffer.committed`.
+      - name: previous_item_id
+        type: string
+        description: ID of the preceding conversation item.
+      - name: item_id
+        type: string
+        description: ID of the newly created user message item.
+    example:
+      event_id: event_1121
+      type: input_audio_buffer.committed
+      previous_item_id: msg_001
+      item_id: msg_002
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.InputAudioBufferCleared:
+    partnerEvent: input_audio_buffer.cleared
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.cleared
+    description: Confirms the input audio buffer has been cleared.
+    sourceChecks:
+      - input_audio_buffer.cleared
+      - event_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `input_audio_buffer.cleared`.
+    example:
+      event_id: event_1122
+      type: input_audio_buffer.cleared
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ConversationItemAdded:
+    partnerEvent: conversation.item.added
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#conversation.item.added
+    description: A new user or assistant message has been added to the conversation history.
+    sourceChecks:
+      - conversation.item.added
+      - event_id
+      - previous_item_id
+      - item
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `conversation.item.added`.
+      - name: previous_item_id
+        type: string
+        description: ID of the preceding item in conversation history.
+      - name: item
+        type: object
+        description: The conversation item that was added.
+    example:
+      event_id: event_1920
+      type: conversation.item.added
+      previous_item_id: msg_002
+      item:
+        id: msg_003
+        object: realtime.item
+        type: message
+        status: completed
+        role: user
+        content:
+          - type: input_audio
+            transcript: hello how are you
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseCreated:
+    partnerEvent: response.created
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.created
+    description: A new assistant response turn is in progress. Audio deltas from this turn share the same response_id.
+    sourceChecks:
+      - response.created
+      - event_id
+      - response
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.created`.
+      - name: response
+        type: object
+        description: The response object.
+    example:
+      event_id: event_2930
+      type: response.created
+      response:
+        id: resp_001
+        object: realtime.response
+        status: in_progress
+        output: []
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseOutputItemAdded:
+    partnerEvent: response.output_item.added
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.output_item.added
+    description: A new assistant response item is added to the message history.
+    sourceChecks:
+      - response.output_item.added
+      - event_id
+      - response_id
+      - output_index
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.output_item.added`.
+      - name: response_id
+        type: string
+        description: ID of the response this item belongs to.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: item
+        type: object
+        description: The output item that was added.
+    example:
+      event_id: event_3334
+      type: response.output_item.added
+      response_id: resp_001
+      output_index: 0
+      item:
+        id: msg_007
+        object: realtime.item
+        type: message
+        status: in_progress
+        role: assistant
+        content: []
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseOutputItemDone:
+    partnerEvent: response.output_item.done
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.output_item.done
+    description: An output item is complete.
+    sourceChecks:
+      - response.output_item.done
+      - event_id
+      - response_id
+      - output_index
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.output_item.done`.
+      - name: response_id
+        type: string
+        description: ID of the response this item belongs to.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: item
+        type: object
+        description: The completed output item.
+    example:
+      event_id: event_3335
+      type: response.output_item.done
+      response_id: resp_001
+      output_index: 0
+      item:
+        id: msg_007
+        object: realtime.item
+        type: message
+        status: completed
+        role: assistant
+        content: []
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseContentPartAdded:
+    partnerEvent: response.content_part.added
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.content_part.added
+    description: A content part starts within an output item.
+    sourceChecks:
+      - response.content_part.added
+      - event_id
+      - response_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.content_part.added`.
+      - name: response_id
+        type: string
+        description: ID of the response.
+      - name: item_id
+        type: string
+        description: ID of the output item.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: content_index
+        type: integer
+        description: Index of the content part within the item.
+      - name: part
+        type: object
+        description: The content part.
+    example:
+      event_id: event_3336
+      type: response.content_part.added
+      response_id: resp_001
+      item_id: msg_007
+      output_index: 0
+      content_index: 0
+      part:
+        type: audio
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseContentPartDone:
+    partnerEvent: response.content_part.done
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.content_part.done
+    description: A content part finishes.
+    sourceChecks:
+      - response.content_part.done
+      - event_id
+      - response_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.content_part.done`.
+      - name: response_id
+        type: string
+        description: ID of the response.
+      - name: item_id
+        type: string
+        description: ID of the output item.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: content_index
+        type: integer
+        description: Index of the content part within the item.
+      - name: part
+        type: object
+        description: The completed content part.
+    example:
+      event_id: event_3337
+      type: response.content_part.done
+      response_id: resp_001
+      item_id: msg_007
+      output_index: 0
+      content_index: 0
+      part:
+        type: audio
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseOutputAudioTranscriptDelta:
+    partnerEvent: response.output_audio_transcript.delta
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.output_audio_transcript.delta
+    description: Streaming text transcript delta of the assistant's audio response.
+    sourceChecks:
+      - response.output_audio_transcript.delta
+      - event_id
+      - response_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.output_audio_transcript.delta`.
+      - name: response_id
+        type: string
+        description: ID of the response.
+      - name: item_id
+        type: string
+        description: ID of the output item.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: content_index
+        type: integer
+        description: Index of the content part within the item.
+      - name: delta
+        type: string
+        description: Text transcript fragment.
+    example:
+      event_id: event_4950
+      type: response.output_audio_transcript.delta
+      response_id: resp_001
+      item_id: msg_008
+      delta: Hello! I'm doing
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseOutputAudioTranscriptDone:
+    partnerEvent: response.output_audio_transcript.done
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.output_audio_transcript.done
+    description: The audio transcript for this assistant turn has finished generating.
+    sourceChecks:
+      - response.output_audio_transcript.done
+      - event_id
+      - response_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.output_audio_transcript.done`.
+      - name: response_id
+        type: string
+        description: ID of the response.
+      - name: item_id
+        type: string
+        description: ID of the output item.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: content_index
+        type: integer
+        description: Index of the content part within the item.
+      - name: transcript
+        type: string
+        description: The complete transcript text.
+    example:
+      event_id: event_5152
+      type: response.output_audio_transcript.done
+      response_id: resp_001
+      item_id: msg_008
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseOutputAudioDone:
+    partnerEvent: response.output_audio.done
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.output_audio.done
+    description: Audio generation for this assistant turn has finished.
+    sourceChecks:
+      - response.output_audio.done
+      - event_id
+      - response_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.output_audio.done`.
+      - name: response_id
+        type: string
+        description: ID of the response.
+      - name: item_id
+        type: string
+        description: ID of the output item.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: content_index
+        type: integer
+        description: Index of the content part within the item.
+    example:
+      event_id: event_5152
+      type: response.output_audio.done
+      response_id: resp_001
+      item_id: msg_008
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseFunctionCallArgumentsDone:
+    partnerEvent: response.function_call_arguments.done
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.function_call_arguments.done
+    description: A function call has been triggered with complete arguments. Your code should execute the function and
+      return results via `conversation.item.create` with type `function_call_output`.
+    sourceChecks:
+      - response.function_call_arguments.done
+      - event_id
+      - response_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.function_call_arguments.done`.
+      - name: response_id
+        type: string
+        description: ID of the response.
+      - name: item_id
+        type: string
+        description: ID of the function call item.
+      - name: output_index
+        type: integer
+        description: Index of the output item in the response.
+      - name: call_id
+        type: string
+        description: Unique ID for this function call. Pass this as `call_id` in the `conversation.item.create` event with type
+          `function_call_output`.
+      - name: name
+        type: string
+        description: Name of the function to call.
+      - name: arguments
+        type: string
+        description: JSON string of the function arguments.
+    example:
+      event_id: event_fc01
+      type: response.function_call_arguments.done
+      response_id: resp_001
+      item_id: msg_009
+      output_index: 0
+      call_id: call_001
+      name: get_weather
+      arguments: '{"location": "San Francisco"}'
+  # AUTO-IMPORTED from grok-xai 2026-05-04, review before edit
+  XAI.VoiceAgentAPI.ResponseDone:
+    partnerEvent: response.done
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.done
+    description: The assistant's response is completed. Sent after all audio and transcript deltas. Ready for the client to
+      add a new conversation item.
+    sourceChecks:
+      - response.done
+      - event_id
+      - response
+    fields:
+      - name: event_id
+        type: string
+        description: Unique event identifier.
+      - name: type
+        type: string
+        description: Always `response.done`.
+      - name: response
+        type: object
+        description: The completed response object.
+    example:
+      event_id: event_3132
+      type: response.done
+      response:
+        id: resp_001
+        object: realtime.response
+        status: completed
+
+methodPayloads:
+  XAI.VoiceAgentAPIClient.conversationItemCreate:
+    paramName: parameters
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#conversation.item.create
+    description: "xAI conversation.item.create client message. Common fields include type, event_id, and item; item can be a user message, assistant message, function call, or function call output."
+    sourceChecks:
+      - conversation.item.create
+      - item
+    example:
+      type: conversation.item.create
+      event_id: event_345
+      item:
+        type: message
+        role: user
+        content:
+          - type: input_text
+            text: Hello
+
+  XAI.VoiceAgentAPIClient.sessionUpdate:
+    paramName: parameters
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#session.update
+    description: "xAI session.update client message. Common fields include type, optional event_id, and session, which can configure prompt, voice, audio formats, turn detection, and tools."
+    sourceChecks:
+      - session.update
+    example:
+      type: session.update
+      session:
+        voice: aria
+        instructions: You are a helpful assistant
+        turn_detection:
+          type: server_vad
+
+  XAI.VoiceAgentAPIClient.responseCreate:
+    paramName: parameters
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#response.create
+    description: "xAI response.create client message. Common fields include type, optional event_id, and optional response configuration."
+    sourceChecks:
+      - response.create
+    example:
+      type: response.create
+
+  XAI.VoiceAgentAPIClient.inputAudioBufferClear:
+    paramName: parameters
+    docsUrl: https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.clear
+    description: "xAI input_audio_buffer.clear client message. Common fields include type and optional event_id."
+    sourceChecks:
+      - input_audio_buffer.clear
+    example:
+      type: input_audio_buffer.clear
+
+  Inworld.RealtimeTTSPlayer.send:
+    paramName: parameters
+    docsUrl: https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech-websocket
+    description: "Inworld TTS WebSocket message. Common message shapes: send_text, flush_context, close_context."
+    sourceChecks:
+      - send_text
+      - flush_context
+    example:
+      send_text:
+        text: "Hello, what a wonderful day to be a text-to-speech model!"
+        flush_context: {}
+      contextId: ctx-1
+
+  OpenAI.RealtimeAPIClient.responseCreate:
+    paramName: parameters
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime
+    description: "OpenAI Realtime response.create client event. Triggers model inference for a new assistant response."
+    sourceChecks:
+      - response.create
+      - Realtime
+    example:
+      type: response.create
+
+  OpenAI.RealtimeAPIClient.sessionUpdate:
+    paramName: parameters
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime
+    description: "OpenAI Realtime session.update client event. Updates session configuration such as model, instructions, and tools."
+    sourceChecks:
+      - session.update
+      - Realtime
+    example:
+      type: session.update

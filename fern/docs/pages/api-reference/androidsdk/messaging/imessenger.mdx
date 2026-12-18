@@ -1,0 +1,1592 @@
+---
+title: "IMessenger"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to control messaging functions.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IMessenger
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addMessengerListener [#addmessengerlistener]
+
+<a className="sdk-reference-permalink" href="#addmessengerlistener" aria-label="Copy link to addMessengerListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">addMessengerListener</span><span className="sdk-reference-token-punctuation">(</span>[IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Adds an [IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener) to handle messenger events.
+
+**See also**
+
+[IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addmessengerlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IMessengerListener listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### createConversation [#createconversation]
+
+<a className="sdk-reference-permalink" href="#createconversation" aria-label="Copy link to createConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">createConversation</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;[ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig)&#160;<span className="sdk-reference-token-param">conversationConfig</span>,<br />&#160;&#160;&#160;&#160;[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Creates a new conversation with the extended configuration.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onCreateConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#oncreateconversation)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about the conversation creation via
+the [IMessengerListener.onCreateConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#oncreateconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createconversation-parameter-conversationconfig">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationConfig** <span className="sdk-reference-field-type">[ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig) instance with extended conversation parameters
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createconversation-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### editUser [#edituser]
+
+<a className="sdk-reference-permalink" href="#edituser" aria-label="Copy link to editUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">editUser</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;<span className="sdk-reference-token-param">customData</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;<span className="sdk-reference-token-param">privateCustomData</span>,<br />&#160;&#160;&#160;&#160;[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Edits the current user information.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IUserEvent](/api-reference/androidsdk/messaging/iuserevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onEditUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onedituser)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other users that are subscribed to the user
+can be informed about the editing via the
+[IMessengerListener.onEditUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onedituser) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New custom data. If null, previously set custom data is not to be changed.
+                         If empty map, previously set custom data is to be removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-privatecustomdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**privateCustomData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New private custom data. If null, previously set private custom data is not to be changed.
+                         If empty map, previously set private custom data is to be removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getConversation [#getconversation]
+
+<a className="sdk-reference-permalink" href="#getconversation" aria-label="Copy link to getConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">uuid</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets a conversation by its UUID.
+
+It is possible if:
+* the user that calls the method is/has been a participant of this conversation
+* the conversation is an available public conversation
+(see [IMessenger.getPublicConversations(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getpublicconversations))
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onGetConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetconversation)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Only the client that called the method can be informed about
+getting conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversation-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getConversations [#getconversations]
+
+<a className="sdk-reference-permalink" href="#getconversations" aria-label="Copy link to getConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getConversations</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;<span className="sdk-reference-token-param">uuids</span>,<br />&#160;&#160;&#160;&#160;[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;List&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;&gt;&#160;<span className="sdk-reference-token-param">handler</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the multiple conversations by the list of UUIDs. Maximum 30 conversations.
+
+It is possible if:
+* the user that calls the method is/has been a participant of these conversations
+* the conversations are the available public conversations
+(see [IMessenger.getPublicConversations(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getpublicconversations))
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly. The result is a list with as many
+conversations events as the specified number of conversations UUIDs is.
+2. Implement the [IMessengerListener.onGetConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetconversation)
+and
+[IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events. The event with a result
+is triggered as many times as the specified number of conversations UUIDs is;
+the error event is called once only.
+
+Only the client that called the method can be informed about
+getting conversations.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversations-parameter-uuids">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuids** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of conversation UUIDs. Maximum 30 conversations.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversations-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;List&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getMe [#getme]
+
+<a className="sdk-reference-permalink" href="#getme" aria-label="Copy link to getMe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getMe</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the Voximplant user identifier for the current user, e.g., 'username@appname.accname'
+
+<div className="sdk-reference-member-title">
+
+### getPublicConversations [#getpublicconversations]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.9.0</span></span>
+<a className="sdk-reference-permalink" href="#getpublicconversations" aria-label="Copy link to getPublicConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getPublicConversations</span><span className="sdk-reference-token-punctuation">(</span>[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationListEvent](/api-reference/androidsdk/messaging/iconversationlistevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets all public conversations ([IConversation.isPublicJoin()](/api-reference/androidsdk/messaging/iconversation#ispublicjoin) is true).
+
+It is possible to get all public conversations (UUIDs) that have been created by:
+* the current user
+* other users of the same
+[child account](https://voximplant.com/docs/references/httpapi/managing_accounts#addaccount)
+* users of the main Voximplant developer account
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IConversationListEvent](/api-reference/androidsdk/messaging/iconversationlistevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the
+[IMessengerListener.onGetPublicConversations(IConversationListEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetpublicconversations)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Only the client that called the method can be informed about
+getting public conversations UUIDs.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getpublicconversations-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationListEvent](/api-reference/androidsdk/messaging/iconversationlistevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getSubscriptionList [#getsubscriptionlist]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.9.0</span></span>
+<a className="sdk-reference-permalink" href="#getsubscriptionlist" aria-label="Copy link to getSubscriptionList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getSubscriptionList</span><span className="sdk-reference-token-punctuation">(</span>[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets all current subscriptions, i.e., the list of users the current user is subscribed to.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the
+[IMessengerListener.onGetSubscriptionList(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetsubscriptionlist)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Only the client that called the method can be informed about
+getting subscriptions.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getsubscriptionlist-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUser [#getuser]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.9.0</span></span>
+<a className="sdk-reference-permalink" href="#getuser" aria-label="Copy link to getUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getUser</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-param">imUserId</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets information for the user specified by the IM user's ID.
+
+It is possible to get any user of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IUserEvent](/api-reference/androidsdk/messaging/iuserevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onGetUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetuser)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Only the client that called the method can be informed about
+getting user information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuser-parameter-imuserid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imUserId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">long</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM user's ID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuser-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUser [#getuser_2]
+
+<a className="sdk-reference-permalink" href="#getuser_2" aria-label="Copy link to getUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getUser</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">username</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets information for the user specified by the Voximplant user name,
+e.g., 'username@appname.accname'.
+
+It is possible to get any user of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IUserEvent](/api-reference/androidsdk/messaging/iuserevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onGetUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetuser)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Only the client that called the method can be informed about
+getting user information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuser_2-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Voximplant user identifier
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuser_2-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUsersByIMId [#getusersbyimid]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.9.0</span></span>
+<a className="sdk-reference-permalink" href="#getusersbyimid" aria-label="Copy link to getUsersByIMId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getUsersByIMId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">List&lt;Long&gt;</span>&#160;<span className="sdk-reference-token-param">imUsersId</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;List&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets information for the users specified by the list of the IM user's IDs.
+Maximum 50 users.
+
+It is possible to get any users of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IUserEvent](/api-reference/androidsdk/messaging/iuserevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly. The result is a list with as many
+user events as the specified number of IM user's IDs is.
+2. Implement the [IMessengerListener.onGetUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetuser)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events. The event with a result
+is triggered as many times as the specified number of IM user's IDs is;
+the error event is called once only.
+
+Only the client that called the method can be informed about
+getting users information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyimid-parameter-imusersid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imUsersId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;Long&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of IM user's IDs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyimid-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;List&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUsersByName [#getusersbyname]
+
+<a className="sdk-reference-permalink" href="#getusersbyname" aria-label="Copy link to getUsersByName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">getUsersByName</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;<span className="sdk-reference-token-param">users</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;List&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets information for the users specified by the list of the Voximplant user names.
+ Maximum 50 users.
+
+It is possible to get any users of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IUserEvent](/api-reference/androidsdk/messaging/iuserevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly. The result is a list with as many
+user events as the specified number of user names is.
+2. Implement the [IMessengerListener.onGetUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#ongetuser)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events. The event with a result
+is triggered as many times as the specified number of user names is;
+the error event is called once only.
+
+Only the client that called the method can be informed about
+getting users information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyname-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of Voximplant user identifiers, e.g., 'username@appname.accname'
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyname-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;List&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### joinConversation [#joinconversation]
+
+<a className="sdk-reference-permalink" href="#joinconversation" aria-label="Copy link to joinConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">joinConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">uuid</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Joins the current user to any conversation specified by the UUID.
+
+It is possible only on the following conditions:
+* a conversation is created by a user of the main Voximplant developer account
+or its child accounts
+* public join is enabled ([IConversation.isPublicJoin()](/api-reference/androidsdk/messaging/iconversation#ispublicjoin) is true)
+* the conversation is not a direct one ([IConversation.isDirect()](/api-reference/androidsdk/messaging/iconversation#isdirect) is false)
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onEditConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#oneditconversation)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about joining to the conversation via
+the [IMessengerListener.onEditConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#oneditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="joinconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="joinconversation-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### leaveConversation [#leaveconversation]
+
+<a className="sdk-reference-permalink" href="#leaveconversation" aria-label="Copy link to leaveConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">leaveConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">uuid</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Makes the current user leave a conversation specified by the UUID.
+
+It is possible only if the conversation is not a direct one
+([IConversation.isDirect()](/api-reference/androidsdk/messaging/iconversation#isdirect) is false)
+
+After a successful method call the conversation's UUID is added to
+[IUser.getLeaveConversationList()](/api-reference/androidsdk/messaging/iuser#getleaveconversationlist).
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onEditConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#oneditconversation)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about leaving the conversation via
+the [IMessengerListener.onEditConversation(IConversationEvent)](/api-reference/androidsdk/messaging/imessengerlistener#oneditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="leaveconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="leaveconversation-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### managePushNotifications [#managepushnotifications]
+
+<a className="sdk-reference-permalink" href="#managepushnotifications" aria-label="Copy link to managePushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">managePushNotifications</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;List&lt;[MessengerNotification](/api-reference/androidsdk/messaging/messengernotification)&gt;&#160;<span className="sdk-reference-token-param">notifications</span>,<br />&#160;&#160;&#160;&#160;[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Manages messenger push notification subscriptions for the current user.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IUserEvent](/api-reference/androidsdk/messaging/iuserevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onEditUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onedituser)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other logged in clients (of the current user) can be informed about
+managing push notifications via
+[IMessengerListener.onEditUser(IUserEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onedituser).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="managepushnotifications-parameter-notifications">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notifications** <span className="sdk-reference-field-type">List&lt;[MessengerNotification](/api-reference/androidsdk/messaging/messengernotification)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of [MessengerNotification](/api-reference/androidsdk/messaging/messengernotification)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="managepushnotifications-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### recreateConversation [#recreateconversation]
+
+<a className="sdk-reference-permalink" href="#recreateconversation" aria-label="Copy link to recreateConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[IConversation](/api-reference/androidsdk/messaging/iconversation)&#160;<span className="sdk-reference-token-member">recreateConversation</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;[ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig)&#160;<span className="sdk-reference-token-param">config</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">uuid</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-param">sequence</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-param">lastUpdate</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-param">createdAt</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Recreates a conversation.
+
+Note that this method does not create a conversation,
+but restore a previously created conversation from a local storage (database).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-config">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**config** <span className="sdk-reference-field-type">[ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation config
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-sequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sequence** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">long</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sequence of the last event stored in a local storage (database)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-lastupdate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**lastUpdate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">long</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UNIX timestamp that specifies the time of the last event
+                          stored in a local storage (database)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-createdat">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**createdAt** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">long</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UNIX timestamp that specifies the time of the conversation creation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### recreateMessage [#recreatemessage]
+
+<a className="sdk-reference-permalink" href="#recreatemessage" aria-label="Copy link to recreateMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[IMessage](/api-reference/androidsdk/messaging/imessage)&#160;<span className="sdk-reference-token-member">recreateMessage</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">uuid</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">conversationUUID</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">text</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">List&lt;Map&lt;String, Object&gt;&gt;</span>&#160;<span className="sdk-reference-token-param">payload</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-param">sequence</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Recreates a message.
+
+Note that this method does not create a message,
+but restore a previously created message from a local storage (database).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Universally unique identifier of message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-conversationuuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationUUID** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UUID of the conversation this message belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Text of this message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;Map&lt;String, Object&gt;&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of payload objects associated with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-sequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sequence** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">long</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message sequence number
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeMessengerListener [#removemessengerlistener]
+
+<a className="sdk-reference-permalink" href="#removemessengerlistener" aria-label="Copy link to removeMessengerListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">removeMessengerListener</span><span className="sdk-reference-token-punctuation">(</span>[IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Removes a previously added [IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener).
+
+**See also**
+
+[IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removemessengerlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IMessengerListener listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setStatus [#setstatus]
+
+<a className="sdk-reference-permalink" href="#setstatus" aria-label="Copy link to setStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setStatus</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">online</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IStatusEvent](/api-reference/androidsdk/messaging/istatusevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets the current user status.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[IStatusEvent](/api-reference/androidsdk/messaging/istatusevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onSetStatus(IStatusEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onsetstatus)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other users (that are subscribed to the user) and other clients (of the current user)
+can be informed about the status changing via the
+[IMessengerListener.onSetStatus(IStatusEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onsetstatus) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setstatus-parameter-online">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**online** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether user is available for messaging
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setstatus-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[IStatusEvent](/api-reference/androidsdk/messaging/istatusevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### subscribe [#subscribe]
+
+<a className="sdk-reference-permalink" href="#subscribe" aria-label="Copy link to subscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">subscribe</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">List&lt;Long&gt;</span>&#160;<span className="sdk-reference-token-param">users</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Subscribes to other user(s) information and status changes.
+
+It is possible to subscribe for any user of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onSubscribe(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onsubscribe)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other logged in clients (of the current user) can be informed about
+the subscription via
+the [IMessengerListener.onSubscribe(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onsubscribe) event.
+User(s) specified in the 'users' parameter are not informed about the subscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="subscribe-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;Long&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of IM user IDs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="subscribe-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribe [#unsubscribe]
+
+<a className="sdk-reference-permalink" href="#unsubscribe" aria-label="Copy link to unsubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">unsubscribe</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">List&lt;Long&gt;</span>&#160;<span className="sdk-reference-token-param">users</span>, [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Unsubscribes from other user(s) information and status changes.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onUnsubscribe(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onunsubscribe)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other logged in clients (of the current user) can be informed about
+the unsubscription via
+the [IMessengerListener.onUnsubscribe(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onunsubscribe) event.
+User(s) specified in the 'users' parameter are not informed about the unsubscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribe-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;Long&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of IM user IDs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribe-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribeFromAll [#unsubscribefromall]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.9.0</span></span>
+<a className="sdk-reference-permalink" href="#unsubscribefromall" aria-label="Copy link to unsubscribeFromAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">unsubscribeFromAll</span><span className="sdk-reference-token-punctuation">(</span>[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Unsubscribes from all subscriptions.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent) or [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)
+in case of success/error accordingly.
+2. Implement the [IMessengerListener.onUnsubscribe(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onunsubscribe)
+and [IMessengerListener.onError(IErrorEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onerror) events.
+
+Other logged in clients (of the current user) can be informed about
+the unsubscription via
+the [IMessengerListener.onUnsubscribe(ISubscriptionEvent)](/api-reference/androidsdk/messaging/imessengerlistener#onunsubscribe) event.
+Other users are not informed about the unsubscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribefromall-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler)&lt;[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or null
+
+</div>
+
+</div>

@@ -1,0 +1,193 @@
+---
+title: "PushService"
+subtitle: "Web SDK v5 API reference"
+---
+
+Interface for registering push tokens and handling push notifications for incoming calls.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">PushService</span>
+
+</div>
+
+<div className="sdk-reference-tags sdk-reference-page-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.2.0</span></div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### handlePushNotification [#handlepushnotification]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.2.0</span></span>
+<a className="sdk-reference-permalink" href="#handlepushnotification" aria-label="Copy link to handlePushNotification" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">handlePushNotification</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">notificationData</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[UnknownObject](/api-reference/websdk5/core/unknownobject)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Reports a received push notification back to the Voximplant Cloud.
+
+The notification data is sent as a JSON string within the notification data message,
+available at the
+`messagePayload.data.voximplant`
+ path. It should be parsed via
+`JSON.parse()`
+
+before being passed to this method.
+
+If the user is not yet logged in, the request is queued and the data is sent automatically
+once the login process completes.
+
+Returns a promise that resolves after the notification data is successfully sent to the cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="handlepushnotification-parameter-notificationdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notificationData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[UnknownObject](/api-reference/websdk5/core/unknownobject)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Voximplant-specific payload from the push notification
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerPushToken [#registerpushtoken]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.2.0</span></span>
+<a className="sdk-reference-permalink" href="#registerpushtoken" aria-label="Copy link to registerPushToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">registerPushToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[PushTokenOptions](/api-reference/websdk5/pushservice/pushtokenoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Registers a push token for the logged in user in the Voximplant cloud.
+
+If the user is not yet logged in, the request is queued and sent automatically
+once the login process completes.
+
+Returns a promise that resolves when the token is successfully registered.
+
+**Throws**
+
+- [PushServiceInvalidTokenError](/api-reference/websdk5/pushservice/errors/pushserviceinvalidtokenerror) – if the push token is empty or consists entirely of whitespace characters
+- [PushServiceConnectionClosedError](/api-reference/websdk5/pushservice/errors/pushserviceconnectionclosederror) – if the connection to the Voximplant cloud is closed
+before the request can complete
+- [PushServiceTimeoutError](/api-reference/websdk5/pushservice/errors/pushservicetimeouterror) – if no response is received within the timeout period
+after the request is sent to the Voximplant cloud
+- [PushServiceCancelledError](/api-reference/websdk5/pushservice/errors/pushservicecancellederror) – if the pending request is canceled, typically when multiple
+registration or unregistration requests are made rapidly one after another
+- [PushServiceInternalError](/api-reference/websdk5/pushservice/errors/pushserviceinternalerror) – if an internal error occurs
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerpushtoken-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[PushTokenOptions](/api-reference/websdk5/pushservice/pushtokenoptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push token registration options
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterPushToken [#unregisterpushtoken]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.2.0</span></span>
+<a className="sdk-reference-permalink" href="#unregisterpushtoken" aria-label="Copy link to unregisterPushToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unregisterPushToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[PushTokenOptions](/api-reference/websdk5/pushservice/pushtokenoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Unregisters a push token for the logged in user in the Voximplant cloud.
+
+If the user is not yet logged in, the request is queued and sent automatically
+once the login process completes.
+
+Returns a promise that resolves when the token is successfully unregistered.
+
+**Throws**
+
+- [PushServiceInvalidTokenError](/api-reference/websdk5/pushservice/errors/pushserviceinvalidtokenerror) – if the push token is empty or consists entirely of whitespace characters
+- [PushServiceConnectionClosedError](/api-reference/websdk5/pushservice/errors/pushserviceconnectionclosederror) – if the connection to the Voximplant cloud is closed
+before the request can complete
+- [PushServiceTimeoutError](/api-reference/websdk5/pushservice/errors/pushservicetimeouterror) – if no response is received within the timeout period
+after the request is sent to the Voximplant cloud
+- [PushServiceCancelledError](/api-reference/websdk5/pushservice/errors/pushservicecancellederror) – if the pending request is canceled, typically when multiple
+registration or unregistration requests are made rapidly one after another
+- [PushServiceInternalError](/api-reference/websdk5/pushservice/errors/pushserviceinternalerror) – if an internal error occurs
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterpushtoken-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[PushTokenOptions](/api-reference/websdk5/pushservice/pushtokenoptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push token unregistration options
+
+</div>
+
+</div>

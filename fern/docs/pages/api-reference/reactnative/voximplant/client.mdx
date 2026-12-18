@@ -1,0 +1,855 @@
+---
+title: "Client"
+subtitle: "React Native SDK v1 API reference"
+---
+
+The Client class provides API to control platform functions. Cannot be instantiated directly (singleton), so use the [Voximplant.getInstance](/api-reference/reactnative/voximplant/getinstance) method to get the class instance.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Client</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### call [#call]
+
+<a className="sdk-reference-permalink" href="#call" aria-label="Copy link to call" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">call</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">callSettings</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative/voximplant/callsettings)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Creates an outgoing call.Important: There is a difference between resolving the [Client.call](/api-reference/reactnative/voximplant/client#call) promise and handling [CallEventTypes](/api-reference/reactnative/voximplant/calleventtypes).
+If the promise is resolved, the SDK sends a call to the cloud. However, it does not mean that a call is connected;
+to catch this call state, subscribe to the [CallEventTypes.Connected](/api-reference/reactnative/voximplant/calleventtypes#connected) event.
+If the promise is rejected, that indicates the issues in the application's code (e.g., a try to make a call without login to the Voximplant cloud);
+in case of the CallFailed event is triggered, that means a telecom-related issue (e.g., another participant rejects a call).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="call-parameter-number">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**number** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The number to call. For SIP compatibility reasons it should be a non-empty string even if the number itself is not used by a Voximplant cloud scenario.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="call-parameter-callsettings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callSettings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative/voximplant/callsettings)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional call settings
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### callConference [#callconference]
+
+<a className="sdk-reference-permalink" href="#callconference" aria-label="Copy link to callConference" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">callConference</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">callSettings</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative/voximplant/callsettings)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Creates a call to a dedicated conference without proxy session. For details see [the video conferencing guide](https://voximplant.com/docs/guides/conferences/howto).Important: There is a difference between resolving the [Client.callConference](/api-reference/reactnative/voximplant/client#callconference) promise and handling [CallEventTypes](/api-reference/reactnative/voximplant/calleventtypes).
+If the promise is resolved, the SDK sends a call to the cloud. However, it does not mean that a call is connected;
+to catch this call state, subscribe to the [CallEventTypes.Connected](/api-reference/reactnative/voximplant/calleventtypes#connected) event.
+If the promise is rejected, that indicates the issues in the application's code (e.g., a try to make a call without login to the Voximplant cloud);
+in case of the CallFailed event is triggered, that means a telecom-related issue (e.g., another participant rejects a call).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callconference-parameter-number">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**number** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The number to call. For SIP compatibility reasons it should be a non-empty string even if the number itself is not used by a Voximplant cloud scenario.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callconference-parameter-callsettings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callSettings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative/voximplant/callsettings)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional call settings
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### connect [#connect]
+
+<a className="sdk-reference-permalink" href="#connect" aria-label="Copy link to connect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">connect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConnectOptions](/api-reference/reactnative/voximplant/connectoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.ConnectionEstablished](/api-reference/reactnative/voximplant/clienteventtypes#connectionestablished)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[ClientEventTypes.ConnectionFailed](/api-reference/reactnative/voximplant/clienteventtypes#connectionfailed)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Connects to the Voximplant cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connect-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConnectOptions](/api-reference/reactnative/voximplant/connectoptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Connection options
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### disconnect [#disconnect]
+
+<a className="sdk-reference-permalink" href="#disconnect" aria-label="Copy link to disconnect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">disconnect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.ConnectionClosed](/api-reference/reactnative/voximplant/clienteventtypes#connectionclosed)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Disconnects from the Voximplant cloud.
+
+<div className="sdk-reference-member-title">
+
+### getClientState [#getclientstate]
+
+<a className="sdk-reference-permalink" href="#getclientstate" aria-label="Copy link to getClientState" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getClientState</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientState](/api-reference/reactnative/voximplant/clientstate)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets the current client state.
+
+<div className="sdk-reference-member-title">
+
+### handlePushNotification [#handlepushnotification]
+
+<a className="sdk-reference-permalink" href="#handlepushnotification" aria-label="Copy link to handlePushNotification" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">handlePushNotification</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">notification</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Handles an incoming push notification.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="handlepushnotification-parameter-notification">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notification** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Incoming push notification
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### login [#login]
+
+<a className="sdk-reference-permalink" href="#login" aria-label="Copy link to login" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">login</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">password</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.AuthResult](/api-reference/reactnative/voximplant/clienteventtypes#authresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Logs in to the specified Voximplant application with password.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Fully-qualified username that includes Voximplant user, application and account names. The format is: "`username@appname.accname.voximplant.com`".
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-password">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**password** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+User password
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginWithOneTimeKey [#loginwithonetimekey]
+
+<a className="sdk-reference-permalink" href="#loginwithonetimekey" aria-label="Copy link to loginWithOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">loginWithOneTimeKey</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">hash</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.AuthResult](/api-reference/reactnative/voximplant/clienteventtypes#authresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Logs in to the specified Voximplant application via the 'onetimekey' authorization method. Hash should be calculated with the key received in AuthResult event.
+Please check [this article](https://voximplant.com/docs/guides/sdk/onetimekey) for details.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithonetimekey-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Fully-qualified username that includes Voximplant user, application and account names. The format is: "`username@appname.accname.voximplant.com`".
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithonetimekey-parameter-hash">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**hash** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Hash that is generated by the following formula: `MD5(oneTimeKey+"|"+MD5(user+":voximplant.com:"+password))`.
+Please note that here user is just a user name, without app name, account name or anything else after "@".
+So if you pass myuser@myapp.myacc.voximplant.com as a username, you should only use myuser while computing this hash.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginWithToken [#loginwithtoken]
+
+<a className="sdk-reference-permalink" href="#loginwithtoken" aria-label="Copy link to loginWithToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">loginWithToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.AuthResult](/api-reference/reactnative/voximplant/clienteventtypes#authresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Logs in to the specified Voximplant application via the accessToken.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithtoken-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Fully-qualified username that includes Voximplant user, application and account names. The format is: "`username@appname.accname.voximplant.com`".
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithtoken-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Access token that has been obtained in the AuthResult event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientEventTypes](/api-reference/reactnative/voximplant/clienteventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes the handler for the specified event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ClientEventTypes](/api-reference/reactnative/voximplant/clienteventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. If not specified, all handlers for the event are removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientEventTypes](/api-reference/reactnative/voximplant/clienteventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified client event.
+Use the [Client.off](/api-reference/reactnative/voximplant/client#off) method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ClientEventTypes](/api-reference/reactnative/voximplant/clienteventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerIMPushNotificationsTokenIOS [#registerimpushnotificationstokenios]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#registerimpushnotificationstokenios" aria-label="Copy link to registerIMPushNotificationsTokenIOS" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">registerIMPushNotificationsTokenIOS</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers Apple Push Notifications token for IM push notifications.See [React Native PushNotificationIOS](https://facebook.github.io/react-native/docs/pushnotificationios#addeventlistener)
+for more details.
+
+IM push notification token for Android is the same as VoIP push notification token and should be registered once via
+[Client.registerPushNotificationsToken](/api-reference/reactnative/voximplant/client#registerpushnotificationstoken).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerimpushnotificationstokenios-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The APNS token for IM push notifications.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerPushNotificationsToken [#registerpushnotificationstoken]
+
+<a className="sdk-reference-permalink" href="#registerpushnotificationstoken" aria-label="Copy link to registerPushNotificationsToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">registerPushNotificationsToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers for VoIP push notifications. Only PushKit VoIP tokens are acceptable.Application can receive push notifications from the Voximplant server after the first login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerpushnotificationstoken-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push registration token
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestOneTimeLoginKey [#requestonetimeloginkey]
+
+<a className="sdk-reference-permalink" href="#requestonetimeloginkey" aria-label="Copy link to requestOneTimeLoginKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestOneTimeLoginKey</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.AuthResult](/api-reference/reactnative/voximplant/clienteventtypes#authresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Requests a key for the 'onetimekey' authorization method. Server returns the key in the AuthResult event with 302 code.The AuthResult's 'result' field informs about the successful authorization. Since the authorization with one-time key consists of several steps, at the moment of authorization code request the user is not authorized yet. Thus, the 'result' field can have the 'false' value, but the request is successful if the response code is 302.
+
+Check [this article](https://voximplant.com/docs/guides/sdk/authorization-onetimekey) for details.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestonetimeloginkey-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Fully-qualified username that includes Voximplant user, application and account names. The format is: "`username@appname.accname.voximplant.com`".
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setLoggerCallback [#setloggercallback]
+
+<a className="sdk-reference-permalink" href="#setloggercallback" aria-label="Copy link to setLoggerCallback" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setLoggerCallback</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">callback</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sets the outer logging callback. The method allows logging pipeline integration of the Voximplant React Native SDK into
+your own logger i.e. the method call sends all events to your function.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setloggercallback-parameter-callback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callback** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Callback function with two arguments: level and message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### tokenRefresh [#tokenrefresh]
+
+<a className="sdk-reference-permalink" href="#tokenrefresh" aria-label="Copy link to tokenRefresh" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">tokenRefresh</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">refreshToken</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientEventTypes.RefreshTokenResult](/api-reference/reactnative/voximplant/clienteventtypes#refreshtokenresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Refreshes the expired access token.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="tokenrefresh-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Fully-qualified username that includes Voximplant user, application and account names. The format is: "`username@appname.accname.voximplant.com`".
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="tokenrefresh-parameter-refreshtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**refreshToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Refresh token that has been obtained in the AuthResult event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterIMPushNotificationsTokenIOS [#unregisterimpushnotificationstokenios]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#unregisterimpushnotificationstokenios" aria-label="Copy link to unregisterIMPushNotificationsTokenIOS" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unregisterIMPushNotificationsTokenIOS</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Unregisters from IM push notifications. Application no longer receives IM push notifications from the Voximplant server after calling this method.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterimpushnotificationstokenios-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The APNS token for IM push notifications.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterPushNotificationsToken [#unregisterpushnotificationstoken]
+
+<a className="sdk-reference-permalink" href="#unregisterpushnotificationstoken" aria-label="Copy link to unregisterPushNotificationsToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unregisterPushNotificationsToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Unregisters from push notifications. Application no longer receives push notifications from the Voximplant server after calling this method.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterpushnotificationstoken-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push registration token
+
+</div>
+
+</div>

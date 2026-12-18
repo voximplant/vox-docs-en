@@ -1,0 +1,1041 @@
+---
+title: "Changelog"
+subtitle: "Android SDK v2 API reference"
+---
+
+Voximplant Android SDK changelog
+
+<a className="sdk-reference-anchor" id="release-2-46-0" />
+
+## 2.46.0
+
+- Introduce the [IVideoStream.getVideoRenderers](/api-reference/androidsdk/call/ivideostream#getvideorenderers) API to retrieve the video renderers attached to the video stream
+- Compatibility improvements for Voximplant Android/iOS SDK 3.x and Web SDK 5.x
+
+<a className="sdk-reference-anchor" id="release-2-45-0" />
+
+## 2.45.0
+
+- Introduce [Node.NODE_13](/api-reference/androidsdk/client/node#node_13)
+- Compatibility improvements for Voximplant Android/iOS SDK 3.x and Web SDK 5.x
+
+<a className="sdk-reference-anchor" id="release-2-44-1" />
+
+## 2.44.1
+
+- Logs improvements
+
+<a className="sdk-reference-anchor" id="release-2-44-0" />
+
+## 2.44.0
+
+- Introduce [Node.NODE_12](/api-reference/androidsdk/client/node#node_12)
+- Introduce [ClientState.DISCONNECTING](/api-reference/androidsdk/client/clientstate#disconnecting)
+- Improve stability of connect and login operations in different client states
+- Change audio focus behavior for ConnectionService integration:
+  * if [IAudioDeviceManager.setTelecomConnection](/api-reference/androidsdk/hardware/iaudiodevicemanager#settelecomconnection) is set with a non-null Telecom Connection, the SDK does not request audio focus on its own and [IAudioFocusChangeListener.onAudioFocusChange](/api-reference/androidsdk/hardware/iaudiofocuschangelistener#onaudiofocuschange) is not triggered.
+
+<a className="sdk-reference-anchor" id="release-2-43-1" />
+
+## 2.43.1
+
+- Fix: login with an access token fails with a timeout
+- Fix: SurfaceViewRenderer cannot be injected to the UI layout on the Android versions below 6 (API 24)
+
+<a className="sdk-reference-anchor" id="release-2-43-0" />
+
+## 2.43.0
+
+- Stability and security enhancements
+
+<a className="sdk-reference-anchor" id="release-2-42-0" />
+
+## 2.42.0
+
+- Update native WebRTC libraries to m134 version with 16KB page size support
+- Changed sourceCompatibility and targetCompatibility to Java 11
+- Update SDK dependencies:
+  * androidx annotations: 1.8.2
+- Remove deprecated API:
+  * OutboundVideoStats.targetBitrate
+  * OutboundVideoStats.encoderBitrate
+  * QualityIssue.LOW_BITRATE
+
+<a className="sdk-reference-anchor" id="release-2-41-2" />
+
+## 2.41.2
+
+- Fix: audio is not switched to a wired headset in a call if a wired headset is connected when a Bluetooth device is the active audio device
+
+<a className="sdk-reference-anchor" id="release-2-41-1" />
+
+## 2.41.1
+
+- BLUETOOTH_CONNECT permission is no more required to manage Bluetooth devices on Android 12 and higher if the SDK is integrated with a ConnectionService using [IAudioDeviceManager.setTelecomConnection](/api-reference/androidsdk/hardware/iaudiodevicemanager#settelecomconnection) API
+
+<a className="sdk-reference-anchor" id="release-2-41-0" />
+
+## 2.41.0
+
+- Introduce [Node.NODE_11](/api-reference/androidsdk/client/node#node_11)
+- The following APIs now throw IllegalArgumentException if a camera with the specified index does not exist on a device:
+  * [ICameraManager.setCamera](/api-reference/androidsdk/hardware/icameramanager#setcamera)
+  * [ICameraManager.setCamera](/api-reference/androidsdk/hardware/icameramanager#setcamera_3)
+- [ICameraManager.setCamera](/api-reference/androidsdk/hardware/icameramanager#setcamera_2) and
+  [ICameraManager.setCamera](/api-reference/androidsdk/hardware/icameramanager#setcamera_4) APIs allow to select a camera with unspecified facing mode
+- Remove the limitation on switching a camera by name to another camera with the same facing mode
+
+<a className="sdk-reference-anchor" id="release-2-40-1" />
+
+## 2.40.1
+
+- Update R8/Proguard rules for WebRTC java package changes
+- Update R8/Proguard rules for Gson dependencies
+- Fix: calling [ICall.answer](/api-reference/androidsdk/call/icall#answer) API sequentially for the same [ICall](/api-reference/androidsdk/call/icall)
+  instance causes [ICallListener.onCallFailed](/api-reference/androidsdk/call/icalllistener#oncallfailed) event
+
+<a className="sdk-reference-anchor" id="release-2-40-0" />
+
+## 2.40.0
+
+- Remove deprecated API:
+  * IClient.connect()
+  * IClient.connect(boolean, List&lt;String>)
+- Resolve build issues for the projects where several instances of WebRTC library are used (from different providers). WebRTC java package is changed from org.webrtc to com.voximplant.webrtc. This change affects the following API:
+  * [IVideoStream.addVideoRenderer(VideoSink, RenderScaleType)](/api-reference/androidsdk/call/ivideostream#addvideorenderer)
+  * [IVideoStream.addVideoRenderer(VideoSink, RenderScaleType, RendererCommon.RendererEvents)](/api-reference/androidsdk/call/ivideostream#addvideorenderer_2)
+  * [IVideoStream.removeVideoRenderer(VideoSink)](/api-reference/androidsdk/call/ivideostream#removevideorenderer)
+  * [ClientConfig.eglBase](/api-reference/androidsdk/client/clientconfig#eglbase)
+- Update the SDK compileSdkVersion to 34
+
+<a className="sdk-reference-anchor" id="release-2-39-0" />
+
+## 2.39.0
+
+- Introduce [Node](/api-reference/androidsdk/client/node) enum. Find more information about [Node](/api-reference/androidsdk/client/node) in the [getting started guide](/sdk/android/getting-started#connect-and-log-in).
+- Introduce new APIs to connect to the Voximplant cloud:
+  * [IClient.connect(Node)](/api-reference/androidsdk/client/iclient#connect)
+  * [IClient.connect(Node, boolean, List&lt;String>)](/api-reference/androidsdk/client/iclient#connect_2)
+- The following APIs are marked as deprecated and will be removed soon:
+  * IClient.connect()
+  * IClient.connect(boolean, List&lt;String>)
+
+<a className="sdk-reference-anchor" id="release-2-38-2" />
+
+## 2.38.2
+
+- Fix: 2.38.0 and 2.38.1 versions miss API to handle video receive stop on a remote video stream and its reason
+
+<a className="sdk-reference-anchor" id="release-2-38-1" />
+
+## 2.38.1
+
+- Fix: crash while connecting to a Bluetooth device
+- Extend built-in ProGuard rules with gson dependency rules
+- Update SDK dependencies:
+  * gson version: 2.10.1
+
+<a className="sdk-reference-anchor" id="release-2-38-0" />
+
+## 2.38.0
+
+- The minimum Android SDK version is changed from 16 to 21
+- New dependency: ReLinker 1.4.5
+- Update SDK dependencies:
+  * OkHttp version: 3.14.9
+  * androidx annotations: 1.7.0
+- Update native webrtc libraries to m112 version
+- [Voximplant.getClientInstance](/api-reference/androidsdk/voximplant#getclientinstance) now throws [ClientException](/api-reference/androidsdk/client/clientexception)
+  if it has failed to load the native library required for the SDK functionality
+
+<a className="sdk-reference-anchor" id="release-2-37-0" />
+
+## 2.37.0
+
+- Gradle 8 is used to build the SDK
+- Introduce new API to handle video receive stop on a remote video stream and its reason (see 2.37.0-beta changelog)
+
+<a className="sdk-reference-anchor" id="release-2-37-0-beta" />
+
+## 2.37.0-beta
+
+- #### This is a beta SDK version. Not recommended for production use.
+- Signature for [IRemoteVideoStream.startReceiving](/api-reference/androidsdk/call/iremotevideostream#startreceiving)
+  and [IRemoteVideoStream.stopReceiving](/api-reference/androidsdk/call/iremotevideostream#stopreceiving) API is changed.
+  The result of the API call is now provided via events:
+  * [IEndpointListener.onStartReceivingVideoStream](/api-reference/androidsdk/call/iendpointlistener#onstartreceivingvideostream)
+  * [IEndpointListener.onStopReceivingVideoStream](/api-reference/androidsdk/call/iendpointlistener#onstopreceivingvideostream)
+- Introduce new API to handle video receive stop on a remote video stream:
+  * [IEndpointListener.onStartReceivingVideoStream](/api-reference/androidsdk/call/iendpointlistener#onstartreceivingvideostream)
+  * [IEndpointListener.onStopReceivingVideoStream](/api-reference/androidsdk/call/iendpointlistener#onstopreceivingvideostream)
+- Introduce new API [VideoStreamReceiveStopReason](/api-reference/androidsdk/call/videostreamreceivestopreason) to handle the reason for video receive stop on a remote video stream.
+
+<a className="sdk-reference-anchor" id="release-2-35-4" />
+
+## 2.35.4
+
+- Update native webrtc libraries (m106) to support data channels
+
+<a className="sdk-reference-anchor" id="release-2-35-3" />
+
+## 2.35.3
+
+- Behavior change: [ICallListener.onCallRinging](/api-reference/androidsdk/call/icalllistener#oncallringing) event is invoked only if the callee received the incoming call.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-35-2" />
+
+## 2.35.2
+
+- Fix: crash while establishing calls on Android versions below 21
+- Fix: [ICall.getCallDuration](/api-reference/androidsdk/call/icall#getcallduration) API sometimes returns the current timestamp when the call is disconnected
+
+<a className="sdk-reference-anchor" id="release-2-35-1" />
+
+## 2.35.1
+
+- Fix: [IClient.connect](/api-reference/androidsdk/client/iclient#connect) API does not provide the result via [IClientSessionListener](/api-reference/androidsdk/client/iclientsessionlistener)
+
+<a className="sdk-reference-anchor" id="release-2-35-0" />
+
+## 2.35.0
+
+- Introduce new API [IAudioDeviceManager.setTelecomConnection](/api-reference/androidsdk/hardware/iaudiodevicemanager#settelecomconnection) to improve audio routing management if an application uses a self-managed ConnectionService.
+
+<a className="sdk-reference-anchor" id="release-2-34-0" />
+
+## 2.34.0
+
+- Update native webrtc libraries to m106 version
+- Update SDK dependencies:
+  * Gson version: 2.10
+  * androidx annotations: 1.5.0
+
+<a className="sdk-reference-anchor" id="release-2-33-1" />
+
+## 2.33.1
+
+- Update the SDK compileSdkVersion and targetSdkVersion to 31
+- Fix: [IEndpointListener.onEndpointInfoUpdated](/api-reference/androidsdk/call/iendpointlistener) is invoked in conference calls without the endpoint info changes
+- Add BLUETOOTH_CONNECT permission to AndroidManifest file required for Android 12 or higher.
+  See [IAudioDeviceManager](/api-reference/androidsdk/hardware/iaudiodevicemanager) documentation for the behavior changes.
+- [Voximplant.getMissingPermissions](/api-reference/androidsdk/voximplant#getmissingpermissions) API now checks BLUETOOTH_CONNECT permission
+  for Android 12 or higher.
+- Fix: on Android 12 or higher, Bluetooth devices can be monitored and used for calls if BLUETOOTH_CONNECT permission is granted before a call
+
+<a className="sdk-reference-anchor" id="release-2-33-0" />
+
+## 2.33.0
+
+- Improve the connection stability with the Voximplant cloud
+- Update the SDK compileSdkVersion and targetSdkVersion to 30
+- Introduce [InboundVideoStats.fps](/api-reference/androidsdk/call/inboundvideostats#fps) API
+
+<a className="sdk-reference-anchor" id="release-2-32-5" />
+
+## 2.32.5
+
+- Fix: [IClient.connect](/api-reference/androidsdk/client/iclient#connect) API does not provide the result via [IClientSessionListener](/api-reference/androidsdk/client/iclientsessionlistener)
+
+<a className="sdk-reference-anchor" id="release-2-32-4" />
+
+## 2.32.4
+
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-32-3" />
+
+## 2.32.3
+
+- Introduce [ClientConfig.forceRelayTraffic](/api-reference/androidsdk/client/clientconfig#forcerelaytraffic) to force the media go through TURN servers
+
+<a className="sdk-reference-anchor" id="release-2-32-2" />
+
+## 2.32.2
+
+- Fix: IllegalStateException “Wrong thread” on camera stop
+
+<a className="sdk-reference-anchor" id="release-2-32-1" />
+
+## 2.32.1
+
+- Improve stability of media connectivity within a call
+
+<a className="sdk-reference-anchor" id="release-2-32-0" />
+
+## 2.32.0
+
+- Introduce [ICameraEventsListener.onCameraOpened](/api-reference/androidsdk/hardware/icameraeventslistener#oncameraopened)
+  and [ICameraEventsListener.onCameraClosed](/api-reference/androidsdk/hardware/icameraeventslistener#oncameraclosed) API
+
+<a className="sdk-reference-anchor" id="release-2-31-1" />
+
+## 2.31.1
+
+- Fix: [ICallListener.onEndpointAdded](/api-reference/androidsdk/call/icalllistener#onendpointadded) or
+  [IEndpointListener.onEndpointRemoved](/api-reference/androidsdk/call/iendpointlistener#onendpointremoved) events are not invoked
+  if an endpoint has joined or left a conference call while the client was reconnecting due to a network issue
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-31-0" />
+
+## 2.31.0
+
+- Introduce new API: [ICall.isAudioSending](/api-reference/androidsdk/call/icall#isaudiosending) to check if audio send is enabled in a call
+- Fix: [IEndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamadded) is not invoked
+  if an endpoint started sending video while the client was reconnecting due to a network issue
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-30-1" />
+
+## 2.30.1
+
+- Fix: Login to the Voximplant cloud is failed with [LoginError.TIMEOUT](/api-reference/androidsdk/client/loginerror#timeout) if Proguard is enabled in an application project
+- Fix: Reconnect process to the Voximplant cloud may stuck during a call without notifying about
+  its success via [IClientSessionListener.onReconnected](/api-reference/androidsdk/client/iclientsessionlistener#onreconnected) or
+  its failure via [IClientSessionListener.onConnectionClosed](/api-reference/androidsdk/client/iclientsessionlistener#onconnectionclosed)
+
+<a className="sdk-reference-anchor" id="release-2-30-0" />
+
+## 2.30.0
+
+- Introduce new APIs to select a camera by a camera name:
+  * [ICameraManager.setCamera(String, VideoQuality)](/api-reference/androidsdk/hardware/icameramanager#setcamera_2)
+  * [ICameraManager.setCamera(String, int, int)](/api-reference/androidsdk/hardware/icameramanager#setcamera_4)
+- Fix: Video call is failed if a device does not have a selected camera type (front or back facing)
+- Fix: Failed to start a new call or conference call if a previous call was ended while reconnecting to the Voximplant cloud
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-29-1" />
+
+## 2.29.1
+
+- Fix: [IClient.connect](/api-reference/androidsdk/client/iclient#connect) hangs and does not return the result via [IClientSessionListener](/api-reference/androidsdk/client/iclientsessionlistener) API
+- Fix: [ICallListener.onCallStatsReceived](/api-reference/androidsdk/call/icalllistener#oncallstatsreceived) event is not invoked after a call is connected
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-29-0" />
+
+## 2.29.0
+
+- Introduce new APIs to restore the connection to the Voximplant cloud if it was closed due to network issues during a call:
+  * [IClientSessionListener.onReconnecting](/api-reference/androidsdk/client/iclientsessionlistener#onreconnecting) - notifies that the connection to the Voximplant cloud is lost and the client is reconnecting
+  * [IClientSessionListener.onReconnected](/api-reference/androidsdk/client/iclientsessionlistener#onreconnected) - notifies that the connection to the Voximplant cloud is restored
+  * [ClientState.RECONNECTING](/api-reference/androidsdk/client/clientstate#reconnecting) - client state representing that the client is reconnecting to the Voximplant cloud
+  * [ICallListener.onCallReconnecting](/api-reference/androidsdk/call/icalllistener#oncallreconnecting) - notifies that the SDK is reconnecting to the Voximplant cloud and media streams may not be active
+  * [ICallListener.onCallReconnected](/api-reference/androidsdk/call/icalllistener#oncallreconnected) - notifies that the SDK is successfully reconnected to the Voximplant cloud and media streams are restored
+  * [CallError.RECONNECTING](/api-reference/androidsdk/call/callerror#reconnecting) - call error that informs that a call operation cannot be completed while a call is reconnecting
+- Fix: [IAudioFile](/api-reference/androidsdk/hardware/iaudiofile) is not played again after being stopped
+- Fix: [IAudioFile](/api-reference/androidsdk/hardware/iaudiofile) can be started several times while being already playing
+- Fix: [IConversation.retransmitEvents](/api-reference/androidsdk/messaging/iconversation#retransmitevents),
+  [IConversation.retransmitEventsFrom](/api-reference/androidsdk/messaging/iconversation#retransmiteventsfrom),
+  [IConversation.retransmitEventsTo](/api-reference/androidsdk/messaging/iconversation#retransmiteventsto) may fail with two separate
+  [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent) with codes 10002 and 10004 if there are no events to be retrasmitted.
+  Now if retransmit events count is 0, these APIs succeed and return empty list of [IMessengerEvent](/api-reference/androidsdk/messaging/imessengerevent)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-28-1" />
+
+## 2.28.1
+
+- Improve stability of media connectivity within a call
+
+<a className="sdk-reference-anchor" id="release-2-28-0" />
+
+## 2.28.0
+
+- Fix: [ICustomVideoSource.release](/api-reference/androidsdk/hardware/icustomvideosource) causes a crash if the custom video source is already released
+- Introduce [IEndpointListener.onVoiceActivityStarted](/api-reference/androidsdk/call/iendpointlistener#onvoiceactivitystarted) and
+  [IEndpointListener.onVoiceActivityStopped](/api-reference/androidsdk/call/iendpointlistener#onvoiceactivitystopped) API
+  to handle voice activity of an endpoint in a conference call
+- Changes in Voximplant SDK aar structure, remove empty "abi_name" folders in the aar root
+
+<a className="sdk-reference-anchor" id="release-2-27-0" />
+
+## 2.27.0
+
+- Update native webrtc libraries to m93 version
+- Improve media connectivity in p2p mode
+- Fix: crash on start playing an audio file
+
+<a className="sdk-reference-anchor" id="release-2-26-0" />
+
+## 2.26.0
+
+- Introduce [InboundAudioStats.audioLevel](/api-reference/androidsdk/call/inboundaudiostats#audiolevel) API that represents the audio audioLevel
+  of a remote audio stream in a call.
+- Introduce [ICameraManager.useOrientationEventListener](/api-reference/androidsdk/hardware/icameramanager#useorientationeventlistener) API
+  to switches the device orientation detection from Display rotation to OrientationEventListener API
+- Fix: [ClientConfig.statsCollectionInterval](/api-reference/androidsdk/client/clientconfig#statscollectioninterval) is not applied correctly
+  if the provided value is not multiple of 500.
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-25-2" />
+
+## 2.25.2
+
+- Fix for a crash on setting the display orientation for the camera (affected android devices that do not support Camera2 API)
+
+<a className="sdk-reference-anchor" id="release-2-25-1" />
+
+## 2.25.1
+
+- Fix: False positive detection of [QualityIssue.ICE_DISCONNECTED](/api-reference/androidsdk/call/qualityissue#ice_disconnected) when a participant joins
+  audio or video conference
+- Fix: [IQualityIssueListener.onIceDisconnected](/api-reference/androidsdk/call/iqualityissuelistener#onicedisconnected) is not invoked if ICE connection is
+  failed due to network reasons
+
+<a className="sdk-reference-anchor" id="release-2-25-0" />
+
+## 2.25.0
+
+- Introduce [ClientConfig.enableVideoAdaptation](/api-reference/androidsdk/client/clientconfig#enablevideoadaptation) API to specify
+  if outgoing video should be adapted for cpu and network conditions.
+- Fix: [IEndpoint.getUserName](/api-reference/androidsdk/call/iendpoint#getusername) returns null for the endpoint in an incoming call
+- All methods of RendererEvents interface are default
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-24-1" />
+
+## 2.24.1
+
+- Fix: [ILocalVideoStream.addVideoRenderer](/api-reference/androidsdk/call/ivideostream#addvideorenderer) throws
+  ClassCastException if the video renderer is not a SurfaceViewRenderer.
+  <br />
+  Known issues:
+- Simulcast feature is not available for incoming conference calls (received from
+  [IClientIncomingCallListener.onIncomingCall](/api-reference/androidsdk/client/iclientincomingcalllistener#onincomingcall) ).
+  This functionality will be added in next releases.
+- It is not recommended to select a camera resolution higher than 1280x720 for simulcast video conference. Higher resolutions may cause
+  hardware encoder errors and issues with sending video from an android device.
+
+<a className="sdk-reference-anchor" id="release-2-24-0" />
+
+## 2.24.0
+
+- Introduce [IRemoteVideoStream.getFrameWidth](/api-reference/androidsdk/call/iremotevideostream#getframewidth) and
+  [IRemoteVideoStream.getFrameHeight](/api-reference/androidsdk/call/iremotevideostream#getframeheight) API
+  to access the frame size of a remote video stream.
+- Introduce new API to detect issues with audio or video receive on remote streams:
+  * [IQualityIssueListener.onNoAudioReceive](/api-reference/androidsdk/call/iqualityissuelistener#onnoaudioreceive)
+  * [IQualityIssueListener.onNoVideoReceive](/api-reference/androidsdk/call/iqualityissuelistener#onnovideoreceive)
+  * corresponding issue types [QualityIssue.NO_AUDIO_RECEIVE](/api-reference/androidsdk/call/qualityissue#no_audio_receive)
+  and [QualityIssue.NO_VIDEO_RECEIVE](/api-reference/androidsdk/call/qualityissue#no_video_receive)
+- Deprecated QualityIssue.LOW_BANDWIDTH and
+  IQualityIssueListener.onLowBandwidth API
+- Bugfix and stability improvements
+  <br />
+  <br />
+  Known issues:
+- Simulcast feature is not available for incoming conference calls (received from
+  [IClientIncomingCallListener.onIncomingCall](/api-reference/androidsdk/client/iclientincomingcalllistener#onincomingcall) ).
+  This functionality will be added in next releases.
+- It is not recommended to select a camera resolution higher than 1280x720 for simulcast video conference. Higher resolutions may cause
+  hardware encoder errors and issues with sending video from an android device.
+
+<a className="sdk-reference-anchor" id="release-2-23-1" />
+
+## 2.23.1
+
+- Improve the stability of [IAudioDeviceManager](/api-reference/androidsdk/hardware/iaudiodevicemanager)
+- Fix: not able to select [AudioDevice.SPEAKER](/api-reference/androidsdk/hardware/audiodevice#speaker) if both wired and Bluetooth headsets are connected
+  <br />
+  <br />
+  Known issues:
+- Simulcast feature is not available for incoming conference calls (received from
+  [IClientIncomingCallListener.onIncomingCall](/api-reference/androidsdk/client/iclientincomingcalllistener#onincomingcall) ).
+  This functionality will be added in next releases.
+- It is not recommended to select a camera resolution higher than 1280x720 for simulcast video conference. Higher resolutions may cause
+  hardware encoder errors and issues with sending video from an android device.
+
+<a className="sdk-reference-anchor" id="release-2-23-0" />
+
+## 2.23.0
+
+- Introduce simulcast feature support for video conferences.
+  Simulcast is currently disabled by default, but can be enabled via [CallSettings.enableSimulcast](/api-reference/androidsdk/call/callsettings#enablesimulcast) parameter.
+- Introduce [ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream) and
+  [IRemoteVideoStream](/api-reference/androidsdk/call/iremotevideostream) interfaces that extend
+  [IVideoStream](/api-reference/androidsdk/call/ivideostream) interface and provide additional functionality.
+  Please consider the changes in [ICallListener](/api-reference/androidsdk/call/icalllistener) and
+  [IEndpointListener](/api-reference/androidsdk/call/iendpointlistener) API related to the video stream parameter type:
+  * [ICallListener.onLocalVideoStreamAdded](/api-reference/androidsdk/call/icalllistener#onlocalvideostreamadded)
+  * [ICallListener.onLocalVideoStreamRemoved](/api-reference/androidsdk/call/icalllistener#onlocalvideostreamremoved)
+  * [IEndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamadded)
+  * [IEndpointListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamremoved)
+- Introduce new APIs to control remote video streams in a video conference call:
+  * [IRemoteVideoStream.startReceiving](/api-reference/androidsdk/call/iremotevideostream#startreceiving)
+  * [IRemoteVideoStream.stopReceiving](/api-reference/androidsdk/call/iremotevideostream#stopreceiving)
+  * [IRemoteVideoStream.requestVideoSize](/api-reference/androidsdk/call/iremotevideostream#requestvideosize)
+- Introduce [VideoStreamLayerStats](/api-reference/androidsdk/call/videostreamlayerstats) API to provide local video stream layers statistics.
+- [ICall.hold](/api-reference/androidsdk/call/icall#hold) is no more available for conference calls.
+  It will fail with [CallError.INCORRECT_OPERATION](/api-reference/androidsdk/call/callerror#incorrect_operation) error.
+- Update native webrtc libraries to m89 version.
+- The SDK does not handle anymore UnsatisfiedLinkError on loading the native library. It will help to get more detailed error in this case.
+- Deprecated OutboundVideoStats.encoderBitrate
+- Bugfix and stability improvements.
+  <br />
+  <br />
+  Known issues:
+- Simulcast feature is not available for incoming conference calls (received from
+  [IClientIncomingCallListener.onIncomingCall](/api-reference/androidsdk/client/iclientincomingcalllistener#onincomingcall) ).
+  This functionality will be added in next releases.
+- It is not recommended to select a camera resolution higher than 1280x720 for simulcast video conference. Higher resolutions may cause
+  hardware encoder errors and issues with sending video from an android device.
+
+<a className="sdk-reference-anchor" id="release-2-22-0" />
+
+## 2.22.0
+
+- Add support for H264 MediaTek hardware codec
+- Update SDK dependencies:
+  * OkHttp version: 3.12.13
+  * androidx annotations: 1.2.0
+- Introduce [ClientConfig.useHmsForPushNotifications](/api-reference/androidsdk/client/clientconfig#usehmsforpushnotifications) API
+  to specify if Huawei Mobiles Services are used on the device
+- Added some missing nullability annotations
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-21-3" />
+
+## 2.21.3
+
+- Fix: [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo),
+  [ICall.receiveVideo](/api-reference/androidsdk/call/icall#receivevideo),
+  [ICall.hold](/api-reference/androidsdk/call/icall#hold) are failed
+  with [CallError.TIMEOUT](/api-reference/androidsdk/call/callerror#timeout) error
+  if any of them were previously failed
+  with [CallError.REJECTED](/api-reference/androidsdk/call/callerror#rejected) error.
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-21-2" />
+
+## 2.21.2
+
+- Fix: crash on call statistics processing
+
+<a className="sdk-reference-anchor" id="release-2-21-1" />
+
+## 2.21.1
+
+- Fix: [ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource) is released on [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo)
+- Fix: [ICustomVideoSourceListener.onStopped](/api-reference/androidsdk/hardware/icustomvideosourcelistener#onstopped) is called multiple times in some cases
+- Fix: [ICustomVideoSourceListener](/api-reference/androidsdk/hardware/icustomvideosourcelistener) methods are not called
+  on the Executor provided in [Voximplant.getClientInstance](/api-reference/androidsdk/voximplant#getclientinstance)
+
+<a className="sdk-reference-anchor" id="release-2-21-0" />
+
+## 2.21.0
+
+- Extend WebRTC API with ability to set a TextureFilter for video frames. Available only with
+  [ICustomVideoSource.setSurfaceTextureHelper](/api-reference/androidsdk/hardware/icustomvideosource#setsurfacetexturehelper)
+- Add built-in ProGuard rules for Voximplant Android SDK.
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-4" />
+
+## 2.20.4
+
+- Fix: [IEndpointListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamremoved) is invoked
+  just after [IEndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamadded) in a conference call
+  in some cases.
+- [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) now behaves the same way for video conference and video call.
+  The endpoints will receive [IEndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamadded)
+  or [IEndpointListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamremoved) events
+  if the method call is completed successfully.
+
+<a className="sdk-reference-anchor" id="release-2-20-3" />
+
+## 2.20.3
+
+- Fix: crash on camera switch on the devices with multiple back cameras
+- Add support for H264 hardware codec on Huawei smartphones
+- Update the SDK compileSdkVersion and targetSdkVersion to 29
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-2" />
+
+## 2.20.2
+
+- Fix: [IClient.disconnect](/api-reference/androidsdk/client/iclient#disconnect) may take some time on Android 4 devices.
+
+<a className="sdk-reference-anchor" id="release-2-20-1" />
+
+## 2.20.1
+
+- Fix: [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) may fail with
+  [CallError.ALREADY_IN_THIS_STATE](/api-reference/androidsdk/call/callerror#already_in_this_state) error
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-0" />
+
+## 2.20.0
+
+- Introduce [ICustomVideoSource.setSurfaceTextureHelper](/api-reference/androidsdk/hardware/icustomvideosource#setsurfacetexturehelper) API
+  to send video frames from a surface
+- Introduce [LoginError.MAU_ACCESS_DENIED](/api-reference/androidsdk/client/loginerror#mau_access_denied) error code
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-19-0" />
+
+## 2.19.0
+
+- Introduce [IAudioFile](/api-reference/androidsdk/hardware/iaudiofile) API
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-18-0" />
+
+## 2.18.0
+
+- Update SDK dependencies:
+  * OkHttp version: 3.12.11
+  * gson version: 2.8.6
+- AndroidX migration: 'support-annotations' dependency is replaced with 'androidx.annotation:annotation:1.1.0'
+- Introduce [ICall.startScreenSharing](/api-reference/androidsdk/call/icall#startscreensharing) API
+  to share screen during a call
+- Introduce [ICameraManager.enableCameraFlash](/api-reference/androidsdk/hardware/icameramanager#enablecameraflash) API
+  to control camera flash
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-17-1" />
+
+## 2.17.1
+
+- Improve compatibility with Voximplant Web SDK for [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) API
+
+## 2.17.0.1 (Experimental)
+
+- New dependency: ReLinker 1.4.1
+- New API (only this version): ClientConfig.useReLinker to load native library using ReLinker instead of standard system call.
+
+<a className="sdk-reference-anchor" id="release-2-17-0" />
+
+## 2.17.0
+
+- Change API for push token (un)registration. It is now possible to get the result of push token
+  (un)registration via [IPushTokenCompletionHandler](/api-reference/androidsdk/client/ipushtokencompletionhandler). Affects:
+  * [IClient.registerForPushNotifications](/api-reference/androidsdk/client/iclient#registerforpushnotifications)
+  * [IClient.unregisterFromPushNotifications](/api-reference/androidsdk/client/iclient#unregisterfrompushnotifications)
+- Add [IEndpoint.getPlace](/api-reference/androidsdk/call/iendpoint#getplace) API to get the position of the endpoint video stream in a video conference.
+- Fix: [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) did not enabled video in a video conference if video send was disabled on video
+  conference creation.
+
+<a className="sdk-reference-anchor" id="release-2-16-1" />
+
+## 2.16.1
+
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-16-0" />
+
+## 2.16.0
+
+- Add ability to send video frames as RGB texture ID via [ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-15-1" />
+
+## 2.15.1
+
+- Fix: preferred video codec is not selected if it was specified in [ICall.answer](/api-reference/androidsdk/call/icall#answer)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-15-0" />
+
+## 2.15.0
+
+- Remove deprecated properties:
+  * ClientConfig.enableHWAccelerationForEncoding
+  * ClientConfig.enableHWAccelerationForDecoding
+  * ClientConfig.provideLocalFramesInByteBuffers
+- Introduce [ClientConfig.eglBase](/api-reference/androidsdk/client/clientconfig#eglbase) property that may be used to render video via third-party renderers
+- Fix: crash on getting multiple conversations via [IMessenger.getConversations](/api-reference/androidsdk/messaging/imessenger#getconversations) API
+
+<a className="sdk-reference-anchor" id="release-2-14-1" />
+
+## 2.14.1
+
+- Fix: audio mode and focus are not abandoned after a call has ended
+
+<a className="sdk-reference-anchor" id="release-2-14-0" />
+
+## 2.14.0
+
+- Legacy API removal. Please clean the project after updating to this version
+
+<a className="sdk-reference-anchor" id="release-2-13-0" />
+
+## 2.13.0
+
+- Fix: build issue with Android Gradle plugin 3.5.0
+- Add new dependency: 'support-annotations'
+
+<a className="sdk-reference-anchor" id="release-2-12-3" />
+
+## 2.12.3
+
+- Fix for crash while establishing the connection to the Voximplant cloud with connectivity check option enabled
+- Update the SDK compileSdkVersion and targetSdkVersion to 28
+
+<a className="sdk-reference-anchor" id="release-2-12-2" />
+
+## 2.12.2
+
+- Improve [QualityIssue.PACKET_LOSS](/api-reference/androidsdk/call/qualityissue#packet_loss) issue detection
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-12-1" />
+
+## 2.12.1
+
+- Fix to enable video receive after answering a video call with audio only
+
+<a className="sdk-reference-anchor" id="release-2-12-0" />
+
+## 2.12.0
+
+- [ICall.start](/api-reference/androidsdk/call/icall#start) now throws [CallException](/api-reference/androidsdk/call/callexception) if the method is used to answer an incoming call
+- [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) API works properly in any combinations of the Android SDK versions,
+  but it would not trigger the following events during calls between Voximplant Android SDK 2.12.0
+  (and higher) and Voximplant Android SDK 2.11.3 (and below). These events will be triggered only
+  if the Android SDK version used is 2.12.0 and higher.
+  * [ICallListener.onLocalVideoStreamAdded](/api-reference/androidsdk/call/icalllistener#onlocalvideostreamadded)
+  * [ICallListener.onLocalVideoStreamRemoved](/api-reference/androidsdk/call/icalllistener#onlocalvideostreamremoved)
+  * [IEndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamadded)
+  * [IEndpointListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamremoved)
+- [ICall.sendAudio](/api-reference/androidsdk/call/icall#sendaudio) now can enable/disable audio for a call before the call is connected
+- Remove the following deprecated APIs.
+  * ICall.answer(String, VideoFlags, Map)
+  * IClient.callTo(String, VideoFlags, String)
+  * IClient.callConference(String, VideoFlags, String)
+  * IAudioDeviceManager.enableLoudspeaker
+- All methods of [ICallListener](/api-reference/androidsdk/call/icalllistener), [IEndpointListener](/api-reference/androidsdk/call/iendpointlistener), [IQualityIssueListener](/api-reference/androidsdk/call/iqualityissuelistener) interfaces are default
+- Fix: [ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler) methods were not invoked on the executor (specified on IClient creation)
+  for Voximplant Android SDK events
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-11-3" />
+
+## 2.11.3
+
+- Fix for crash on enabling video during a call if camera permission is not granted
+
+<a className="sdk-reference-anchor" id="release-2-11-2" />
+
+## 2.11.2
+
+- Handle possible IllegalArgumentException from android media API while collecting information about
+  supported hardware video codecs.
+- Fix for crash related to [IClientSessionListener](/api-reference/androidsdk/client/iclientsessionlistener) events occuring after the listener was removed
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-11-1" />
+
+## 2.11.1
+
+- Handle possible SecurityException from android Bluetooth API on some devices
+
+<a className="sdk-reference-anchor" id="release-2-11-0" />
+
+## 2.11.0
+
+- Introduce new call stats: [CallStats.localCandidateType](/api-reference/androidsdk/call/callstats#localcandidatetype) and [CallStats.remoteCandidateType](/api-reference/androidsdk/call/callstats#remotecandidatetype)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-10-0" />
+
+## 2.10.0
+
+- [Voximplant.getMessenger()](/api-reference/androidsdk/voximplant#getmessenger) now always returns IMessenger instance even if the client is not logged in
+- Small Messaging API refactoring: renaming of getters and setters.
+- Fix for [IMessengerListener.onError()](/api-reference/androidsdk/messaging/imessengerlistener#onerror) is not invoked sometimes
+- Update SDK dependency:
+  * OkHttp version: 3.12.1 (only for non-compat version)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-9-0" />
+
+## 2.9.0
+
+- New Messaging API
+
+<a className="sdk-reference-anchor" id="release-2-8-1" />
+
+## 2.8.1
+
+- Fix for no media issues in some specific network conditions
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-8-0" />
+
+## 2.8.0
+
+- Introduce [IConversationEvent.getTimestamp()](/api-reference/androidsdk/messaging/iconversationevent#gettimestamp) and [IMessageEvent.getTimestamp()](/api-reference/androidsdk/messaging/imessageevent#gettimestamp)
+- Fix for [QualityIssue.NO_AUDIO_SIGNAL](/api-reference/androidsdk/call/qualityissue#no_audio_signal) issue detection
+- Fix for call total stats calculation
+- Fix for crash on establishing the connection with the Voximplant cloud with connectivity check enabled
+- Remove MessengerError enum, messenger error code is now available via MessengerException.getErrorCode()
+- Update SDK dependencies:
+  * OkHttp version: 3.11.0 (only for non-compat version)
+  * gson version: 2.8.5
+- Faster connection establishment to the Voximplant cloud
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-7-0" />
+
+## 2.7.0
+
+- Introduce [ClientConfig.requestAudioFocusMode](/api-reference/androidsdk/client/clientconfig#requestaudiofocusmode) option to specify when audio focus request should be performed by SDK.
+
+<a className="sdk-reference-anchor" id="release-2-6-1" />
+
+## 2.6.1
+
+- [IEndpointListener.onEndpointInfoUpdated](/api-reference/androidsdk/call/iendpointlistener#onendpointinfoupdated) is sometimes invoked when the endpoint information is not updated.
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-6-0" />
+
+## 2.6.0
+
+- Improve video call quality
+- Introduce [IQualityIssueListener](/api-reference/androidsdk/call/iqualityissuelistener) interface to monitor quality issues during a call
+- New API to start or answer a call: [IClient.call](/api-reference/androidsdk/client/iclient#call), [ICall.start](/api-reference/androidsdk/call/icall#start) and [ICall.answer(CallSettings)](/api-reference/androidsdk/call/icall#answer). The following APIs
+  are deprecated and will be removed in the nearest future:
+  * IClient.callTo
+  * ICall.start(Map)
+  * ICall.answer(String, VideoFlags, Map)
+- Add ability to set preferred video codec for a particular call via [CallSettings.preferredVideoCodec](/api-reference/androidsdk/call/callsettings#preferredvideocodec)
+- New stats are available: [CallStats.networkType](/api-reference/androidsdk/call/callstats#networktype), [OutboundVideoStats.fps](/api-reference/androidsdk/call/outboundvideostats#fps), OutboundVideoStats.targetBitrate,
+  OutboundVideoStats.encoderBitrate.
+- Fix for crash on android tablets after disabling speakerphone via IAudioDeviceManager.enableLoudspeaker API
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-5-4" />
+
+## 2.5.4
+
+- Fix for [Voximplant.getMessenger](/api-reference/androidsdk/voximplant#getmessenger) returns null after login with token or one time key
+
+<a className="sdk-reference-anchor" id="release-2-5-3" />
+
+## 2.5.3
+
+- Fix for crash on call statistics collection
+- Fix for [ICallListener.onCallStatsReceived](/api-reference/androidsdk/call/icalllistener#oncallstatsreceived) event invocation in case if [ClientConfig.statsCollectionInterval](/api-reference/androidsdk/client/clientconfig#statscollectioninterval)
+  is set to 0.
+
+<a className="sdk-reference-anchor" id="release-2-5-2" />
+
+## 2.5.2
+
+- Introduce [ClientConfig.packageName](/api-reference/androidsdk/client/clientconfig#packagename) field to specify Android application package name to enable
+  push notifications between different Android applications using a single Voximplant application.
+
+<a className="sdk-reference-anchor" id="release-2-5-1" />
+
+## 2.5.1
+
+- Fix for multiple [ICallListener.onLocalVideoStreamRemoved](/api-reference/androidsdk/call/icalllistener#onlocalvideostreamremoved) invocation after multiple enabling and
+  disabling video via [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) API
+- Fix for native crash occurred on connection loss during a call
+
+<a className="sdk-reference-anchor" id="release-2-5-0" />
+
+## 2.5.0
+
+- Remove support for Java 7. If your project does not support Java 8 yet,
+  please follow [the instructions](https://developer.android.com/studio/write/java8-support)
+- Introduce [IClient.callConference](/api-reference/androidsdk/client/iclient#callconference)
+  API that creates call to a dedicated conference without proxy session.
+- For video conference calls [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo)
+  API will now mute video stream instead of removing it.
+- Support to receive multiple video streams from the same endpoint (including screen sharing video stream).
+  Introduce [VideoStreamType](/api-reference/androidsdk/call/videostreamtype)
+  to determine if video stream is of type "screen sharing" or not.
+- Introduce [ICallListener.onCallStatsReceived](/api-reference/androidsdk/call/icalllistener#oncallstatsreceived)
+  event that reports new [CallStats](/api-reference/androidsdk/call/callstats)
+  with configurable interval [ClientConfig.statsCollectionInterval](/api-reference/androidsdk/client/clientconfig#statscollectioninterval).
+  Please note that CallStatistic API is removed.
+- Fix for camera switch on android devices with dual back camera.
+- Introduce [ICall.getLocalAudioStreams](/api-reference/androidsdk/call/icall#getlocalaudiostreams) and [ICall.getLocalVideoStreams](/api-reference/androidsdk/call/icall#getlocalvideostreams) APIs to get all active local streams.
+
+<a className="sdk-reference-anchor" id="release-2-4-1" />
+
+## 2.4.1
+
+- Fix for login fail with access token, if previously login was performed via one time key
+- Stability improvements for react-native
+
+<a className="sdk-reference-anchor" id="release-2-4-0" />
+
+## 2.4.0
+
+- Video conferences support. Introduce [ICallListener.onEndpointAdded](/api-reference/androidsdk/call/icalllistener#onendpointadded), [IEndpointListener.onEndpointInfoUpdated](/api-reference/androidsdk/call/iendpointlistener#onendpointinfoupdated) and
+  [IEndpointListener.onEndpointRemoved](/api-reference/androidsdk/call/iendpointlistener#onendpointremoved) events.
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-3-6" />
+
+## 2.3.6
+
+- Improve error and warning logs collection via [ILogListener](/api-reference/androidsdk/client/iloglistener)
+- Uber conversations are now available via messaging APIs
+- If the connection to Voximplant cloud is lost while a call is not started/answered yet, [ICallListener.onCallFailed](/api-reference/androidsdk/call/icalllistener#oncallfailed)
+  is now invoked instead of [ICallListener.onCallDisconnected](/api-reference/androidsdk/call/icalllistener#oncalldisconnected) event
+- Fix for the front facing camera is not mirrored rendered in some case (several camera switches and video renderer changes)
+- Midcall operations such as [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo),
+  [ICall.receiveVideo](/api-reference/androidsdk/call/icall#receivevideo) and [ICall.hold](/api-reference/androidsdk/call/icall#hold) will fail with [CallError.INCORRECT_OPERATION](/api-reference/androidsdk/call/callerror#incorrect_operation) error in case if a call is not established
+- Fix for wrong invocation of [ICallListener.onICECompleted](/api-reference/androidsdk/call/icalllistener#onicecompleted)
+  after enabling video during audio call
+- Fix for wired headphones detection if it was plugged in before Voximplant Android SDK initialization
+- Fix for [ICall.sendVideo](/api-reference/androidsdk/call/icall#sendvideo) fail in video call with Firefox
+- Improvements for Bluetooth device connection handling
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-3-5" />
+
+## 2.3.5
+
+- Introduce [RejectMode](/api-reference/androidsdk/call/rejectmode) to manage reject call behavior
+- Fix crashes on emulator
+
+<a className="sdk-reference-anchor" id="release-2-3-4" />
+
+## 2.3.4
+
+- Improve stability of connection to Voximplant cloud
+- Introduce new API for audio device management. Please consider the changes in audio device selection described in [IAudioDeviceManager](/api-reference/androidsdk/hardware/iaudiodevicemanager) documentation
+- Front facing camera is now mirrored rendering by default. Use [ClientConfig.enableCameraMirroring](/api-reference/androidsdk/client/clientconfig#enablecameramirroring) to disable camera mirroring.
+- ClientConfig.enableHWAcceleration option is split into 2 options: for hardware acceleration for encoding and decoding. Both are true by default.
+
+<a className="sdk-reference-anchor" id="release-2-3-3" />
+
+## 2.3.3
+
+- Fix for invocation [IClientLoginListener.onLoginSuccessful](/api-reference/androidsdk/client/iclientloginlistener#onloginsuccessful) after login timeout
+- [IClientSessionListener.onConnectionClosed](/api-reference/androidsdk/client/iclientsessionlistener#onconnectionclosed) is invoked instead of [IClientSessionListener.onConnectionFailed](/api-reference/androidsdk/client/iclientsessionlistener#onconnectionfailed) in case if connection to Voximplant cloud is lost. [IClientSessionListener.onConnectionFailed](/api-reference/androidsdk/client/iclientsessionlistener#onconnectionfailed) is now invoked only in case if connection to VoxImplant Cloud could not be established for any reason.
+- New API: Introduce new login error [LoginError.NETWORK_ISSUES](/api-reference/androidsdk/client/loginerror#network_issues) for the cases when the connection to Voximplant cloud is lost during login
+- Improvements for connect functionality
+- Improvements for video call on Nexus 7 device
+
+<a className="sdk-reference-anchor" id="release-2-3-2" />
+
+## 2.3.2
+
+- Deprecated API: fix for remote video rendering issues after midcall operations in the call with web sdk
+- New API: if the call is on hold, using ICall.receiveVideo() will result in the MEDIA_IS_ON_HOLD error that is reported via completion handler callback
+- New API: introduce new API IClient.getClientState() for checking current client state
+- New API: introduce new login errors: INVALID_STATE and TIMEOUT reported via IClientLoginListener.onLoginFailed API
+- IClient.connect API may throw IllegalStateException in case if attempt to connect was performed in invalid state
+- ICall.start and ICall.answer may throw CallException if RECORD_AUDIO (for audio or video call) and CAMERA (for video call) are not granted
+- New API: introduce ILogListener interface to collect and handle Voximplant Android SDK logs
+- Fix for ICallListener.onLocalVideoStreamRemoved event invocation in case if local video stream was not previously added
+- Calling IClient.disconnect API in disconnected state will invoke IClientSessionListener.onConnectionClosed
+
+<a className="sdk-reference-anchor" id="release-2-3-1" />
+
+## 2.3.1
+
+- New API: It is now possible to explicitly specify if video send/receive is required while initiating an outgoing call or accepting incoming call. You can find related changes in the IClient.callTo and ICall.answer
+- Bluetooth audio device support is improved. It is now recommended to enable speakerphone after call is connected
+- New API: Fix for crash on calling ICall.getCallDuration() after the call is disconnected
+- Fix for IClientSessionListener.onConnectionFailed is not invoked in some cases
+- ICall.start API now throws CallException if the call has been already started
+
+<a className="sdk-reference-anchor" id="release-2-3-0" />
+
+## 2.3.0
+
+- Messaging API
+
+<a className="sdk-reference-anchor" id="release-2-2-6" />
+
+## 2.2.6
+
+- Fix for onCallDisconnected event that was not invoked on emulators and devices without Bluetooth support
+
+<a className="sdk-reference-anchor" id="release-2-2-5" />
+
+## 2.2.5
+
+- Introduce ICustomVideoSource for alternative video frame source for a call
+- Bluetooth device support
+- Add ability to set custom data on call answer
+- New API: introduce onICECompleted and onICETimeout call events
+- New API: if call is on hold, using ICall.sendVideo() will result in the MEDIA_IS_ON_HOLD error that is reported via the completion handler callback.
+- Dependency update for the upstream (without the -compat prefix) Android SDK, okhttp is updated to version 3.8.1
+
+<a className="sdk-reference-anchor" id="release-2-2-4" />
+
+## 2.2.4
+
+- Introduce IAudioFocusChangeListener to monitor and handle audio focus change events
+
+<a className="sdk-reference-anchor" id="release-2-2-3" />
+
+## 2.2.3
+
+- Fix for crash on slice height check for texture output
+- Fix for camera is not switched if camera is opening
+- Fix for crash on creating EGL context
+
+<a className="sdk-reference-anchor" id="release-2-2-2" />
+
+## 2.2.2
+
+- Deprecated API: fix for video rendering issues, if video renderer is set before video stream is added
+
+<a className="sdk-reference-anchor" id="release-2-2-1" />
+
+## 2.2.1
+
+- Fix for audio focus is not abandoned in some cases
+- Deprecated API: fix for crash when call is rejected
+- Fix for crash on adding video renderer
+
+<a className="sdk-reference-anchor" id="release-2-2-0" />
+
+## 2.2.0
+
+- Default audio device is changed from speakerphone to earpiece
+- Now all SDK logs are printed under the same tag (VOXSDK) in logcat. So it is easier now to grep them and provide to support team in case of any issues
+- Bugfix and improvements
+- New backward-compatible API. Please note, that you should not use old and new API simultaneously.
+- Experimental h.264 support can be enabled via the new API
+- New -compat version that uses legacy dependencies (like old OKHttp 3.4.1 version)
+- Fix for crash on fallback to software encoder or decoder
+- Hold functionality available via new API
+
+<a className="sdk-reference-anchor" id="release-2-1-5" />
+
+## 2.1.5
+
+- Fix for inability to select front camera on call start
+
+<a className="sdk-reference-anchor" id="release-2-1-4" />
+
+## 2.1.4
+
+- Add support for early media
+- Multiple call management bugfix and improvements
+- Fix for onCallAudioStarted callback that was not invoked in some case
+- Fix for crash on start to render local video on Samsung s3
+
+<a className="sdk-reference-anchor" id="release-2-1-3" />
+
+## 2.1.3
+
+- API changes: add the ability to indicate server name for connection. VoxImplantClient.connect(boolean) is changed to VoxImplantClient.connect(boolean, String)
+
+<a className="sdk-reference-anchor" id="release-2-1-2" />
+
+## 2.1.2
+
+- Add the ability for custom video renderer implementation
+- Fix for changing speakerphone mode issues on some android devices
+- Fix for crash on cyclic attempts to reconnect when internet is turned off on android device
+- Improve echo cancellation on Xiaomi Mi Note
+- onCallDisconnected event is received if internet connection is lost during active call
+- API changes: VoxImplantClient.enableDebugLogging() method is removed. Use VoxImplantClientConfig to enable debug logging instead
+- API changes: VoxImplantClient.setAndroidContext(Context, boolean, boolean) is changed to VoxImplantClient.setAndroidContext(Context, VoxImplantClientConfig). All configurations for VoxImplantClient can now be set via VoxImplantClientConfig

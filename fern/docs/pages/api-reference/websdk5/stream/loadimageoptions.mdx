@@ -1,0 +1,82 @@
+---
+title: "LoadImageOptions"
+subtitle: "Web SDK v5 API reference"
+---
+
+Options for [loadImage](/api-reference/websdk5/stream/loadimage).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">LoadImageOptions</span>
+
+</div>
+
+<div className="sdk-reference-tags sdk-reference-page-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.4.0</span></div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### headers [#headers]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#headers" aria-label="Copy link to headers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">HeadersInit</span>
+
+</div>
+
+Maps fetch API headers of the request
+
+<div className="sdk-reference-member-title">
+
+### maxRetries [#maxretries]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#maxretries" aria-label="Copy link to maxRetries" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">maxRetries</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Retry attempts on fetch failure. The default value is 2. In case of failure with the status code 401 or 403, no retry is performed for the request.
+
+<div className="sdk-reference-member-title">
+
+### signal [#signal]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#signal" aria-label="Copy link to signal" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">signal</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">AbortSignal</span>
+
+</div>
+
+AbortSignal to cancel the request and any pending retries

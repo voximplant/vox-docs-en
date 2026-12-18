@@ -1,0 +1,70 @@
+---
+title: "VIRetransmitEvent"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that represents the messenger events for the following methods call result:
+- [VIConversation.retransmitEvents(from:to:completion:)](/api-reference/iossdk2/messaging/viconversation#retransmiteventsfromtocompletion)
+- [VIConversation.retransmitEvents(from:count:completion:)](/api-reference/iossdk2/messaging/viconversation#retransmiteventsfromcountcompletion)
+- [VIConversation.retransmitEvents(to:count:completion:)](/api-reference/iossdk2/messaging/viconversation#retransmiteventstocountcompletion)
+
+Extends [VIMessengerEvent](/api-reference/iossdk2/messaging/vimessengerevent) which provides service information (IM user id, action, event type).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIRetransmitEvent
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### events [#events]
+
+<a className="sdk-reference-permalink" href="#events" aria-label="Copy link to events" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;events:&#160;\[<span className="sdk-reference-token-type">[VIMessengerEvent](/api-reference/iossdk2/messaging/vimessengerevent)</span>\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Array of event objects that have been retransmitted.
+
+<div className="sdk-reference-member-title">
+
+### fromSequence [#fromsequence]
+
+<a className="sdk-reference-permalink" href="#fromsequence" aria-label="Copy link to fromSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;fromSequence:&#160;<span className="sdk-reference-token-type">Int64</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Event sequence number from which the events have been retransmitted.
+
+<div className="sdk-reference-member-title">
+
+### toSequence [#tosequence]
+
+<a className="sdk-reference-permalink" href="#tosequence" aria-label="Copy link to toSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;toSequence:&#160;<span className="sdk-reference-token-type">Int64</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Event sequence number to which the events have been retransmitted.

@@ -1,0 +1,142 @@
+---
+title: "IClientSessionListener"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to handle the Voximplant cloud's connection events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IClientSessionListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onConnectionClosed [#onconnectionclosed]
+
+<a className="sdk-reference-permalink" href="#onconnectionclosed" aria-label="Copy link to onConnectionClosed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onConnectionClosed</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant cloud has been closed as a result of [IClient.disconnect()](/api-reference/androidsdk/client/iclient#disconnect)
+method call or due to network problems.
+
+<div className="sdk-reference-member-title">
+
+### onConnectionEstablished [#onconnectionestablished]
+
+<a className="sdk-reference-permalink" href="#onconnectionestablished" aria-label="Copy link to onConnectionEstablished" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onConnectionEstablished</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant cloud has been established successfully.
+
+**See also**
+
+IClient#connect()
+
+<div className="sdk-reference-member-title">
+
+### onConnectionFailed [#onconnectionfailed]
+
+<a className="sdk-reference-permalink" href="#onconnectionfailed" aria-label="Copy link to onConnectionFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onConnectionFailed</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">error</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant cloud cannot be established.
+
+**See also**
+
+IClient#connect()
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconnectionfailed-parameter-error">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**error** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Failure reason description
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onReconnected [#onreconnected]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.29.0</span></span>
+<a className="sdk-reference-permalink" href="#onreconnected" aria-label="Copy link to onReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onReconnected</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant cloud is restored during a call.
+
+After the client is reconnected, [IClient.getClientState()](/api-reference/androidsdk/client/iclient#getclientstate) is changed to [ClientState.LOGGED_IN](/api-reference/androidsdk/client/clientstate#logged_in).
+
+<div className="sdk-reference-member-title">
+
+### onReconnecting [#onreconnecting]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.29.0</span></span>
+<a className="sdk-reference-permalink" href="#onreconnecting" aria-label="Copy link to onReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onReconnecting</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant cloud is lost during a call and the client tries to restore it.

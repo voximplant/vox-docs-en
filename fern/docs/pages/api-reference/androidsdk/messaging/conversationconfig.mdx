@@ -1,0 +1,168 @@
+---
+title: "ConversationConfig"
+subtitle: "Android SDK v2 API reference"
+---
+
+Configuration either to create a new conversation or restore a previously created conversation:
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+* [IMessenger.recreateConversation(ConversationConfig, String, long, long, long)](/api-reference/androidsdk/messaging/imessenger#recreateconversation)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> ConversationConfig
+
+</div>
+
+## Nested types
+
+<div className="sdk-reference-index">
+
+### Classes
+
+- [ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### createBuilder [#createbuilder]
+
+<a className="sdk-reference-permalink" href="#createbuilder" aria-label="Copy link to createBuilder" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">createBuilder</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Creates a builder for the ConversationConfig object.
+
+<div className="sdk-reference-member-title">
+
+### getCustomData [#getcustomdata]
+
+<a className="sdk-reference-permalink" href="#getcustomdata" aria-label="Copy link to getCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;<span className="sdk-reference-token-member">getCustomData</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the custom data.
+
+<div className="sdk-reference-member-title">
+
+### getParticipants [#getparticipants]
+
+<a className="sdk-reference-permalink" href="#getparticipants" aria-label="Copy link to getParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&gt;&#160;<span className="sdk-reference-token-member">getParticipants</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the list of conversation participants.
+
+<div className="sdk-reference-member-title">
+
+### getTitle [#gettitle]
+
+<a className="sdk-reference-permalink" href="#gettitle" aria-label="Copy link to getTitle" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getTitle</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the title.
+
+<div className="sdk-reference-member-title">
+
+### isDirect [#isdirect]
+
+<a className="sdk-reference-permalink" href="#isdirect" aria-label="Copy link to isDirect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isDirect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether a conversation is configured as direct or not.
+
+There can be only 2 participants in a direct conversation which is unique and the
+only one for these participants. There cannot be more than 1 direct conversation for
+the same 2 users.
+
+If one of these users tries to create
+a new direct conversation with the same participant via
+[IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation),
+the method returns the UUID of the already existing direct conversation.
+
+A direct conversation cannot be uber and/or public.
+
+<div className="sdk-reference-member-title">
+
+### isPublicJoin [#ispublicjoin]
+
+<a className="sdk-reference-permalink" href="#ispublicjoin" aria-label="Copy link to isPublicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isPublicJoin</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether a conversation is configured as public or not.
+
+In public conversations any user can join the conversation via
+[IMessenger.joinConversation(String, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#joinconversation) by specifying
+its UUID. Use the [IMessenger.getPublicConversations(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getpublicconversations)
+method to retrieve all public conversations' UUIDs.
+
+A public conversation cannot be direct.
+
+<div className="sdk-reference-member-title">
+
+### isUber [#isuber]
+
+<a className="sdk-reference-permalink" href="#isuber" aria-label="Copy link to isUber" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isUber</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether a conversation is configured as uber or not.
+
+Users in a uber conversation cannot
+retrieve messages that have been sent to the conversation after they quit.
+
+A uber conversation cannot be direct.

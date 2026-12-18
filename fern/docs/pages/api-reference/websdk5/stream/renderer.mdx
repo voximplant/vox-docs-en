@@ -1,0 +1,203 @@
+---
+title: "Renderer"
+subtitle: "Web SDK v5 API reference"
+---
+
+Base interface for audio and video renderers.
+
+
+**See:** [AudioRenderer](/api-reference/websdk5/stream/audiorenderer), [VideoRenderer](/api-reference/websdk5/stream/videorenderer)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">Renderer</span>
+
+</div>
+
+**See also**
+
+[AudioRenderer](/api-reference/websdk5/stream/audiorenderer), [VideoRenderer](/api-reference/websdk5/stream/videorenderer)
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### clear [#clear]
+
+<a className="sdk-reference-permalink" href="#clear" aria-label="Copy link to clear" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">clear</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops playing media and releases all resources.
+
+<div className="sdk-reference-member-title">
+
+### enablePIPControl [#enablepipcontrol]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.3.0</span> <span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#enablepipcontrol" aria-label="Copy link to enablePIPControl" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">enablePIPControl</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">enabled</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Enables or disables Picture-in-Picture browser native control for the video element.
+
+Picture-in-Picture control is disabled by default.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="enablepipcontrol-parameter-enabled">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enabled** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether Picture-in-Picture control is allowed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getElement [#getelement]
+
+<a className="sdk-reference-permalink" href="#getelement" aria-label="Copy link to getElement" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getElement</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[HTMLAudioElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement)</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[HTMLVideoElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement)</span>
+
+</div>
+
+Returns an HTML element.
+
+<div className="sdk-reference-member-title">
+
+### updateSpeaker [#updatespeaker]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#updatespeaker" aria-label="Copy link to updateSpeaker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateSpeaker</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">speakerId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Changes the audio renderer output to the specified device id.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatespeaker-parameter-speakerid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**speakerId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Output device id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateStream [#updatestream]
+
+<a className="sdk-reference-permalink" href="#updatestream" aria-label="Copy link to updateStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateStream</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Replaces a stream for a renderer.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatestream-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Stream to be rendered
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">type</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MediaRendererType](/api-reference/websdk5/stream/mediarenderertype)</span>
+
+</div>
+
+Render type.

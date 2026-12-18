@@ -15,7 +15,7 @@ Anything you can manage manually inside the [control panel](https://manage.voxim
 * **Analytics, records & reporting**: Retrieve detailed Call Detail Records (CDRs), download audio/video session recordings, and export billing data.
 * **Multi-tenant account management**: Provision and manage isolated [child accounts](/overview/how-voximplant-works/management-api) and balance allocations for enterprise customers or sub-organizations.
 
-For complete endpoint documentation and schemas, refer to the [Management API reference](/reference/management-api/reference).
+For complete endpoint documentation and schemas, refer to the [Management API reference](/api-reference/management-api/reference).
 
 ---
 
@@ -54,9 +54,11 @@ curl -X POST "https://api.voximplant.com/platform_api/StartScenarios" \
   }'
 ```
 
-For complete step-by-step instructions and code samples in Node.js, Python, and other languages, refer to the [JWT authorization guide](/reference/management-api/authorization).
+For complete step-by-step instructions and code samples in Node.js, Python, and other languages, refer to the [JWT authorization guide](/api-reference/management-api/authorization).
 
 ---
+
+<a id="service-account-roles" />
 
 ## Role-based permissions
 
@@ -64,10 +66,10 @@ Voximplant enforces the principle of least privilege using role-based access con
 
 A service account created **without any roles** has access only to non-destructive baseline metadata methods, such as:
 
-* [GetAccountInfo](/reference/management-api/reference/accounts/get-account-info) — View basic account details
-* [GetResourcePrice](/reference/management-api/reference/accounts/get-resource-price) and [GetSubscriptionPrice](/reference/management-api/reference/accounts/get-subscription-price) — Check service rates
-* [GetActualPhoneNumberRegion](/reference/management-api/reference/phone-numbers/get-actual-phone-number-region) — Inspect geographic number regions
-* [GetRoles](/reference/management-api/reference/role-system/get-roles), [GetKeys](/reference/management-api/reference/role-system/get-keys), and key management endpoints — Manage subordinate key permissions
+* [GetAccountInfo](/api-reference/management-api/reference/accounts/get-account-info) — View basic account details
+* [GetResourcePrice](/api-reference/management-api/reference/accounts/get-resource-price) and [GetSubscriptionPrice](/api-reference/management-api/reference/accounts/get-subscription-price) — Check service rates
+* [GetActualPhoneNumberRegion](/api-reference/management-api/reference/phone-numbers/get-actual-phone-number-region) — Inspect geographic number regions
+* [GetRoles](/api-reference/management-api/reference/role-system/get-roles), [GetKeys](/api-reference/management-api/reference/role-system/get-keys), and key management endpoints — Manage subordinate key permissions
 
 ### Granting additional roles
 

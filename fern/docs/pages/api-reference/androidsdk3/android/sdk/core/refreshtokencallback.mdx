@@ -1,0 +1,96 @@
+---
+title: "RefreshTokenCallback"
+subtitle: "Android SDK v3 API reference"
+---
+
+Interface that the application implements to receive the result of a token refresh.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> RefreshTokenCallback
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onFailure [#onfailure]
+
+<a className="sdk-reference-permalink" href="#onfailure" aria-label="Copy link to onFailure" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onFailure(error: [LoginError](/api-reference/androidsdk3/android/sdk/core/loginerror)): Unit
+
+</div>
+
+Reports token refresh failure.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onfailure-parameter-error">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**error** <span className="sdk-reference-field-type">[LoginError](/api-reference/androidsdk3/android/sdk/core/loginerror)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Failure reason
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onSuccess [#onsuccess]
+
+<a className="sdk-reference-permalink" href="#onsuccess" aria-label="Copy link to onSuccess" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onSuccess(authParams: [AuthParams](/api-reference/androidsdk3/android/sdk/core/authparams)): Unit
+
+</div>
+
+Reports successful token refresh.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsuccess-parameter-authparams">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**authParams** <span className="sdk-reference-field-type">[AuthParams](/api-reference/androidsdk3/android/sdk/core/authparams)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+that can be used to login via access token
+
+</div>
+
+</div>

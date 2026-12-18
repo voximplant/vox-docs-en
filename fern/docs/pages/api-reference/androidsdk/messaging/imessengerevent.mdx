@@ -1,0 +1,68 @@
+---
+title: "IMessengerEvent"
+subtitle: "Android SDK v2 API reference"
+---
+
+Base interface that represents all messenger events provided via [IMessengerListener](/api-reference/androidsdk/messaging/imessengerlistener)
+or [IMessengerCompletionHandler](/api-reference/androidsdk/messaging/imessengercompletionhandler).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IMessengerEvent
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### getIMUserId [#getimuserid]
+
+<a className="sdk-reference-permalink" href="#getimuserid" aria-label="Copy link to getIMUserId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getIMUserId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the IM ID for the user that initiated the event.
+
+Note that IM user's ID is always 0 for the [IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent) events.
+
+<div className="sdk-reference-member-title">
+
+### getMessengerAction [#getmessengeraction]
+
+<a className="sdk-reference-permalink" href="#getmessengeraction" aria-label="Copy link to getMessengerAction" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[MessengerAction](/api-reference/androidsdk/messaging/messengeraction)&#160;<span className="sdk-reference-token-member">getMessengerAction</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the action that triggered this event.
+
+<div className="sdk-reference-member-title">
+
+### getMessengerEventType [#getmessengereventtype]
+
+<a className="sdk-reference-permalink" href="#getmessengereventtype" aria-label="Copy link to getMessengerEventType" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[MessengerEventType](/api-reference/androidsdk/messaging/messengereventtype)&#160;<span className="sdk-reference-token-member">getMessengerEventType</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the messenger event type.

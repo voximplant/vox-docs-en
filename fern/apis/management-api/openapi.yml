@@ -900,7 +900,7 @@ paths:
       description: |-
         Configures the account's plan.
 
-        Please note that when you change the billing plan, we reserve the subscription fee and taxes for the upcoming month. Read more in the <a href='https://docs.voximplant.ai/platform/voxengine/how-billing-works'>Billing</a> page.
+        Please note that when you change the billing plan, we reserve the subscription fee and taxes for the upcoming month. Read more in the <a href='/platform/voxengine/how-billing-works'>Billing</a> page.
 
         **Example request:** Change the IM plan.
   /GetAccountPlans:
@@ -1958,7 +1958,7 @@ paths:
                 file_content:
                   type: string
                   format: binary
-                  description: Send as the "body" part of the HTTP request or as multiform. The sending "file_content" via URL is at its own risk because the network devices tend to drop HTTP requests with large headers. Refer to the <a href="https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup">Call lists guide</a> to learn about file syntax
+                  description: Send as the "body" part of the HTTP request or as multiform. The sending "file_content" via URL is at its own risk because the network devices tend to drop HTTP requests with large headers. Refer to the <a href="/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup">Call lists guide</a> to learn about file syntax
               required:
                 - file_content
       responses:
@@ -1996,7 +1996,7 @@ paths:
 
         **IMPORTANT:** the account's balance should be equal or greater than 1 USD. If the balance is lower than 1 USD, the call list processing does not start, or it stops immediately if it is active.
 
-        You can specify a custom call schedule for every record. Refer to the <a href="https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
+        You can specify a custom call schedule for every record. Refer to the <a href="/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
 
         Allowed roles: `Owner`, `Admin`, `Developer`, `Call list manager`.
       x-voximplant-roles:
@@ -2051,7 +2051,7 @@ paths:
                 file_content:
                   type: string
                   format: binary
-                  description: Send as the request body or multiform. Refer to the <a href="https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup">Call lists guide</a> to learn about file syntax
+                  description: Send as the request body or multiform. Refer to the <a href="/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup">Call lists guide</a> to learn about file syntax
               required:
                 - file_content
       responses:
@@ -2089,7 +2089,7 @@ paths:
 
         This method accepts CSV files with custom delimiters, such a commas (,), semicolons (;) and other. To specify a delimiter, pass it to the **delimiter** parameter.
 
-        You can specify a custom call schedule for every record. Refer to the <a href="https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
+        You can specify a custom call schedule for every record. Refer to the <a href="/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
 
         Allowed roles: `Owner`, `Admin`, `Developer`, `Call list manager`.
       x-voximplant-roles:
@@ -2703,7 +2703,7 @@ paths:
           required: false
           schema:
             type: string
-          description: Call list schedule in the JSON format. Refer to the <a href="https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
+          description: Call list schedule in the JSON format. Refer to the <a href="/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
         - name: task_uuid
           in: query
           required: false
@@ -3045,7 +3045,7 @@ paths:
                     result: 1
                     scenario_id: 1
       description: |-
-        Adds a new scenario to the <a href="https://docs.voximplant.ai/platform/voxengine/scenarios#shared-scenarios">Shared</a> folder, so the scenario is available in all the existing applications. Please use the POST method.
+        Adds a new scenario to the <a href="/platform/voxengine/scenarios#shared-scenarios">Shared</a> folder, so the scenario is available in all the existing applications. Please use the POST method.
 
         When adding a scenario to the Shared folder, the `application_id` and `application_name` parameters should not be provided.
 
@@ -3448,7 +3448,7 @@ paths:
           required: false
           schema:
             type: string
-          description: The script custom data, that can be accessed in the scenario via the <a href='/reference/voxengine/voxengine#customdata'>VoxEngine.customData()</a> method. Use the application/x-www-form-urlencoded content type with UTF-8 encoding
+          description: The script custom data, that can be accessed in the scenario via the <a href='/api-reference/voxengine/voxengine#customdata'>VoxEngine.customData()</a> method. Use the application/x-www-form-urlencoded content type with UTF-8 encoding
         - name: reference_ip
           in: query
           required: false
@@ -3474,13 +3474,13 @@ paths:
                     description: Returns 1 if the request has been completed successfully
                   media_session_access_url:
                     type: string
-                    description: The URL to control a created media session. You can use it for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTP request on this URL results in the [AppEvents.HttpRequest](/reference/voxengine/app-events#httprequest) VoxEngine event being triggered for scenario, with HTTP request data passed to it
+                    description: The URL to control a created media session. You can use it for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTP request on this URL results in the [AppEvents.HttpRequest](/api-reference/voxengine/app-events#httprequest) VoxEngine event being triggered for scenario, with HTTP request data passed to it
                   media_session_access_secure_url:
                     type: string
-                    description: The URL to control a created media session. You can use it for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTPS request on this URL results in the [AppEvents.HttpRequest](/reference/voxengine/app-events#httprequest) VoxEngine event being triggered for scenario, with HTTP request data passed to it
+                    description: The URL to control a created media session. You can use it for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTPS request on this URL results in the [AppEvents.HttpRequest](/api-reference/voxengine/app-events#httprequest) VoxEngine event being triggered for scenario, with HTTP request data passed to it
                   call_session_history_id:
                     type: integer
-                    description: The call session history ID. To search a call session result, paste the ID to the <a href='/reference/management-api/reference/history/get-call-history'>GetCallHistory</a> method's **call_session_history_id** parameter
+                    description: The call session history ID. To search a call session result, paste the ID to the <a href='/api-reference/management-api/reference/history/get-call-history'>GetCallHistory</a> method's **call_session_history_id** parameter
               examples:
                 example1:
                   summary: Success
@@ -3554,7 +3554,7 @@ paths:
           required: false
           schema:
             type: string
-          description: The script custom data, that can be accessed in the scenario via the <a href='/reference/voxengine/voxengine#customdata'>VoxEngine.customData()</a> method. Use the application/x-www-form-urlencoded content type with UTF-8 encoding.
+          description: The script custom data, that can be accessed in the scenario via the <a href='/api-reference/voxengine/voxengine#customdata'>VoxEngine.customData()</a> method. Use the application/x-www-form-urlencoded content type with UTF-8 encoding.
         - name: reference_ip
           in: query
           required: false
@@ -3580,13 +3580,13 @@ paths:
                     description: Returns 1 if the request has been completed successfully
                   media_session_access_url:
                     type: string
-                    description: The URL to control a created media session. It can be used for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTP request on this URL results in the [AppEvents.HttpRequest](/reference/voxengine/app-events#httprequest) VoxEngine event being triggered for a scenario, with an HTTP request data passed to it
+                    description: The URL to control a created media session. It can be used for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTP request on this URL results in the [AppEvents.HttpRequest](/api-reference/voxengine/app-events#httprequest) VoxEngine event being triggered for a scenario, with an HTTP request data passed to it
                   media_session_access_secure_url:
                     type: string
-                    description: The URL to control a created media session. It can be used for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTPS request on this URL results in the [AppEvents.HttpRequest](/reference/voxengine/app-events#httprequest) VoxEngine event being triggered for a scenario, with an HTTP request data passed to it
+                    description: The URL to control a created media session. It can be used for arbitrary tasks such as stopping scenario or passing additional data to it. Making HTTPS request on this URL results in the [AppEvents.HttpRequest](/api-reference/voxengine/app-events#httprequest) VoxEngine event being triggered for a scenario, with an HTTP request data passed to it
                   call_session_history_id:
                     type: integer
-                    description: The call session history ID. To search a call session result, paste the ID to the <a href='/reference/management-api/reference/history/get-call-history'>GetCallHistory</a> method's **call_session_history_id** parameter
+                    description: The call session history ID. To search a call session result, paste the ID to the <a href='/api-reference/management-api/reference/history/get-call-history'>GetCallHistory</a> method's **call_session_history_id** parameter
               examples:
                 example1:
                   summary: Success
@@ -3659,7 +3659,7 @@ paths:
           required: false
           schema:
             type: string
-          description: The service account ID to bind to the rule. Read more in the [guide](https://docs.voximplant.ai/platform/voxengine/management-api-usage)
+          description: The service account ID to bind to the rule. Read more in the [guide](/platform/voxengine/management-api-usage)
         - name: scenario_id
           in: query
           required: false
@@ -3813,7 +3813,7 @@ paths:
           required: false
           schema:
             type: string
-          description: The service account ID to bind to the rule. Read more in the [guide](https://docs.voximplant.ai/platform/voxengine/management-api-usage)
+          description: The service account ID to bind to the rule. Read more in the [guide](/platform/voxengine/management-api-usage)
       responses:
         "200":
           description: Successful response
@@ -3882,7 +3882,7 @@ paths:
           required: false
           schema:
             type: string
-          description: The service account ID bound to the rule. Read more in the [guide](https://docs.voximplant.ai/platform/voxengine/management-api-usage)
+          description: The service account ID bound to the rule. Read more in the [guide](/platform/voxengine/management-api-usage)
         - name: template
           in: query
           required: false
@@ -4057,7 +4057,7 @@ paths:
             type: array
             items:
               type: integer
-          description: To get the call history for the specific sessions, pass the session IDs to this parameter separated by a semicolon (;). The maximum number of records is 1000. You can find the session ID in the <a href='/reference/voxengine/app-events#started'>AppEvents.Started</a> event's **sessionID** property in a scenario, or retrieve it from the **call_session_history_id** value returned from the <a href='/reference/management-api/reference/scenarios/start-scenarios'>StartScenarios</a> or <a href='/reference/management-api/reference/scenarios/start-conference'>StartConference</a> methods
+          description: To get the call history for the specific sessions, pass the session IDs to this parameter separated by a semicolon (;). The maximum number of records is 1000. You can find the session ID in the <a href='/api-reference/voxengine/app-events#started'>AppEvents.Started</a> event's **sessionID** property in a scenario, or retrieve it from the **call_session_history_id** value returned from the <a href='/api-reference/management-api/reference/scenarios/start-scenarios'>StartScenarios</a> or <a href='/api-reference/management-api/reference/scenarios/start-conference'>StartConference</a> methods
         - name: application_id
           in: query
           required: false
@@ -4342,7 +4342,7 @@ paths:
             type: array
             items:
               type: integer
-          description: To get the call history for the specific sessions, pass the session IDs to this parameter separated by a semicolon (;). You can find the session ID in the <a href='/reference/voxengine/app-events#started'>AppEvents.Started</a> event's **sessionID** property in a scenario, or retrieve it from the **call_session_history_id** value returned from the <a href='/reference/management-api/reference/scenarios/start-scenarios'>StartScenarios</a> or <a href='/reference/management-api/reference/scenarios/start-conference'>StartConference</a> methods
+          description: To get the call history for the specific sessions, pass the session IDs to this parameter separated by a semicolon (;). You can find the session ID in the <a href='/api-reference/voxengine/app-events#started'>AppEvents.Started</a> event's **sessionID** property in a scenario, or retrieve it from the **call_session_history_id** value returned from the <a href='/api-reference/management-api/reference/scenarios/start-scenarios'>StartScenarios</a> or <a href='/api-reference/management-api/reference/scenarios/start-conference'>StartConference</a> methods
         - name: application_id
           in: query
           required: false
@@ -4510,7 +4510,7 @@ paths:
             type: array
             items:
               type: integer
-          description: To get the call history for the specific sessions, pass the session IDs to this parameter separated by a semicolon (;). You can find the session ID in the <a href='/reference/voxengine/app-events#started'>AppEvents.Started</a> event's **sessionID** property in a scenario, or retrieve it from the **call_session_history_id** value returned from the <a href='/reference/management-api/reference/scenarios/start-scenarios'>StartScenarios</a> or <a href='/reference/management-api/reference/scenarios/start-conference'>StartConference</a> methods
+          description: To get the call history for the specific sessions, pass the session IDs to this parameter separated by a semicolon (;). You can find the session ID in the <a href='/api-reference/voxengine/app-events#started'>AppEvents.Started</a> event's **sessionID** property in a scenario, or retrieve it from the **call_session_history_id** value returned from the <a href='/api-reference/management-api/reference/scenarios/start-scenarios'>StartScenarios</a> or <a href='/api-reference/management-api/reference/scenarios/start-conference'>StartConference</a> methods
         - name: application_id
           in: query
           required: false
@@ -5379,13 +5379,13 @@ paths:
           required: false
           schema:
             type: string
-          description: The record URL to remove. You can retrieve the record URL via the <a href="/reference/management-api/reference/history/get-call-history#response">CallSessionInfoType.records</a> method
+          description: The record URL to remove. You can retrieve the record URL via the <a href="/api-reference/management-api/reference/history/get-call-history#response">CallSessionInfoType.records</a> method
         - name: record_id
           in: query
           required: false
           schema:
             type: integer
-          description: The record ID to remove. You can retrieve the record ID via the <a href="/reference/management-api/reference/history/get-call-history#response">CallSessionInfoType.records</a> method
+          description: The record ID to remove. You can retrieve the record ID via the <a href="/api-reference/management-api/reference/history/get-call-history#response">CallSessionInfoType.records</a> method
       responses:
         "200":
           description: Successful response
@@ -6426,7 +6426,7 @@ paths:
 
         <ol><li>Persistent registration, when the platform registers on a 3rd party SIP server as a user and the registration lasts until deleted (or there are network/technical issues with it — see the corresponding callback)</li><li>Non-persistent registration (set `is_persistent` to false) which is initiated only when the specificed user (with `user_id` or `user_name`) logs in via one of Voximplant SDKs. As soon the user logs off, the registration goes offline. This mode helps to implement SIP softphone-like apps using Voximplant’s SDKs.</li></ol>
 
-        Please note that when you create a SIP registration, we reserve the subscription fee and taxes for the upcoming month. Read more in the <a href='https://docs.voximplant.ai/platform/voxengine/how-billing-works'>Billing</a> page.
+        Please note that when you create a SIP registration, we reserve the subscription fee and taxes for the upcoming month. Read more in the <a href='/platform/voxengine/how-billing-works'>Billing</a> page.
 
         Allowed roles: `Owner`, `Admin`, `Accountant`.
 
@@ -6930,7 +6930,7 @@ paths:
 
         <ol><li>Purchase from the catalog — specify **country_code**, **phone_category_name** and **phone_region_id** together; the platform picks the number. The [GetNewPhoneNumbers] method with the same three locators lists the numbers available for purchase.</li><li>Attach a specific phone number — pass **phone_number**; the three locators are not required. The [GetNewPhoneNumbers] method without the locators returns the numbers already available to the account, which are the ones this mode accepts.</li></ol>Note that phone numbers of some countries may require additional verification steps.
 
-        Please note that when you purchase a phone number, we reserve the subscription fee and taxes for the upcoming month. Read more in the <a href='https://docs.voximplant.ai/platform/voxengine/how-billing-works'>Billing</a> page.
+        Please note that when you purchase a phone number, we reserve the subscription fee and taxes for the upcoming month. Read more in the <a href='/platform/voxengine/how-billing-works'>Billing</a> page.
 
         Allowed roles: `Owner`, `Admin`, `Accountant`.
 
@@ -9568,7 +9568,7 @@ paths:
                         report_type: sum_agents_dialing_time
                     timezone: Etc/GMT
       description: |-
-        Gets the metrics for the specified SmartQueue for the last 30 minutes. Refer to the <a href="/reference/management-api/reference/smartqueue">SmartQueue reporting guide</a> to learn more.
+        Gets the metrics for the specified SmartQueue for the last 30 minutes. Refer to the <a href="/api-reference/management-api/reference/smartqueue">SmartQueue reporting guide</a> to learn more.
 
         **Example request:** Get the time agents spent in the DIALING status for all SmartQueues within one application.
   /GetSmartQueueDayHistory:
@@ -9727,7 +9727,7 @@ paths:
                         report_type: sum_agents_online_time
                     timezone: Etc/GMT
       description: |-
-        Gets the metrics for the specified SmartQueue for the last 2 days. Refer to the <a href="/reference/management-api/reference/smartqueue">SmartQueue reporting guide</a> to learn more.
+        Gets the metrics for the specified SmartQueue for the last 2 days. Refer to the <a href="/api-reference/management-api/reference/smartqueue">SmartQueue reporting guide</a> to learn more.
 
         **Example request:** Get the time agents spent in the ONLINE status for all SmartQueues within one application.
   /RequestSmartQueueHistory:
@@ -9879,7 +9879,7 @@ paths:
                     result: 1
                     history_report_id: 533
       description: |-
-        Gets history for the specified SmartQueue. Refer to the <a href="/reference/management-api/reference/smartqueue">SmartQueue reporting guide</a> to learn more.
+        Gets history for the specified SmartQueue. Refer to the <a href="/api-reference/management-api/reference/smartqueue">SmartQueue reporting guide</a> to learn more.
 
         **Example request:** Generate a service_level report file in csv format for the period from 2021-03-17 00:00:00 to 2021-03-17 22:00:00.
   /GetSQState:
@@ -10566,7 +10566,7 @@ paths:
       description: |-
         Gets the account documents and the verification states.
 
-        This method will be deprecated in the next versions. We recommend to use the [GetAccountVerifications](/reference/management-api/reference/accounts/get-account-verifications) method to get all the verifications and statuses for the account.
+        This method will be deprecated in the next versions. We recommend to use the [GetAccountVerifications](/api-reference/management-api/reference/accounts/get-account-verifications) method to get all the verifications and statuses for the account.
 
         Allowed roles: `Owner`, `Admin`, `Accountant`, `Payer`.
       x-voximplant-roles:
@@ -11995,7 +11995,7 @@ paths:
                     message_id: 1
                     fragments_count: 1
       description: |-
-        Sends an SMS message between two phone numbers. The source phone number should be purchased from Voximplant and support SMS (which is indicated by the **is_sms_supported** property in the objects returned by the [GetPhoneNumbers] Management API) and SMS should be enabled for it via the [ControlSms] Management API. SMS messages can be received via HTTP callbacks, see <a href='/reference/management-api/callbacks'>this article</a> for details.
+        Sends an SMS message between two phone numbers. The source phone number should be purchased from Voximplant and support SMS (which is indicated by the **is_sms_supported** property in the objects returned by the [GetPhoneNumbers] Management API) and SMS should be enabled for it via the [ControlSms] Management API. SMS messages can be received via HTTP callbacks, see <a href='/platform/management-api/callbacks'>this article</a> for details.
 
         Allowed roles: `Owner`, `Admin`, `Developer`, `CallsSMS`.
 
@@ -12115,7 +12115,7 @@ paths:
                   value:
                     result: 1
       description: |-
-        Enables or disables sending and receiving SMS for the phone number. Can be used only for phone numbers with SMS support, which is indicated by the **is_sms_supported** property in the objects returned by the [GetPhoneNumbers] Management API. Each incoming SMS message is charged according to the <a href='https://voximplant.com/pricing'>pricing</a>. If enabled, SMS can be sent from this phone number via the [SendSmsMessage] Management API and received via the [InboundSmsCallback] property of the HTTP callback. See <a href='/reference/management-api/callbacks'>this article</a> for HTTP callback details.
+        Enables or disables sending and receiving SMS for the phone number. Can be used only for phone numbers with SMS support, which is indicated by the **is_sms_supported** property in the objects returned by the [GetPhoneNumbers] Management API. Each incoming SMS message is charged according to the <a href='https://voximplant.com/pricing'>pricing</a>. If enabled, SMS can be sent from this phone number via the [SendSmsMessage] Management API and received via the [InboundSmsCallback] property of the HTTP callback. See <a href='/platform/management-api/callbacks'>this article</a> for HTTP callback details.
 
         Allowed roles: `Owner`, `Admin`, `Developer`, `Accountant`.
 
@@ -12228,7 +12228,7 @@ paths:
                       key_id: ab80c76e-573e-4346-9af9-115269dfafca
                       private_key: key in the .pem format
       description: |-
-        Creates a public/private key pair. You can optionally specify one or more roles for the key. You can find all available service account roles [here](https://docs.voximplant.ai/platform/management-api/overview#service-account-roles).
+        Creates a public/private key pair. You can optionally specify one or more roles for the key. You can find all available service account roles [here](/platform/management-api/overview#service-account-roles).
 
         **Example request:** Create a key pair.
   /GetKeys:
@@ -13021,7 +13021,7 @@ paths:
           schema:
             type: string
           description: |-
-            Key, up to 200 characters. A key can contain a namespace that is written before the ':' symbol, for example, test:1234. Thus, namespace 'test' can be used as a pattern in the [GetKeyValueItems](/reference/management-api/reference/key-value-storage/get-key-value-items) and [GetKeyValueKeys](/reference/management-api/reference/key-value-storage/get-key-value-keys) methods to find the keys with the same namespace.
+            Key, up to 200 characters. A key can contain a namespace that is written before the ':' symbol, for example, test:1234. Thus, namespace 'test' can be used as a pattern in the [GetKeyValueItems](/api-reference/management-api/reference/key-value-storage/get-key-value-items) and [GetKeyValueKeys](/api-reference/management-api/reference/key-value-storage/get-key-value-keys) methods to find the keys with the same namespace.
 
             The key should match the following regular expression: `^[a-zA-Z0-9а-яА-ЯёЁ_\-:;.#+]*$`
         - name: value
@@ -16005,7 +16005,7 @@ components:
           description: Media server IP address
         log_file_url:
           type: string
-          description: Link to the session log. The log retention policy is 1 month, after that time this field clears. If you have issues accessing the log file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to <a href='https://docs.voximplant.ai/platform/management-api/secure-objects'>authorize</a>.
+          description: Link to the session log. The log retention policy is 1 month, after that time this field clears. If you have issues accessing the log file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to <a href='/platform/management-api/secure-objects'>authorize</a>.
         finish_reason:
           type: string
           description: Finish reason. Possible values are __Normal termination__, __Insufficient funds__, __Internal error (billing timeout)__, __Terminated administratively__, __JS session error__, __Timeout__
@@ -16183,7 +16183,7 @@ components:
           description: The call duration in seconds
         record_url:
           type: string
-          description: The record URL.  If you have issues accessing the record file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to <a href='https://docs.voximplant.ai/platform/management-api/secure-objects'>authorize</a>.
+          description: The record URL.  If you have issues accessing the record file, check if the application has "Secure storage of applications and logs" feature enabled. In this case, you need to <a href='/platform/management-api/secure-objects'>authorize</a>.
         transaction_id:
           type: integer
           description: The transaction ID
@@ -16471,7 +16471,7 @@ components:
           description: The ACD session history ID
         acd_request_id:
           type: string
-          description: The ACD request ID. See the [ACDRequest.id()](/reference/voxengine/acd-request#id) VoxEngine method
+          description: The ACD request ID. See the [ACDRequest.id()](/api-reference/voxengine/acd-request#id) VoxEngine method
         account_id:
           type: integer
           description: The account ID
@@ -17012,7 +17012,7 @@ components:
           description: The ACD operator calls
         status:
           type: string
-          description: "The operator <a href='/reference/websdk5/overview'>status string</a>. 'BANNED' string indicates temporarily <a href='/reference/voxengine/acd-request'>banned operators</a>. The following values are possible: READY, BANNED"
+          description: "The operator <a href='/api-reference/websdk4/voximplant/operatoracdstatuses'>status string</a>. 'BANNED' string indicates temporarily <a href='/api-reference/voxengine/acd-request'>banned operators</a>. The following values are possible: READY, BANNED"
       description: The locked operator state.
     ACDAfterServiceOperatorStateType:
       type: object
@@ -17028,7 +17028,7 @@ components:
           description: The display user name of the operator
         status:
           type: string
-          description: The operator <a href='/reference/websdk5/overview'>status string</a>
+          description: The operator <a href='/api-reference/websdk4/voximplant/operatoracdstatuses'>status string</a>
       description: The after service operator state.
     ACDLock:
       type: object
@@ -17043,7 +17043,7 @@ components:
 
             The UTC lock created time in 24-h format: YYYY-MM-DD HH:mm:ss
           example: "2026-04-28 17:30:00"
-      description: The [ACD](/reference/voxengine/voxengine#enqueueacdrequest) lock type.
+      description: The [ACD](/api-reference/voxengine/voxengine#enqueueacdrequest) lock type.
     ACDOperatorCall:
       type: object
       properties:
@@ -17294,7 +17294,7 @@ components:
           description: Whether a not verified account can use the phone
         is_sms_supported:
           type: boolean
-          description: Whether SMS is supported for this phone number. SMS needs to be explicitly enabled via the [ControlSms] Management API before sending or receiving SMS. If SMS is supported and enabled, SMS can be sent from this phone number via the [SendSmsMessage] Management API and received via the [InboundSmsCallback] property of the HTTP callback. See <a href='/reference/management-api/callbacks'>this article</a> for HTTP callback details
+          description: Whether SMS is supported for this phone number. SMS needs to be explicitly enabled via the [ControlSms] Management API before sending or receiving SMS. If SMS is supported and enabled, SMS can be sent from this phone number via the [SendSmsMessage] Management API and received via the [InboundSmsCallback] property of the HTTP callback. See <a href='/platform/management-api/callbacks'>this article</a> for HTTP callback details
         is_sms_enabled:
           type: boolean
           description: Whether SMS sending and receiving is enabled for this phone number via the [ControlSms] Management API
@@ -17431,7 +17431,7 @@ components:
           description: The type of regulation address. The possible values are LOCAL, NATIONAL, WORLDWIDE
         is_sms_supported:
           type: boolean
-          description: Whether SMS is supported for phone numbers in this region. SMS needs to be explicitly enabled for a phone number via the [ControlSms] Management API before sending or receiving SMS. If SMS is supported and enabled, SMS can be sent from a phone number via the [SendSmsMessage] Management API and received via the [InboundSmsCallback] property of the HTTP callback. See <a href='/reference/management-api/callbacks'>this article</a> for HTTP callback details
+          description: Whether SMS is supported for phone numbers in this region. SMS needs to be explicitly enabled for a phone number via the [ControlSms] Management API before sending or receiving SMS. If SMS is supported and enabled, SMS can be sent from a phone number via the [SendSmsMessage] Management API and received via the [InboundSmsCallback] property of the HTTP callback. See <a href='/platform/management-api/callbacks'>this article</a> for HTTP callback details
         multiple_numbers_price:
           type: array
           items:
@@ -17773,7 +17773,7 @@ components:
           example: "2026-04-28 17:30:00"
         call_schedule:
           type: string
-          description: Call list schedule in the JSON format. Refer to the <a href="https://docs.voximplant.ai/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
+          description: Call list schedule in the JSON format. Refer to the <a href="/feature-guides/features/call-lists/automated-dial-lists">Call lists guide</a> for more information.
         finish_execution_time:
           type: string
           description: |-
@@ -18176,7 +18176,7 @@ components:
           items:
             $ref: "#/components/schemas/AccountCallback"
           description: The account callback array
-      description: The account callbacks body. See <a href='/reference/management-api/callbacks'>this article</a> for details.
+      description: The account callbacks body. See <a href='/platform/management-api/callbacks'>this article</a> for details.
     AccountCallback:
       type: object
       properties:
@@ -19106,7 +19106,7 @@ components:
         project_id:
           type: string
           description: The project ID from Json Web Key
-      description: The [Dialogflow](/reference/management-api/reference/dialogflow-credentials) key's content.
+      description: The [Dialogflow](/api-reference/management-api/reference/dialogflow-credentials) key's content.
     PushCredentialInfo:
       type: object
       properties:
@@ -19289,7 +19289,7 @@ components:
           description: The subuser ID
         subuser_name:
           type: string
-          description: The subuser name, can be used as __subuser_login__ to <a href='/reference/management-api/authorization'>authenticate</a>
+          description: The subuser name, can be used as __subuser_login__ to <a href='/api-reference/management-api/authorization'>authenticate</a>
         description:
           type:
             - string
@@ -19799,7 +19799,7 @@ components:
           description: Processing time in ms
         custom_data:
           type: string
-          description: Custom data text string for the current task. You can set the custom data in the [enqueueTask](/reference/voxengine/voxengine#enqueuetask) method
+          description: Custom data text string for the current task. You can set the custom data in the [enqueueTask](/api-reference/voxengine/voxengine#enqueuetask) method
       description: SmartQueueState.tasks item.
     SmartQueueState_Agent:
       type: object
@@ -19873,7 +19873,7 @@ components:
         CALL:
           $ref: "#/components/schemas/SmartQueueState_Agent_Status_Type"
           description: The CALL status info
-      description: The current operator's status. Refer to <a href='https://docs.voximplant.ai/docs/guides/smartqueue/howto#set-up-an-operator's-workspace'>this guide</a> to read more about SmartQueue operator statuses
+      description: The current operator's status. Refer to <a href='/docs/guides/smartqueue/howto#set-up-an-operator's-workspace'>this guide</a> to read more about SmartQueue operator statuses
     SmartQueueState_Agent_Status_Type:
       type: object
       properties:
@@ -19887,7 +19887,7 @@ components:
 
             Time in 24-h format: YYYY-MM-DD HH:mm:ss
           example: "2026-04-28 17:30:00"
-      description: The current operator's status type. Refer to <a href='https://docs.voximplant.ai/docs/guides/smartqueue/howto#set-up-an-operator's-workspace'>this guide</a> to read more about SmartQueue operator statuses
+      description: The current operator's status type. Refer to <a href='/docs/guides/smartqueue/howto#set-up-an-operator's-workspace'>this guide</a> to read more about SmartQueue operator statuses
     KeyValueItems:
       type: object
       properties:
@@ -20154,4 +20154,4 @@ components:
         Authorization: Bearer $VOXIMPLANT_TOKEN
         ```
 
-        See [Authorization](/reference/management-api/authorization) for ready-to-copy snippets in bash, Python, Node.js and Go that turn your `credentials.json` into a token.
+        See [Authorization](/api-reference/management-api/authorization) for ready-to-copy snippets in bash, Python, Node.js and Go that turn your `credentials.json` into a token.

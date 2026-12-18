@@ -1,0 +1,142 @@
+---
+title: "VIAudioFileDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Delegate that may be used to handle audio file events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VIAudioFileDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### audioFile(\_:didStartPlaying:) [#audiofiledidstartplaying]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#audiofiledidstartplaying" aria-label="Copy link to audioFile(_:didStartPlaying:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;audioFile(_&#160;audioFile:&#160;<span className="sdk-reference-token-type">[VIAudioFile](/api-reference/iossdk2/hardware/viaudiofile)</span>,&#160;didStartPlaying&#160;playbackError:&#160;<span className="sdk-reference-token-type">Error</span>?)
+
+</div>
+
+Triggered to notify if an audio file playback is started successfully or failed with an error.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiofiledidstartplaying-parameter-audiofile">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioFile** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIAudioFile](/api-reference/iossdk2/hardware/viaudiofile)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiofiledidstartplaying-parameter-playbackerror">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**playbackError** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Error</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Error with detailed information if playback has failed to start or nil if it is started
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### audioFile(\_:didStopPlaying:) [#audiofiledidstopplaying]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#audiofiledidstopplaying" aria-label="Copy link to audioFile(_:didStopPlaying:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;audioFile(_&#160;audioFile:&#160;<span className="sdk-reference-token-type">[VIAudioFile](/api-reference/iossdk2/hardware/viaudiofile)</span>,&#160;didStopPlaying&#160;playbackError:&#160;<span className="sdk-reference-token-type">Error</span>?)
+
+</div>
+
+Triggered to notify that an audio file playback has been stopped. Called only if [VIAudioFileDelegate.audioFile(_:didStartPlaying:)](/api-reference/iossdk2/hardware/viaudiofiledelegate#audiofiledidstartplaying) succeed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiofiledidstopplaying-parameter-audiofile">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioFile** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIAudioFile](/api-reference/iossdk2/hardware/viaudiofile)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiofiledidstopplaying-parameter-playbackerror">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**playbackError** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Error</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Error with detailed information if playback has failed or nil if it is stopped successfully
+
+</div>
+
+</div>

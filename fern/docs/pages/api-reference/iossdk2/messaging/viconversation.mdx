@@ -1,0 +1,1039 @@
+---
+title: "VIConversation"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that provides API to manage conversations.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIConversation
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addParticipants(\_:completion:) [#addparticipantscompletion]
+
+<a className="sdk-reference-permalink" href="#addparticipantscompletion" aria-label="Copy link to addParticipants(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;addParticipants(_&#160;participants:&#160;\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Adds new participants to the conversation.
+
+It is possible only on the following conditions:
+- the participants are users of the main Voximplant developer account
+or its child accounts
+- the current user can manage other participants
+([VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) is YES)
+- the conversation is not a direct one ([VIConversation.direct](/api-reference/iossdk2/messaging/viconversation#direct) is NO)
+
+Duplicated users are ignored. Causes [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent) if at least one user does not exist or
+already belongs to the conversation.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about adding participants via
+the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addparticipantscompletion-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of [VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant) to be added to the conversation.
+Should not be nil or empty array
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addparticipantscompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### editParticipants(\_:completion:) [#editparticipantscompletion]
+
+<a className="sdk-reference-permalink" href="#editparticipantscompletion" aria-label="Copy link to editParticipants(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;editParticipants(_&#160;participants:&#160;\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Edits participants' permissions. It is possible only if the current user
+can manage other participants
+([VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) is YES).
+
+Duplicated users are ignored. Causes [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent) if at least one user does not exist or
+belong to the conversation.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about editing participants via
+the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="editparticipantscompletion-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of [VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant) to be edited in the conversation.
+Should not be nil or empty array
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="editparticipantscompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### markAsRead(\_:completion:) [#markasreadcompletion]
+
+<a className="sdk-reference-permalink" href="#markasreadcompletion" aria-label="Copy link to markAsRead(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;markAsRead(_&#160;sequence:&#160;<span className="sdk-reference-token-type">Int64</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span>&gt;?)
+
+</div>
+
+Marks the event with the specified sequence as read.
+
+A method call with the specified sequence makes the
+[VIConversationParticipant.lastReadEventSequence](/api-reference/iossdk2/messaging/viconversationparticipant#lastreadeventsequence) property
+return this sequence, i.e., such sequences can be get for each participant separately.
+
+If the sequence parameter specified less than 1,
+the method marks all the events as __unread__ (for this participant) except
+the event with the sequence equals to '1'.
+
+To get the method call result use one of the following options:
+1. Specify the handler parameter to consume the results with
+[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didReceiveReadConfirmation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceivereadconfirmation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about marking events as read via
+the [VIMessengerDelegate.messenger(_:didReceiveReadConfirmation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceivereadconfirmation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="markasreadcompletion-parameter-sequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sequence** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sequence number of the event in the conversation to be marked as read.
+Should not be greater than currently possible.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="markasreadcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeParticipants(\_:completion:) [#removeparticipantscompletion]
+
+<a className="sdk-reference-permalink" href="#removeparticipantscompletion" aria-label="Copy link to removeParticipants(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;removeParticipants(_&#160;participants:&#160;\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Removes participants from the conversation.
+
+It is possible only on two conditions:
+- the current user can manage other participants
+([VIConversationParticipant.canManageParticipants](/api-reference/iossdk2/messaging/viconversationparticipant#canmanageparticipants) is YES).
+- the conversation is not a direct one ([VIConversation.direct](/api-reference/iossdk2/messaging/viconversation#direct) is NO)
+
+Duplicated users are ignored. Causes [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent) if at least one user:
+- does not exist
+- is already removed
+
+Note that you can remove participants that are marked as deleted
+([VIUser.deleted](/api-reference/iossdk2/messaging/viuser#deleted) is YES).
+
+The removed users can later get this conversation's UUID via the
+[VIUser.leaveConversationList](/api-reference/iossdk2/messaging/viuser#leaveconversationlist) method.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about removing participants via
+the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeparticipantscompletion-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of [VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant) to be removed from the conversation.
+Should not be nil or empty array
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeparticipantscompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### retransmitEvents(from:count:completion:) [#retransmiteventsfromcountcompletion]
+
+<a className="sdk-reference-permalink" href="#retransmiteventsfromcountcompletion" aria-label="Copy link to retransmitEvents(from:count:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;retransmitEvents(from:&#160;<span className="sdk-reference-token-type">Int64</span>,&#160;count:&#160;<span className="sdk-reference-token-type">UInt</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>&gt;?)
+
+</div>
+
+Requests a number of events starting with the specified sequence
+to be sent from the cloud to this client.
+
+Only [VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) and [VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent) events can be retransmitted;
+any other events cannot be retransmitted.
+
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the
+last event sequence received from the cloud and last event sequence saved locally (if any).
+
+The maximum number of retransmitted events per method call is 100.
+Requesting more than 100 events causes [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent).
+
+If the current user quits a [VIConversation.uber](/api-reference/iossdk2/messaging/viconversation#uber) conversation,
+messages that are posted during the user's absence are not retransmitted later.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didRetransmitEvents:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidretransmitevents)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfromcountcompletion-parameter-from">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**from** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+First event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfromcountcompletion-parameter-count">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**count** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">UInt</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number of events
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfromcountcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### retransmitEvents(from:to:completion:) [#retransmiteventsfromtocompletion]
+
+<a className="sdk-reference-permalink" href="#retransmiteventsfromtocompletion" aria-label="Copy link to retransmitEvents(from:to:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;retransmitEvents(from:&#160;<span className="sdk-reference-token-type">Int64</span>,&#160;to:&#160;<span className="sdk-reference-token-type">Int64</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>&gt;?)
+
+</div>
+
+Requests events in the specified sequence range to be sent from the cloud to this client.
+
+Only [VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) and [VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent) events can be retransmitted;
+any other events cannot be retransmitted.
+
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the
+last event sequence received from the cloud and last event sequence saved locally (if any).
+
+The maximum number of retransmitted events per method call is 100.
+Requesting more than 100 events causes [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent).
+
+If the current user quits a [VIConversation.uber](/api-reference/iossdk2/messaging/viconversation#uber) conversation,
+messages that are posted during the user's absence are not retransmitted later.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didRetransmitEvents:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidretransmitevents)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfromtocompletion-parameter-from">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**from** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+First event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfromtocompletion-parameter-to">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**to** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Last event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfromtocompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### retransmitEvents(to:count:completion:) [#retransmiteventstocountcompletion]
+
+<a className="sdk-reference-permalink" href="#retransmiteventstocountcompletion" aria-label="Copy link to retransmitEvents(to:count:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;retransmitEvents(to:&#160;<span className="sdk-reference-token-type">Int64</span>,&#160;count:&#160;<span className="sdk-reference-token-type">UInt</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>&gt;?)
+
+</div>
+
+Requests a number of events up to the specified sequence
+to be sent from the cloud to this client.
+
+Only [VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) and [VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent) events can be retransmitted;
+any other events cannot be retransmitted.
+
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the
+last event sequence received from the cloud and last event sequence saved locally (if any).
+
+The maximum number of retransmitted events per method call is 100.
+Requesting more than 100 events causes [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent).
+
+If the current user quits a [VIConversation.uber](/api-reference/iossdk2/messaging/viconversation#uber) conversation,
+messages that are posted during the user's absence are not retransmitted later.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didRetransmitEvents:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidretransmitevents)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventstocountcompletion-parameter-to">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**to** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Last event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventstocountcompletion-parameter-count">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**count** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">UInt</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number of events
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventstocountcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage(\_:payload:completion:) [#sendmessagepayloadcompletion]
+
+<a className="sdk-reference-permalink" href="#sendmessagepayloadcompletion" aria-label="Copy link to sendMessage(_:payload:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;sendMessage(_&#160;text:&#160;<span className="sdk-reference-token-type">String</span>?,&#160;payload:&#160;\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]?,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>&gt;?)
+
+</div>
+
+Sends a message to the conversation.
+
+Sending messages is available only for participants that have write permissions
+([VIConversationParticipant.canWrite](/api-reference/iossdk2/messaging/viconversationparticipant#canwrite) is YES).
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+&lt;VIMessageEvent\} or &lt;VIErrorEvent>
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didSendMessage:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidsendmessage)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about sending messages to the conversation via
+the [VIMessengerDelegate.messenger(_:didSendMessage:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidsendmessage) event.
+
+To be informed about sending messages while being offline, participants can
+subscribe to the [VIMessengerNotification.sendMessage](/api-reference/iossdk2/messaging/vimessengernotification#vimessengernotificationsendmessage) messenger push notification.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessagepayloadcompletion-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text, maximum 5000 characters
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessagepayloadcompletion-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type">\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message payload
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessagepayloadcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### typing: [#typing]
+
+<a className="sdk-reference-permalink" href="#typing" aria-label="Copy link to typing:" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+- (<span className="sdk-reference-token-type">void</span>)typing:(nullable&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span>&#160;\\\*&gt;&#160;\\\*)completion;
+
+</div>
+
+Informs the cloud that the user is typing some text.
+
+The method calls within 10s interval from the last call cause [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent).
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate messenger:didReceiveTypingNotification:](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceivetypingnotification)
+and [VIMessengerDelegate messenger:didReceiveError:](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about typing via
+the [VIMessengerDelegate messenger:didReceiveTypingNotification:](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceivetypingnotification) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="typing-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type">nullable&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span>&#160;\\\*&gt;&#160;\\\*</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### update(completion:) [#update]
+
+<a className="sdk-reference-permalink" href="#update" aria-label="Copy link to update(completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;update(completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Sends conversation's changes to the cloud. The changes are: title, public join flag
+and custom data.
+
+Successful update happens if a participant is the owner
+([VIConversationParticipant.owner](/api-reference/iossdk2/messaging/viconversationparticipant#owner) is YES).
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about changing the title or custom data and enabling/disabling public join via
+the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="update-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### createdTime [#createdtime]
+
+<a className="sdk-reference-permalink" href="#createdtime" aria-label="Copy link to createdTime" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;createdTime:&#160;<span className="sdk-reference-token-type">TimeInterval</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+UNIX timestamp (seconds) that specifies the time of the conversation creation.
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;customData:&#160;\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]
+
+</div>
+
+Custom data, up to 5kb.
+
+Note that changing this property value does not send changes to the cloud.
+Use [VIConversation.update(completion:)](/api-reference/iossdk2/messaging/viconversation#update) to send all changes at once.
+
+<div className="sdk-reference-member-title">
+
+### isDirect [#direct]
+
+<a className="sdk-reference-permalink" href="#direct" aria-label="Copy link to isDirect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isDirect:&#160;<span className="sdk-reference-token-type">Bool</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Whether the conversation is direct.
+
+A direct conversation cannot be uber and/or public.
+
+There can be only 2 participants in a direct conversation which is unique and the
+only one for these participants. There cannot be more than 1 direct conversation for
+the same 2 users.
+
+If one of these users tries to create
+a new direct conversation with the same participant via
+[VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion)
+the method returns the UUID of the already existing direct conversation.
+
+<div className="sdk-reference-member-title">
+
+### lastSequence [#lastsequence]
+
+<a className="sdk-reference-permalink" href="#lastsequence" aria-label="Copy link to lastSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;lastSequence:&#160;<span className="sdk-reference-token-type">Int64</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Sequence of the last event in the conversation.
+
+<div className="sdk-reference-member-title">
+
+### lastUpdateTime [#lastupdatetime]
+
+<a className="sdk-reference-permalink" href="#lastupdatetime" aria-label="Copy link to lastUpdateTime" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;lastUpdateTime:&#160;<span className="sdk-reference-token-type">TimeInterval</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+UNIX timestamp (seconds) that specifies the time when one of
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent) has been the last provoked event in this conversation.
+
+<div className="sdk-reference-member-title">
+
+### participants [#participants]
+
+<a className="sdk-reference-permalink" href="#participants" aria-label="Copy link to participants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;participants:&#160;\[<span className="sdk-reference-token-type">[VIConversationParticipant](/api-reference/iossdk2/messaging/viconversationparticipant)</span>\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+An array of participants and their permissions.
+
+<div className="sdk-reference-member-title">
+
+### isPublicJoin [#publicjoin]
+
+<a className="sdk-reference-permalink" href="#publicjoin" aria-label="Copy link to isPublicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isPublicJoin:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether the conversation is public.
+
+If YES, anyone can join the conversation by UUID.
+
+A public conversation cannot be direct.
+
+Note that changing this property value does not send changes to the cloud.
+Use [VIConversation.update(completion:)](/api-reference/iossdk2/messaging/viconversation#update) to send all changes at once
+
+<div className="sdk-reference-member-title">
+
+### title [#title]
+
+<a className="sdk-reference-permalink" href="#title" aria-label="Copy link to title" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;title:&#160;<span className="sdk-reference-token-type">String</span>?
+
+</div>
+
+Current conversation title.
+
+Note that changing this property value does not send changes to the cloud.
+Use [VIConversation.update(completion:)](/api-reference/iossdk2/messaging/viconversation#update) to send all changes at once
+
+<div className="sdk-reference-member-title">
+
+### isUber [#uber]
+
+<a className="sdk-reference-permalink" href="#uber" aria-label="Copy link to isUber" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isUber:&#160;<span className="sdk-reference-token-type">Bool</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Whether the conversation is uber.
+
+A uber conversation cannot be direct.
+
+Users in a uber conversation cannot retrieve messages that have been posted
+to the conversation after they quit.
+
+<div className="sdk-reference-member-title">
+
+### uuid [#uuid]
+
+<a className="sdk-reference-permalink" href="#uuid" aria-label="Copy link to uuid" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Universally unique identifier (UUID) of this conversation.

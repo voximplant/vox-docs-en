@@ -1,0 +1,801 @@
+---
+title: "VIConversation"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Interface that may be used to manage a conversation.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIConversation
+
+</div>
+
+## Methods
+
+<a className="sdk-reference-anchor" id="addParticipants" />
+
+<div className="sdk-reference-member-title">
+
+### addParticipants [#addparticipants]
+
+<a className="sdk-reference-permalink" href="#addparticipants" aria-label="Copy link to addParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;addParticipants(<span className="sdk-reference-token-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>&#160;participants)
+
+</div>
+
+Adds new participants to the conversation.
+
+It is possible only on the following conditions:
+
+- the participants are users of the main Voximplant developer account or its child accounts
+- the current user can manage other participants (ConversationParticipant.canManageParticipants() is true)
+- the conversation is not a direct one ([VIConversation.direct](/api-reference/fluttersdk/messaging/viconversation#direct) is false)
+Duplicated users are ignored. Causes [VIException](/api-reference/fluttersdk/viexception) if at least one user does not exist or already belongs to the conversation.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about adding participants
+via the [VIMessenger.onEditConversation](/api-reference/fluttersdk/messaging/vimessenger#oneditconversation) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of [VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant) to be added to the conversation. Should not contain null(s), be null or empty list.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="editParticipants" />
+
+<div className="sdk-reference-member-title">
+
+### editParticipants [#editparticipants]
+
+<a className="sdk-reference-permalink" href="#editparticipants" aria-label="Copy link to editParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;editParticipants(<span className="sdk-reference-token-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>&#160;participants)
+
+</div>
+
+Edits participants permissions.
+It is possible only if the current user can manage other participants ([VIConversationParticipant.canManageParticipants](/api-reference/fluttersdk/messaging/viconversationparticipant#canmanageparticipants) is true).
+
+Duplicated users are ignored. Causes [VIException](/api-reference/fluttersdk/viexception) if at least one user does not exist or belong to the conversation.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about editing participants
+via the [VIMessenger.onEditConversation](/api-reference/fluttersdk/messaging/vimessenger#oneditconversation) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="editparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of [VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant) to be edited in the conversation. Should not contain null(s), be null or empty list.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="markAsRead" />
+
+<div className="sdk-reference-member-title">
+
+### markAsRead [#markasread]
+
+<a className="sdk-reference-permalink" href="#markasread" aria-label="Copy link to markAsRead" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationServiceEvent](/api-reference/fluttersdk/messaging/viconversationserviceevent)&gt;</span>&#160;markAsRead(<span className="sdk-reference-token-type">int</span>&#160;sequence)
+
+</div>
+
+Marks the event with the specified sequence as read.
+
+A method call with the specified sequence makes the [VIConversationParticipant.lastReadSequence](/api-reference/fluttersdk/messaging/viconversationparticipant#lastreadsequence) property return this sequence,
+i.e., such sequences can be get for each participant separately.
+
+If the sequence parameter specified less than 1,
+the method marks all the events as unread (for this participant)
+except the event with the sequence equals to '1'.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about marking events as read
+via the [VIMessenger.onRead](/api-reference/fluttersdk/messaging/vimessenger#onread) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationServiceEvent](/api-reference/fluttersdk/messaging/viconversationserviceevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="markasread-parameter-sequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sequence** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sequence number of the event in the conversation to be marked as read. Should not be greater than currently possible.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="removeParticipants" />
+
+<div className="sdk-reference-member-title">
+
+### removeParticipants [#removeparticipants]
+
+<a className="sdk-reference-permalink" href="#removeparticipants" aria-label="Copy link to removeParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;removeParticipants(<span className="sdk-reference-token-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>&#160;participants)
+
+</div>
+
+Removes participants from the conversation.
+
+It is possible only on two conditions:
+- the current user can manage other participants ([VIConversationParticipant.canManageParticipants](/api-reference/fluttersdk/messaging/viconversationparticipant#canmanageparticipants) is true).
+- the conversation is not a direct one ([VIConversation.direct](/api-reference/fluttersdk/messaging/viconversation#direct) is false)
+
+Duplicated users are ignored. Causes [VIException](/api-reference/fluttersdk/viexception) if at least one user:
+- does not exist
+- is already removed
+
+Note that you can remove participants that are marked as deleted ([VIUser.isDeleted](/api-reference/fluttersdk/messaging/viuser#isdeleted) is true).
+
+The removed users can later get this conversation's UUID via the [VIUser.leaveConversationList](/api-reference/fluttersdk/messaging/viuser#leaveconversationlist) property.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about removing participants
+via the [VIMessenger.onEditConversation](/api-reference/fluttersdk/messaging/vimessenger#oneditconversation) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of [VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant) to be removed from the conversation. Should not contain null(s), be null or empty list.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="retransmitEvents" />
+
+<div className="sdk-reference-member-title">
+
+### retransmitEvents [#retransmitevents]
+
+<a className="sdk-reference-permalink" href="#retransmitevents" aria-label="Copy link to retransmitEvents" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIRetransmitEvent](/api-reference/fluttersdk/messaging/viretransmitevent)&gt;</span>&#160;retransmitEvents(<span className="sdk-reference-token-type">int</span>&#160;from,&#160;<span className="sdk-reference-token-type">int</span>&#160;to)
+
+</div>
+
+Requests events in the specified sequence range to be sent from the cloud to this client.
+
+Only [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) and [VIMessageEvent](/api-reference/fluttersdk/messaging/vimessageevent) events can be retransmitted;
+any other events cannot be retransmitted.
+
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the last event sequence received from the cloud
+and last event sequence saved locally (if any).
+
+The maximum number of retransmitted events per method call is 100.
+Requesting more than 100 events causes [VIException](/api-reference/fluttersdk/viexception).
+
+If the current user quits a [VIConversation.uber](/api-reference/fluttersdk/messaging/viconversation#uber) conversation,
+messages that are posted during the user's absence are not retransmitted later.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIRetransmitEvent](/api-reference/fluttersdk/messaging/viretransmitevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmitevents-parameter-from">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**from** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+First event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmitevents-parameter-to">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**to** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Last event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="retransmitEventsFrom" />
+
+<div className="sdk-reference-member-title">
+
+### retransmitEventsFrom [#retransmiteventsfrom]
+
+<a className="sdk-reference-permalink" href="#retransmiteventsfrom" aria-label="Copy link to retransmitEventsFrom" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIRetransmitEvent](/api-reference/fluttersdk/messaging/viretransmitevent)&gt;</span>&#160;retransmitEventsFrom(<span className="sdk-reference-token-type">int</span>&#160;from,&#160;<span className="sdk-reference-token-type">int</span>&#160;count)
+
+</div>
+
+Requests a number of events starting with the specified sequence to be sent from the cloud to this client.
+
+Only [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) and [VIMessageEvent](/api-reference/fluttersdk/messaging/vimessageevent) events can be retransmitted;
+any other events cannot be retransmitted.
+
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the last event sequence received from the cloud
+and last event sequence saved locally (if any).
+
+The maximum number of retransmitted events per method call is 100.
+Requesting more than 100 events causes [VIException](/api-reference/fluttersdk/viexception).
+
+If the current user quits a [VIConversation.uber](/api-reference/fluttersdk/messaging/viconversation#uber) conversation,
+messages that are posted during the user's absence are not retransmitted later.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIRetransmitEvent](/api-reference/fluttersdk/messaging/viretransmitevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfrom-parameter-from">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**from** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+First event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfrom-parameter-count">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**count** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number of events
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="retransmitEventsTo" />
+
+<div className="sdk-reference-member-title">
+
+### retransmitEventsTo [#retransmiteventsto]
+
+<a className="sdk-reference-permalink" href="#retransmiteventsto" aria-label="Copy link to retransmitEventsTo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIRetransmitEvent](/api-reference/fluttersdk/messaging/viretransmitevent)&gt;</span>&#160;retransmitEventsTo(<span className="sdk-reference-token-type">int</span>&#160;to,&#160;<span className="sdk-reference-token-type">int</span>&#160;count)
+
+</div>
+
+Requests a number of events up to the specified sequence to be sent from the cloud to this client.
+
+Only [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) and [VIMessageEvent](/api-reference/fluttersdk/messaging/vimessageevent) events can be retransmitted;
+any other events cannot be retransmitted.
+
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the last event sequence received from the cloud
+and last event sequence saved locally (if any).
+
+The maximum number of retransmitted events per method call is 100.
+Requesting more than 100 events causes [VIException](/api-reference/fluttersdk/viexception).
+
+If the current user quits a [VIConversation.uber](/api-reference/fluttersdk/messaging/viconversation#uber) conversation,
+messages that are posted during the user's absence are not retransmitted later.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIRetransmitEvent](/api-reference/fluttersdk/messaging/viretransmitevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsto-parameter-to">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**to** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Last event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsto-parameter-count">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**count** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number of events
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="sendMessage" />
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIMessageEvent](/api-reference/fluttersdk/messaging/vimessageevent)&gt;</span>&#160;sendMessage(&#123;<span className="sdk-reference-token-type">String?</span>&#160;text,&#160;<span className="sdk-reference-token-type">List&lt;Map&lt;String, Object&gt;&gt;?</span>&#160;payload&#125;)
+
+</div>
+
+Sends a message to the conversation.
+
+Sending messages is available only for participants that
+have write permissions ([VIConversationParticipant.canWrite](/api-reference/fluttersdk/messaging/viconversationparticipant#canwrite) is true).
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about sending messages to the conversation
+via the [VIMessenger.onSendMessage](/api-reference/fluttersdk/messaging/vimessenger#onsendmessage) callback.
+
+To be informed about sending messages while being offline,
+participants can subscribe to the [onSendMessage](/api-reference/fluttersdk/messaging/vimessengernotification#onsendmessage) messenger push notification.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIMessageEvent](/api-reference/fluttersdk/messaging/vimessageevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text, maximum 5000 characters
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type">List&lt;Map&lt;String, Object&gt;&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message payload
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### typing [#typing]
+
+<a className="sdk-reference-permalink" href="#typing" aria-label="Copy link to typing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationServiceEvent](/api-reference/fluttersdk/messaging/viconversationserviceevent)&gt;</span>&#160;typing()
+
+</div>
+
+Informs the cloud that the user is typing some text.
+
+The method calls within 10s interval from the last call cause [VIException](/api-reference/fluttersdk/viexception).
+
+If the sequence parameter specified less than 1,
+the method marks all the events as unread (for this participant)
+except the event with the sequence equals to '1'.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about typing
+via the [VIMessenger.onTyping](/api-reference/fluttersdk/messaging/vimessenger#ontyping) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationServiceEvent](/api-reference/fluttersdk/messaging/viconversationserviceevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+<div className="sdk-reference-member-title">
+
+### update [#update]
+
+<a className="sdk-reference-permalink" href="#update" aria-label="Copy link to update" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;update()
+
+</div>
+
+Sends the conversation changes to the cloud. The sent changes are: title, public join flag and custom data.
+
+Successful update happens if a participant is the owner ([VIConversationParticipant.isOwner](/api-reference/fluttersdk/messaging/viconversationparticipant#isowner) is true).
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+## Properties
+
+<a className="sdk-reference-anchor" id="createdTime" />
+
+<div className="sdk-reference-member-title">
+
+### createdTime [#createdtime]
+
+<a className="sdk-reference-permalink" href="#createdtime" aria-label="Copy link to createdTime" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">int</span>&#160;createdTime
+
+</div>
+
+UNIX timestamp (seconds) that specifies the time of the conversation creation.
+
+<a className="sdk-reference-anchor" id="customData" />
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Map&lt;String, dynamic&gt;</span>&#160;customData
+
+</div>
+
+Custom data, up to 5kb.
+
+<div className="sdk-reference-member-title">
+
+### direct [#direct]
+
+<a className="sdk-reference-permalink" href="#direct" aria-label="Copy link to direct" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;direct
+
+</div>
+
+Whether the conversation is direct.
+
+A direct conversation cannot be uber and/or public.
+
+There can be only 2 participants in a direct conversation which is unique and the only one for these participants.
+There cannot be more than 1 direct conversation for the same 2 users.
+
+If one of these users tries to create a new direct conversation with the same participant
+via [VIMessenger.createConversation](/api-reference/fluttersdk/messaging/vimessenger#createconversation) the method returns the UUID of the already existing direct conversation.
+
+<a className="sdk-reference-anchor" id="lastSequence" />
+
+<div className="sdk-reference-member-title">
+
+### lastSequence [#lastsequence]
+
+<a className="sdk-reference-permalink" href="#lastsequence" aria-label="Copy link to lastSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">int</span>&#160;lastSequence
+
+</div>
+
+Sequence of the last event in the conversation.
+
+<a className="sdk-reference-anchor" id="lastUpdateTime" />
+
+<div className="sdk-reference-member-title">
+
+### lastUpdateTime [#lastupdatetime]
+
+<a className="sdk-reference-permalink" href="#lastupdatetime" aria-label="Copy link to lastUpdateTime" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">int</span>&#160;lastUpdateTime
+
+</div>
+
+UNIX timestamp (seconds) that specifies the time when one of [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)
+or [VIMessageEvent](/api-reference/fluttersdk/messaging/vimessageevent) is the last triggered event in this conversation.
+
+<div className="sdk-reference-member-title">
+
+### participants [#participants]
+
+<a className="sdk-reference-permalink" href="#participants" aria-label="Copy link to participants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>&#160;participants
+
+</div>
+
+List of participants alongside with their permissions.
+
+<a className="sdk-reference-anchor" id="publicJoin" />
+
+<div className="sdk-reference-member-title">
+
+### publicJoin [#publicjoin]
+
+<a className="sdk-reference-permalink" href="#publicjoin" aria-label="Copy link to publicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;publicJoin
+
+</div>
+
+Whether the conversation is public.
+
+If true, anyone can join the conversation by UUID.
+
+A public conversation cannot be direct.
+
+Note that changing this property value does not send changes to the cloud.
+Use [VIConversation.update](/api-reference/fluttersdk/messaging/viconversation#update) to send all changes at once
+
+<div className="sdk-reference-member-title">
+
+### title [#title]
+
+<a className="sdk-reference-permalink" href="#title" aria-label="Copy link to title" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;title
+
+</div>
+
+Current conversation title.
+
+Note that changing this property value does not send changes to the cloud.
+Use [VIConversation.update](/api-reference/fluttersdk/messaging/viconversation#update) to send all changes at once
+
+<div className="sdk-reference-member-title">
+
+### uber [#uber]
+
+<a className="sdk-reference-permalink" href="#uber" aria-label="Copy link to uber" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;uber
+
+</div>
+
+Whether the conversation is uber.
+
+A uber conversation cannot be direct.
+
+Users in a uber conversation cannot retrieve messages that have been posted to the conversation after they quit.
+
+<div className="sdk-reference-member-title">
+
+### uuid [#uuid]
+
+<a className="sdk-reference-permalink" href="#uuid" aria-label="Copy link to uuid" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;uuid
+
+</div>
+
+An universally unique identifier (UUID) of this conversation.

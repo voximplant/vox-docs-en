@@ -36,7 +36,7 @@ An **active user** is defined by a unique credential logging in at least once a 
 
 ### Plan changes & management
 
-You can scale your subscription tier directly through the **[Billing section](/overview/how-billing-works)** or via the [ChangeAccountPlan](/reference/management-api/reference/accounts/change-account-plan) Management API method:
+You can scale your subscription tier directly through the **[Billing section](/overview/how-billing-works)** or via the [ChangeAccountPlan](/api-reference/management-api/reference/accounts/change-account-plan) Management API method:
 
 * **Upgrading**: Can be done manually at any time.
 * **Downgrading**: Requires submitting a request to **[Technical support](/help/support)**.
@@ -51,7 +51,7 @@ The grace period is a safety net enabled by default to prevent service interrupt
 * **Restrictions**: While in a grace period, you can spend remaining cash on calls, but you cannot purchase **new** plans until the credit is cleared.
 
 <Info title="API check">
-Use [GetAccountInfo](/reference/management-api/reference/accounts/get-account-info) to check your `grace_credit` status. A positive value indicates an active credit.
+Use [GetAccountInfo](/api-reference/management-api/reference/accounts/get-account-info) to check your `grace_credit` status. A positive value indicates an active credit.
 </Info>
 
 ## Phone number subscriptions
@@ -93,8 +93,8 @@ The billing experience varies slightly depending on your account currency:
 * **Address requirement**: You **cannot** add funds to your account without a valid billing address or VAT number.
 * **Variable rates**: Tax rates vary based on your specific location and the services consumed.
 * **API management**:
-  * Use [GetAccountInvoices](/reference/management-api/reference/invoices/get-account-invoices) to list all invoices.
-  * Use [DownloadInvoice](/reference/management-api/reference/invoices/download-invoice) to programmatically retrieve PDF copies.
+  * Use [GetAccountInvoices](/api-reference/management-api/reference/invoices/get-account-invoices) to list all invoices.
+  * Use [DownloadInvoice](/api-reference/management-api/reference/invoices/download-invoice) to programmatically retrieve PDF copies.
 
 ### RUB accounts
 

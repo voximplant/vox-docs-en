@@ -1,0 +1,171 @@
+---
+title: "ConferenceSettings"
+subtitle: "Android SDK v3 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> ConferenceSettings
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#ctor]
+
+<a className="sdk-reference-permalink" href="#ctor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+ConferenceSettings()
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### toString [#tostring]
+
+<a className="sdk-reference-permalink" href="#tostring" aria-label="Copy link to toString" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> toString(): String
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> customData: String?
+
+</div>
+
+Custom string associated with the call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting) event or [Call History](https://voximplant.com/docs/references/httpapi/managing_history#getcallhistory) via HTTP API.
+
+Maximum size is 200 bytes. Use the [Call.sendMessage](/api-reference/androidsdk3/android/sdk/calls/call#sendmessage) method to pass a string over the limit; in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios) on your backend
+
+<div className="sdk-reference-member-title">
+
+### enableSimulcast [#enablesimulcast]
+
+<a className="sdk-reference-permalink" href="#enablesimulcast" aria-label="Copy link to enableSimulcast" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> enableSimulcast: Boolean = <span className="sdk-reference-token-keyword">false</span>
+
+</div>
+
+Whether simulcast feature is enabled in a conference call.
+
+Applicable only for video conference calls.
+
+<div className="sdk-reference-member-title">
+
+### extraHeaders [#extraheaders]
+
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> extraHeaders: Map&lt;String, String&gt;?
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with "X-" to be processed by SDK.
+
+<div className="sdk-reference-member-title">
+
+### localVideoStream [#localvideostream]
+
+<a className="sdk-reference-permalink" href="#localvideostream" aria-label="Copy link to localVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> localVideoStream: [LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream)?
+
+</div>
+
+Local video stream to be sent on conference start.
+
+<div className="sdk-reference-member-title">
+
+### muteAudio [#muteaudio]
+
+<a className="sdk-reference-permalink" href="#muteaudio" aria-label="Copy link to muteAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> muteAudio: Boolean
+
+</div>
+
+Whether audio is muted at the conference start.
+
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> preferredVideoCodec: [VideoCodec](/api-reference/androidsdk3/android/sdk/calls/videocodec) = [VideoCodec.Auto](/api-reference/androidsdk3/android/sdk/calls/videocodec#auto)
+
+</div>
+
+Preferred video codec for a particular call that this CallSettings are applied to.
+
+<div className="sdk-reference-member-title">
+
+### statsCollectionInterval [#statscollectioninterval]
+
+<a className="sdk-reference-permalink" href="#statscollectioninterval" aria-label="Copy link to statsCollectionInterval" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> statsCollectionInterval: Int = 5000
+
+</div>
+
+Conference statistics collection interval in milliseconds. should be multiple of 500.

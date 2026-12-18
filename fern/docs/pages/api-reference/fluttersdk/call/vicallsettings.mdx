@@ -1,0 +1,146 @@
+---
+title: "VICallSettings"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Call settings with additional parameters for a call, such as preferred video
+codec, custom data, video directions and extra headers.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VICallSettings
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<a className="sdk-reference-anchor" id="VICallSettings" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#constructor]
+
+<a className="sdk-reference-permalink" href="#constructor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+VICallSettings()
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="customData" />
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;customData
+
+</div>
+
+Custom string associated with the call session.
+
+It can be passed to the Voximplant cloud to be obtained from
+the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting)
+event or Call History via Management API.
+
+Maximum size is 200 bytes.
+
+Use [VICall.sendMessage](/api-reference/fluttersdk/call/vicall#sendmessage) to pass a string over the limit; in order to pass
+a large data use
+[media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios)
+on your backend.
+
+<a className="sdk-reference-anchor" id="enableSimulcast" />
+
+<div className="sdk-reference-member-title">
+
+### enableSimulcast [#enablesimulcast]
+
+<a className="sdk-reference-permalink" href="#enablesimulcast" aria-label="Copy link to enableSimulcast" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool?</span>&#160;enableSimulcast
+
+</div>
+
+Whether simulcast feature should be enabled in a conference call.
+
+<a className="sdk-reference-anchor" id="extraHeaders" />
+
+<div className="sdk-reference-member-title">
+
+### extraHeaders [#extraheaders]
+
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Map&lt;String, String&gt;?</span>&#160;extraHeaders
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud.
+
+Names should begin with "X-" to be processed by SDK.
+
+<a className="sdk-reference-anchor" id="preferredVideoCodec" />
+
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIVideoCodec](/api-reference/fluttersdk/call/vivideocodec)</span>&#160;preferredVideoCodec
+
+</div>
+
+Preferred video codec for a call.
+
+The default value is [AUTO](/api-reference/fluttersdk/call/vivideocodec#auto).
+
+<a className="sdk-reference-anchor" id="videoFlags" />
+
+<div className="sdk-reference-member-title">
+
+### videoFlags [#videoflags]
+
+<a className="sdk-reference-permalink" href="#videoflags" aria-label="Copy link to videoFlags" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIVideoFlags](/api-reference/fluttersdk/call/vivideoflags)</span>&#160;videoFlags
+
+</div>
+
+Specifies video direction for a call.
+
+Video is disabled by default.

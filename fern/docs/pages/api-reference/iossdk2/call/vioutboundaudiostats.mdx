@@ -1,0 +1,101 @@
+---
+title: "VIOutboundAudioStats"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Class that represents statistics for outgoing [VILocalAudioStream](/api-reference/iossdk2/call/vilocalaudiostream). Available via [VICallStats](/api-reference/iossdk2/call/vicallstats).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIOutboundAudioStats
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### audioLevel [#audiolevel]
+
+<a className="sdk-reference-permalink" href="#audiolevel" aria-label="Copy link to audioLevel" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;audioLevel:&#160;<span className="sdk-reference-token-type">Double</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Audio level value is between 0..1 (linear), where 1.0 represents 0 dBov,
+0 represents silence, and 0.5 represents approximately 6 dBSPL change in the sound pressure
+level from 0 dBov.
+
+<div className="sdk-reference-member-title">
+
+### bytesSent [#bytessent]
+
+<a className="sdk-reference-permalink" href="#bytessent" aria-label="Copy link to bytesSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;bytesSent:&#160;<span className="sdk-reference-token-type">UInt</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Total number of bytes sent within the audio stream.
+
+<div className="sdk-reference-member-title">
+
+### codec [#codec]
+
+<a className="sdk-reference-permalink" href="#codec" aria-label="Copy link to codec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;codec:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Audio codec name for the audio stream.
+
+<div className="sdk-reference-member-title">
+
+### packetsSent [#packetssent]
+
+<a className="sdk-reference-permalink" href="#packetssent" aria-label="Copy link to packetsSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;packetsSent:&#160;<span className="sdk-reference-token-type">UInt</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Total number of packets sent within the audio stream.
+
+<div className="sdk-reference-member-title">
+
+### timestamp [#timestamp]
+
+<a className="sdk-reference-permalink" href="#timestamp" aria-label="Copy link to timestamp" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;timestamp:&#160;<span className="sdk-reference-token-type">TimeInterval</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Time at which the call statistics are collected, relative to the UNIX epoch (Jan 1, 1970, UTC), in microseconds.

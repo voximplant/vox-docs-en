@@ -1,0 +1,100 @@
+---
+title: "VIIncomingCall"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Signature for callbacks reporting that there is a new incoming call
+to the current user.
+
+Used in [VIClient](/api-reference/fluttersdk/client/viclient).
+
+It provides a [VICall](/api-reference/fluttersdk/call/vicall) instance for the incoming call and optional
+SIP [headers], and indicates if the caller initiated a [video] call.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">typedef</span>&#160;VIIncomingCall&#160;=&#160;<span className="sdk-reference-token-type">void</span>&#160;<span className="sdk-reference-token-keyword">Function</span>(<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VIClient](/api-reference/fluttersdk/client/viclient)</span>&#160;client,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/fluttersdk/call/vicall)</span>&#160;call,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;video,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">Map&lt;String, String&gt;?</span>&#160;headers<br />);
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="viincomingcall-parameter-client">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**client** <span className="sdk-reference-field-type">[VIClient](/api-reference/fluttersdk/client/viclient)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+VIClient instance initiated the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="viincomingcall-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[VICall](/api-reference/fluttersdk/call/vicall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Incoming call represented by VICall instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="viincomingcall-parameter-video">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**video** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the caller initiated a video call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="viincomingcall-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers
+
+</div>
+
+</div>

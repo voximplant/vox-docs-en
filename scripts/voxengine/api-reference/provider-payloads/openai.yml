@@ -1,0 +1,1272 @@
+source:
+  provider: openai
+  updated: 2026-07-02
+  sourceUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  sdkVersion: 6.45.0
+providerPayloads:
+  OpenAI.RealtimeAPI.ConversationItemDeleted:
+    partnerEvent: conversation.item.deleted
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-deleted
+    description: |-
+      Returned when an item in the conversation is deleted by the client with a
+      `conversation.item.delete` event. This event is used to synchronize the server's
+      understanding of the conversation history with the client's view.
+    sourceChecks:
+      - conversation.item.deleted
+      - event_id
+      - item_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item that was deleted.
+      - name: type
+        type: '"conversation.item.deleted"'
+        optional: false
+        description: The event type, must be `conversation.item.deleted`.
+    example:
+      type: conversation.item.deleted
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemInputAudioTranscriptionCompleted:
+    partnerEvent: conversation.item.input_audio_transcription.completed
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-input-audio-transcription-completed
+    description: |-
+      This event is the output of audio transcription for user audio written to the
+      user audio buffer. Transcription begins when the input audio buffer is committed
+      by the client or server (when VAD is enabled). Transcription runs asynchronously
+      with Response creation, so this event may come before or after the Response
+      events.
+
+      Realtime API models accept audio natively, and thus input transcription is a
+      separate process run on a separate speech-to-text model. The
+      transcript may diverge somewhat from the model's interpretation, and should be
+      treated as a rough guide.
+    sourceChecks:
+      - conversation.item.input_audio_transcription.completed
+      - content_index
+      - event_id
+      - item_id
+      - transcript
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part containing the audio.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item containing the audio that is being transcribed.
+      - name: transcript
+        type: string
+        optional: false
+        description: The transcribed text.
+      - name: type
+        type: '"conversation.item.input_audio_transcription.completed"'
+        optional: false
+        description: The event type, must be `conversation.item.input_audio_transcription.completed`.
+      - name: usage
+        type: ConversationItemInputAudioTranscriptionCompletedEvent.TranscriptTextUsageTokens |
+          ConversationItemInputAudioTranscriptionCompletedEvent.TranscriptTextUsageDuration
+        optional: false
+        description: |-
+          Usage statistics for the transcription, this is billed according to the speech-to-text
+          model's pricing rather than the realtime model's pricing.
+      - name: logprobs
+        type: LogProbProperties[] | null
+        optional: true
+        description: The log probabilities of the transcription.
+    example:
+      type: conversation.item.input_audio_transcription.completed
+      content_index: 0
+      event_id: string
+      item_id: string
+      transcript: string
+      usage: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemInputAudioTranscriptionDelta:
+    partnerEvent: conversation.item.input_audio_transcription.delta
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-input-audio-transcription-delta
+    description: |-
+      Returned when the text value of an input audio transcription content part is
+      updated with incremental transcription results.
+    sourceChecks:
+      - conversation.item.input_audio_transcription.delta
+      - event_id
+      - item_id
+      - content_index
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item containing the audio that is being transcribed.
+      - name: type
+        type: '"conversation.item.input_audio_transcription.delta"'
+        optional: false
+        description: The event type, must be `conversation.item.input_audio_transcription.delta`.
+      - name: content_index
+        type: number
+        optional: true
+        description: The index of the content part in the item's content array.
+      - name: delta
+        type: string
+        optional: true
+        description: The text delta.
+      - name: logprobs
+        type: LogProbProperties[] | null
+        optional: true
+        description: |-
+          The log probabilities of the transcription. These can be enabled by
+          configurating the session with
+          `"include": ["item.input_audio_transcription.logprobs"]`. Each entry in the
+          array corresponds a log probability of which token would be selected for this
+          chunk of transcription. This can help to identify if it was possible there were
+          multiple valid options for a given chunk of transcription.
+    example:
+      type: conversation.item.input_audio_transcription.delta
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemInputAudioTranscriptionFailed:
+    partnerEvent: conversation.item.input_audio_transcription.failed
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-input-audio-transcription-failed
+    description: |-
+      Returned when input audio transcription is configured, and a transcription
+      request for a user message failed. These events are separate from other `error`
+      events so that the client can identify the related Item.
+    sourceChecks:
+      - conversation.item.input_audio_transcription.failed
+      - content_index
+      - error
+      - event_id
+      - item_id
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part containing the audio.
+      - name: error
+        type: ConversationItemInputAudioTranscriptionFailedEvent.Error
+        optional: false
+        description: Details of the transcription error.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the user message item.
+      - name: type
+        type: '"conversation.item.input_audio_transcription.failed"'
+        optional: false
+        description: The event type, must be `conversation.item.input_audio_transcription.failed`.
+    example:
+      type: conversation.item.input_audio_transcription.failed
+      content_index: 0
+      error: {}
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemTruncated:
+    partnerEvent: conversation.item.truncated
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-truncated
+    description: |-
+      Returned when an earlier assistant audio message item is truncated by the client
+      with a `conversation.item.truncate` event. This event is used to synchronize the
+      server's understanding of the audio with the client's playback.
+
+      This action will truncate the audio and remove the server-side text transcript
+      to ensure there is no text in the context that hasn't been heard by the user.
+    sourceChecks:
+      - conversation.item.truncated
+      - audio_end_ms
+      - content_index
+      - event_id
+      - item_id
+    fields:
+      - name: audio_end_ms
+        type: number
+        optional: false
+        description: The duration up to which the audio was truncated, in milliseconds.
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part that was truncated.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the assistant message item that was truncated.
+      - name: type
+        type: '"conversation.item.truncated"'
+        optional: false
+        description: The event type, must be `conversation.item.truncated`.
+    example:
+      type: conversation.item.truncated
+      audio_end_ms: 0
+      content_index: 0
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.Error:
+    partnerEvent: error
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#error
+    description: |-
+      Returned when an error occurs, which could be a client problem or a server
+      problem. Most errors are recoverable and the session will stay open, we
+      recommend to implementors to monitor and log error messages by default.
+    sourceChecks:
+      - error
+      - event_id
+    fields:
+      - name: error
+        type: RealtimeError
+        optional: false
+        description: Details of the error.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: type
+        type: '"error"'
+        optional: false
+        description: The event type, must be `error`.
+    example:
+      type: error
+      error: {}
+      event_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.InputAudioBufferCleared:
+    partnerEvent: input_audio_buffer.cleared
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#input-audio-buffer-cleared
+    description: |-
+      Returned when the input audio buffer is cleared by the client with a
+      `input_audio_buffer.clear` event.
+    sourceChecks:
+      - input_audio_buffer.cleared
+      - event_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: type
+        type: '"input_audio_buffer.cleared"'
+        optional: false
+        description: The event type, must be `input_audio_buffer.cleared`.
+    example:
+      type: input_audio_buffer.cleared
+      event_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.InputAudioBufferCommitted:
+    partnerEvent: input_audio_buffer.committed
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#input-audio-buffer-committed
+    description: |-
+      Returned when an input audio buffer is committed, either by the client or
+      automatically in server VAD mode. The `item_id` property is the ID of the user
+      message item that will be created, thus a `conversation.item.created` event will
+      also be sent to the client.
+    sourceChecks:
+      - input_audio_buffer.committed
+      - event_id
+      - item_id
+      - previous_item_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the user message item that will be created.
+      - name: type
+        type: '"input_audio_buffer.committed"'
+        optional: false
+        description: The event type, must be `input_audio_buffer.committed`.
+      - name: previous_item_id
+        type: string | null
+        optional: true
+        description: |-
+          The ID of the preceding item after which the new item will be inserted. Can be
+          `null` if the item has no predecessor.
+    example:
+      type: input_audio_buffer.committed
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.InputAudioBufferSpeechStarted:
+    partnerEvent: input_audio_buffer.speech_started
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#input-audio-buffer-speech-started
+    description: |-
+      Sent by the server when in `server_vad` mode to indicate that speech has been
+      detected in the audio buffer. This can happen any time audio is added to the
+      buffer (unless speech is already detected). The client may want to use this
+      event to interrupt audio playback or provide visual feedback to the user.
+
+      The client should expect to receive a `input_audio_buffer.speech_stopped` event
+      when speech stops. The `item_id` property is the ID of the user message item
+      that will be created when speech stops and will also be included in the
+      `input_audio_buffer.speech_stopped` event (unless the client manually commits
+      the audio buffer during VAD activation).
+    sourceChecks:
+      - input_audio_buffer.speech_started
+      - audio_start_ms
+      - event_id
+      - item_id
+    fields:
+      - name: audio_start_ms
+        type: number
+        optional: false
+        description: |-
+          Milliseconds from the start of all audio written to the buffer during the
+          session when speech was first detected. This will correspond to the beginning of
+          audio sent to the model, and thus includes the `prefix_padding_ms` configured in
+          the Session.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the user message item that will be created when speech stops.
+      - name: type
+        type: '"input_audio_buffer.speech_started"'
+        optional: false
+        description: The event type, must be `input_audio_buffer.speech_started`.
+    example:
+      type: input_audio_buffer.speech_started
+      audio_start_ms: 0
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.InputAudioBufferSpeechStopped:
+    partnerEvent: input_audio_buffer.speech_stopped
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#input-audio-buffer-speech-stopped
+    description: |-
+      Returned in `server_vad` mode when the server detects the end of speech in the
+      audio buffer. The server will also send an `conversation.item.created` event
+      with the user message item that is created from the audio buffer.
+    sourceChecks:
+      - input_audio_buffer.speech_stopped
+      - audio_end_ms
+      - event_id
+      - item_id
+    fields:
+      - name: audio_end_ms
+        type: number
+        optional: false
+        description: |-
+          Milliseconds since the session started when speech stopped. This will correspond
+          to the end of audio sent to the model, and thus includes the
+          `min_silence_duration_ms` configured in the Session.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the user message item that will be created.
+      - name: type
+        type: '"input_audio_buffer.speech_stopped"'
+        optional: false
+        description: The event type, must be `input_audio_buffer.speech_stopped`.
+    example:
+      type: input_audio_buffer.speech_stopped
+      audio_end_ms: 0
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.RateLimitsUpdated:
+    partnerEvent: rate_limits.updated
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#rate-limits-updated
+    description: |-
+      Emitted at the beginning of a Response to indicate the updated rate limits. When
+      a Response is created some tokens will be "reserved" for the output tokens, the
+      rate limits shown here reflect that reservation, which is then adjusted
+      accordingly once the Response is completed.
+    sourceChecks:
+      - rate_limits.updated
+      - event_id
+      - rate_limits
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: rate_limits
+        type: RateLimitsUpdatedEvent.RateLimit[]
+        optional: false
+        description: List of rate limit information.
+      - name: type
+        type: '"rate_limits.updated"'
+        optional: false
+        description: The event type, must be `rate_limits.updated`.
+    example:
+      type: rate_limits.updated
+      event_id: string
+      rate_limits: []
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputAudioDone:
+    partnerEvent: response.output_audio.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-audio-done
+    description: |-
+      Returned when the model-generated audio is done. Also emitted when a Response is
+      interrupted, incomplete, or cancelled.
+    sourceChecks:
+      - response.output_audio.done
+      - content_index
+      - event_id
+      - item_id
+      - output_index
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.output_audio.done"'
+        optional: false
+        description: The event type, must be `response.output_audio.done`.
+    example:
+      type: response.output_audio.done
+      content_index: 0
+      event_id: string
+      item_id: string
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputAudioTranscriptDelta:
+    partnerEvent: response.output_audio_transcript.delta
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-audio-transcript-delta
+    description: Returned when the model-generated transcription of audio output is updated.
+    sourceChecks:
+      - response.output_audio_transcript.delta
+      - content_index
+      - delta
+      - event_id
+      - item_id
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: delta
+        type: string
+        optional: false
+        description: The transcript delta.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.output_audio_transcript.delta"'
+        optional: false
+        description: The event type, must be `response.output_audio_transcript.delta`.
+    example:
+      type: response.output_audio_transcript.delta
+      content_index: 0
+      delta: string
+      event_id: string
+      item_id: string
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputAudioTranscriptDone:
+    partnerEvent: response.output_audio_transcript.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-audio-transcript-done
+    description: |-
+      Returned when the model-generated transcription of audio output is done
+      streaming. Also emitted when a Response is interrupted, incomplete, or
+      cancelled.
+    sourceChecks:
+      - response.output_audio_transcript.done
+      - content_index
+      - event_id
+      - item_id
+      - output_index
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: transcript
+        type: string
+        optional: false
+        description: The final transcript of the audio.
+      - name: type
+        type: '"response.output_audio_transcript.done"'
+        optional: false
+        description: The event type, must be `response.output_audio_transcript.done`.
+    example:
+      type: response.output_audio_transcript.done
+      content_index: 0
+      event_id: string
+      item_id: string
+      output_index: 0
+      response_id: string
+      transcript: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseContentPartAdded:
+    partnerEvent: response.content_part.added
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-content-part-added
+    description: |-
+      Returned when a new content part is added to an assistant message item during
+      response generation.
+    sourceChecks:
+      - response.content_part.added
+      - content_index
+      - event_id
+      - item_id
+      - output_index
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item to which the content part was added.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: part
+        type: ResponseContentPartAddedEvent.Part
+        optional: false
+        description: The content part that was added.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.content_part.added"'
+        optional: false
+        description: The event type, must be `response.content_part.added`.
+    example:
+      type: response.content_part.added
+      content_index: 0
+      event_id: string
+      item_id: string
+      output_index: 0
+      part: {}
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseContentPartDone:
+    partnerEvent: response.content_part.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-content-part-done
+    description: |-
+      Returned when a content part is done streaming in an assistant message item.
+      Also emitted when a Response is interrupted, incomplete, or cancelled.
+    sourceChecks:
+      - response.content_part.done
+      - content_index
+      - event_id
+      - item_id
+      - output_index
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: part
+        type: ResponseContentPartDoneEvent.Part
+        optional: false
+        description: The content part that is done.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.content_part.done"'
+        optional: false
+        description: The event type, must be `response.content_part.done`.
+    example:
+      type: response.content_part.done
+      content_index: 0
+      event_id: string
+      item_id: string
+      output_index: 0
+      part: {}
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseCreated:
+    partnerEvent: response.created
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-created
+    description: |-
+      Returned when a new Response is created. The first event of response creation,
+      where the response is in an initial state of `in_progress`.
+    sourceChecks:
+      - response.created
+      - event_id
+      - response
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: response
+        type: RealtimeResponse
+        optional: false
+        description: The response resource.
+      - name: type
+        type: '"response.created"'
+        optional: false
+        description: The event type, must be `response.created`.
+    example:
+      type: response.created
+      event_id: string
+      response: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseDone:
+    partnerEvent: response.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-done
+    description: |-
+      Returned when a Response is done streaming. Always emitted, no matter the final
+      state. The Response object included in the `response.done` event will include
+      all output Items in the Response but will omit the raw audio data.
+
+      Clients should check the `status` field of the Response to determine if it was
+      successful (`completed`) or if there was another outcome: `cancelled`, `failed`,
+      or `incomplete`.
+
+      A response will contain all output items that were generated during the
+      response, excluding any audio content.
+    sourceChecks:
+      - response.done
+      - event_id
+      - response
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: response
+        type: RealtimeResponse
+        optional: false
+        description: The response resource.
+      - name: type
+        type: '"response.done"'
+        optional: false
+        description: The event type, must be `response.done`.
+    example:
+      type: response.done
+      event_id: string
+      response: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseFunctionCallArgumentsDelta:
+    partnerEvent: response.function_call_arguments.delta
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-function-call-arguments-delta
+    description: Returned when the model-generated function call arguments are updated.
+    sourceChecks:
+      - response.function_call_arguments.delta
+      - call_id
+      - delta
+      - event_id
+      - item_id
+    fields:
+      - name: call_id
+        type: string
+        optional: false
+        description: The ID of the function call.
+      - name: delta
+        type: string
+        optional: false
+        description: The arguments delta as a JSON string.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the function call item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.function_call_arguments.delta"'
+        optional: false
+        description: The event type, must be `response.function_call_arguments.delta`.
+    example:
+      type: response.function_call_arguments.delta
+      call_id: string
+      delta: string
+      event_id: string
+      item_id: string
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseFunctionCallArgumentsDone:
+    partnerEvent: response.function_call_arguments.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-function-call-arguments-done
+    description: |-
+      Returned when the model-generated function call arguments are done streaming.
+      Also emitted when a Response is interrupted, incomplete, or cancelled.
+    sourceChecks:
+      - response.function_call_arguments.done
+      - arguments
+      - call_id
+      - event_id
+      - item_id
+    fields:
+      - name: arguments
+        type: string
+        optional: false
+        description: The final arguments as a JSON string.
+      - name: call_id
+        type: string
+        optional: false
+        description: The ID of the function call.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the function call item.
+      - name: name
+        type: string
+        optional: false
+        description: The name of the function that was called.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.function_call_arguments.done"'
+        optional: false
+        description: The event type, must be `response.function_call_arguments.done`.
+    example:
+      type: response.function_call_arguments.done
+      arguments: string
+      call_id: string
+      event_id: string
+      item_id: string
+      name: string
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputItemAdded:
+    partnerEvent: response.output_item.added
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-item-added
+    description: Returned when a new Item is created during Response generation.
+    sourceChecks:
+      - response.output_item.added
+      - event_id
+      - item
+      - output_index
+      - response_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item
+        type: ConversationItem
+        optional: false
+        description: A single item within a Realtime conversation.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the Response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the Response to which the item belongs.
+      - name: type
+        type: '"response.output_item.added"'
+        optional: false
+        description: The event type, must be `response.output_item.added`.
+    example:
+      type: response.output_item.added
+      event_id: string
+      item: {}
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputItemDone:
+    partnerEvent: response.output_item.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-item-done
+    description: |-
+      Returned when an Item is done streaming. Also emitted when a Response is
+      interrupted, incomplete, or cancelled.
+    sourceChecks:
+      - response.output_item.done
+      - event_id
+      - item
+      - output_index
+      - response_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item
+        type: ConversationItem
+        optional: false
+        description: A single item within a Realtime conversation.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the Response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the Response to which the item belongs.
+      - name: type
+        type: '"response.output_item.done"'
+        optional: false
+        description: The event type, must be `response.output_item.done`.
+    example:
+      type: response.output_item.done
+      event_id: string
+      item: {}
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputTextDelta:
+    partnerEvent: response.output_text.delta
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-text-delta
+    description: Returned when the text value of an "output_text" content part is updated.
+    sourceChecks:
+      - response.output_text.delta
+      - content_index
+      - delta
+      - event_id
+      - item_id
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: delta
+        type: string
+        optional: false
+        description: The text delta.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: type
+        type: '"response.output_text.delta"'
+        optional: false
+        description: The event type, must be `response.output_text.delta`.
+    example:
+      type: response.output_text.delta
+      content_index: 0
+      delta: string
+      event_id: string
+      item_id: string
+      output_index: 0
+      response_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ResponseOutputTextDone:
+    partnerEvent: response.output_text.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#response-output-text-done
+    description: |-
+      Returned when the text value of an "output_text" content part is done streaming.
+      Also emitted when a Response is interrupted, incomplete, or cancelled.
+    sourceChecks:
+      - response.output_text.done
+      - content_index
+      - event_id
+      - item_id
+      - output_index
+    fields:
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the content part in the item's content array.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item.
+      - name: output_index
+        type: number
+        optional: false
+        description: The index of the output item in the response.
+      - name: response_id
+        type: string
+        optional: false
+        description: The ID of the response.
+      - name: text
+        type: string
+        optional: false
+        description: The final text content.
+      - name: type
+        type: '"response.output_text.done"'
+        optional: false
+        description: The event type, must be `response.output_text.done`.
+    example:
+      type: response.output_text.done
+      content_index: 0
+      event_id: string
+      item_id: string
+      output_index: 0
+      response_id: string
+      text: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.SessionCreated:
+    partnerEvent: session.created
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#session-created
+    description: |-
+      Returned when a Session is created. Emitted automatically when a new connection
+      is established as the first server event. This event will contain the default
+      Session configuration.
+    sourceChecks:
+      - session.created
+      - event_id
+      - session
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: session
+        type: RealtimeSessionCreateRequest | RealtimeTranscriptionSessionCreateRequest
+        optional: false
+        description: The session configuration.
+      - name: type
+        type: '"session.created"'
+        optional: false
+        description: The event type, must be `session.created`.
+    example:
+      type: session.created
+      event_id: string
+      session: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.SessionUpdated:
+    partnerEvent: session.updated
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#session-updated
+    description: |-
+      Returned when a session is updated with a `session.update` event, unless there
+      is an error.
+    sourceChecks:
+      - session.updated
+      - event_id
+      - session
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: session
+        type: RealtimeSessionCreateRequest | RealtimeTranscriptionSessionCreateRequest
+        optional: false
+        description: The session configuration.
+      - name: type
+        type: '"session.updated"'
+        optional: false
+        description: The event type, must be `session.updated`.
+    example:
+      type: session.updated
+      event_id: string
+      session: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemAdded:
+    partnerEvent: conversation.item.added
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-added
+    description: |-
+      Sent by the server when an Item is added to the default Conversation. This can
+      happen in several cases:
+
+      - When the client sends a `conversation.item.create` event.
+      - When the input audio buffer is committed. In this case the item will be a user
+        message containing the audio from the buffer.
+      - When the model is generating a Response. In this case the
+        `conversation.item.added` event will be sent when the model starts generating
+        a specific Item, and thus it will not yet have any content (and `status` will
+        be `in_progress`).
+
+      The event will include the full content of the Item (except when model is
+      generating a Response) except for audio data, which can be retrieved separately
+      with a `conversation.item.retrieve` event if necessary.
+    sourceChecks:
+      - conversation.item.added
+      - event_id
+      - item
+      - previous_item_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item
+        type: ConversationItem
+        optional: false
+        description: A single item within a Realtime conversation.
+      - name: type
+        type: '"conversation.item.added"'
+        optional: false
+        description: The event type, must be `conversation.item.added`.
+      - name: previous_item_id
+        type: string | null
+        optional: true
+        description: |-
+          The ID of the item that precedes this one, if any. This is used to maintain
+          ordering when items are inserted.
+    example:
+      type: conversation.item.added
+      event_id: string
+      item: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemDone:
+    partnerEvent: conversation.item.done
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-done
+    description: |-
+      Returned when a conversation item is finalized.
+
+      The event will include the full content of the Item except for audio data, which
+      can be retrieved separately with a `conversation.item.retrieve` event if needed.
+    sourceChecks:
+      - conversation.item.done
+      - event_id
+      - item
+      - previous_item_id
+    fields:
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item
+        type: ConversationItem
+        optional: false
+        description: A single item within a Realtime conversation.
+      - name: type
+        type: '"conversation.item.done"'
+        optional: false
+        description: The event type, must be `conversation.item.done`.
+      - name: previous_item_id
+        type: string | null
+        optional: true
+        description: |-
+          The ID of the item that precedes this one, if any. This is used to maintain
+          ordering when items are inserted.
+    example:
+      type: conversation.item.done
+      event_id: string
+      item: {}
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.InputAudioBufferTimeoutTriggered:
+    partnerEvent: input_audio_buffer.timeout_triggered
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#input-audio-buffer-timeout-triggered
+    description: |-
+      Returned when the Server VAD timeout is triggered for the input audio buffer.
+      This is configured with `idle_timeout_ms` in the `turn_detection` settings of
+      the session, and it indicates that there hasn't been any speech detected for the
+      configured duration.
+
+      The `audio_start_ms` and `audio_end_ms` fields indicate the segment of audio
+      after the last model response up to the triggering time, as an offset from the
+      beginning of audio written to the input audio buffer. This means it demarcates
+      the segment of audio that was silent and the difference between the start and
+      end values will roughly match the configured timeout.
+
+      The empty audio will be committed to the conversation as an `input_audio` item
+      (there will be a `input_audio_buffer.committed` event) and a model response will
+      be generated. There may be speech that didn't trigger VAD but is still detected
+      by the model, so the model may respond with something relevant to the
+      conversation or a prompt to continue speaking.
+    sourceChecks:
+      - input_audio_buffer.timeout_triggered
+      - audio_end_ms
+      - audio_start_ms
+      - event_id
+      - item_id
+    fields:
+      - name: audio_end_ms
+        type: number
+        optional: false
+        description: |-
+          Millisecond offset of audio written to the input audio buffer at the time the
+          timeout was triggered.
+      - name: audio_start_ms
+        type: number
+        optional: false
+        description: |-
+          Millisecond offset of audio written to the input audio buffer that was after the
+          playback time of the last model response.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item associated with this segment.
+      - name: type
+        type: '"input_audio_buffer.timeout_triggered"'
+        optional: false
+        description: The event type, must be `input_audio_buffer.timeout_triggered`.
+    example:
+      type: input_audio_buffer.timeout_triggered
+      audio_end_ms: 0
+      audio_start_ms: 0
+      event_id: string
+      item_id: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts
+  OpenAI.RealtimeAPI.ConversationItemInputAudioTranscriptionSegment:
+    partnerEvent: conversation.item.input_audio_transcription.segment
+    docsUrl: https://developers.openai.com/api/reference/resources/realtime/server-events#conversation-item-input-audio-transcription-segment
+    description: Returned when an input audio transcription segment is identified for an item.
+    sourceChecks:
+      - conversation.item.input_audio_transcription.segment
+      - id
+      - content_index
+      - end
+      - event_id
+    fields:
+      - name: id
+        type: string
+        optional: false
+        description: The segment identifier.
+      - name: content_index
+        type: number
+        optional: false
+        description: The index of the input audio content part within the item.
+      - name: end
+        type: number
+        optional: false
+        description: End time of the segment in seconds.
+      - name: event_id
+        type: string
+        optional: false
+        description: The unique ID of the server event.
+      - name: item_id
+        type: string
+        optional: false
+        description: The ID of the item containing the input audio content.
+      - name: speaker
+        type: string
+        optional: false
+        description: The detected speaker label for this segment.
+      - name: start
+        type: number
+        optional: false
+        description: Start time of the segment in seconds.
+      - name: text
+        type: string
+        optional: false
+        description: The text for this segment.
+      - name: type
+        type: '"conversation.item.input_audio_transcription.segment"'
+        optional: false
+        description: The event type, must be `conversation.item.input_audio_transcription.segment`.
+    example:
+      type: conversation.item.input_audio_transcription.segment
+      id: string
+      content_index: 0
+      end: 0
+      event_id: string
+      item_id: string
+      speaker: string
+      start: 0
+      text: string
+    sourceCheckUrl: https://cdn.jsdelivr.net/npm/openai/resources/realtime/realtime.d.ts

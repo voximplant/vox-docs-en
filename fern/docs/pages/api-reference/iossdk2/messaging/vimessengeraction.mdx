@@ -1,0 +1,520 @@
+---
+title: "VIMessengerAction"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Enum that represents actions that trigger messenger events. Each action is the reason
+for every triggered event.
+
+For example, when the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+event is invoked,
+users can inspect the exact reason of it via [VIMessengerEvent.action](/api-reference/iossdk2/messaging/vimessengerevent#action).
+In case of editing a conversation, it is one of the following:
+- [VIMessengerAction.addParticipants](/api-reference/iossdk2/messaging/vimessengeraction#vimessengeractionaddparticipants)
+- [VIMessengerAction.editParticipants](/api-reference/iossdk2/messaging/vimessengeraction#vimessengeractioneditparticipants)
+- [VIMessengerAction.removeParticipants](/api-reference/iossdk2/messaging/vimessengeraction#vimessengeractionremoveparticipants)
+- [VIMessengerAction.editConversation](/api-reference/iossdk2/messaging/vimessengeraction#vimessengeractioneditconversation)
+- [VIMessengerAction.joinConversation](/api-reference/iossdk2/messaging/vimessengeraction#vimessengeractionjoinconversation)
+- [VIMessengerAction.leaveConversation](/api-reference/iossdk2/messaging/vimessengeraction#vimessengeractionleaveconversation)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">enum</span>&#160;VIMessengerAction
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### unknown [#vimessengeractionunknown]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionunknown" aria-label="Copy link to unknown" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;unknown
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### addParticipants [#vimessengeractionaddparticipants]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionaddparticipants" aria-label="Copy link to addParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;addParticipants
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### createConversation [#vimessengeractioncreateconversation]
+
+<a className="sdk-reference-permalink" href="#vimessengeractioncreateconversation" aria-label="Copy link to createConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;createConversation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### editConversation [#vimessengeractioneditconversation]
+
+<a className="sdk-reference-permalink" href="#vimessengeractioneditconversation" aria-label="Copy link to editConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;editConversation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### editMessage [#vimessengeractioneditmessage]
+
+<a className="sdk-reference-permalink" href="#vimessengeractioneditmessage" aria-label="Copy link to editMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;editMessage
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### editParticipants [#vimessengeractioneditparticipants]
+
+<a className="sdk-reference-permalink" href="#vimessengeractioneditparticipants" aria-label="Copy link to editParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;editParticipants
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### editUser [#vimessengeractionedituser]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionedituser" aria-label="Copy link to editUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;editUser
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### getConversation [#vimessengeractiongetconversation]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiongetconversation" aria-label="Copy link to getConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;getConversation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### getConversations [#vimessengeractiongetconversations]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiongetconversations" aria-label="Copy link to getConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;getConversations
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### getSubscriptionList [#vimessengeractiongetsubscriptionlist]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiongetsubscriptionlist" aria-label="Copy link to getSubscriptionList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;getSubscriptionList
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### getPublicConversations [#vimessengeractiongetpublicconversations]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiongetpublicconversations" aria-label="Copy link to getPublicConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;getPublicConversations
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### getUser [#vimessengeractiongetuser]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiongetuser" aria-label="Copy link to getUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;getUser
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### getUsers [#vimessengeractiongetusers]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiongetusers" aria-label="Copy link to getUsers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;getUsers
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### isRead [#vimessengeractionisread]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionisread" aria-label="Copy link to isRead" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;isRead
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### joinConversation [#vimessengeractionjoinconversation]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionjoinconversation" aria-label="Copy link to joinConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;joinConversation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### leaveConversation [#vimessengeractionleaveconversation]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionleaveconversation" aria-label="Copy link to leaveConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;leaveConversation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### manageNotifications [#vimessengeractionmanagenotifications]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionmanagenotifications" aria-label="Copy link to manageNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;manageNotifications
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### removeConversation [#vimessengeractionremoveconversation]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionremoveconversation" aria-label="Copy link to removeConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;removeConversation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### removeMessage [#vimessengeractionremovemessage]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionremovemessage" aria-label="Copy link to removeMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;removeMessage
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### removeParticipants [#vimessengeractionremoveparticipants]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionremoveparticipants" aria-label="Copy link to removeParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;removeParticipants
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### retransmitEvents [#vimessengeractionretransmitevents]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionretransmitevents" aria-label="Copy link to retransmitEvents" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;retransmitEvents
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#vimessengeractionsendmessage]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionsendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;sendMessage
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### setStatus [#vimessengeractionsetstatus]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionsetstatus" aria-label="Copy link to setStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;setStatus
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### subscribe [#vimessengeractionsubscribe]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionsubscribe" aria-label="Copy link to subscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;subscribe
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### typing [#vimessengeractiontyping]
+
+<a className="sdk-reference-permalink" href="#vimessengeractiontyping" aria-label="Copy link to typing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;typing
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### unsubscribe [#vimessengeractionunsubscribe]
+
+<a className="sdk-reference-permalink" href="#vimessengeractionunsubscribe" aria-label="Copy link to unsubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;unsubscribe
+
+</div>
+
+</div>

@@ -1,0 +1,832 @@
+---
+title: "Call"
+subtitle: "React Native SDK v2 API reference"
+---
+
+Interface that represents a call and provides the API to manage it.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">Call</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEvent](/api-reference/reactnative-v2/calls/call/callevents/callevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/reactnative-v2/calls/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/reactnative-v2/shared/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEvent](/api-reference/reactnative-v2/calls/call/callevents/callevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/reactnative-v2/calls/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/reactnative-v2/shared/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">answer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">settings</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative-v2/calls/call/callsettings)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Answers an incoming call.
+
+You should subscribe to [CallEvent.Connected](/api-reference/reactnative-v2/calls/call/callevents/callevent#connected) to be
+notified that the call is established.
+
+**Throws**
+
+- [CallIncorrectOperationError](/api-reference/reactnative-v2/calls/callerrors/callincorrectoperationerror) If the call is already answered or the method is called for an outgoing call
+- [CallPermissionRequiredError](/api-reference/reactnative-v2/calls/callerrors/callpermissionrequirederror) If microphone permission is not granted
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-settings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**settings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative-v2/calls/call/callsettings)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hangup</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Terminates the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent. Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hold</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Holds or unholds the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallInvalidCallStateError](/api-reference/reactnative-v2/calls/callerrors/callinvalidcallstateerror) If the call is not connected
+- [CallAlreadyInThisStateError](/api-reference/reactnative-v2/calls/callerrors/callalreadyinthisstateerror) If the call is already in the requested hold state
+- [CallRejectedError](/api-reference/reactnative-v2/calls/callerrors/callrejectederror) If the operation is rejected
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to hold or unhold the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### mute [#mute]
+
+<a className="sdk-reference-permalink" href="#mute" aria-label="Copy link to mute" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">mute</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">value</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Mutes or unmutes the audio in a call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="mute-parameter-value">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**value** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether audio is muted in a call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">reject</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">mode</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RejectMode](/api-reference/reactnative-v2/calls/call/rejectmode)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects an incoming call.
+
+**Throws**
+
+[CallIncorrectOperationError](/api-reference/reactnative-v2/calls/callerrors/callincorrectoperationerror) If the call is already answered or ended, or the method is called for an outgoing call
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-mode">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mode** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[RejectMode](/api-reference/reactnative-v2/calls/call/rejectmode)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call rejection mode
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent. Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEvent](/api-reference/reactnative-v2/calls/call/callevents/callevent)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/reactnative-v2/calls/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a previously registered handler for the specified event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEvent](/api-reference/reactnative-v2/calls/call/callevents/callevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/reactnative-v2/calls/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function to remove from the event target
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendDTMF [#senddtmf]
+
+<a className="sdk-reference-permalink" href="#senddtmf" aria-label="Copy link to sendDTMF" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendDTMF</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">tones</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends DTMF(s) within the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="senddtmf-parameter-tones">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**tones** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+DTMF(s)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendInfo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">mimeType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">body</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends an INFO message within the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of the info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom string data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with the message. Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendMessage</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">text</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends a message within the call.
+
+Implemented atop of SIP INFO for communication between the call endpoint and the Voximplant Cloud, and is separated
+from Voximplant messaging API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### start [#start]
+
+<a className="sdk-reference-permalink" href="#start" aria-label="Copy link to start" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">start</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Starts an outgoing call.
+
+You should subscribe to [CallEvent.Connected](/api-reference/reactnative-v2/calls/call/callevents/callevent#connected) to be
+notified that the call is established.
+
+**Throws**
+
+- [CallIncorrectOperationError](/api-reference/reactnative-v2/calls/callerrors/callincorrectoperationerror) If the call is already started or the method is called for an incoming call
+- [CallPermissionRequiredError](/api-reference/reactnative-v2/calls/callerrors/callpermissionrequirederror) If microphone permission is not granted, or camera permission is not granted for a video call
+
+<div className="sdk-reference-member-title">
+
+### startSendingVideo [#startsendingvideo]
+
+<a className="sdk-reference-permalink" href="#startsendingvideo" aria-label="Copy link to startSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">startSendingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalVideoStream](/api-reference/reactnative-v2/calls/video/localvideostream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts sending video in the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallInvalidCallStateError](/api-reference/reactnative-v2/calls/callerrors/callinvalidcallstateerror) If the call is not connected
+- [CallAlreadyInThisStateError](/api-reference/reactnative-v2/calls/callerrors/callalreadyinthisstateerror) If the call is already sending this video stream
+- [CallMediaIsOnHoldError](/api-reference/reactnative-v2/calls/callerrors/callmediaisonholderror) If the call is on hold
+- [CallPermissionRequiredError](/api-reference/reactnative-v2/calls/callerrors/callpermissionrequirederror) If camera permission is not granted
+- [CallCameraNotFoundError](/api-reference/reactnative-v2/calls/callerrors/callcameranotfounderror) If the camera is not found
+- [CallRejectedError](/api-reference/reactnative-v2/calls/callerrors/callrejectederror) If the operation is rejected
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startsendingvideo-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalVideoStream](/api-reference/reactnative-v2/calls/video/localvideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream to be sent
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopSendingVideo [#stopsendingvideo]
+
+<a className="sdk-reference-permalink" href="#stopsendingvideo" aria-label="Copy link to stopSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopSendingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops sending video in the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallInvalidCallStateError](/api-reference/reactnative-v2/calls/callerrors/callinvalidcallstateerror) If the call is not connected
+- [CallAlreadyInThisStateError](/api-reference/reactnative-v2/calls/callerrors/callalreadyinthisstateerror) If the call is not sending video
+- [CallMediaIsOnHoldError](/api-reference/reactnative-v2/calls/callerrors/callmediaisonholderror) If the call is on hold
+- [CallRejectedError](/api-reference/reactnative-v2/calls/callerrors/callrejectederror) If the operation is rejected
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### direction [#direction]
+
+<a className="sdk-reference-permalink" href="#direction" aria-label="Copy link to direction" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">direction</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallDirection](/api-reference/reactnative-v2/calls/call/calldirection)</span>
+
+</div>
+
+Call direction
+
+<div className="sdk-reference-member-title">
+
+### duration [#duration]
+
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">duration</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Call duration in milliseconds
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Call id
+
+<div className="sdk-reference-member-title">
+
+### isMuted [#ismuted]
+
+<a className="sdk-reference-permalink" href="#ismuted" aria-label="Copy link to isMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isMuted</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the audio mute status and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### isOnHold [#isonhold]
+
+<a className="sdk-reference-permalink" href="#isonhold" aria-label="Copy link to isOnHold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isOnHold</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting whether the call is on hold
+
+<div className="sdk-reference-member-title">
+
+### localVideoStreams [#localvideostreams]
+
+<a className="sdk-reference-permalink" href="#localvideostreams" aria-label="Copy link to localVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">localVideoStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LocalVideoStream](/api-reference/reactnative-v2/calls/video/localvideostream)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the array of the local video streams that are currently being sent
+
+<div className="sdk-reference-member-title">
+
+### remoteDisplayName [#remotedisplayname]
+
+<a className="sdk-reference-permalink" href="#remotedisplayname" aria-label="Copy link to remoteDisplayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remoteDisplayName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the call participant user display name and observing its changes.
+
+Null for outgoing calls until the [CallEvent.Connected](/api-reference/reactnative-v2/calls/call/callevents/callevent#connected) event is triggered.
+
+<div className="sdk-reference-member-title">
+
+### remoteUsername [#remoteusername]
+
+<a className="sdk-reference-permalink" href="#remoteusername" aria-label="Copy link to remoteUsername" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remoteUsername</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the call participant username and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### remoteVideoStreams [#remotevideostreams]
+
+<a className="sdk-reference-permalink" href="#remotevideostreams" aria-label="Copy link to remoteVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remoteVideoStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[RemoteVideoStream](/api-reference/reactnative-v2/calls/video/remotevideostream)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the array of the remote video streams that are currently being received
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">state</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[CallState](/api-reference/reactnative-v2/calls/call/callstate)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the current call state and observing its changes

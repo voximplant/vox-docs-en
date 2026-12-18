@@ -1,0 +1,594 @@
+---
+title: "ICameraManager"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to manage cameras on an Android device.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> ICameraManager
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addCameraEventsListener [#addcameraeventslistener]
+
+<a className="sdk-reference-permalink" href="#addcameraeventslistener" aria-label="Copy link to addCameraEventsListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">addCameraEventsListener</span><span className="sdk-reference-token-punctuation">(</span>[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)&#160;<span className="sdk-reference-token-param">cameraEventsListener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Adds an [ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener) to be notified about camera events
+
+**See also**
+
+[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addcameraeventslistener-parameter-cameraeventslistener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraEventsListener** <span className="sdk-reference-field-type">[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener) instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### enableCameraFlash [#enablecameraflash]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.18.0</span></span>
+<a className="sdk-reference-permalink" href="#enablecameraflash" aria-label="Copy link to enableCameraFlash" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">enableCameraFlash</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether to enable camera flash if it exists.
+
+Camera flash is disabled by default.
+
+Can be called in any camera state.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="enablecameraflash-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+True, if the camera flash should be enabled.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getCameraDeviceNames [#getcameradevicenames]
+
+<a className="sdk-reference-permalink" href="#getcameradevicenames" aria-label="Copy link to getCameraDeviceNames" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String\[\]</span>&#160;<span className="sdk-reference-token-member">getCameraDeviceNames</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets available camera device names.
+
+<div className="sdk-reference-member-title">
+
+### getCameraSupportedResolutions [#getcamerasupportedresolutions]
+
+<a className="sdk-reference-permalink" href="#getcamerasupportedresolutions" aria-label="Copy link to getCameraSupportedResolutions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[CameraResolution](/api-reference/androidsdk/hardware/cameraresolution)&gt;&#160;<span className="sdk-reference-token-member">getCameraSupportedResolutions</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">cameraName</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets all supported resolutions of the specified camera.
+
+**See also**
+
+[CameraResolution](/api-reference/androidsdk/hardware/cameraresolution)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getcamerasupportedresolutions-parameter-cameraname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera name to request supported resolutions
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeCameraEventsListener [#removecameraeventslistener]
+
+<a className="sdk-reference-permalink" href="#removecameraeventslistener" aria-label="Copy link to removeCameraEventsListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">removeCameraEventsListener</span><span className="sdk-reference-token-punctuation">(</span>[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)&#160;<span className="sdk-reference-token-param">cameraEventsListener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Removes a previously added [ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)
+
+**See also**
+
+[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removecameraeventslistener-parameter-cameraeventslistener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraEventsListener** <span className="sdk-reference-field-type">[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[ICameraEventsListener](/api-reference/androidsdk/hardware/icameraeventslistener) instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCamera [#setcamera]
+
+<a className="sdk-reference-permalink" href="#setcamera" aria-label="Copy link to setCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setCamera</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">cameraIndex</span>, [VideoQuality](/api-reference/androidsdk/hardware/videoquality)&#160;<span className="sdk-reference-token-param">quality</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Selects a camera and the local video frame resolution quality.
+
+**Throws**
+
+IllegalArgumentException if a camera with the specified index does not exist on the device
+
+**See also**
+
+[VideoQuality](/api-reference/androidsdk/hardware/videoquality)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera-parameter-cameraindex">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraIndex** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Should be 0 for a back facing camera and 1 for a front facing camera
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera-parameter-quality">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**quality** <span className="sdk-reference-field-type">[VideoQuality](/api-reference/androidsdk/hardware/videoquality)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Quality for local video
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCamera [#setcamera_2]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.30.0</span></span>
+<a className="sdk-reference-permalink" href="#setcamera_2" aria-label="Copy link to setCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setCamera</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">cameraName</span>, [VideoQuality](/api-reference/androidsdk/hardware/videoquality)&#160;<span className="sdk-reference-token-param">quality</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Selects a camera and the local video frame resolution quality.
+
+Limitation for SDK versions below 2.41.0:
+
+If a camera is open and is currently capturing the video, it is not possible to switch to another camera of the same type.
+If no camera is used at the moment, it is possible to select any camera and the selected camera starts in a video call.
+
+For example, if a device has multiple back cameras and one of them is currently capturing the video in a call,
+it is not possible to switch to another back camera.
+The same is applied to a front facing cameras.
+However, it is allowed to change an active back camera to front camera with a specific name (or vice verse).
+
+**Throws**
+
+IllegalArgumentException if a camera with the specified name does not exist on a device
+
+**See also**
+
+[VideoQuality](/api-reference/androidsdk/hardware/videoquality)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_2-parameter-cameraname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera name from the list of available cameras on a device
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_2-parameter-quality">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**quality** <span className="sdk-reference-field-type">[VideoQuality](/api-reference/androidsdk/hardware/videoquality)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Quality for local video
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCamera [#setcamera_3]
+
+<a className="sdk-reference-permalink" href="#setcamera_3" aria-label="Copy link to setCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setCamera</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">cameraIndex</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">frameWidth</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">frameHeight</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Selects a camera and the local video frame resolution.
+
+The camera captures frames in a format that is as close as possible to frameWidth x frameHeight
+
+**Throws**
+
+IllegalArgumentException if a camera with the specified index does not exist on the device
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_3-parameter-cameraindex">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraIndex** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Should be 0 for a back facing camera or 1 for a front facing camera
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_3-parameter-framewidth">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**frameWidth** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera resolution width.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_3-parameter-frameheight">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**frameHeight** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera resolution height
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCamera [#setcamera_4]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.30.0</span></span>
+<a className="sdk-reference-permalink" href="#setcamera_4" aria-label="Copy link to setCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setCamera</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">cameraName</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">frameWidth</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">frameHeight</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Selects a camera and the local video frame resolution.
+
+Camera captures frames in a format that is as close as possible to frameWidth x frameHeight
+
+Limitation for SDK versions below 2.41.0:
+
+If a camera is open and is currently capturing the video, it is not possible to switch to another camera of the same type.
+If no camera is used at the moment, it is possible to select any camera and the selected camera starts in a video call.
+
+For example, if a device has multiple back cameras and one of them is currently capturing the video in a call,
+it is not possible to switch to another back camera.
+The same is applied to a front facing cameras.
+However, it is allowed to change an active back camera to front camera with a specific name (or vice verse).
+
+**Throws**
+
+IllegalArgumentException if a camera with the specified name does not exist on a device
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_4-parameter-cameraname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera name from the list of available cameras on a device
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_4-parameter-framewidth">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**frameWidth** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera resolution width
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcamera_4-parameter-frameheight">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**frameHeight** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera resolution height
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### useOrientationEventListener [#useorientationeventlistener]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.26.0</span></span>
+<a className="sdk-reference-permalink" href="#useorientationeventlistener" aria-label="Copy link to useOrientationEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">useOrientationEventListener</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">use</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Enables OrientationEventListener to detect the device rotation and to rotate camera frames according to device orientation.
+
+By default, display rotation is used to determine the device rotation.
+
+The way how the device orientation is detected, affects camera frames rotation on local and remote side if auto-rotate is disabled on a mobile phone:
+- OrientationEventListener detects landscape orientation
+- Display rotation always reports portrait orientation
+
+The method should be called in idle camera state, i.e. video is currently not sending in a call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="useorientationeventlistener-parameter-use">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**use** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+True, if OrientationEventListener should be used to detect the device orientation, otherwise Display rotation is used.
+
+</div>
+
+</div>

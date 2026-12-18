@@ -114,7 +114,7 @@ Optionally, you can use an **Entity** to identify DTMF entries via a regular exp
 
 ### Sending events
 
-You can send supported events from Voximplant's side for Dialogflow CX's [event handler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/EventHandler) to process the event. To send the event, define `sendEvent`in the [MarkerReached](/reference/voxengine/ccai/events/participant#markerreached). Please note that you need to **stop the outgoing media** to the conversation participant for Dialogflow CX to receive the event. Then use the [analyzeContent](/reference/voxengine/ccai/participant#analyzecontent) method to send the event as shown in the code example:
+You can send supported events from Voximplant's side for Dialogflow CX's [event handler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/EventHandler) to process the event. To send the event, define `sendEvent`in the [MarkerReached](/api-reference/voxengine/ccai/events/participant#markerreached). Please note that you need to **stop the outgoing media** to the conversation participant for Dialogflow CX to receive the event. Then use the [analyzeContent](/api-reference/voxengine/ccai/participant#analyzecontent) method to send the event as shown in the code example:
 
 ```javascript title="Sending events"
 conversationParticipant.addEventListener(CCAI.Events.Participant.MarkerReached, (e) => {
@@ -204,7 +204,7 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) =
 
 ```
 
-Then, after the [PlaybackFinished](/reference/voxengine/ccai/events/participant#playbackfinished) event indicates that any preceding synthesized speech or audio finishes, check the `transfer` value, place an outgoing call with [VoxEngine.callPSTN](/reference/voxengine/voxengine#callpstn), and connect the media with [VoxEngine.easyProcess](/reference/voxengine/voxengine#easyprocess). Enter the destination phone number, such as your call center, and one of your caller IDs in the `callPSTN` function.
+Then, after the [PlaybackFinished](/api-reference/voxengine/ccai/events/participant#playbackfinished) event indicates that any preceding synthesized speech or audio finishes, check the `transfer` value, place an outgoing call with [VoxEngine.callPSTN](/api-reference/voxengine/voxengine#callpstn), and connect the media with [VoxEngine.easyProcess](/api-reference/voxengine/voxengine#easyprocess). Enter the destination phone number, such as your call center, and one of your caller IDs in the `callPSTN` function.
 
 ```javascript title="Initiate a call"
 conversationParticipant.addEventListener(CCAI.Events.Participant.PlaybackFinished, (e) => {
@@ -264,11 +264,11 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.PlaybackFinishe
 
 Place the outgoing call with the standard `VoxEngine.callPSTN` template, and add an event listener that starts `easyProcess` only after the outgoing call connects.
 
-Then add the optional callback to send an event via the [conversation](/reference/voxengine/ccai/conversation) object that [conversation.addParticipant](/reference/voxengine/ccai/conversation#addparticipant) returns earlier in the default template. In this case, send a `TRANSFER_SUCCESS` event, then call the template `endConversation` function to end the Dialogflow CX connection.
+Then add the optional callback to send an event via the [conversation](/api-reference/voxengine/ccai/conversation) object that [conversation.addParticipant](/api-reference/voxengine/ccai/conversation#addparticipant) returns earlier in the default template. In this case, send a `TRANSFER_SUCCESS` event, then call the template `endConversation` function to end the Dialogflow CX connection.
 
 See the Dialogflow CX [QueryInput documentation](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#google.cloud.dialogflow.cx.v3.QueryInput) for options and the format for sending query input.
 
-In addition to the [CallEvents.Connected](/reference/voxengine/call#connected) event, add a [CallEvents.Failed](/reference/voxengine/call#failed) handler that sends a `TRANSFER_FAIL` event to Dialogflow.
+In addition to the [CallEvents.Connected](/api-reference/voxengine/call#connected) event, add a [CallEvents.Failed](/api-reference/voxengine/call#failed) handler that sends a `TRANSFER_FAIL` event to Dialogflow.
 
 ### Dialogflow CX setup
 
@@ -331,11 +331,11 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) =
 });
 ```
 
-Alternatively, you may use the [VoiceList.Google](/reference/voxengine/voice-list/google) equivalents instead to align with other Voximplant-based text-to-speech used in your scenario – i.e. `voice: { name: VoiceList.Google.en_US_Wavenet_C.voice }`. See the Voximplant’s [VoiceList](/reference/voxengine/voice-list/google) reference documentation for the list of available Google voices.
+Alternatively, you may use the [VoiceList.Google](/api-reference/voxengine/voice-list/google) equivalents instead to align with other Voximplant-based text-to-speech used in your scenario – i.e. `voice: { name: VoiceList.Google.en_US_Wavenet_C.voice }`. See the Voximplant’s [VoiceList](/api-reference/voxengine/voice-list/google) reference documentation for the list of available Google voices.
 
 ## Outgoing calling
 
-If you want to use this scenario with outgoing calling, you need to remove the [AppEvents.CallAlerting](/reference/voxengine/app-events#callalerting) code block and create a new [AppEvents.Started](/reference/voxengine/app-events#started) block. The important part is the [callPSTN](/reference/voxengine/voxengine#callpstn) method, which places a call when the scenario starts. Use the following logic:
+If you want to use this scenario with outgoing calling, you need to remove the [AppEvents.CallAlerting](/api-reference/voxengine/app-events#callalerting) code block and create a new [AppEvents.Started](/api-reference/voxengine/app-events#started) block. The important part is the [callPSTN](/api-reference/voxengine/voxengine#callpstn) method, which places a call when the scenario starts. Use the following logic:
 
 ```javascript title="AppEvents.Started code block"
 VoxEngine.addEventListener(AppEvents.Started, (e) => {
@@ -378,7 +378,7 @@ Now, you simply need to initiate the scenario. To do this, navigate to the **Rul
   <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-15.png" alt="Start the scenario" />
 </div>
 
-Or use the [StartScenarios](/reference/management-api/reference/scenarios/start-scenarios) method of the Management API. Do not forget to specify the phone number as script custom data. Otherwise, there is no number to call.
+Or use the [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) method of the Management API. Do not forget to specify the phone number as script custom data. Otherwise, there is no number to call.
 
 ## Call lists
 

@@ -1,0 +1,487 @@
+---
+title: "VIEndpoint"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Represents a remote call participant.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIEndpoint
+
+</div>
+
+## Methods
+
+<a className="sdk-reference-anchor" id="requestVideoSize" />
+
+<div className="sdk-reference-member-title">
+
+### requestVideoSize [#requestvideosize]
+
+<a className="sdk-reference-permalink" href="#requestvideosize" aria-label="Copy link to requestVideoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;requestVideoSize(<span className="sdk-reference-token-type">String</span>&#160;streamId,&#160;<span className="sdk-reference-token-type">int</span>&#160;width,&#160;<span className="sdk-reference-token-type">int</span>&#160;height)
+
+</div>
+
+Requests the specified video size for the video stream.
+
+The stream resolution may be changed to the closest
+to the specified width and height.
+
+Valid only for conferences.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_INVALID_ARGUMENTS](/api-reference/fluttersdk/vicallerror#error_invalid_arguments) - If failed to find remote video
+stream by provided video stream id
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-width">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**width** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Requested width of the video stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-height">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**height** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Requested height of the video stream
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="startReceiving" />
+
+<div className="sdk-reference-member-title">
+
+### startReceiving [#startreceiving]
+
+<a className="sdk-reference-permalink" href="#startreceiving" aria-label="Copy link to startReceiving" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;startReceiving(<span className="sdk-reference-token-type">String</span>&#160;streamId)
+
+</div>
+
+Starts receiving video on the remote video stream.
+
+Available only for conference calls.
+
+If the video is already receiving, this method call is ignored.
+
+If the request is processed successfully, [VIStartReceivingVideoStream](/api-reference/fluttersdk/call/vistartreceivingvideostream)
+event is triggered.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_INTERNAL](/api-reference/fluttersdk/vicallerror#error_internal) - If an internal error occurred.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceiving-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="stopReceiving" />
+
+<div className="sdk-reference-member-title">
+
+### stopReceiving [#stopreceiving]
+
+<a className="sdk-reference-permalink" href="#stopreceiving" aria-label="Copy link to stopReceiving" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;stopReceiving(<span className="sdk-reference-token-type">String</span>&#160;streamId)
+
+</div>
+
+Stops receiving video on the remote video stream.
+
+Available only for conference calls.
+
+If the request is processed successfully,
+[VIStopReceivingVideoStream](/api-reference/fluttersdk/call/vistopreceivingvideostream) event is triggered with
+the reason [MANUAL](/api-reference/fluttersdk/call/vivideostreamreceivestopreason#manual).
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_INTERNAL](/api-reference/fluttersdk/vicallerror#error_internal) - If an internal error occurred.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceiving-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="displayName" />
+
+<div className="sdk-reference-member-title">
+
+### displayName [#displayname]
+
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;displayName
+
+</div>
+
+Endpoint's display name.
+
+<a className="sdk-reference-anchor" id="endpointId" />
+
+<div className="sdk-reference-member-title">
+
+### endpointId [#endpointid]
+
+<a className="sdk-reference-permalink" href="#endpointid" aria-label="Copy link to endpointId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;endpointId
+
+</div>
+
+Endpoint's ID.
+
+<a className="sdk-reference-anchor" id="onEndpointRemoved" />
+
+<div className="sdk-reference-member-title">
+
+### onEndpointRemoved [#onendpointremoved]
+
+<a className="sdk-reference-permalink" href="#onendpointremoved" aria-label="Copy link to onEndpointRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIEndpointRemoved](/api-reference/fluttersdk/call/viendpointremoved)?</span>&#160;onEndpointRemoved
+
+</div>
+
+Triggered when the endpoint is removed from the call.
+The event is not triggered on the call end.
+
+<a className="sdk-reference-anchor" id="onEndpointUpdated" />
+
+<div className="sdk-reference-member-title">
+
+### onEndpointUpdated [#onendpointupdated]
+
+<a className="sdk-reference-permalink" href="#onendpointupdated" aria-label="Copy link to onEndpointUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIEndpointUpdated](/api-reference/fluttersdk/call/viendpointupdated)?</span>&#160;onEndpointUpdated
+
+</div>
+
+Triggered when the endpoint information is updated.
+
+<a className="sdk-reference-anchor" id="onRemoteVideoStreamAdded" />
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamAdded [#onremotevideostreamadded]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamadded" aria-label="Copy link to onRemoteVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIRemoteVideoStreamAdded](/api-reference/fluttersdk/call/viremotevideostreamadded)?</span>&#160;onRemoteVideoStreamAdded
+
+</div>
+
+Triggered when the endpoint added the video stream to
+the call.
+
+<a className="sdk-reference-anchor" id="onRemoteVideoStreamRemoved" />
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamRemoved [#onremotevideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamremoved" aria-label="Copy link to onRemoteVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIRemoteVideoStreamRemoved](/api-reference/fluttersdk/call/viremotevideostreamremoved)?</span>&#160;onRemoteVideoStreamRemoved
+
+</div>
+
+Triggered when the endpoint removed the video stream
+from the call.
+
+<a className="sdk-reference-anchor" id="onStartReceivingVideoStream" />
+
+<div className="sdk-reference-member-title">
+
+### onStartReceivingVideoStream [#onstartreceivingvideostream]
+
+<a className="sdk-reference-permalink" href="#onstartreceivingvideostream" aria-label="Copy link to onStartReceivingVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIStartReceivingVideoStream](/api-reference/fluttersdk/call/vistartreceivingvideostream)?</span>&#160;onStartReceivingVideoStream
+
+</div>
+
+Triggered when video receive on a remote video
+stream is started after previously being stopped.
+Available only for the conference calls.
+
+<a className="sdk-reference-anchor" id="onStopReceivingVideoStream" />
+
+<div className="sdk-reference-member-title">
+
+### onStopReceivingVideoStream [#onstopreceivingvideostream]
+
+<a className="sdk-reference-permalink" href="#onstopreceivingvideostream" aria-label="Copy link to onStopReceivingVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIStopReceivingVideoStream](/api-reference/fluttersdk/call/vistopreceivingvideostream)?</span>&#160;onStopReceivingVideoStream
+
+</div>
+
+Triggered when video receive on a remote video
+stream is stopped. Available only for the conference calls.
+
+<a className="sdk-reference-anchor" id="onVoiceActivityStarted" />
+
+<div className="sdk-reference-member-title">
+
+### onVoiceActivityStarted [#onvoiceactivitystarted]
+
+<a className="sdk-reference-permalink" href="#onvoiceactivitystarted" aria-label="Copy link to onVoiceActivityStarted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIVoiceActivityStarted](/api-reference/fluttersdk/call/vivoiceactivitystarted)?</span>&#160;onVoiceActivityStarted
+
+</div>
+
+Triggered when a voice activity is detected
+in a conference call.
+
+<a className="sdk-reference-anchor" id="onVoiceActivityStopped" />
+
+<div className="sdk-reference-member-title">
+
+### onVoiceActivityStopped [#onvoiceactivitystopped]
+
+<a className="sdk-reference-permalink" href="#onvoiceactivitystopped" aria-label="Copy link to onVoiceActivityStopped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIVoiceActivityStopped](/api-reference/fluttersdk/call/vivoiceactivitystopped)?</span>&#160;onVoiceActivityStopped
+
+</div>
+
+Triggered when a voice activity is stopped
+in a conference call.
+
+<div className="sdk-reference-member-title">
+
+### place [#place]
+
+<a className="sdk-reference-permalink" href="#place" aria-label="Copy link to place" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">int?</span>&#160;place
+
+</div>
+
+Place of this endpoint in a video conference.
+May be used as a position of this endpoint’s video stream
+to render in a video conference call.
+
+<a className="sdk-reference-anchor" id="remoteVideoStreams" />
+
+<div className="sdk-reference-member-title">
+
+### remoteVideoStreams [#remotevideostreams]
+
+<a className="sdk-reference-permalink" href="#remotevideostreams" aria-label="Copy link to remoteVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;[VIVideoStream](/api-reference/fluttersdk/call/vivideostream)&gt;</span>&#160;remoteVideoStreams
+
+</div>
+
+All active video streams of the endpoint.
+
+<a className="sdk-reference-anchor" id="sipUri" />
+
+<div className="sdk-reference-member-title">
+
+### sipUri [#sipuri]
+
+<a className="sdk-reference-permalink" href="#sipuri" aria-label="Copy link to sipUri" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;sipUri
+
+</div>
+
+Endpoint's SIP URI.
+
+<a className="sdk-reference-anchor" id="userName" />
+
+<div className="sdk-reference-member-title">
+
+### userName [#username]
+
+<a className="sdk-reference-permalink" href="#username" aria-label="Copy link to userName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;userName
+
+</div>
+
+Endpoint's user name.

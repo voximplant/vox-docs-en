@@ -50,7 +50,7 @@ As discussed below, even if your LLM or Voice AI system includes an MCP client, 
 
 If your LLM does not support MCP capabilities natively, the Voximplant MCP Client can provide full MCP support. Even if your LLM supports MCP, the MCP Client offers several valuable use cases:
 
-- **Custom authentication** - if your MCP server needs specific authentication, such as per-user authentication, you can use the MCP Client and Voximplant's other [API interaction options](/reference/voxengine/api-requests) to allow authentication based on phone number, DTMF entry, or a spoken code.
+- **Custom authentication** - if your MCP server needs specific authentication, such as per-user authentication, you can use the MCP Client and Voximplant's other [API interaction options](/platform/voxengine/api-requests) to allow authentication based on phone number, DTMF entry, or a spoken code.
 - **Tool and argument management** - many external servers expose extensive capabilities that exceed the requirements of a voice interface. The MCP client lets you intercept and refine communication to and from the MCP server. That reduces potential errors and makes behavior more deterministic.
 - **Data compliance and redaction** - ensure strict adherence to privacy standards by intercepting data exchange. The MCP Client provides the necessary oversight to filter, modify, or mask sensitive details transmitted between the LLM and your external MCP services.
 - **Observability** - built-in MCP implementations in LLMs frequently lack granular reporting. The Voximplant MCP client gives you comprehensive visibility, and you can manage every log entry in your scenario logic.
@@ -299,7 +299,7 @@ mcpClient.addEventListener(MCP.ServerEvents.ToolResult, (event) => {
 ## Links
 
 - [Model Context Protocol](https://modelcontextprotocol.io/)
-- [VoxEngine MCP API reference](/reference/voxengine/mcp)
+- [VoxEngine MCP API reference](/api-reference/voxengine/mcp)
 - [Product announcement](https://voximplant.com/blog/voxengine-mcp-client)
 - [Product page](https://voximplant.com/products/mcp-client)
 - [Zapier MCP](https://zapier.com/mcp)

@@ -1,0 +1,139 @@
+---
+title: "User"
+subtitle: "Web SDK v4 API reference"
+---
+
+Interface that represents a Voximplant user with Messaging user id.
+Voximplant users are created in [Voximplant control panel](https://manage.voximplant.com) or via [HTTP API](https://voximplant.com/docs/references/httpapi).
+To get user(s) information use the [Messenger.getUser](/api-reference/websdk4/voximplant/messaging/messenger#getuser), [Messenger.getUsers](/api-reference/websdk4/voximplant/messaging/messenger#getusers), [Messenger.getUserById](/api-reference/websdk4/voximplant/messaging/messenger#getuserbyid) and [Messenger.getUsersById](/api-reference/websdk4/voximplant/messaging/messenger#getusersbyid) methods.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">User</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### conversationsList [#conversationslist]
+
+<a className="sdk-reference-permalink" href="#conversationslist" aria-label="Copy link to conversationsList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">conversationsList</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>
+
+</div>
+
+Array of conversation UUIDs the current user belongs to.
+Not available for all other users (undefined).
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">customData</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Object</span>
+
+</div>
+
+Public custom data available to all users. Can be set via [Messenger.editUser](/api-reference/websdk4/voximplant/messaging/messenger#edituser).
+
+<div className="sdk-reference-member-title">
+
+### displayName [#displayname]
+
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">displayName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The user's display name specified in [Voximplant control panel](https://manage.voximplant.com) or via [HTTP API](https://voximplant.com/docs/references/httpapi).
+
+<div className="sdk-reference-member-title">
+
+### notificationEvents [#notificationevents]
+
+<a className="sdk-reference-permalink" href="#notificationevents" aria-label="Copy link to notificationEvents" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">notificationEvents</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MessengerEvents](/api-reference/websdk4/voximplant/messaging/messengerevents)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>
+
+</div>
+
+Array of [MessengerEvents](/api-reference/websdk4/voximplant/messaging/messengerevents) the current user is subscribed to (when they occur, the user receives push notifications).
+Not available for all other users (undefined).
+The current user subscriptions can be set via the [Messenger.manageNotification](/api-reference/websdk4/voximplant/messaging/messenger#managenotification) method.
+
+<div className="sdk-reference-member-title">
+
+### privateCustomData [#privatecustomdata]
+
+<a className="sdk-reference-permalink" href="#privatecustomdata" aria-label="Copy link to privateCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">privateCustomData</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Object</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>
+
+</div>
+
+Private custom data available only to the current user.
+Undefined for all other users.
+
+<div className="sdk-reference-member-title">
+
+### userId [#userid]
+
+<a className="sdk-reference-permalink" href="#userid" aria-label="Copy link to userId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">userId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Messaging user id. Use to identify users only within the Messaging module.
+
+<div className="sdk-reference-member-title">
+
+### userName [#username]
+
+<a className="sdk-reference-permalink" href="#username" aria-label="Copy link to userName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">userName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The Voximplant user identifier (e.g. 'username@appname.accname').

@@ -1,0 +1,213 @@
+---
+title: "AudioDeviceManager"
+subtitle: "Web SDK v4 API reference"
+---
+
+Interface that may be used to manage audio devices, i.e. see current active device, select another active device and get the list of available devices.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">AudioDeviceManager</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### get [#get]
+
+<a className="sdk-reference-permalink" href="#get" aria-label="Copy link to get" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">get</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioDeviceManager](/api-reference/websdk4/voximplant/hardware/audiodevicemanager)</span>
+
+</div>
+
+Gets the AudioDeviceManager instance
+
+<div className="sdk-reference-member-title">
+
+### getCallAudioSettings [#getcallaudiosettings]
+
+<a className="sdk-reference-permalink" href="#getcallaudiosettings" aria-label="Copy link to getCallAudioSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getCallAudioSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams)</span>
+
+</div>
+
+Returns the audio settings of the specified call as a [AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams) object.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getcallaudiosettings-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getDefaultAudioSettings [#getdefaultaudiosettings]
+
+<a className="sdk-reference-permalink" href="#getdefaultaudiosettings" aria-label="Copy link to getDefaultAudioSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getDefaultAudioSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams)</span>
+
+</div>
+
+Returns default audio settings as the [AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams) object.
+
+<div className="sdk-reference-member-title">
+
+### getInputDevices [#getinputdevices]
+
+<a className="sdk-reference-permalink" href="#getinputdevices" aria-label="Copy link to getInputDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getInputDevices</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioSourceInfo](/api-reference/websdk4/voximplant/audiosourceinfo)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns available audio input devices (sound card/processor). Note that if a new passive microphone is plugged into the same sound card, the method returns that sound card; if a new microphone has its own sound processor, the method returns the updated array with the new device.
+
+<div className="sdk-reference-member-title">
+
+### getOutputDevices [#getoutputdevices]
+
+<a className="sdk-reference-permalink" href="#getoutputdevices" aria-label="Copy link to getOutputDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getOutputDevices</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">AudioOutputInfo</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns available audio output devices (sound card/processor). If a new plugged device has its own sound processor, the method returns the updated array with the new device.
+
+<div className="sdk-reference-member-title">
+
+### prepareAudioContext [#prepareaudiocontext]
+
+<a className="sdk-reference-permalink" href="#prepareaudiocontext" aria-label="Copy link to prepareAudioContext" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">prepareAudioContext</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Creates an AudioContext object inside SDK. This function should be used on a user gesture at Google Chrome 66 and above
+See [ Google Developers Blog post](https://developers.google.com/web/updates/2017/09/autoplay-policy-changes#webaudio) about this issue
+
+<div className="sdk-reference-member-title">
+
+### setCallAudioSettings [#setcallaudiosettings]
+
+<a className="sdk-reference-permalink" href="#setcallaudiosettings" aria-label="Copy link to setCallAudioSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setCallAudioSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">params</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Sets audio settings for the specified call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcallaudiosettings-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcallaudiosettings-parameter-params">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**params** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setDefaultAudioSettings [#setdefaultaudiosettings]
+
+<a className="sdk-reference-permalink" href="#setdefaultaudiosettings" aria-label="Copy link to setDefaultAudioSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setDefaultAudioSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">params</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sets the default audio settings for calls.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setdefaultaudiosettings-parameter-params">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**params** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioParams](/api-reference/websdk4/voximplant/hardware/audioparams)</span></span>
+
+</div>
+
+</div>
+
+</div>

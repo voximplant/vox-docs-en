@@ -1,0 +1,273 @@
+---
+title: "VICameraManager"
+subtitle: "iOS SDK v2 API reference"
+---
+
+VICameraManager
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VICameraManager
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### captureDevices() [#capturedevices]
+
+<a className="sdk-reference-permalink" href="#capturedevices" aria-label="Copy link to captureDevices()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;captureDevices()&#160;->&#160;\[<span className="sdk-reference-token-type">AVCaptureDevice</span>\]
+
+</div>
+
+Gets a list of available capture devices that support video capture.
+
+<div className="sdk-reference-member-title">
+
+### changeCaptureFormat(\_:) [#changecaptureformat]
+
+<a className="sdk-reference-permalink" href="#changecaptureformat" aria-label="Copy link to changeCaptureFormat(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;changeCaptureFormat(_&#160;format:&#160;<span className="sdk-reference-token-type">AVCaptureDevice</span>.<span className="sdk-reference-token-type">Format</span>)
+
+</div>
+
+Changes the video format (resolution) to be sent to a remote participant.
+Default video format is 640x480 for video calls and 352x288 for conference calls.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="changecaptureformat-parameter-format">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**format** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">AVCaptureDevice</span>.<span className="sdk-reference-token-type">Format</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New video format
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setSupportedDeviceOrientation(iPhone:iPad:) [#setsupporteddeviceorientationforiphoneipad]
+
+<a className="sdk-reference-permalink" href="#setsupporteddeviceorientationforiphoneipad" aria-label="Copy link to setSupportedDeviceOrientation(iPhone:iPad:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;setSupportedDeviceOrientation(iPhone&#160;iPhoneOrientationMask:&#160;<span className="sdk-reference-token-type">[VISupportedDeviceOrientation](/api-reference/iossdk2/hardware/visupporteddeviceorientation)</span>,&#160;iPad&#160;iPadOrientationMask:&#160;<span className="sdk-reference-token-type">[VISupportedDeviceOrientation](/api-reference/iossdk2/hardware/visupporteddeviceorientation)</span>)
+
+</div>
+
+Sets supported orientation for all devices.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setsupporteddeviceorientationforiphoneipad-parameter-iphoneorientationmask">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**iPhoneOrientationMask** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VISupportedDeviceOrientation](/api-reference/iossdk2/hardware/visupporteddeviceorientation)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+supported orientations for phones. The default value is [VISupportedDeviceOrientation.all](/api-reference/iossdk2/hardware/visupporteddeviceorientation#visupporteddeviceorientationall)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setsupporteddeviceorientationforiphoneipad-parameter-ipadorientationmask">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**iPadOrientationMask** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VISupportedDeviceOrientation](/api-reference/iossdk2/hardware/visupporteddeviceorientation)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+supported orientations for tablets. The default value is [VISupportedDeviceOrientation.all](/api-reference/iossdk2/hardware/visupporteddeviceorientation#visupporteddeviceorientationall)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### shared() [#sharedcameramanager]
+
+<a className="sdk-reference-permalink" href="#sharedcameramanager" aria-label="Copy link to shared()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-keyword">func</span>&#160;shared()&#160;->&#160;<span className="sdk-reference-token-type">Self</span>
+
+</div>
+
+Obtains camera manager's instance.
+
+<div className="sdk-reference-member-title">
+
+### supportedFormats(for:) [#supportedformatsfordevice]
+
+<a className="sdk-reference-permalink" href="#supportedformatsfordevice" aria-label="Copy link to supportedFormats(for:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;supportedFormats(for&#160;device:&#160;<span className="sdk-reference-token-type">AVCaptureDevice</span>)&#160;->&#160;\[<span className="sdk-reference-token-type">AVCaptureDevice</span>.<span className="sdk-reference-token-type">Format</span>\]
+
+</div>
+
+Gets a list of formats(resolutions) that are supported by requested device.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="supportedformatsfordevice-parameter-device">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**device** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">AVCaptureDevice</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Capture device to get its formats
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### iPadOrientationMask [#ipadorientationmask]
+
+<a className="sdk-reference-permalink" href="#ipadorientationmask" aria-label="Copy link to iPadOrientationMask" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;iPadOrientationMask:&#160;<span className="sdk-reference-token-type">[VISupportedDeviceOrientation](/api-reference/iossdk2/hardware/visupporteddeviceorientation)</span>
+
+</div>
+
+Sets supported orientations for tablets. The default value is [VISupportedDeviceOrientation.all](/api-reference/iossdk2/hardware/visupporteddeviceorientation#visupporteddeviceorientationall).
+
+<div className="sdk-reference-member-title">
+
+### iPhoneOrientationMask [#iphoneorientationmask]
+
+<a className="sdk-reference-permalink" href="#iphoneorientationmask" aria-label="Copy link to iPhoneOrientationMask" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;iPhoneOrientationMask:&#160;<span className="sdk-reference-token-type">[VISupportedDeviceOrientation](/api-reference/iossdk2/hardware/visupporteddeviceorientation)</span>
+
+</div>
+
+Sets supported orientations for phones. The default value is [VISupportedDeviceOrientation.all](/api-reference/iossdk2/hardware/visupporteddeviceorientation#visupporteddeviceorientationall).
+
+<div className="sdk-reference-member-title">
+
+### shouldMirrorFrontCamera [#shouldmirrorfrontcamera]
+
+<a className="sdk-reference-permalink" href="#shouldmirrorfrontcamera" aria-label="Copy link to shouldMirrorFrontCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;shouldMirrorFrontCamera:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether to mirror the front camera preview. The default value is YES.
+
+<div className="sdk-reference-member-title">
+
+### useBackCamera [#usebackcamera]
+
+<a className="sdk-reference-permalink" href="#usebackcamera" aria-label="Copy link to useBackCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;useBackCamera:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether to use the back camera.
+
+<div className="sdk-reference-member-title">
+
+### videoPreprocessDelegate [#videopreprocessdelegate]
+
+<a className="sdk-reference-permalink" href="#videopreprocessdelegate" aria-label="Copy link to videoPreprocessDelegate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;videoPreprocessDelegate:&#160;<span className="sdk-reference-token-type">[VIVideoPreprocessDelegate](/api-reference/iossdk2/hardware/vivideopreprocessdelegate)</span>
+
+</div>
+
+Video preprocessing delegate.

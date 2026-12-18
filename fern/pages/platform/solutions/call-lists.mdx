@@ -36,6 +36,8 @@ Before launching a call list campaign:
 
 ---
 
+<a id="csv-table-setup" />
+
 ## Structuring the call list CSV
 
 A call list CSV file contains the target phone numbers along with custom parameters passed as variables into each VoxEngine session. The first line of the file defines the parameter headers:
@@ -229,7 +231,7 @@ VoxEngine.addEventListener(AppEvents.Started, () => {
 
 ## Launching campaigns via Management API
 
-Call lists are created and started using the [CreateCallList](/reference/management-api/reference/call-lists/create-call-list) Management API method.
+Call lists are created and started using the [CreateCallList](/api-reference/management-api/reference/call-lists/create-call-list) Management API method.
 
 Key request parameters:
 
@@ -248,7 +250,7 @@ Call lists require an account balance of at least $1.00 USD. If your balance dro
 
 ### Inspecting campaign progress
 
-Retrieve real-time task statuses and execution results using the [GetCallListDetails](/reference/management-api/reference/call-lists/get-call-list-details) method:
+Retrieve real-time task statuses and execution results using the [GetCallListDetails](/api-reference/management-api/reference/call-lists/get-call-list-details) method:
 
 ```csv title="Call list execution details response"
 "appointment_date";"last_name";"phone_number";"first_name";"__end_execution_time";"__start_execution_time";"result_data";"last_attempt";"attempts_left";"status_id";status
@@ -280,7 +282,7 @@ Using `CallList.requestNextAttempt()`, you can modify parameters for the **curre
 
 You can specify a target retry date in three ways:
 
-1. **Via Management API**: Pass `next_attempt_time` to [EditCallListTask](/reference/management-api/reference/call-lists/edit-call-list-task).
+1. **Via Management API**: Pass `next_attempt_time` to [EditCallListTask](/api-reference/management-api/reference/call-lists/edit-call-list-task).
 2. **In the initial CSV file**: Include a `next_attempt_time` column with ISO 8601 timestamps.
 3. **In the VoxEngine scenario**: Pass `next_attempt_time` to `CallList.requestNextAttempt()`.
 
@@ -475,7 +477,7 @@ You can collect survey responses, confirmations, and user input through keypad t
 
 ### Handle DTMF keypad input
 
-Prompt the user to press a key (e.g., rate service quality from 1 to 5) and handle the [ToneReceived](/reference/voxengine/call#tonereceived) event:
+Prompt the user to press a key (e.g., rate service quality from 1 to 5) and handle the [ToneReceived](/api-reference/voxengine/call#tonereceived) event:
 
 ```javascript title="Handle DTMF feedback"
 // The storage for the scenario data
@@ -705,7 +707,7 @@ VoxEngine.addEventListener(AppEvents.Started, () => {
 });
 ```
 
-Capture results in the `ASREvents.Result` handler and forward the data to your backend in real time using HTTP requests, or save responses to session custom data for retrieval via [GetCallHistory](/reference/management-api/reference/history/get-call-history).
+Capture results in the `ASREvents.Result` handler and forward the data to your backend in real time using HTTP requests, or save responses to session custom data for retrieval via [GetCallHistory](/api-reference/management-api/reference/history/get-call-history).
 
 ---
 
@@ -718,4 +720,4 @@ Capture results in the `ASREvents.Result` handler and forward the data to your b
 **A**: An active call list cannot be deleted while running. You must pause the list or wait until all records complete before deleting it.
 
 **Q**: **Can I add new records to an existing call list?**  
-**A**: To add new contacts to a running campaign, use the [AppendToCallList](/reference/management-api/reference/call-lists/append-to-call-list) Management API method or upload a new CSV file.
+**A**: To add new contacts to a running campaign, use the [AppendToCallList](/api-reference/management-api/reference/call-lists/append-to-call-list) Management API method or upload a new CSV file.

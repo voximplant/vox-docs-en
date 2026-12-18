@@ -1,0 +1,561 @@
+---
+title: "ConversationParticipant"
+subtitle: "Android SDK v2 API reference"
+---
+
+Class that represents a participant of the conversation.
+
+In order to apply changes made by setters, you have to call one of the following methods:
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+* [IConversation.addParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#addparticipants)
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants)
+
+The default permissions for all participants are: write / edit / remove their own messages.
+
+The creator of any conversation by default:
+* is the owner ([ConversationParticipant.isOwner()](/api-reference/androidsdk/messaging/conversationparticipant#isowner) is true)
+* can edit / remove other participants' messages
+* can manage other participants
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> ConversationParticipant
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#ctor]
+
+<a className="sdk-reference-permalink" href="#ctor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">ConversationParticipant</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-param">imUserId</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Creates a new participant with default permissions.
+
+Use [ConversationConfig.ConversationConfigBuilder.setParticipants(List)](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder#setparticipants)
+or [IConversation.addParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#addparticipants)
+to add participants to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ctor-parameter-imuserid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imUserId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">long</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM user's ID. Can be retrieved from [IUser.getIMId()](/api-reference/androidsdk/messaging/iuser#getimid)
+
+</div>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### canEditAllMessages [#caneditallmessages]
+
+<a className="sdk-reference-permalink" href="#caneditallmessages" aria-label="Copy link to canEditAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">canEditAllMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant can edit messages other than its own.
+
+<div className="sdk-reference-member-title">
+
+### canEditMessages [#caneditmessages]
+
+<a className="sdk-reference-permalink" href="#caneditmessages" aria-label="Copy link to canEditMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">canEditMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant can edit its own messages.
+
+Once a participant is created, the default value is true.
+
+<div className="sdk-reference-member-title">
+
+### canManageParticipants [#canmanageparticipants]
+
+<a className="sdk-reference-permalink" href="#canmanageparticipants" aria-label="Copy link to canManageParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">canManageParticipants</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the participant can manage other participants in the conversation:
+* add / remove / edit permissions
+* add / remove participants
+
+If true and isOwner is true, the participant can manage other owners.
+
+<div className="sdk-reference-member-title">
+
+### canRemoveAllMessages [#canremoveallmessages]
+
+<a className="sdk-reference-permalink" href="#canremoveallmessages" aria-label="Copy link to canRemoveAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">canRemoveAllMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant can remove messages other than its own.
+
+<div className="sdk-reference-member-title">
+
+### canRemoveMessages [#canremovemessages]
+
+<a className="sdk-reference-permalink" href="#canremovemessages" aria-label="Copy link to canRemoveMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">canRemoveMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant can remove its own messages.
+
+Once a participant is created, the default value is true.
+
+<div className="sdk-reference-member-title">
+
+### canWrite [#canwrite]
+
+<a className="sdk-reference-permalink" href="#canwrite" aria-label="Copy link to canWrite" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">canWrite</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant can send messages to the conversation.
+
+Once a participant is created, the default value is true.
+
+<div className="sdk-reference-member-title">
+
+### getIMUserId [#getimuserid]
+
+<a className="sdk-reference-permalink" href="#getimuserid" aria-label="Copy link to getIMUserId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getIMUserId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the IM user's ID.
+
+<div className="sdk-reference-member-title">
+
+### getLastReadEventSequence [#getlastreadeventsequence]
+
+<a className="sdk-reference-permalink" href="#getlastreadeventsequence" aria-label="Copy link to getLastReadEventSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getLastReadEventSequence</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the sequence of the event that has been last marked as read. Participants mark events as read
+via [IConversation.markAsRead(long, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#markasread).
+
+The method returns the sequence
+of the last read event in a conversation or 0, if the participant has not marked
+events as read.
+
+<div className="sdk-reference-member-title">
+
+### isOwner [#isowner]
+
+<a className="sdk-reference-permalink" href="#isowner" aria-label="Copy link to isOwner" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isOwner</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant is an owner.
+
+There could be more than one owner in the conversation.
+
+Whether the participant can edit the conversation. If true and canManageParticipants is
+true, the participant can manage other owners.
+
+<div className="sdk-reference-member-title">
+
+### setCanEditAllMessages [#setcaneditallmessages]
+
+<a className="sdk-reference-permalink" href="#setcaneditallmessages" aria-label="Copy link to setCanEditAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setCanEditAllMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">canEditAllMessages</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the participant can edit messages other than its own.
+
+It could be set only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation) for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcaneditallmessages-parameter-caneditallmessages">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**canEditAllMessages** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCanEditMessages [#setcaneditmessages]
+
+<a className="sdk-reference-permalink" href="#setcaneditmessages" aria-label="Copy link to setCanEditMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setCanEditMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">canEditMessages</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the participant can edit its own messages in the conversation.
+
+The permission is given by default.
+
+It could be changed only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcaneditmessages-parameter-caneditmessages">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**canEditMessages** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCanManageParticipants [#setcanmanageparticipants]
+
+<a className="sdk-reference-permalink" href="#setcanmanageparticipants" aria-label="Copy link to setCanManageParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setCanManageParticipants</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">canManageParticipants</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant can manage other participants in the conversation:
+* add, remove and edit permissions
+* add and remove participants
+
+It could be set only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcanmanageparticipants-parameter-canmanageparticipants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**canManageParticipants** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCanRemoveAllMessages [#setcanremoveallmessages]
+
+<a className="sdk-reference-permalink" href="#setcanremoveallmessages" aria-label="Copy link to setCanRemoveAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setCanRemoveAllMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">canRemoveAllMessages</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the participant can remove messages other than its own.
+
+It could be set only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcanremoveallmessages-parameter-canremoveallmessages">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**canRemoveAllMessages** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCanRemoveMessages [#setcanremovemessages]
+
+<a className="sdk-reference-permalink" href="#setcanremovemessages" aria-label="Copy link to setCanRemoveMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setCanRemoveMessages</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">canRemoveMessages</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the participant can remove its own messages in the conversation.
+
+The permission is given by default.
+
+It could be changed only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants) permission.
+
+If the user that calls this method has both canManageParticipants and isOwner permissions,
+it can edit other owners.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcanremovemessages-parameter-canremovemessages">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**canRemoveMessages** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCanWrite [#setcanwrite]
+
+<a className="sdk-reference-permalink" href="#setcanwrite" aria-label="Copy link to setCanWrite" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setCanWrite</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">canWrite</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the participant can write in the conversation.
+
+The permission is given by default.
+
+It could be changed only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants) permission.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcanwrite-parameter-canwrite">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**canWrite** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setOwner [#setowner]
+
+<a className="sdk-reference-permalink" href="#setowner" aria-label="Copy link to setOwner" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&#160;<span className="sdk-reference-token-member">setOwner</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">isOwner</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the conversation participant is the owner.
+
+It could be set only if the user that calls this method has
+the [ConversationParticipant.canManageParticipants()](/api-reference/androidsdk/messaging/conversationparticipant#canmanageparticipants)
+and [ConversationParticipant.isOwner()](/api-reference/androidsdk/messaging/conversationparticipant#isowner) permissions.
+
+Note that a method call does not apply changes by itself; there are appropriate methods
+for applying:
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants) for an existing conversation
+* [IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+for a new conversation
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setowner-parameter-isowner">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**isOwner** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>

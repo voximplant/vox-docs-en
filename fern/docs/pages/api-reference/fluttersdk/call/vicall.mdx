@@ -1,0 +1,985 @@
+---
+title: "VICall"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Represents a call.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VICall
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;answer(&#123;<span className="sdk-reference-token-type">[VICallSettings](/api-reference/fluttersdk/call/vicallsettings)?</span>&#160;settings&#125;)
+
+</div>
+
+Answers the incoming call.
+
+Additional call parameters are set up via [settings]: video direction
+for the call, preferred video codec, custom data.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_MISSING_PERMISSION](/api-reference/fluttersdk/vicallerror#error_missing_permission) - Android only. If permissions
+  are not granted for the call:
+  audio calls - RECORD_AUDIO
+  video calls - RECORD_AUDIO and CAMERA
+* [ERROR_INCORRECT_OPERATION](/api-reference/fluttersdk/vicallerror#error_incorrect_operation) - Android only. If the call is
+  already answered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-settings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**settings** <span className="sdk-reference-field-type">[VICallSettings](/api-reference/fluttersdk/call/vicallsettings)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Additional call parameters like video direction
+for the call, preferred video codec, custom data.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="currentQualityIssues" />
+
+<div className="sdk-reference-member-title">
+
+### currentQualityIssues [#currentqualityissues]
+
+<a className="sdk-reference-permalink" href="#currentqualityissues" aria-label="Copy link to currentQualityIssues" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;Map&lt;[VIQualityIssueType](/api-reference/fluttersdk/call/viqualityissuetype), [VIQualityIssueLevel](/api-reference/fluttersdk/call/viqualityissuelevel)&gt;&gt;</span>&#160;currentQualityIssues()
+
+</div>
+
+Returns current status for all quality issues.
+
+<div className="sdk-reference-member-title">
+
+### decline [#decline]
+
+<a className="sdk-reference-permalink" href="#decline" aria-label="Copy link to decline" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;decline(&#91;<span className="sdk-reference-token-type">Map&lt;String, String&gt;?</span>&#160;headers&#93;)
+
+</div>
+
+Declines the incoming call.
+
+Should be used only for incoming calls.
+
+Indicates that the user cannot answer the call right now, and VoxEngine
+terminates the call and any pending calls to other devices of
+the current user.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_INCORRECT_OPERATION](/api-reference/fluttersdk/vicallerror#error_incorrect_operation) - Android only. If the call is
+  already answered or ended.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="decline-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getCallDuration" />
+
+<div className="sdk-reference-member-title">
+
+### getCallDuration [#getcallduration]
+
+<a className="sdk-reference-permalink" href="#getcallduration" aria-label="Copy link to getCallDuration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;int?&gt;</span>&#160;getCallDuration()
+
+</div>
+
+Returns the call duration in milliseconds.
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;hangup(&#91;<span className="sdk-reference-token-type">Map&lt;String, String&gt;?</span>&#160;headers&#93;)
+
+</div>
+
+Disconnects the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;hold(<span className="sdk-reference-token-type">bool</span>&#160;enable)
+
+</div>
+
+Puts the call on/off hold.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_REJECTED](/api-reference/fluttersdk/vicallerror#error_rejected) - If the operation is rejected.
+* [ERROR_ALREADY_IN_THIS_STATE](/api-reference/fluttersdk/vicallerror#error_already_in_this_state) - If the call is already in
+  the requested state.
+* [ERROR_INCORRECT_OPERATION](/api-reference/fluttersdk/vicallerror#error_incorrect_operation) - If the call is not connected.
+* [ERROR_INTERNAL](/api-reference/fluttersdk/vicallerror#error_internal) - If an internal error occurred.
+* [ERROR_TIMEOUT](/api-reference/fluttersdk/vicallerror#error_timeout) - If the operation is not completed in time.
+* [ERROR_RECONNECTING](/api-reference/fluttersdk/vicallerror#error_reconnecting) - If the call is currently reconnecting.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the call should be hold/unhold.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="receiveVideo" />
+
+<div className="sdk-reference-member-title">
+
+### receiveVideo [#receivevideo]
+
+<a className="sdk-reference-permalink" href="#receivevideo" aria-label="Copy link to receiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;receiveVideo()
+
+</div>
+
+Starts receiving video if video receive has been disabled before.
+
+Stops receiving video during the call is not supported.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_REJECTED](/api-reference/fluttersdk/vicallerror#error_rejected) - If the operation is rejected.
+* [ERROR_ALREADY_IN_THIS_STATE](/api-reference/fluttersdk/vicallerror#error_already_in_this_state) - If the call is already in
+  the requested state.
+* [ERROR_INCORRECT_OPERATION](/api-reference/fluttersdk/vicallerror#error_incorrect_operation) - If the call is not connected.
+* [ERROR_INTERNAL](/api-reference/fluttersdk/vicallerror#error_internal) - If an internal error occurred.
+* [ERROR_TIMEOUT](/api-reference/fluttersdk/vicallerror#error_timeout) - If the operation is not completed in time.
+* [ERROR_MISSING_PERMISSION](/api-reference/fluttersdk/vicallerror#error_missing_permission) - Android only. If CAMERA
+  permission is not granted.
+* [ERROR_MEDIA_IS_ON_HOLD](/api-reference/fluttersdk/vicallerror#error_media_is_on_hold) - If the call is currently on hold.
+  Put the call off hold and repeat the operation.
+* [ERROR_RECONNECTING](/api-reference/fluttersdk/vicallerror#error_reconnecting) - If the call is currently reconnecting.
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;reject(&#91;<span className="sdk-reference-token-type">Map&lt;String, String&gt;?</span>&#160;headers&#93;)
+
+</div>
+
+Rejects the incoming call.
+
+Should be used only for incoming calls.
+
+Indicates that the user is not available only at a particular device.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_INCORRECT_OPERATION](/api-reference/fluttersdk/vicallerror#error_incorrect_operation) - Android only. If the call is
+  already answered or ended.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="sendAudio" />
+
+<div className="sdk-reference-member-title">
+
+### sendAudio [#sendaudio]
+
+<a className="sdk-reference-permalink" href="#sendaudio" aria-label="Copy link to sendAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;sendAudio(<span className="sdk-reference-token-type">bool</span>&#160;enable)
+
+</div>
+
+Enables or disables audio transfer from microphone into the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendaudio-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the audio should be sent
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="sendInfo" />
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;sendInfo(<span className="sdk-reference-token-type">String</span>&#160;mimeType,&#160;<span className="sdk-reference-token-type">String</span>&#160;body,&#160;<span className="sdk-reference-token-type">Map&lt;String, String&gt;?</span>&#160;headers)
+
+</div>
+
+Sends an INFO message within the call.
+
+INFO message is sent, if the call is establishing or established.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom string data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="sendMessage" />
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;sendMessage(<span className="sdk-reference-token-type">String</span>&#160;message)
+
+</div>
+
+Sends a [message] within the call.
+
+Implemented atop SIP INFO for communication between call endpoint and the
+Voximplant cloud, and is separated from Voximplant messaging API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="sendTone" />
+
+<div className="sdk-reference-member-title">
+
+### sendTone [#sendtone]
+
+<a className="sdk-reference-permalink" href="#sendtone" aria-label="Copy link to sendTone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;sendTone(<span className="sdk-reference-token-type">String</span>&#160;key)
+
+</div>
+
+Sends DTMFs in the call.
+
+DTMFs can be sent only if the call is connected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendtone-parameter-key">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**key** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+DTMFs
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="sendVideo" />
+
+<div className="sdk-reference-member-title">
+
+### sendVideo [#sendvideo]
+
+<a className="sdk-reference-permalink" href="#sendvideo" aria-label="Copy link to sendVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;sendVideo(<span className="sdk-reference-token-type">bool</span>&#160;enable)
+
+</div>
+
+Starts or stops sending video for the call.
+
+Fot the non-conference video call it stops or starts video send (video
+stream is removed or added).
+
+For the conference call it mutes or un-mutes video send (video stream in
+the 'muted' state still consumes a small bandwidth).
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+Errors:
+* [ERROR_REJECTED](/api-reference/fluttersdk/vicallerror#error_rejected) - If the operation is rejected.
+* [ERROR_ALREADY_IN_THIS_STATE](/api-reference/fluttersdk/vicallerror#error_already_in_this_state) - If the call is already in
+  the requested state.
+* [ERROR_INCORRECT_OPERATION](/api-reference/fluttersdk/vicallerror#error_incorrect_operation) - If the call is not connected.
+* [ERROR_INTERNAL](/api-reference/fluttersdk/vicallerror#error_internal) - If an internal error occurred.
+* [ERROR_TIMEOUT](/api-reference/fluttersdk/vicallerror#error_timeout) - If the operation is not completed in time.
+* [ERROR_MISSING_PERMISSION](/api-reference/fluttersdk/vicallerror#error_missing_permission) - Android only. If CAMERA
+  permission is not granted.
+* [ERROR_MEDIA_IS_ON_HOLD](/api-reference/fluttersdk/vicallerror#error_media_is_on_hold) - If the call is currently on hold.
+  Put the call off hold and repeat the operation.
+* [ERROR_RECONNECTING](/api-reference/fluttersdk/vicallerror#error_reconnecting) - If the call is currently reconnecting.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendvideo-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the video should be sent
+
+</div>
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="callId" />
+
+<div className="sdk-reference-member-title">
+
+### callId [#callid]
+
+<a className="sdk-reference-permalink" href="#callid" aria-label="Copy link to callId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;callId
+
+</div>
+
+Call ID.
+
+<a className="sdk-reference-anchor" id="callKitUUID" />
+
+<div className="sdk-reference-member-title">
+
+### callKitUUID [#callkituuid]
+
+<a className="sdk-reference-permalink" href="#callkituuid" aria-label="Copy link to callKitUUID" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;callKitUUID
+
+</div>
+
+CallKit UUID that may be used to match an incoming call with a push
+notification received before.
+
+Implemented for iOS only.
+
+Always null for outgoing call on [VICall](/api-reference/fluttersdk/call/vicall) instance creation.
+
+For outgoing calls it is recommended to set CXStartCallAction.callUUID
+value to this property on handling CXStartCallAction.
+
+<div className="sdk-reference-member-title">
+
+### endpoints [#endpoints]
+
+<a className="sdk-reference-permalink" href="#endpoints" aria-label="Copy link to endpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;[VIEndpoint](/api-reference/fluttersdk/call/viendpoint)&gt;</span>&#160;endpoints
+
+</div>
+
+Endpoints associated with the call.
+
+<a className="sdk-reference-anchor" id="localVideoStream" />
+
+<div className="sdk-reference-member-title">
+
+### localVideoStream [#localvideostream]
+
+<a className="sdk-reference-permalink" href="#localvideostream" aria-label="Copy link to localVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIVideoStream](/api-reference/fluttersdk/call/vivideostream)?</span>&#160;localVideoStream
+
+</div>
+
+Active local video stream.
+
+<a className="sdk-reference-anchor" id="onCallAudioStarted" />
+
+<div className="sdk-reference-member-title">
+
+### onCallAudioStarted [#oncallaudiostarted]
+
+<a className="sdk-reference-permalink" href="#oncallaudiostarted" aria-label="Copy link to onCallAudioStarted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallAudioStarted](/api-reference/fluttersdk/call/vicallaudiostarted)?</span>&#160;onCallAudioStarted
+
+</div>
+
+Triggered when the endpoint answered the call.
+
+<a className="sdk-reference-anchor" id="onCallConnected" />
+
+<div className="sdk-reference-member-title">
+
+### onCallConnected [#oncallconnected]
+
+<a className="sdk-reference-permalink" href="#oncallconnected" aria-label="Copy link to onCallConnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallConnected](/api-reference/fluttersdk/call/vicallconnected)?</span>&#160;onCallConnected
+
+</div>
+
+Triggered when the call is connected.
+
+<a className="sdk-reference-anchor" id="onCallDisconnected" />
+
+<div className="sdk-reference-member-title">
+
+### onCallDisconnected [#oncalldisconnected]
+
+<a className="sdk-reference-permalink" href="#oncalldisconnected" aria-label="Copy link to onCallDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallDisconnected](/api-reference/fluttersdk/call/vicalldisconnected)?</span>&#160;onCallDisconnected
+
+</div>
+
+Triggered when the call is disconnected.
+
+<a className="sdk-reference-anchor" id="onCallFailed" />
+
+<div className="sdk-reference-member-title">
+
+### onCallFailed [#oncallfailed]
+
+<a className="sdk-reference-permalink" href="#oncallfailed" aria-label="Copy link to onCallFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallFailed](/api-reference/fluttersdk/call/vicallfailed)?</span>&#160;onCallFailed
+
+</div>
+
+Triggered when the call is failed.
+
+<a className="sdk-reference-anchor" id="onCallReconnected" />
+
+<div className="sdk-reference-member-title">
+
+### onCallReconnected [#oncallreconnected]
+
+<a className="sdk-reference-permalink" href="#oncallreconnected" aria-label="Copy link to onCallReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallReconnected](/api-reference/fluttersdk/call/vicallreconnected)?</span>&#160;onCallReconnected
+
+</div>
+
+Triggered when the call is reconnected.
+
+<a className="sdk-reference-anchor" id="onCallReconnecting" />
+
+<div className="sdk-reference-member-title">
+
+### onCallReconnecting [#oncallreconnecting]
+
+<a className="sdk-reference-permalink" href="#oncallreconnecting" aria-label="Copy link to onCallReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallReconnecting](/api-reference/fluttersdk/call/vicallreconnecting)?</span>&#160;onCallReconnecting
+
+</div>
+
+Triggered when the call is currently reconnecting.
+
+<a className="sdk-reference-anchor" id="onCallRinging" />
+
+<div className="sdk-reference-member-title">
+
+### onCallRinging [#oncallringing]
+
+<a className="sdk-reference-permalink" href="#oncallringing" aria-label="Copy link to onCallRinging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICallRinging](/api-reference/fluttersdk/call/vicallringing)?</span>&#160;onCallRinging
+
+</div>
+
+Triggered when a progress tone is received
+from the endpoint.
+
+<a className="sdk-reference-anchor" id="onEndpointAdded" />
+
+<div className="sdk-reference-member-title">
+
+### onEndpointAdded [#onendpointadded]
+
+<a className="sdk-reference-permalink" href="#onendpointadded" aria-label="Copy link to onEndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIEndpointAdded](/api-reference/fluttersdk/call/viendpointadded)?</span>&#160;onEndpointAdded
+
+</div>
+
+Triggered when a new endpoint is added to the call.
+
+<a className="sdk-reference-anchor" id="onICECompleted" />
+
+<div className="sdk-reference-member-title">
+
+### onICECompleted [#onicecompleted]
+
+<a className="sdk-reference-permalink" href="#onicecompleted" aria-label="Copy link to onICECompleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIICECompleted](/api-reference/fluttersdk/call/viicecompleted)?</span>&#160;onICECompleted
+
+</div>
+
+Triggered when the ICE connection is completed.
+
+<a className="sdk-reference-anchor" id="onICETimeout" />
+
+<div className="sdk-reference-member-title">
+
+### onICETimeout [#onicetimeout]
+
+<a className="sdk-reference-permalink" href="#onicetimeout" aria-label="Copy link to onICETimeout" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIICETimeout](/api-reference/fluttersdk/call/viicetimeout)?</span>&#160;onICETimeout
+
+</div>
+
+Callback for getting notified about failure to connect peers.
+
+<a className="sdk-reference-anchor" id="onLocalVideoStreamAdded" />
+
+<div className="sdk-reference-member-title">
+
+### onLocalVideoStreamAdded [#onlocalvideostreamadded]
+
+<a className="sdk-reference-permalink" href="#onlocalvideostreamadded" aria-label="Copy link to onLocalVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VILocalVideoStreamAdded](/api-reference/fluttersdk/call/vilocalvideostreamadded)?</span>&#160;onLocalVideoStreamAdded
+
+</div>
+
+Triggered when the local video is added to the call.
+
+<a className="sdk-reference-anchor" id="onLocalVideoStreamRemoved" />
+
+<div className="sdk-reference-member-title">
+
+### onLocalVideoStreamRemoved [#onlocalvideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#onlocalvideostreamremoved" aria-label="Copy link to onLocalVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VILocalVideoStreamRemoved](/api-reference/fluttersdk/call/vilocalvideostreamremoved)?</span>&#160;onLocalVideoStreamRemoved
+
+</div>
+
+Triggered when the local video is removed from the call.
+
+<a className="sdk-reference-anchor" id="onMessageReceived" />
+
+<div className="sdk-reference-member-title">
+
+### onMessageReceived [#onmessagereceived]
+
+<a className="sdk-reference-permalink" href="#onmessagereceived" aria-label="Copy link to onMessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIMessageReceived](/api-reference/fluttersdk/call/vimessagereceived)?</span>&#160;onMessageReceived
+
+</div>
+
+Triggered when a message is received.
+
+<a className="sdk-reference-anchor" id="onSIPInfoReceived" />
+
+<div className="sdk-reference-member-title">
+
+### onSIPInfoReceived [#onsipinforeceived]
+
+<a className="sdk-reference-permalink" href="#onsipinforeceived" aria-label="Copy link to onSIPInfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VISIPInfoReceived](/api-reference/fluttersdk/call/visipinforeceived)?</span>&#160;onSIPInfoReceived
+
+</div>
+
+Triggered when an INFO message in received.
+
+<a className="sdk-reference-anchor" id="qualityIssuesStream" />
+
+<div className="sdk-reference-member-title">
+
+### qualityIssuesStream [#qualityissuesstream]
+
+<a className="sdk-reference-permalink" href="#qualityissuesstream" aria-label="Copy link to qualityIssuesStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Stream&lt;[VIQualityIssue](/api-reference/fluttersdk/call/viqualityissue)&gt;</span>&#160;qualityIssuesStream
+
+</div>
+
+Stream to monitor issues that affect call quality.
+
+Quality issues are detected only if a call is connected.
+If a call is reconnecting, all previously detected issues (if any) are
+reset, their issue level is changed to [None](/api-reference/fluttersdk/call/viqualityissuelevel#none)

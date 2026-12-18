@@ -1,0 +1,444 @@
+---
+title: "Endpoint"
+subtitle: "React Native SDK v2 API reference"
+---
+
+Interface that represents a remote participant in a conference.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">Endpoint</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[EndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyEndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/anyendpointevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/reactnative-v2/shared/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[EndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyEndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/anyendpointevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/reactnative-v2/shared/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[EndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyEndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/anyendpointevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a previously registered handler for the specified event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[EndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyEndpointEvent](/api-reference/reactnative-v2/calls/conference/endpointevents/anyendpointevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function to remove from the event target
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestVideoSize [#requestvideosize]
+
+<a className="sdk-reference-permalink" href="#requestvideosize" aria-label="Copy link to requestVideoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestVideoSize</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">streamId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">size</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoResolution](/api-reference/reactnative-v2/calls/video/videoresolution)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Requests the specified video size for a remote video stream.
+
+The stream resolution may be changed to the closest to the specified width and height.
+
+It only makes an impact if the endpoint has enabled the simulcast feature.
+
+**Throws**
+
+[CallInvalidArgumentError](/api-reference/reactnative-v2/calls/callerrors/callinvalidargumenterror) If the video stream is not found or the requested width or height is not positive
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-size">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**size** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoResolution](/api-reference/reactnative-v2/calls/video/videoresolution)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Requested video frame width and height
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startReceivingVideo [#startreceivingvideo]
+
+<a className="sdk-reference-permalink" href="#startreceivingvideo" aria-label="Copy link to startReceivingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">startReceivingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">streamId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Starts receiving video from the specified remote video stream.
+
+If video is already being received, this method call is ignored.
+
+If the request is processed successfully, the [EndpointStartReceivingVideoStream](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointstartreceivingvideostream) event is triggered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivingvideo-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopReceivingVideo [#stopreceivingvideo]
+
+<a className="sdk-reference-permalink" href="#stopreceivingvideo" aria-label="Copy link to stopReceivingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopReceivingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">streamId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops receiving video from the specified remote video stream.
+
+If the request is processed successfully, the [EndpointStopReceivingVideoStream](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointstopreceivingvideostream) event is triggered
+with the [VideoStreamReceiveStopReason.Manual](/api-reference/reactnative-v2/calls/conference/endpointevents/videostreamreceivestopreason#manual) reason.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivingvideo-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### audioStreams [#audiostreams]
+
+<a className="sdk-reference-permalink" href="#audiostreams" aria-label="Copy link to audioStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">audioStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the remote audio streams associated with the endpoint and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### displayName [#displayname]
+
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">displayName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Endpoint user display name
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Endpoint id
+
+<div className="sdk-reference-member-title">
+
+### isMuted [#ismuted]
+
+<a className="sdk-reference-permalink" href="#ismuted" aria-label="Copy link to isMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isMuted</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the remote participant mute status and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### isVoiceActivityDetected [#isvoiceactivitydetected]
+
+<a className="sdk-reference-permalink" href="#isvoiceactivitydetected" aria-label="Copy link to isVoiceActivityDetected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isVoiceActivityDetected</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the voice activity status of the remote participant and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### sipUri [#sipuri]
+
+<a className="sdk-reference-permalink" href="#sipuri" aria-label="Copy link to sipUri" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">sipUri</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Endpoint SIP URI
+
+<div className="sdk-reference-member-title">
+
+### username [#username]
+
+<a className="sdk-reference-permalink" href="#username" aria-label="Copy link to username" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Endpoint user name
+
+<div className="sdk-reference-member-title">
+
+### videoStreams [#videostreams]
+
+<a className="sdk-reference-permalink" href="#videostreams" aria-label="Copy link to videoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">videoStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the remote video streams associated with the endpoint and observing its changes

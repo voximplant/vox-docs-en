@@ -1,0 +1,307 @@
+---
+title: "AudioDeviceManager"
+subtitle: "React Native SDK v1 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">AudioDeviceManager</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### callKitConfigureAudioSession [#callkitconfigureaudiosession]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#callkitconfigureaudiosession" aria-label="Copy link to callKitConfigureAudioSession" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">callKitConfigureAudioSession</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Initializes AVAudioSession if the application uses CallKit.Required for the correct CallKit integration only. Otherwise do not use this method.
+
+Should be called when:
+1. the provider performs [the specified start call action](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648260-provider?language=objc)
+2. the provider performs [the specified answer call action](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648270-provider?language=objc)
+
+<div className="sdk-reference-member-title">
+
+### callKitReleaseAudioSession [#callkitreleaseaudiosession]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#callkitreleaseaudiosession" aria-label="Copy link to callKitReleaseAudioSession" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">callKitReleaseAudioSession</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Restores the default AVAudioSession initialization routines, MUST be called if CallKit becomes disabled.Required for the correct CallKit integration only. Otherwise do not use this method.
+
+<div className="sdk-reference-member-title">
+
+### callKitStartAudio [#callkitstartaudio]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#callkitstartaudio" aria-label="Copy link to callKitStartAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">callKitStartAudio</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Starts AVAudioSession.Required for the correct CallKit integration only. Otherwise do not use this method.
+
+Should be called when:
+1. the provider’s audio session is [activated](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1833281-provider?language=objc)
+2. the provider performs [the specified set held call action](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648256-provider?language=objc)
+
+<div className="sdk-reference-member-title">
+
+### callKitStopAudio [#callkitstopaudio]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#callkitstopaudio" aria-label="Copy link to callKitStopAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">callKitStopAudio</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops AVAudioSession.Required for the correct CallKit integration only. Otherwise do not use this method.
+
+Should be called when:
+1. the provider performs [the specified end call action](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648264-provider?language=objc)
+2. the provider performs [the specified set held call action](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648256-provider?language=objc)
+
+<div className="sdk-reference-member-title">
+
+### getActiveDevice [#getactivedevice]
+
+<a className="sdk-reference-permalink" href="#getactivedevice" aria-label="Copy link to getActiveDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getActiveDevice</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioDevice](/api-reference/reactnative/voximplant/hardware/audiodevice)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns the active audio device during a call or the audio device that is to be used for a call if there is no calls at this moment.
+
+<div className="sdk-reference-member-title">
+
+### getAudioDevices [#getaudiodevices]
+
+<a className="sdk-reference-permalink" href="#getaudiodevices" aria-label="Copy link to getAudioDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getAudioDevices</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioDevice](/api-reference/reactnative/voximplant/hardware/audiodevice)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns the list of available audio devices.
+
+<div className="sdk-reference-member-title">
+
+### getInstance [#getinstance]
+
+<a className="sdk-reference-permalink" href="#getinstance" aria-label="Copy link to getInstance" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getInstance</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioDeviceManager](/api-reference/reactnative/voximplant/hardware/audiodevicemanager)</span>
+
+</div>
+
+Gets an AudioDeviceManager instance to control audio hardware settings.
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioDeviceEventTypes](/api-reference/reactnative/voximplant/hardware/audiodeviceeventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a handler for the specified AudioDeviceManager event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioDeviceEventTypes](/api-reference/reactnative/voximplant/hardware/audiodeviceeventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. If not specified, all handlers for the event are removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioDeviceEventTypes](/api-reference/reactnative/voximplant/hardware/audiodeviceeventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified AudioDeviceManager event.
+One event can have more than one handler.
+Use the [AudioDeviceManager.off](/api-reference/reactnative/voximplant/hardware/audiodevicemanager#off) method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioDeviceEventTypes](/api-reference/reactnative/voximplant/hardware/audiodeviceeventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### selectAudioDevice [#selectaudiodevice]
+
+<a className="sdk-reference-permalink" href="#selectaudiodevice" aria-label="Copy link to selectAudioDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">selectAudioDevice</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">audioDevice</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioDevice](/api-reference/reactnative/voximplant/hardware/audiodevice)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Changes selection of the current active audio device. Please see [Android](https://voximplant.com/docs/references/androidsdk/iaudiodevicemanager)
+and [iOS](https://voximplant.com/docs/references/iossdk/viaudiomanager#selectaudiodevice) documentation for platform specific.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="selectaudiodevice-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioDevice](/api-reference/reactnative/voximplant/hardware/audiodevice)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Preferred audio device to use.
+
+</div>
+
+</div>

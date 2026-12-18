@@ -41,12 +41,12 @@ On call start, the scenario reads the stored JSON array from `ApplicationStorage
 During the call, Deepgram emits `Deepgram.VoiceAgentEvents.History` events containing history items suitable for `context.messages`. The example appends those items to a `rollingHistory` array, trims it to a max size, and then saves it back to `ApplicationStorage` when the call ends.
 
 <Info title="Keep history small">
-  `ApplicationStorage` values are size-limited (up to 2000 characters per key), so store only what you need (for example last 10–20 items) and enforce a TTL to avoid unbounded growth. See [`ApplicationStorage.put`](/reference/voxengine/application-storage#put).
+  `ApplicationStorage` values are size-limited (up to 2000 characters per key), so store only what you need (for example last 10–20 items) and enforce a TTL to avoid unbounded growth. See [`ApplicationStorage.put`](/api-reference/voxengine/application-storage#put).
 </Info>
 
 ## Notes
 
-[See the VoxEngine API Reference for more details](/reference/voxengine/deepgram).
+[See the VoxEngine API Reference for more details](/api-reference/voxengine/deepgram).
 
 ## Full VoxEngine scenario
 

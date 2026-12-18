@@ -1,0 +1,567 @@
+---
+title: "Android SDK v3 migration guide"
+subtitle: "Voximplant's Android SDK migration guide from v2 to v3."
+---
+
+Voximplant Android SDK v3 has introduced major breaking changes to provide more functionality and improve the SDK scalability. This guide explains how to smoothly migrate the application code base to use the new API.
+
+## SDK Initialization
+
+### Core module initialization
+
+The Core module should be initialized first via [VICore.initialize](/api-reference/androidsdk3/android/sdk/core/vicore#initialize). It is recommended to perform this initialization at application startup, though it can be done at any time prior to using the SDK.
+
+In SDK v3, the executor used for receiving SDK events is created automatically as a single-thread executor. It can be manually configured via the [VICore.callbackExecutor](/api-reference/androidsdk3/android/sdk/core/vicore#callbackexecutor) property after initialization.
+
+From v2:
+
+```kotlin
+val client = Voximplant.getClientInstance(
+    /* executor = */ Executors.newSingleThreadExecutor(),
+    /* context = */ applicationContext,
+    /* clientConfig = */ ClientConfig(),
+)
+```
+
+To v3:
+
+```kotlin
+// Optional: Configure a custom callback executor
+VICore.callbackExecutor = Executors.newSingleThreadExecutor()
+VICore.initialize(applicationContext)
+```
+
+Initialization state can be verified using [VICore.isInitialized](/api-reference/androidsdk3/android/sdk/core/vicore#isinitialized).
+
+### Calls module initialization
+
+The Calls module requires the Core module to be initialized first using the [VICalls.initialize](/api-reference/androidsdk3/android/sdk/calls/vicalls#initialize), but its initialization does not need to occur immediately following [VICore.initialize](/api-reference/androidsdk3/android/sdk/core/vicore#initialize).
+
+```kotlin
+VICalls.initialize()
+```
+
+Initialization state can be verified using [VICalls.isInitialized](/api-reference/androidsdk3/android/sdk/calls/vicalls#isinitialized).
+
+## Connect and authenticate the Voximplant users
+
+The [Client](/api-reference/androidsdk3/android/sdk/core/client) API is now the object and can be accessed from anywhere. The API to connect and log in the users are redesigned and provided with the callbacks with the extended error descriptions.
+
+To establish the connection to the Voximplant cloud it is required to specify the node the Voximplant account belongs to via the [ConnectOptions](/api-reference/androidsdk3/android/sdk/core/connectoptions).
+
+From v2:
+
+```kotlin
+import com.voximplant.sdk.client.AuthParams
+import com.voximplant.sdk.client.IClient
+import com.voximplant.sdk.client.IClientLoginListener
+import com.voximplant.sdk.client.IClientSessionListener
+import com.voximplant.sdk.client.Node
+
+class SomeClass : IClientSessionListener, IClientLoginListener {
+    private lateinit var client: IClient
+    // ctor and other logic here
+    // Note: you also need to implement other methods from
+    // IClientLoginListener and IClientSessionListener
+
+    override fun onConnectionEstablished() {
+        Log.i(TAG, "Connection established")
+        client.login("myuser@myapp.myaccount.voximplant.com", "mypass")
+    }
+
+    override fun onLoginSuccessful(
+        displayName: String,
+        authParams: AuthParams?,
+    ) {
+        Log.i(TAG, "Login succeeded")
+    }
+
+    fun connectToVoximplant() {
+        client.setClientSessionListener(this)
+        client.setClientLoginListener(this)
+        client.connect(Node)
+    }
+}
+```
+
+To v3:
+
+```kotlin
+import com.voximplant.android.sdk.core.AuthParams
+import com.voximplant.android.sdk.core.Client
+import com.voximplant.android.sdk.core.ClientSessionListener
+import com.voximplant.android.sdk.core.ConnectOptions
+import com.voximplant.android.sdk.core.ConnectionCallback
+import com.voximplant.android.sdk.core.ConnectionError
+import com.voximplant.android.sdk.core.DisconnectReason
+import com.voximplant.android.sdk.core.LoginCallback
+import com.voximplant.android.sdk.core.LoginError
+import com.voximplant.android.sdk.core.Node
+
+class SomeClass {
+    val clientSessionListener = object : ClientSessionListener {
+        override fun onConnectionClosed(reason: DisconnectReason) {
+            Log.w(TAG, "Connection closed")
+            Client.setClientSessionListener(null)
+        }
+    }
+
+    fun connect() {
+        Client.connect(
+            options = ConnectOptions(node = Node), // Select Node from Voximplant Cloud
+            callback = object : ConnectionCallback {
+                override fun onFailure(error: ConnectionError) {
+                    Log.e(TAG, "Connection failed - $error")
+                }
+
+                override fun onSuccess() {
+                    Log.i(TAG, "Connection succeeded")
+                    Client.setClientSessionListener(clientSessionListener)
+                    // You can now log in
+                }
+            },
+        )
+    }
+
+    fun login() {
+        Client.login(
+            username = "myuser@myapp.myaccount.voximplant.com",
+            password = "mypass",
+            callback = object : LoginCallback {
+                override fun onFailure(error: LoginError) {
+                    Log.e(TAG, "Login failed - $error")
+                }
+
+                override fun onSuccess(displayName: String, authParams: AuthParams?) {
+                    Log.i(TAG, "Login succeeded")
+                }
+            },
+        )
+    }
+}
+```
+
+## Local video stream changes
+
+Voximplant Android SDK v3 allows developers to create a local video stream outside an active call or conference. It simplifies the implementation of such functionality as video preview and camera configuration. A local video stream should be created based on a video source.
+
+Each video support provides API for its configuration. The SDK provides support for the following video sources:
+
+- [CameraVideoSource](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource) — allows developers to setup and manage cameras on the Android device
+- [CustomVideoSource](/api-reference/androidsdk3/android/sdk/calls/video/customvideosource) — allows developers to inject video frames created outside the SDK (on the application side) to a call or a conference
+- [ScreenCaptureVideoSource](/api-reference/androidsdk3/android/sdk/calls/video/screencapturevideosource) — allows developers to capture the Android device screen
+
+A video source starts producing frames (starts capturing) only if at least one the following conditions is met:
+
+1. a video renderer is added to the local video stream
+2. a local video stream is attached to an active call or a conference
+
+<Info title="Please note">
+  If a video source requires a system permission, for example a camera permission, it is recommended to request the permission before creating a local video stream.
+</Info>
+
+A video source stops producing frames (stops capturing) if both conditions are met:
+
+1. a local video stream is not rendered to any renderer
+2. a local video stream is not sent in any call or conference
+
+<Warning title="Warning">
+  If a video call or a conference has ended, but a local video stream still has any renderers, video source does not release its resources. It is important to carefully manage local video streams on the application side to avoid unexpected system indicators for a camera or screen capture.
+</Warning>
+
+Create a local video stream based on the camera video source:
+
+```kotlin
+val cameraVideoSource = CameraVideoSource
+val localVideoStream = LocalVideoStream(cameraVideoSource)
+```
+
+## Calls
+
+Voximplant Android SDK v3 has a separate classes that represent a call and a conference. It provides a clearer visibility of the SDK functionality for calls and conferences.
+
+Notable changes:
+
+- Separated call and conference settings to start a call or a conference
+- Separated call and conferences events
+- Endpoints are now available only for the conferences. Information about another call participant as well as its events is now available via the `Call` API.
+- Local video stream management before a call/conference — it is now possible to create and render a local video stream before a call or a conference starts. New API provide more flexible way to manage the video stream sources such as camera, custom, or screen sharing video source.
+- Native webrtc libraries are loaded on the calls module initialization
+
+<Info title="Please note">
+  Before you start using the calls module API, you should initialize the module via the [VICalls.initialize](/api-reference/androidsdk3/android/sdk/calls/vicalls#initialize) API.
+</Info>
+
+### Start an outgoing audio call
+
+The `VideoFlags` API that represents the video settings for a call is replaced with `CallSettings.receiveVideo` and `CallSettings.localVideoStream` properties. Video is disabled by default.
+
+From v2:
+
+```kotlin
+import com.voximplant.sdk.call.CallException
+import com.voximplant.sdk.call.CallSettings
+import com.voximplant.sdk.call.ICall
+import com.voximplant.sdk.call.VideoFlags
+
+// 1. Prepare callSettings
+val callSettings = CallSettings()
+callSettings.videoFlags = VideoFlags(false, false)
+
+// 2. Get an ICall instance
+val call: ICall? = client.call("Number to call", callSettings)
+
+// 3. Start the call
+try {
+    call!!.start()
+} catch (callException: CallException) {
+    // handle error
+}
+```
+
+To v3:
+
+```kotlin
+import com.voximplant.android.sdk.calls.Call
+import com.voximplant.android.sdk.calls.CallException
+import com.voximplant.android.sdk.calls.CallSettings
+import com.voximplant.android.sdk.calls.VICalls
+
+// 1. Create a Call instance
+val call: Call? = VICalls.createCall(
+    number = "number to call",
+    callSettings = CallSettings(),
+)
+
+// 2. Start the call
+try {
+    call!!.start()
+} catch (callException: CallException) {
+    // handle error
+}
+```
+
+### Start an outgoing video call
+
+To start an outgoing video call, it is required to create a local video stream first.
+
+<Warning title="Warning">
+  Call cannot be created with a local video stream with screen capture video source. However, it is possible to start sending the screen sharing after the call is connected.
+</Warning>
+
+From v2:
+
+```kotlin
+import com.voximplant.sdk.call.CallException
+import com.voximplant.sdk.call.CallSettings
+import com.voximplant.sdk.call.ICall
+import com.voximplant.sdk.call.VideoFlags
+
+// 1. Prepare callSettings
+val callSettings = CallSettings()
+callSettings.videoFlags = VideoFlags(true, true)
+
+// 2. Get an ICall instance
+val call: ICall? = client.call(user, callSettings)
+
+// 3. Start the call
+try {
+    call!!.start()
+} catch (callException: CallException) {
+    // handle error
+}
+```
+
+To v3:
+
+```kotlin
+import com.voximplant.android.sdk.calls.Call
+import com.voximplant.android.sdk.calls.CallException
+import com.voximplant.android.sdk.calls.CallSettings
+import com.voximplant.android.sdk.calls.LocalVideoStream
+import com.voximplant.android.sdk.calls.VICalls
+import com.voximplant.android.sdk.calls.video.CameraVideoSource
+
+// 1. Create a local video stream
+val cameraVideoSource = CameraVideoSource
+val localVideoStream = LocalVideoStream(cameraVideoSource)
+
+// 2. Prepare the call settings
+val callSettings = CallSettings()
+callSettings.localVideoStream = localVideoStream
+callSettings.receiveVideo = true
+
+// 3. Create a call
+val call: Call? = VICalls.createCall(
+    number = "number_to_call",
+    callSettings = callSettings,
+)
+
+// 4. Start the call
+try {
+    call!!.start()
+} catch (callException: CallException) {
+    // handle error
+}
+```
+
+### Handle incoming calls
+
+To receive the incoming calls it is required to subscribe to [IncomingCallListener](/api-reference/androidsdk3/android/sdk/calls/incomingcalllistener) via the [VICalls.setIncomingCallListener](/api-reference/androidsdk3/android/sdk/calls/vicalls#setincomingcalllistener) API.
+
+From v2:
+
+```kotlin
+import com.voximplant.sdk.call.CallException
+import com.voximplant.sdk.call.CallSettings
+import com.voximplant.sdk.call.ICall
+import com.voximplant.sdk.client.IClient
+import com.voximplant.sdk.client.IClientIncomingCallListener
+
+class SomeClass : IClientIncomingCallListener {
+    private lateinit var client: IClient
+
+    fun subscribeForIncomingCalls() {
+        client.setClientIncomingCallListener(this)
+    }
+
+    override fun onIncomingCall(
+        call: ICall,
+        video: Boolean,
+        headers: Map<String?, String?>?
+    ) {
+        try {
+            call.answer(CallSettings())
+        } catch (callException: CallException) {
+            // handle error
+        }
+    }
+}
+```
+
+To v3:
+
+```kotlin
+import com.voximplant.android.sdk.calls.Call
+import com.voximplant.android.sdk.calls.CallException
+import com.voximplant.android.sdk.calls.CallSettings
+import com.voximplant.android.sdk.calls.IncomingCallListener
+import com.voximplant.android.sdk.calls.VICalls
+
+class SomeClass {
+    val incomingCallListener = object : IncomingCallListener {
+        override fun onIncomingCall(
+            call: Call,
+            hasIncomingVideo: Boolean,
+            headers: Map<String, String>?,
+        ) {
+            try {
+                call.answer(CallSettings())
+            } catch (callException: CallException) {
+                // handle error
+            }
+        }
+    }
+
+    init {
+        VICalls.setIncomingCallListener(incomingCallListener)
+    }
+}
+```
+
+### Handle call events changes
+
+Call’s and conference’s events are separated into different interface listeners: [CallListener](/api-reference/androidsdk3/android/sdk/calls/calllistener) and [ConferenceListener](/api-reference/androidsdk3/android/sdk/calls/conferencelistener).
+
+The following call events are renamed:
+
+- [ICalListener.onCallRinging](/api-reference/androidsdk/call/icalllistener#oncallringing) → [CallListener.onStartRinging](/api-reference/androidsdk3/android/sdk/calls/calllistener#onstartringing) — the event is triggered when the [Call.ring](https://voximplant.com/docs/references/voxengine/call#ring) method is called on the scenario side
+- [ICallListener.onCallAudioStarted](/api-reference/androidsdk/call/icalllistener#oncallaudiostarted) → [CallListener.onStopRinging](/api-reference/androidsdk3/android/sdk/calls/calllistener#onstopringing) — the event is triggered when the call media starts soon and the progress tones played on the application side should be stopped.
+
+Remote participant in a call is no more represented via the Endpoint interface. To handle the events related to a remote video stream in a call, it is required to subscribe to the following events:
+
+- [CallListener.onRemoteVideoStreamAdded](/api-reference/androidsdk3/android/sdk/calls/calllistener#onremotevideostreamadded) — the event is triggered when a remote participant has started to send a video in a call
+- [CallListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk3/android/sdk/calls/calllistener#onremotevideostreamremoved) — the event is triggered when a remote participant has stopped sending a video in a call
+
+[CallListener.onCallDisconnected](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) now has the `disconnectReason` parameter that specifies the reason the call has ended.
+
+## Conferences
+
+### Join a conference with video
+
+From v2:
+
+```kotlin
+import com.voximplant.sdk.call.CallException
+import com.voximplant.sdk.call.CallSettings
+import com.voximplant.sdk.call.ICall
+import com.voximplant.sdk.call.VideoFlags
+
+// 1. Prepare callSettings
+val callSettings = CallSettings()
+callSettings.videoFlags = VideoFlags(true, true)
+
+// 2. Get a ICall instance
+val call: ICall? = client.callConference(conferenceName, callSettings)
+
+// 3. Start the call
+try {
+    call!!.start()
+} catch (callException: CallException) {
+    // handle error
+}
+```
+
+To v3:
+
+```kotlin
+import com.voximplant.android.sdk.calls.CallException
+import com.voximplant.android.sdk.calls.Conference
+import com.voximplant.android.sdk.calls.ConferenceSettings
+import com.voximplant.android.sdk.calls.LocalVideoStream
+import com.voximplant.android.sdk.calls.VICalls
+import com.voximplant.android.sdk.calls.video.CameraVideoSource
+
+// 1. Create a local video stream
+val cameraVideoSource = CameraVideoSource
+val localVideoStream = LocalVideoStream(cameraVideoSource)
+
+// 2. Prepare the conference settings
+val conferenceSettings = ConferenceSettings()
+conferenceSettings.localVideoStream = localVideoStream
+conferenceSettings.receiveVideo = true
+
+// 3. Create a conference
+val conference: Conference? = VICalls.createConference(
+    number = "destination",
+    conferenceSettings = conferenceSettings,
+)
+
+// 4. Join the conference
+try {
+    conference!!.join()
+} catch (callException: CallException) {
+    // handle error
+}
+```
+
+### Handle conference events changes
+
+Call’s and conference’s events are separated into different interface listeners: [CallListener](/api-reference/androidsdk3/android/sdk/calls/calllistener) and [ConferenceListener](/api-reference/androidsdk3/android/sdk/calls/conferencelistener).
+
+New conference events:
+
+- [ConferenceListener.onLocalVoiceActivityChanged](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onlocalvoiceactivitychanged) — the event is triggered when a voice activity is detected on the current user in a conference
+- [EndpointListener.onEndpointMuteStateChanged](/api-reference/androidsdk3/android/sdk/calls/endpointlistener#onendpointmutestatechanged) — the event is triggered when a remote conference participant mutes or unmutes his audio via the [Conference.muteAudio](/api-reference/androidsdk3/android/sdk/calls/conference#muteaudio) API
+
+Other changes:
+
+- [ConferenceListener.onEndpointAdded](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointadded) is not triggered with an endpoint which id is equal to the conference id
+- [ConferenceListener.onConferenceDisconnected](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencedisconnected) now has the `disconnectReason` parameter that specifies the reason the conference has ended
+- [ConferenceListener.onEndpointRemoved](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) event is moved from EndpointListener to the ConferenceListener
+- [ConferenceListener.onEndpointAdded](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointadded) event is triggered when a conference participant starts the screen sharing
+
+## Composable function to render a video stream
+
+Voximplant Android SDK v3 has a new `com.voximplant:android-sdk-renderer-compose` module that provides a composable function [VideoRenderer](/api-reference/androidsdk3/android/sdk/renderer/compose/videorenderer) to render a local or remote video stream in the application built with Jetpack Compose.
+
+```kotlin
+import com.voximplant.android.sdk.calls.RenderScaleType
+import com.voximplant.android.sdk.renderer.compose.VideoRenderer
+
+@Composable
+fun VideoRendererExample() {
+    VideoRenderer(
+        modifier = Modifier.wrapContentSize(),
+        videoStream = videoStream,
+        renderScaleType = RenderScaleType.Balanced,
+    )
+}
+```
+
+## Push notification settings
+
+In Android SDK v2, push notification settings are configured inside `ClientConfig` when creating the client instance. In Android SDK v3, these settings are decoupled and passed directly to their corresponding API methods.
+
+Mapping Changes:
+
+- `ClientConfig.packageName` → [PushConfig.bundleId](/api-reference/androidsdk3/android/sdk/core/pushconfig#bundleid) passed to [Client.registerForPushNotifications](/api-reference/androidsdk3/android/sdk/core/client#registerforpushnotifications)
+- `ClientConfig.useHmsForPushNotifications` → [ConnectOptions.services](/api-reference/androidsdk3/android/sdk/core/connectoptions#services) passed to Client.connect
+
+From v2:
+
+```kotlin
+val config = ClientConfig()
+config.packageName = packageName
+config.useHmsForPushNotifications = true
+
+val client = Voximplant.getClientInstance(
+    executor,
+    applicationContext,
+    config,
+)
+```
+
+To v3:
+
+```kotlin
+Client.connect(
+    options = ConnectOptions(node = Node).apply {
+        services = MobileServices.Google
+    },
+    callback = connectionCallback,
+)
+Client.registerForPushNotifications(
+    pushConfig = PushConfig(pushToken, applicationContext.packageName),
+    callback = pushCallback,
+)
+```
+
+## Capture SDK logs
+
+Voximplant Android SDK v3 captures SDK logs with a timestamp, a thread id, and a throwable for exceptions.
+
+As of version 3.4.0, logging lives in the standalone [com.voximplant.android.sdk.logging](/api-reference/androidsdk3/android/sdk/logging/overview) package. The Gradle artifact is `com.voximplant:android-sdk-logging`. The core module depends on this artifact, so an application that depends on `com.voximplant:android-sdk-core` can import the logging package directly. [VICore.logging](/api-reference/androidsdk3/android/sdk/core/vicore#logging) returns the shared [Logging](/api-reference/androidsdk3/android/sdk/logging/logging) object. Configure log output for all modules at once, preferably during SDK initialization. Add a custom [Logger](/api-reference/androidsdk3/android/sdk/logging/logger) to [Logging.loggers](/api-reference/androidsdk3/android/sdk/logging/logging#loggers), set the minimum severity with [Logging.level](/api-reference/androidsdk3/android/sdk/logging/logging#level), and control Logcat output with [Logging.enableLogcat](/api-reference/androidsdk3/android/sdk/logging/logging#enablelogcat).
+
+From v2:
+
+```kotlin
+import com.voximplant.sdk.Voximplant
+import com.voximplant.sdk.client.ILogListener
+import com.voximplant.sdk.client.LogLevel
+
+class SDKLogger() : ILogListener {
+    init {
+        Voximplant.setLogListener(this)
+    }
+
+    override fun onLogMessage(level: LogLevel, log: String) {
+        val message = "$level $log"
+        // save the log message to a file or send it to a remote service
+    }
+}
+```
+
+To v3:
+
+```kotlin
+import com.voximplant.android.sdk.logging.LogLevel
+import com.voximplant.android.sdk.logging.Logger
+import com.voximplant.android.sdk.logging.Logging
+import java.util.Date
+
+Logging.loggers.add(object : Logger {
+    override fun log(
+        level: LogLevel,
+        threadId: Int,
+        time: Date,
+        message: String,
+        throwable: Throwable?,
+    ) {
+        val formatted = "$time $threadId $message $throwable"
+        // save the log message to a file or send it to a remote service
+    }
+})
+Logging.level = LogLevel.Info
+Logging.enableLogcat = false
+```

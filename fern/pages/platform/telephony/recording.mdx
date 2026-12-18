@@ -84,7 +84,7 @@ call.addEventListener(CallEvents.RecordStarted, (event) => {
 });
 ```
 
-Recordings are also accessible via the [GetCallHistory](/reference/management-api/reference/history/get-call-history) Management API method and the **Call history** section of the Control Panel.
+Recordings are also accessible via the [GetCallHistory](/api-reference/management-api/reference/history/get-call-history) Management API method and the **Call history** section of the Control Panel.
 
 ---
 
@@ -473,11 +473,11 @@ You also need a working client application capable of transmitting video. Refer 
 
 ### Scenario setup
 
-In your VoxEngine scenario, require the `StreamingAgent` module and create a streaming instance using [VoxEngine.createStreamingAgent](/reference/voxengine/voxengine#createstreamingagent):
+In your VoxEngine scenario, require the `StreamingAgent` module and create a streaming instance using [VoxEngine.createStreamingAgent](/api-reference/voxengine/voxengine#createstreamingagent):
 
 * Pass your RTMP server URL and stream key to the streaming agent configuration.
 * Specify `H264` as your video codec. RTMP streaming requires the **H.264** codec.
-* Send audio and video from the call to the streaming agent using [call.sendMediaTo()](/reference/voxengine/call#sendmediato).
+* Send audio and video from the call to the streaming agent using [call.sendMediaTo()](/api-reference/voxengine/call#sendmediato).
 
 ```javascript title="Streaming scenario example"
 require(Modules.StreamingAgent);

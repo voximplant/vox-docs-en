@@ -1,0 +1,111 @@
+# Explicit Management API contract overrides.
+#
+# Legacy `input.json` remains the source of truth, but some formal type fields
+# conflict with visible legacy examples/descriptions. In those cases, examples
+# and descriptions win, and this file documents the intentional correction.
+
+responseProperties:
+  AddSecret:
+    result:
+      ref: AddSecretResult
+  GetSecretValue:
+    result:
+      ref: GetSecretValueResult
+  GetKeyValueKeys:
+    result:
+      type: array
+      itemsRef: KeyValueKeys
+  GetKeyValueItems:
+    result:
+      type: array
+      itemsRef: KeyValueItems
+  GetRecordStorages:
+    result:
+      type: array
+      itemsRef: RecordStorageInfoType
+  GetAccountInvoices:
+    result:
+      type: array
+      itemsRef: AccountInvoice
+  CreateKey:
+    result:
+      ref: KeyInfo
+  SQ_AddSkill:
+    result:
+      type: integer
+  SQ_GetAgents:
+    result:
+      type: array
+      itemsRef: GetSQAgentsResult
+  SQ_GetQueues:
+    result:
+      type: array
+      itemsRef: GetSQQueuesResult
+  SQ_GetSkills:
+    result:
+      type: array
+      itemsRef: GetSQSkillsResult
+
+schemaOverrides:
+  structure.AccountVerificationsType.comments:
+    type:
+      - string
+      - "null"
+  structure.AccountVerificationsTypeAgreements.comments:
+    type:
+      - string
+      - "null"
+  structure.AccountVerificationsType.default_end_user:
+    type:
+      - object
+      - "null"
+  structure.SubscriptionTemplateType.price:
+    type: number
+  structure.SubscriptionTemplateType.price_in_currency:
+    type: number
+  structure.QueueInfoType.service_probability:
+    type: number
+  param.AddQueue.service_probability:
+    type: number
+    minimum: 0.5
+    maximum: 1
+    default: 1
+  param.SetQueueInfo.service_probability:
+    type: number
+    minimum: 0.5
+    maximum: 1
+  param.AddSecret.secret_name:
+    type: string
+    pattern: "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+    maxLength: 64
+  param.SetSecretInfo.new_secret_name:
+    type: string
+    pattern: "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+    maxLength: 64
+
+propertyFacets:
+  param.AddQueue.service_probability:
+    minimum: 0.5
+    maximum: 1
+    default: 1
+  param.SetQueueInfo.service_probability:
+    minimum: 0.5
+    maximum: 1
+  param.AddSecret.secret_name:
+    pattern: "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+    maxLength: 64
+  param.SetSecretInfo.new_secret_name:
+    pattern: "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+    maxLength: 64
+
+platformQuestions:
+  GetACDQueueStatistics:
+    - path: result[].AC/UAC/RC
+      legacy: "[ACDStatisticsCalls]"
+      live: object
+      note: Live API returned an object, while formal legacy source says array. Keep legacy unless platform confirms otherwise.
+  GetAuditLog:
+    - path: result[].cmd_args/cmd_result
+      legacy: object
+      live: JSON-serialized string
+      note: Formal legacy source and examples show object. Treat as platform-confirmation item, not a generator rule.

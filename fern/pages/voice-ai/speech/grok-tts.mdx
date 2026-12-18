@@ -3,7 +3,7 @@ title: "xAI realtime TTS"
 subtitle: "Stream text to speech into a call with the xAI TTS player."
 ---
 
-Use [XAI.createRealtimeTTSPlayer](/reference/voxengine/xai#createrealtimettsplayer) to synthesize text as it arrives, for example from an LLM. Voximplant manages the xAI WebSocket connection and sends the generated audio to the call.
+Use [XAI.createRealtimeTTSPlayer](/api-reference/voxengine/xai#createrealtimettsplayer) to synthesize text as it arrives, for example from an LLM. Voximplant manages the xAI WebSocket connection and sends the generated audio to the call.
 
 <Note>
 For an agent that receives caller audio and generates responses directly, use the [Grok Voice Agent API](/voice-ai/x-ai-grok-voice-agent/overview). To combine separate STT, Grok reasoning, and TTS, see [Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts).
@@ -48,13 +48,13 @@ Listeners are registered before sending text. The sample logs the shared player 
 
 ## Playback and interruptions
 
-Send native xAI message objects with [player.send()](/reference/voxengine/xai/realtime-tts-player#send): use `text.delta` with a `delta` string for each chunk, followed by `text.done` to flush the accumulated text. Sending `text.done` keeps the connection open for another utterance.
+Send native xAI message objects with [player.send()](/api-reference/voxengine/xai/realtime-tts-player#send): use `text.delta` with a `delta` string for each chunk, followed by `text.done` to flush the accumulated text. Sending `text.done` keeps the connection open for another utterance.
 
-Listen for [PlayerEvents.AudioChunksPlaybackFinished](/reference/voxengine/player-events#audiochunksplaybackfinished) before advancing to the next utterance or ending the call. xAI sends `audio.done` when synthesis finishes; Voximplant reports the event after the generated audio chunks finish playing. The event's `timeToFirstByte` measures the delay from sending the request to receiving the first audio byte. It does not measure playback duration.
+Listen for [PlayerEvents.AudioChunksPlaybackFinished](/api-reference/voxengine/player-events#audiochunksplaybackfinished) before advancing to the next utterance or ending the call. xAI sends `audio.done` when synthesis finishes; Voximplant reports the event after the generated audio chunks finish playing. The event's `timeToFirstByte` measures the delay from sending the request to receiving the first audio byte. It does not measure playback duration.
 
-To interrupt an utterance, call [player.clearBuffer()](/reference/voxengine/xai/realtime-tts-player#clearbuffer). The integration sends `text.clear` to xAI and clears buffered playback. Connect this operation to your application's speech detection or interruption signal. A TTS player does not detect caller speech itself.
+To interrupt an utterance, call [player.clearBuffer()](/api-reference/voxengine/xai/realtime-tts-player#clearbuffer). The integration sends `text.clear` to xAI and clears buffered playback. Connect this operation to your application's speech detection or interruption signal. A TTS player does not detect caller speech itself.
 
-If the demo is still running after 23 seconds, its timer simulates an interruption and sends a replacement utterance. For caller-driven barge-in and end-of-turn detection, use the [cascaded pipeline example](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts). Call [player.stop()](/reference/voxengine/xai/realtime-tts-player#stop) when the player is no longer needed.
+If the demo is still running after 23 seconds, its timer simulates an interruption and sends a replacement utterance. For caller-driven barge-in and end-of-turn detection, use the [cascaded pipeline example](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts). Call [player.stop()](/api-reference/voxengine/xai/realtime-tts-player#stop) when the player is no longer needed.
 
 ## Connection options
 
@@ -65,9 +65,9 @@ The [xAI streaming TTS API](https://docs.x.ai/developers/model-capabilities/audi
 ## See also
 
 - [Microsoft-Grok-Grok TTS pipeline](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts)
-- [XAI module reference](/reference/voxengine/xai)
-- [XAI.RealtimeTTSPlayer reference](/reference/voxengine/xai/realtime-tts-player)
-- [Player shared methods](/reference/voxengine/player)
-- [PlayerEvents](/reference/voxengine/player-events)
+- [XAI module reference](/api-reference/voxengine/xai)
+- [XAI.RealtimeTTSPlayer reference](/api-reference/voxengine/xai/realtime-tts-player)
+- [Player shared methods](/api-reference/voxengine/player)
+- [PlayerEvents](/api-reference/voxengine/player-events)
 - [Grok Voice Agent API](/voice-ai/x-ai-grok-voice-agent/overview)
 - [Voximplant Secrets](/platform/storage/secret-storage)

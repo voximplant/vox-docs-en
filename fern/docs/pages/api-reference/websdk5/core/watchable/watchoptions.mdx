@@ -1,0 +1,156 @@
+---
+title: "WatchOptions"
+subtitle: "Web SDK v5 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">WatchOptions</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### guard [#guard]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.1.0</span> <span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#guard" aria-label="Copy link to guard" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">guard</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">newValue</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">oldValue</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+A function that returns a boolean to determine if the callback should be called.
+The guard not set by default.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="guard-parameter-newvalue">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**newValue** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">T</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="guard-parameter-oldvalue">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**oldValue** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">T</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### clearable [#clearable]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#clearable" aria-label="Copy link to clearable" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">clearable</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the callback should be removed after calling the clear method. The default value is true.
+
+<div className="sdk-reference-member-title">
+
+### immediate [#immediate]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.1.0</span> <span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#immediate" aria-label="Copy link to immediate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">immediate</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the callback should be called immediately after being added. The default value is false.
+
+<div className="sdk-reference-member-title">
+
+### once [#once]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#once" aria-label="Copy link to once" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">once</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the callback should be called only once. The default value is false.
+
+<div className="sdk-reference-member-title">
+
+### signal [#signal]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.1.0</span> <span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#signal" aria-label="Copy link to signal" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">signal</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">AbortSignal</span>
+
+</div>
+
+An AbortSignal. The watch callback will be removed when the abort() method of the AbortController which owns the AbortSignal is called.
+See [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) for details.

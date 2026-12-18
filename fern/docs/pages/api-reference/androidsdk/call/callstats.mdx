@@ -1,0 +1,500 @@
+---
+title: "CallStats"
+subtitle: "Android SDK v2 API reference"
+---
+
+Class that represents statistics for the [ICall](/api-reference/androidsdk/call/icall). Reported via [ICallListener.onCallStatsReceived(ICall, CallStats)](/api-reference/androidsdk/call/icalllistener#oncallstatsreceived)
+with interval specified by [ClientConfig.statsCollectionInterval](/api-reference/androidsdk/client/clientconfig#statscollectioninterval)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> CallStats
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### audioBytesReceived [#audiobytesreceived]
+
+<a className="sdk-reference-permalink" href="#audiobytesreceived" aria-label="Copy link to audioBytesReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">audioBytesReceived</span>
+
+</div>
+
+Total number of audio bytes received for the call.
+
+<div className="sdk-reference-member-title">
+
+### audioBytesSent [#audiobytessent]
+
+<a className="sdk-reference-permalink" href="#audiobytessent" aria-label="Copy link to audioBytesSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">audioBytesSent</span>
+
+</div>
+
+Total number of audio bytes sent for the call.
+
+<div className="sdk-reference-member-title">
+
+### audioLoss [#audioloss]
+
+<a className="sdk-reference-permalink" href="#audioloss" aria-label="Copy link to audioLoss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">audioLoss</span>
+
+</div>
+
+Total packet loss in the audio stream(s) related to the call session. Values are in the range 0..1, where 0 means no loss and 1 means full loss.
+
+<div className="sdk-reference-member-title">
+
+### audioPacketsLost [#audiopacketslost]
+
+<a className="sdk-reference-permalink" href="#audiopacketslost" aria-label="Copy link to audioPacketsLost" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">audioPacketsLost</span>
+
+</div>
+
+Total number of audio packets lost for the call.
+
+<div className="sdk-reference-member-title">
+
+### audioPacketsReceived [#audiopacketsreceived]
+
+<a className="sdk-reference-permalink" href="#audiopacketsreceived" aria-label="Copy link to audioPacketsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">audioPacketsReceived</span>
+
+</div>
+
+Total number of audio packets received for the call.
+
+<div className="sdk-reference-member-title">
+
+### audioPacketsSent [#audiopacketssent]
+
+<a className="sdk-reference-permalink" href="#audiopacketssent" aria-label="Copy link to audioPacketsSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">audioPacketsSent</span>
+
+</div>
+
+Total number of audio packets sent for the call.
+
+<div className="sdk-reference-member-title">
+
+### availableOutgoingBitrate [#availableoutgoingbitrate]
+
+<a className="sdk-reference-permalink" href="#availableoutgoingbitrate" aria-label="Copy link to availableOutgoingBitrate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">availableOutgoingBitrate</span>
+
+</div>
+
+It is calculated by the underlying congestion control by combining the available bitrate
+for all the outgoing RTP streams via the currently selected candidate pair.
+It is measured in bits per second and the bitrate is calculated over a 1 second window.
+
+<div className="sdk-reference-member-title">
+
+### endpointStats [#endpointstats]
+
+<a className="sdk-reference-permalink" href="#endpointstats" aria-label="Copy link to endpointStats" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+Map&lt;[IEndpoint](/api-reference/androidsdk/call/iendpoint), [EndpointStats](/api-reference/androidsdk/call/endpointstats)&gt;&#160;<span className="sdk-reference-token-member">endpointStats</span>
+
+</div>
+
+Statistics for endpoints existing in the call at the moment of the stats collection.
+
+<div className="sdk-reference-member-title">
+
+### localAudioStats [#localaudiostats]
+
+<a className="sdk-reference-permalink" href="#localaudiostats" aria-label="Copy link to localAudioStats" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+Map&lt;[ILocalAudioStream](/api-reference/androidsdk/call/ilocalaudiostream), [OutboundAudioStats](/api-reference/androidsdk/call/outboundaudiostats)&gt;&#160;<span className="sdk-reference-token-member">localAudioStats</span>
+
+</div>
+
+Statistics for all active outgoing audio streams of the call at the moment of the stats collection.
+
+<div className="sdk-reference-member-title">
+
+### localCandidateType [#localcandidatetype]
+
+<a className="sdk-reference-permalink" href="#localcandidatetype" aria-label="Copy link to localCandidateType" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">localCandidateType</span>
+
+</div>
+
+Local ICE candidate type.
+
+Possible values:
+- "host" - A host candidate
+- "srflx" - A server reflexive candidate
+- "prflx" - A peer reflexive candidate
+- "relay" - A relay candidate
+
+<div className="sdk-reference-member-title">
+
+### localVideoStats [#localvideostats]
+
+<a className="sdk-reference-permalink" href="#localvideostats" aria-label="Copy link to localVideoStats" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+Map&lt;[ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream), [OutboundVideoStats](/api-reference/androidsdk/call/outboundvideostats)&gt;&#160;<span className="sdk-reference-token-member">localVideoStats</span>
+
+</div>
+
+Statistics for all active outgoing video streams of the call at the moment of the stats collection.
+
+<div className="sdk-reference-member-title">
+
+### networkType [#networktype]
+
+<a className="sdk-reference-permalink" href="#networktype" aria-label="Copy link to networkType" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">networkType</span>
+
+</div>
+
+Type of network interface used by the base of a local candidate (the address the ICE agent sends from).
+This stat only tells you about the network interface used by the first "hop";
+it is possible that a connection is bottlenecked by another type of network.
+For example, when using Wi-Fi tethering, the networkType of the relevant candidate would be "wifi",
+even when the next hop is over a cellular connection.
+
+Possible values:
+- cellular - A cellular connection (e.g., EDGE, HSPA, LTE, etc.).
+- ethernet - An Ethernet connection.
+- wifi - A Wi-Fi connection.
+- wimax - A WiMAX connection.
+- vpn - The connection runs over a VPN. The underlying network type is not available.
+- unknown - The user agent is unable or unwilling to identify the underlying connection technology.
+
+<div className="sdk-reference-member-title">
+
+### remoteCandidateType [#remotecandidatetype]
+
+<a className="sdk-reference-permalink" href="#remotecandidatetype" aria-label="Copy link to remoteCandidateType" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">remoteCandidateType</span>
+
+</div>
+
+Remote ICE candidate type.
+
+Possible values:
+- "host" - A host candidate
+- "srflx" - A server reflexive candidate
+- "prflx" - A peer reflexive candidate
+- "relay" - A relay candidate
+
+<div className="sdk-reference-member-title">
+
+### rtt [#rtt]
+
+<a className="sdk-reference-permalink" href="#rtt" aria-label="Copy link to rtt" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">rtt</span>
+
+</div>
+
+Latest round trip time measured in seconds.
+
+<div className="sdk-reference-member-title">
+
+### timestamp [#timestamp]
+
+<a className="sdk-reference-permalink" href="#timestamp" aria-label="Copy link to timestamp" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">timestamp</span>
+
+</div>
+
+Time at which the call statistics are collected (in UNIX timestamp format, microseconds).
+
+<div className="sdk-reference-member-title">
+
+### totalBytesReceived [#totalbytesreceived]
+
+<a className="sdk-reference-permalink" href="#totalbytesreceived" aria-label="Copy link to totalBytesReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">totalBytesReceived</span>
+
+</div>
+
+Total number of bytes (audio and video) received in the call.
+
+<div className="sdk-reference-member-title">
+
+### totalBytesSent [#totalbytessent]
+
+<a className="sdk-reference-permalink" href="#totalbytessent" aria-label="Copy link to totalBytesSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">totalBytesSent</span>
+
+</div>
+
+Total number of bytes (audio and video) sent in the call.
+
+<div className="sdk-reference-member-title">
+
+### totalLoss [#totalloss]
+
+<a className="sdk-reference-permalink" href="#totalloss" aria-label="Copy link to totalLoss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">totalLoss</span>
+
+</div>
+
+Total incoming packet loss for the call.
+
+<div className="sdk-reference-member-title">
+
+### totalPacketsLost [#totalpacketslost]
+
+<a className="sdk-reference-permalink" href="#totalpacketslost" aria-label="Copy link to totalPacketsLost" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">totalPacketsLost</span>
+
+</div>
+
+Total number of incoming packets lost (audio and video) in the call.
+
+<div className="sdk-reference-member-title">
+
+### totalPacketsReceived [#totalpacketsreceived]
+
+<a className="sdk-reference-permalink" href="#totalpacketsreceived" aria-label="Copy link to totalPacketsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">totalPacketsReceived</span>
+
+</div>
+
+Total number of packets (audio and video) received in the call.
+
+<div className="sdk-reference-member-title">
+
+### totalPacketsSent [#totalpacketssent]
+
+<a className="sdk-reference-permalink" href="#totalpacketssent" aria-label="Copy link to totalPacketsSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">totalPacketsSent</span>
+
+</div>
+
+Total number of packets (audio and video) sent in the call.
+
+<div className="sdk-reference-member-title">
+
+### videoBytesReceived [#videobytesreceived]
+
+<a className="sdk-reference-permalink" href="#videobytesreceived" aria-label="Copy link to videoBytesReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">videoBytesReceived</span>
+
+</div>
+
+Total number of video bytes received for the call.
+
+<div className="sdk-reference-member-title">
+
+### videoBytesSent [#videobytessent]
+
+<a className="sdk-reference-permalink" href="#videobytessent" aria-label="Copy link to videoBytesSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">videoBytesSent</span>
+
+</div>
+
+Total number of video bytes sent for the call.
+
+<div className="sdk-reference-member-title">
+
+### videoLoss [#videoloss]
+
+<a className="sdk-reference-permalink" href="#videoloss" aria-label="Copy link to videoLoss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">videoLoss</span>
+
+</div>
+
+Total packet loss in the video stream(s) related to the call session. Values are in the range 0..1, where 0 means no loss and 1 means full loss.
+
+<div className="sdk-reference-member-title">
+
+### videoPacketsLost [#videopacketslost]
+
+<a className="sdk-reference-permalink" href="#videopacketslost" aria-label="Copy link to videoPacketsLost" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">videoPacketsLost</span>
+
+</div>
+
+Total number of video packets lost for the call.
+
+<div className="sdk-reference-member-title">
+
+### videoPacketsReceived [#videopacketsreceived]
+
+<a className="sdk-reference-permalink" href="#videopacketsreceived" aria-label="Copy link to videoPacketsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">videoPacketsReceived</span>
+
+</div>
+
+Total number of video packets received for the call.
+
+<div className="sdk-reference-member-title">
+
+### videoPacketsSent [#videopacketssent]
+
+<a className="sdk-reference-permalink" href="#videopacketssent" aria-label="Copy link to videoPacketsSent" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">videoPacketsSent</span>
+
+</div>
+
+Total number of video packets sent for the call.

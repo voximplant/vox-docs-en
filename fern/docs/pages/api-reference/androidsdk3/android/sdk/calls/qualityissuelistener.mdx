@@ -1,0 +1,225 @@
+---
+title: "QualityIssueListener"
+subtitle: "Android SDK v3 API reference"
+---
+
+Interface to monitor issues that affect call quality during a call. Use the [Call.setQualityIssueListener](/api-reference/androidsdk3/android/sdk/calls/call#setqualityissuelistener) API to subscribe to the following events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> QualityIssueListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onNoAudioReceive [#onnoaudioreceive]
+
+<a className="sdk-reference-permalink" href="#onnoaudioreceive" aria-label="Copy link to onNoAudioReceive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onNoAudioReceive(id: String, level: [QualityIssueLevel](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel), audioStream: [RemoteAudioStream](/api-reference/androidsdk3/android/sdk/calls/remoteaudiostream)): Unit
+
+</div>
+
+Triggered if no audio is received on the remote audio stream.
+
+Issue level can be only [QualityIssueLevel.Critical](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical) if the issue is detected or [QualityIssueLevel.None](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) if the issue is not detected or resolved.
+
+If no audio receive is detected on several remote audio streams, the event is invoked for each of the remote audio streams with the issue.
+
+If the issue level is [QualityIssueLevel.Critical](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical), the event is not invoked with the level [QualityIssueLevel.None](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) in cases:
+
+1. The (conference) call ended
+1. The endpoint left the conference call.
+
+The issue is not detected for the following cases:
+
+1. The endpoint put the call on hold via [Call.hold](/api-reference/androidsdk3/android/sdk/calls/call#hold)
+1. The endpoint stopped sending audio during a call via [Call.muteAudio](/api-reference/androidsdk3/android/sdk/calls/call#muteaudio)
+
+Possible reasons:
+
+1. Poor internet connection on the client or the endpoint
+1. Connection lost on the endpoint - [ConferenceListener.onEndpointRemoved](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) is invoked
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onnoaudioreceive-parameter-id">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**id** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call or Conference id the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onnoaudioreceive-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type">[QualityIssueLevel](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onnoaudioreceive-parameter-audiostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioStream** <span className="sdk-reference-field-type">[RemoteAudioStream](/api-reference/androidsdk3/android/sdk/calls/remoteaudiostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote audio stream the issue occurred on
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onNoVideoReceive [#onnovideoreceive]
+
+<a className="sdk-reference-permalink" href="#onnovideoreceive" aria-label="Copy link to onNoVideoReceive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onNoVideoReceive(id: String, level: [QualityIssueLevel](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel), videoStream: [RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)): Unit
+
+</div>
+
+Triggered if no video is received on the remote video stream.
+
+Issue level can be only [QualityIssueLevel.Critical](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical) if the issue is detected or [QualityIssueLevel.None](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) if the issue is not detected or resolved.
+
+If no video receive is detected on several remote video streams, the event is invoked for each of the remote video streams with the issue.
+
+If the issue level is [QualityIssueLevel.Critical](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#critical), the event is not invoked with the level [QualityIssueLevel.None](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel#none) in cases:
+
+1. The (conference) call ended
+1. The remote video stream is removed - [EndpointListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamremoved) is invoked.
+1. The endpoint left the conference call - [ConferenceListener.onEndpointRemoved](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) is invoked
+
+The issue is not detected for the following cases:
+
+1. The endpoint put the call on hold via [Call.hold](/api-reference/androidsdk3/android/sdk/calls/call#hold)
+1. The endpoint stopped sending video during the call via [Call.stopSendingVideo](/api-reference/androidsdk3/android/sdk/calls/call#stopsendingvideo)
+1. Video receiving has been stopped on the remote video stream via [Endpoint.stopReceiveVideo](/api-reference/androidsdk3/android/sdk/calls/endpoint#stopreceivevideo).
+
+Possible reasons:
+
+1. Poor internet connection on the client or the endpoint
+1. Connection lost on the endpoint
+1. The endpoint's application has been moved to the background state on an iOS device
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onnovideoreceive-parameter-id">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**id** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call or Conference id the issue belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onnovideoreceive-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type">[QualityIssueLevel](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onnovideoreceive-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream the issue occurred on
+
+</div>
+
+</div>

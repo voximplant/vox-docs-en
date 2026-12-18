@@ -1,0 +1,42 @@
+---
+title: "VICallReconnecting"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Signature for callbacks reporting that the call is currently reconnecting.
+
+Until [VICallReconnected](/api-reference/fluttersdk/call/vicallreconnected) callback is invoked, the following API calls throw [VIException](/api-reference/fluttersdk/viexception) with [ERROR_RECONNECTING](/api-reference/fluttersdk/vicallerror#error_reconnecting) error:
+
+* [VICall.sendVideo](/api-reference/fluttersdk/call/vicall#sendvideo)
+* [VICall.receiveVideo](/api-reference/fluttersdk/call/vicall#receivevideo)
+* [VICall.hold](/api-reference/fluttersdk/call/vicall#hold)
+
+Used in [VICall](/api-reference/fluttersdk/call/vicall).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">typedef</span>&#160;VICallReconnecting&#160;=&#160;<span className="sdk-reference-token-type">void</span>&#160;<span className="sdk-reference-token-keyword">Function</span>(<span className="sdk-reference-token-type">[VICall](/api-reference/fluttersdk/call/vicall)</span>&#160;call);
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="vicallreconnecting-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[VICall](/api-reference/fluttersdk/call/vicall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+VICall instance initiated the event
+
+</div>
+
+</div>

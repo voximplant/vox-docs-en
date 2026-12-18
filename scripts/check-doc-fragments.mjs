@@ -29,8 +29,8 @@ function pageSlugFromPath(docPath) {
 function addRoute(docPath, route) {
   if (!docPath || !route) return;
   const filePath = path.resolve(DOCS_ROOT, docPath);
-  const rel = path.relative(path.join(DOCS_ROOT, 'pages'), filePath);
-  if (rel.startsWith('..') || path.isAbsolute(rel) || !/^(overview|voice-ai|platform|sdk|help)[\\/]/.test(rel) || !rel.endsWith('.mdx')) { errors.push(`Out-of-scope or non-MDX author page: ${docPath}`); return; }
+  const rel = path.relative(DOCS_ROOT, filePath).replace(/\\/g, '/');
+  if (!/^(?:pages\/(?:overview|voice-ai|platform|sdk|help)|docs\/pages\/api-reference)\//.test(rel) || !rel.endsWith('.mdx')) { errors.push(`Invalid routed MDX page: ${docPath}`); return; }
   const routes = fileToRoutes.get(filePath) || new Set();
   routes.add(route);
   fileToRoutes.set(filePath, routes);
@@ -38,7 +38,7 @@ function addRoute(docPath, route) {
 }
 
 function titleSlug(value) { return String(value || '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-function walkNavigation(nodes, prefix) {
+function walkNavigation(nodes, prefix, reference = false) {
   for (const node of nodes || []) {
     if (!node || typeof node !== 'object') continue;
 
@@ -49,14 +49,14 @@ function walkNavigation(nodes, prefix) {
     if (node.section) {
       const sectionPrefix = node['skip-slug']
         ? prefix
-        : [...prefix, node.slug || titleSlug(node.section)];
+        : [...prefix, node.slug || (reference && node.path ? pageSlugFromPath(node.path) : titleSlug(node.section))];
       if (node.path) addRoute(node.path, normalizeRoute(sectionPrefix));
-      walkNavigation(node.contents, sectionPrefix);
+      walkNavigation(node.contents, sectionPrefix, reference);
       continue;
     }
 
     if (node.page) {
-      const inferredSlug = titleSlug(node.page);
+      const inferredSlug = reference ? pageSlugFromPath(node.path) : titleSlug(node.page);
       if (node.slug) {
         addRoute(node.path, normalizeRoute([...prefix, node.slug]));
       } else if (String(node.path || '').endsWith('/index.mdx') && node.page === 'Overview') {
@@ -69,25 +69,24 @@ function walkNavigation(nodes, prefix) {
     }
 
     if (node.api && node.summary) {
-      addRoute(node.summary, normalizeRoute([...prefix, node['api-name'] || pageSlugFromPath(node.summary)]));
+      addRoute(node.summary, normalizeRoute([...prefix, node.slug || titleSlug(node.api)]));
     }
   }
 }
 
 for (const tabNavigation of docsConfig.navigation || []) {
-  if (!['overview', 'voice-ai', 'platform', 'sdk', 'help'].includes(tabNavigation.tab)) continue;
+  if (!['overview', 'voice-ai', 'platform', 'sdk', 'help', 'api-reference'].includes(tabNavigation.tab)) continue;
   const tab = docsConfig.tabs?.[tabNavigation.tab];
-  walkNavigation(tabNavigation.layout, [tab?.slug || tabNavigation.tab]);
+  walkNavigation(tabNavigation.layout, [tab?.slug || tabNavigation.tab], tabNavigation.tab === 'api-reference');
 }
 
-const authorPrefix = /^\/(overview|voice-ai|platform|sdk|help)(?:\/|$)/;
-const redirects = new Map((docsConfig.redirects || []).filter(r => authorPrefix.test(r.source)).map(r => [r.source, r.destination]));
+const redirects = new Map((docsConfig.redirects || []).map(r => [r.source, r.destination]));
+if (redirects.size !== (docsConfig.redirects || []).length) errors.push('Duplicate redirect source in fern/docs.yml');
 for (const [source, destination] of redirects) {
   const target = new URL(destination, 'https://docs.voximplant.ai').pathname;
   if (redirects.has(target)) errors.push(`fern/docs.yml: redirect has a cycle or extra hop (${source} -> ${destination})`);
   const destinationFile = routeToFile.get(target);
-  if (!destinationFile) errors.push(`fern/docs.yml: redirect destination is not an author route (${source} -> ${destination})`);
-  else routeToFile.set(source, destinationFile);
+  if (destinationFile) routeToFile.set(source, destinationFile);
 }
 
 function stripFencedCodeBlocks(contents) {
@@ -166,7 +165,7 @@ function collectAnchors(filePath, contents) {
 
 const anchorsByFile = new Map();
 for (const filePath of fileToRoutes.keys()) {
-  if (!filePath.endsWith('.mdx') || !fs.existsSync(filePath)) { errors.push(`Routed author page must exist and be MDX: ${filePath}`); continue; }
+  if (!filePath.endsWith('.mdx') || !fs.existsSync(filePath)) { errors.push(`Routed page must exist and be MDX: ${filePath}`); continue; }
   anchorsByFile.set(filePath, collectAnchors(filePath, fs.readFileSync(filePath, 'utf8')));
 }
 
@@ -178,7 +177,7 @@ function normalizeTargetRoute(rawRoute, sourceRoute) {
       const allowedHosts = new Set([
         'docs.voximplant.ai',
         'voximplant.docs.buildwithfern.com',
-        'voximplant-preview-pr-59.docs.buildwithfern.com',
+        'voximplant-new.docs.buildwithfern.com',
       ]);
       return allowedHosts.has(url.hostname) ? url.pathname : null;
     } catch {

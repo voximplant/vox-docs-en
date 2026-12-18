@@ -1,0 +1,94 @@
+---
+title: "VIStopReceivingVideoStream"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Signature for callbacks reporting that video receive on a remote video
+stream is stopped. Available only for the conference calls.
+
+Video receive on a remote video stream can be stopped due to:
+1. [VIEndpoint.stopReceiving](/api-reference/fluttersdk/call/viendpoint#stopreceiving) has called and the request has been processed
+successfully. In this case the value of the [reason] parameter is
+[MANUAL](/api-reference/fluttersdk/call/vivideostreamreceivestopreason#manual).
+2.Voximplant cloud has detected a network issue on the client and
+automatically stopped the video. In this case the value of the [reason]
+parameter is [AUTOMATIC](/api-reference/fluttersdk/call/vivideostreamreceivestopreason#automatic).
+
+If the video receive is disabled automatically, it may be automatically
+enabled as soon as the network condition on the device is good and there is
+enough bandwidth to receive the video on this remote video stream.
+In this case event is triggered.
+
+The event is not triggered if the endpoint client has started sending video
+via [VICall.sendVideo](/api-reference/fluttersdk/call/vicall#sendvideo) API.
+
+Used in [VIEndpoint](/api-reference/fluttersdk/call/viendpoint).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">typedef</span>&#160;VIStopReceivingVideoStream&#160;=&#160;<span className="sdk-reference-token-type">void</span>&#160;<span className="sdk-reference-token-keyword">Function</span>(<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/fluttersdk/call/viendpoint)</span>&#160;endpoint,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VIVideoStream](/api-reference/fluttersdk/call/vivideostream)</span>&#160;videoStream,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VIVideoStreamReceiveStopReason](/api-reference/fluttersdk/call/vivideostreamreceivestopreason)</span>&#160;reason<br />);
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="vistopreceivingvideostream-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type">[VIEndpoint](/api-reference/fluttersdk/call/viendpoint)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+VIEndpoint instance initiated the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="vistopreceivingvideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[VIVideoStream](/api-reference/fluttersdk/call/vivideostream)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The remote video stream where video receive is stopped
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="vistopreceivingvideostream-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type">[VIVideoStreamReceiveStopReason](/api-reference/fluttersdk/call/vivideostreamreceivestopreason)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The reason for the event, such as video receive is disabled
+by client or automatically
+
+</div>
+
+</div>

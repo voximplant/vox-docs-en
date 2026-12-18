@@ -1,0 +1,1561 @@
+---
+title: "VIMessenger"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that provides API to control messaging functions.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIMessenger
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addDelegate(\_:) [#adddelegate]
+
+<a className="sdk-reference-permalink" href="#adddelegate" aria-label="Copy link to addDelegate(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;addDelegate(_&#160;delegate:&#160;<span className="sdk-reference-token-type">[VIMessengerDelegate](/api-reference/iossdk2/messaging/vimessengerdelegate)</span>)
+
+</div>
+
+Adds a delegate to handle messenger events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="adddelegate-parameter-delegate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**delegate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerDelegate](/api-reference/iossdk2/messaging/vimessengerdelegate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance to be added as delegate
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### createConversation(\_:completion:) [#createconversationcompletion]
+
+<a className="sdk-reference-permalink" href="#createconversationcompletion" aria-label="Copy link to createConversation(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;createConversation(_&#160;conversationConfig:&#160;<span className="sdk-reference-token-type">[VIConversationConfig](/api-reference/iossdk2/messaging/viconversationconfig)</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Creates a new conversation with the extended configuration.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didCreateConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidcreateconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about the conversation creation via
+the [VIMessengerDelegate.messenger(_:didCreateConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidcreateconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createconversationcompletion-parameter-conversationconfig">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationConfig** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationConfig](/api-reference/iossdk2/messaging/viconversationconfig)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Config instance with extended conversation parameters
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createconversationcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### editUser(withCustomData:privateCustomData:completion:) [#edituserwithcustomdataprivatecustomdatacompletion]
+
+<a className="sdk-reference-permalink" href="#edituserwithcustomdataprivatecustomdatacompletion" aria-label="Copy link to editUser(withCustomData:privateCustomData:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;editUser(withCustomData&#160;customData:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?,&#160;privateCustomData:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?)
+
+</div>
+
+Edits the current user information.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidedituser)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other users that are subscribed to the user
+can be informed about the editing via the
+[VIMessengerDelegate.messenger(_:didEditUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidedituser) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituserwithcustomdataprivatecustomdatacompletion-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New custom data. If nil, previously set custom data is not changed.
+If empty dictionary, previously set custom data is removed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituserwithcustomdataprivatecustomdatacompletion-parameter-privatecustomdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**privateCustomData** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New private custom data. If nil, previously set private custom data is not changed.
+If empty dictionary, previously set private custom data is removed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituserwithcustomdataprivatecustomdatacompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getConversation(\_:completion:) [#getconversationcompletion]
+
+<a className="sdk-reference-permalink" href="#getconversationcompletion" aria-label="Copy link to getConversation(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getConversation(_&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Gets a conversation by its UUID.
+
+It is possible if:
+- the user that calls the method is/has been a participant of this conversation
+- the conversation is an available public conversation,
+see [VIMessenger.getPublicConversations(completion:)](/api-reference/iossdk2/messaging/vimessenger#getpublicconversations)
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didGetConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Only the client that called the method can be informed about
+getting conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversationcompletion-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversationcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getConversations(\_:completion:) [#getconversationscompletion]
+
+<a className="sdk-reference-permalink" href="#getconversationscompletion" aria-label="Copy link to getConversations(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getConversations(_&#160;uuids:&#160;\[<span className="sdk-reference-token-type">String</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">NSArray</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&#160;\\\*&gt;&gt;?)
+
+</div>
+
+Gets the multiple conversations by the array of UUIDs. Maximum 30 conversations.
+
+It is possible if:
+- the user that calls the method is/has been a participant of these conversations
+- the conversations are the available public conversations,
+see [VIMessenger.getPublicConversations(completion:)](/api-reference/iossdk2/messaging/vimessenger#getpublicconversations)
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly. The result is an array with as many
+conversations events as the specified number of conversations UUIDs is.
+2. Implement the [VIMessengerDelegate.messenger(_:didGetConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetconversation)
+and
+[VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events. The event with a result
+is invoked as many times as the specified number of conversations UUIDs is;
+the error event is called once only.
+
+Only the client that called the method can be informed about
+getting conversations.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversationscompletion-parameter-uuids">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuids** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">String</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of conversation UUIDs. Maximum 30 conversations
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversationscompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">NSArray</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&#160;\\\*&gt;&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getPublicConversations(completion:) [#getpublicconversations]
+
+<a className="sdk-reference-permalink" href="#getpublicconversations" aria-label="Copy link to getPublicConversations(completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getPublicConversations(completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationListEvent](/api-reference/iossdk2/messaging/viconversationlistevent)</span>&gt;?)
+
+</div>
+
+Gets all public conversations ([VIConversation.publicJoin](/api-reference/iossdk2/messaging/viconversation#publicjoin) is YES).
+
+It is possible to get all public conversations (UUIDs) that have been created by:
+- the current user
+- other users of the same [child account](https://voximplant.com/docs/references/httpapi/managing_accounts#addaccount)
+- users of the main Voximplant developer account
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationListEvent](/api-reference/iossdk2/messaging/viconversationlistevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the
+[VIMessengerDelegate.messenger(_:didGetPublicConversations:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetpublicconversations)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Only the client that called the method can be informed about
+getting public conversations UUIDs.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getpublicconversations-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationListEvent](/api-reference/iossdk2/messaging/viconversationlistevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getSubscriptionList(completion:) [#getsubscriptionlist]
+
+<a className="sdk-reference-permalink" href="#getsubscriptionlist" aria-label="Copy link to getSubscriptionList(completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getSubscriptionList(completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?)
+
+</div>
+
+Gets all current subscriptions, i.e., the array of users the current user is subscribed to.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the
+[VIMessengerDelegate.messenger(_:didGetSubscriptionList:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetsubscriptionlist)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Only the client that called the method can be informed about
+getting subscriptions.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getsubscriptionlist-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUserByIMId(\_:completion:) [#getuserbyimidcompletion]
+
+<a className="sdk-reference-permalink" href="#getuserbyimidcompletion" aria-label="Copy link to getUserByIMId(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getUserByIMId(_&#160;imId:&#160;<span className="sdk-reference-token-type">NSNumber</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?)
+
+</div>
+
+Gets information for the user specified by the IM user ID.
+
+It is possible to get any user of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didGetUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetuser)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Only the client that called the method can be informed about
+getting user information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbyimidcompletion-parameter-imid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">NSNumber</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM User id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbyimidcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUserByName(\_:completion:) [#getuserbynamecompletion]
+
+<a className="sdk-reference-permalink" href="#getuserbynamecompletion" aria-label="Copy link to getUserByName(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getUserByName(_&#160;username:&#160;<span className="sdk-reference-token-type">String</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?)
+
+</div>
+
+Gets information for the user specified by the Voximplant user name,
+e.g., 'username@appname.accname'.
+
+It is possible to get any user of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didGetUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetuser)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Only the client that called the method can be informed about
+getting user information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbynamecompletion-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Voximplant user identifier
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbynamecompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUsersByIMId(\_:completion:) [#getusersbyimidcompletion]
+
+<a className="sdk-reference-permalink" href="#getusersbyimidcompletion" aria-label="Copy link to getUsersByIMId(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getUsersByIMId(_&#160;imIds:&#160;\[<span className="sdk-reference-token-type">NSNumber</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">NSArray</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&#160;\\\*&gt;&gt;?)
+
+</div>
+
+Gets information for the users specified by the array of the IM user ids.
+Maximum 50 users.
+
+It is possible to get any users of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly. The result is an array with as many
+user events as the specified number of IM user IDs is.
+2. Implement the [VIMessengerDelegate.messenger(_:didGetUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetuser)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events. The event with a result
+is invoked as many times as the specified number of IM user ids is;
+the error event is called once only.
+
+Only the client that called the method can be informed about
+getting users information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyimidcompletion-parameter-imids">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imIds** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">NSNumber</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyimidcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">NSArray</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&#160;\\\*&gt;&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUsersByName(\_:completion:) [#getusersbynamecompletion]
+
+<a className="sdk-reference-permalink" href="#getusersbynamecompletion" aria-label="Copy link to getUsersByName(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;getUsersByName(_&#160;users:&#160;\[<span className="sdk-reference-token-type">NSString</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">NSArray</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&#160;\\\*&gt;&gt;?)
+
+</div>
+
+Gets information for the users specified by the array of the Voximplant user names.
+Maximum 50 users.
+
+It is possible to get any users of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly. The result is an array with as many
+user events as the specified number of user names is.
+2. Implement the [VIMessengerDelegate.messenger(_:didGetUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidgetuser)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events. The event with a result
+is invoked as many times as the specified number of user names is;
+the error event is called once only.
+
+Only the client that called the method can be informed about
+getting users information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbynamecompletion-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">NSString</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of Voximplant user identifiers, e.g., 'username@appname.accname'
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbynamecompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">NSArray</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&#160;\\\*&gt;&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### joinConversation(\_:completion:) [#joinconversationcompletion]
+
+<a className="sdk-reference-permalink" href="#joinconversationcompletion" aria-label="Copy link to joinConversation(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;joinConversation(_&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Joins the current user to any conversation specified by the UUID.
+
+It is possible only on the following conditions:
+- a conversation is created by a user of the main Voximplant developer account
+or its child accounts
+- public join is enabled ([VIConversation.publicJoin](/api-reference/iossdk2/messaging/viconversation#publicjoin) is YES)
+- the conversation is not a direct one ([VIConversation.direct](/api-reference/iossdk2/messaging/viconversation#direct) is NO)
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about joining to the conversation via
+the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="joinconversationcompletion-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="joinconversationcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### leaveConversation(\_:completion:) [#leaveconversationcompletion]
+
+<a className="sdk-reference-permalink" href="#leaveconversationcompletion" aria-label="Copy link to leaveConversation(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;leaveConversation(_&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?)
+
+</div>
+
+Makes the current user to leave a conversation specified by the UUID.
+
+It is possible only if the conversation is not a direct one
+([VIConversation.direct](/api-reference/iossdk2/messaging/viconversation#direct) is NO)
+
+After a successful method call the conversation's UUID is added to
+[VIUser.leaveConversationList](/api-reference/iossdk2/messaging/viuser#leaveconversationlist).
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about leaving the conversation via
+the [VIMessengerDelegate.messenger(_:didEditConversation:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="leaveconversationcompletion-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="leaveconversationcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### managePushNotifications(\_:completion:) [#managepushnotificationscompletion]
+
+<a className="sdk-reference-permalink" href="#managepushnotificationscompletion" aria-label="Copy link to managePushNotifications(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;managePushNotifications(_&#160;notifications:&#160;\[<span className="sdk-reference-token-type">[VIMessengerNotification](/api-reference/iossdk2/messaging/vimessengernotification)</span>\]?,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?)
+
+</div>
+
+Manages messenger push notification subscriptions for the current user.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidedituser)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other logged in clients (of the current user) can be informed about
+managing push notifications via
+[VIMessengerDelegate.messenger(_:didEditUser:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidedituser).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="managepushnotificationscompletion-parameter-notifications">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notifications** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">[VIMessengerNotification](/api-reference/iossdk2/messaging/vimessengernotification)</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of [VIMessengerNotification](/api-reference/iossdk2/messaging/vimessengernotification)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="managepushnotificationscompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### recreateConversation(\_:uuid:lastSequence:lastUpdateTime:createdTime:) [#recreateconversationuuidlastsequencelastupdatetimecreatedtime]
+
+<a className="sdk-reference-permalink" href="#recreateconversationuuidlastsequencelastupdatetimecreatedtime" aria-label="Copy link to recreateConversation(_:uuid:lastSequence:lastUpdateTime:createdTime:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;recreateConversation(_&#160;config:&#160;<span className="sdk-reference-token-type">[VIConversationConfig](/api-reference/iossdk2/messaging/viconversationconfig)</span>,&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>,&#160;lastSequence:&#160;<span className="sdk-reference-token-type">Int64</span>,&#160;lastUpdateTime:&#160;<span className="sdk-reference-token-type">TimeInterval</span>,&#160;createdTime:&#160;<span className="sdk-reference-token-type">TimeInterval</span>)&#160;->&#160;<span className="sdk-reference-token-type">[VIConversation](/api-reference/iossdk2/messaging/viconversation)</span>
+
+</div>
+
+Recreates a conversation.
+
+Note that this method does not create a conversation,
+but restore a previously created conversation from a local storage (database).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversationuuidlastsequencelastupdatetimecreatedtime-parameter-config">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**config** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationConfig](/api-reference/iossdk2/messaging/viconversationconfig)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation config
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversationuuidlastsequencelastupdatetimecreatedtime-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversationuuidlastsequencelastupdatetimecreatedtime-parameter-lastsequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**lastSequence** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sequence of the last event stored in a local storage (database)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversationuuidlastsequencelastupdatetimecreatedtime-parameter-lastupdatetime">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**lastUpdateTime** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">TimeInterval</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UNIX timestamp that specifies the time of the last event
+stored in a local storage (database)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversationuuidlastsequencelastupdatetimecreatedtime-parameter-createdtime">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**createdTime** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">TimeInterval</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UNIX timestamp that specifies the time of the conversation creation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### recreateMessage(\_:conversation:text:payload:sequence:) [#recreatemessageconversationtextpayloadsequence]
+
+<a className="sdk-reference-permalink" href="#recreatemessageconversationtextpayloadsequence" aria-label="Copy link to recreateMessage(_:conversation:text:payload:sequence:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;recreateMessage(_&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>,&#160;conversation&#160;conversationUUID:&#160;<span className="sdk-reference-token-type">String</span>,&#160;text:&#160;<span className="sdk-reference-token-type">String</span>?,&#160;payload:&#160;\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]?,&#160;sequence:&#160;<span className="sdk-reference-token-type">Int64</span>)&#160;->&#160;<span className="sdk-reference-token-type">[VIMessage](/api-reference/iossdk2/messaging/vimessage)</span>
+
+</div>
+
+Recreates a message.
+
+Note that this method does not create a message,
+but restore a previously created message from a local storage (database).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessageconversationtextpayloadsequence-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Universally unique identifier of message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessageconversationtextpayloadsequence-parameter-conversationuuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationUUID** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UUID of the conversation this message belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessageconversationtextpayloadsequence-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Text of this message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessageconversationtextpayloadsequence-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type">\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of payload objects associated with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessageconversationtextpayloadsequence-parameter-sequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sequence** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Int64</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message sequence number
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeDelegate(\_:) [#removedelegate]
+
+<a className="sdk-reference-permalink" href="#removedelegate" aria-label="Copy link to removeDelegate(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;removeDelegate(_&#160;delegate:&#160;<span className="sdk-reference-token-type">[VIMessengerDelegate](/api-reference/iossdk2/messaging/vimessengerdelegate)</span>)
+
+</div>
+
+Removes the previously added delegate.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removedelegate-parameter-delegate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**delegate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerDelegate](/api-reference/iossdk2/messaging/vimessengerdelegate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Delegate to be removed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setStatus(online:completion:) [#setstatuscompletion]
+
+<a className="sdk-reference-permalink" href="#setstatuscompletion" aria-label="Copy link to setStatus(online:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;setStatus(online:&#160;<span className="sdk-reference-token-type">Bool</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIStatusEvent](/api-reference/iossdk2/messaging/vistatusevent)</span>&gt;?)
+
+</div>
+
+Sets the current user status.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIStatusEvent](/api-reference/iossdk2/messaging/vistatusevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didSetStatus:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidsetstatus)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other users (that are subscribed to the user) and other clients (of the current user)
+can be informed about the status changing via the
+[VIMessengerDelegate.messenger(_:didSetStatus:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidsetstatus) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setstatuscompletion-parameter-online">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**online** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Bool</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the user is available for messaging
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setstatuscompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIStatusEvent](/api-reference/iossdk2/messaging/vistatusevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### subscribe(\_:completion:) [#subscribecompletion]
+
+<a className="sdk-reference-permalink" href="#subscribecompletion" aria-label="Copy link to subscribe(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;subscribe(_&#160;users:&#160;\[<span className="sdk-reference-token-type">NSNumber</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?)
+
+</div>
+
+Subscribes to other user(s) information and status changes.
+
+It is possible to subscribe for any user of the main Voximplant developer account
+or its child accounts.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didSubscribe:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidsubscribe)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other logged in clients (of the current user) can be informed about
+the subscription via
+the [VIMessengerDelegate.messenger(_:didSubscribe:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidsubscribe) event.
+User(s) specified in the 'users' parameter are not informed about the subscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="subscribecompletion-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">NSNumber</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="subscribecompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribe(\_:completion:) [#unsubscribecompletion]
+
+<a className="sdk-reference-permalink" href="#unsubscribecompletion" aria-label="Copy link to unsubscribe(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;unsubscribe(_&#160;users:&#160;\[<span className="sdk-reference-token-type">NSNumber</span>\],&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?)
+
+</div>
+
+Unsubscribes from other user(s) information and status changes.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didUnsubscribe:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidunsubscribe)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other logged in clients (of the current user) can be informed about
+the unsubscription via
+the [VIMessengerDelegate.messenger(_:didUnsubscribe:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidunsubscribe) event.
+User(s) specified in the 'users' parameter are not informed about the unsubscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribecompletion-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">NSNumber</span>\]</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribecompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribeFromAll(completion:) [#unsubscribefromall]
+
+<a className="sdk-reference-permalink" href="#unsubscribefromall" aria-label="Copy link to unsubscribeFromAll(completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;unsubscribeFromAll(completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?)
+
+</div>
+
+Unsubscribes from all subscriptions.
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didUnsubscribe:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidunsubscribe)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other logged in clients (of the current user) can be informed about
+the unsubscription via
+the [VIMessengerDelegate.messenger(_:didUnsubscribe:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidunsubscribe) event.
+Other users are not informed about the unsubscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribefromall-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### me [#me]
+
+<a className="sdk-reference-permalink" href="#me" aria-label="Copy link to me" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;me:&#160;<span className="sdk-reference-token-type">String</span>?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Voximplant user identifier for the current user (e.g., 'username@appname.accname'),
+or nil if the client is not logged in.

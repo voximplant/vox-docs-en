@@ -1,0 +1,261 @@
+---
+title: "HardwareEvents"
+subtitle: "Web SDK v4 API reference"
+---
+
+Events that are triggered when hardware device is added/removed/updated.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">const</span>&#160;<span className="sdk-reference-token-member">HardwareEvents</span>
+
+</div>
+
+## Events
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### BeforeMediaRendererRemoved [#beforemediarendererremoved]
+
+<a className="sdk-reference-permalink" href="#beforemediarendererremoved" aria-label="Copy link to BeforeMediaRendererRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered before the local video or audio streaming is stopped. E.g., before local video or screen sharing is stopped.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="beforemediarendererremoved-parameter-renderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**renderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MediaRenderer](/api-reference/websdk4/voximplant/mediarenderer)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Media renderer that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### DevicesUpdated [#devicesupdated]
+
+<a className="sdk-reference-permalink" href="#devicesupdated" aria-label="Copy link to DevicesUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when an external device is connected or disconnected or when a default device changes.
+Devices that can trigger the event: microphones, video camera and sound output. Based on browser's
+[devicechange](https://caniuse.com/mdn-api_mediadevices_devicechange_event) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="devicesupdated-parameter-audioinputdevices">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioInputDevices** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioSourceInfo](/api-reference/websdk4/voximplant/audiosourceinfo)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of currently available audio input devices, such as microphones
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="devicesupdated-parameter-audiooutputdevices">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioOutputDevices** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioSourceInfo](/api-reference/websdk4/voximplant/audiosourceinfo)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of currently available audio output devices, such as speakers or headphones
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="devicesupdated-parameter-videoinputdevices">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoInputDevices** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoSourceInfo](/api-reference/websdk4/voximplant/videosourceinfo)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of currently available video input devices, such as cameras
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MediaRendererAdded [#mediarendereradded]
+
+<a className="sdk-reference-permalink" href="#mediarendereradded" aria-label="Copy link to MediaRendererAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a new audio or video renderer added, such as local video or screen sharing.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="mediarendereradded-parameter-renderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**renderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MediaRenderer](/api-reference/websdk4/voximplant/mediarenderer)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Media renderer that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MediaRendererRemoved [#mediarendererremoved]
+
+<a className="sdk-reference-permalink" href="#mediarendererremoved" aria-label="Copy link to MediaRendererRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the local video or audio streaming is stopped. E.g., when the local video or screen sharing is stopped.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="mediarendererremoved-parameter-renderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**renderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MediaRenderer](/api-reference/websdk4/voximplant/mediarenderer)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Media renderer that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MediaRendererUpdated [#mediarendererupdated]
+
+<a className="sdk-reference-permalink" href="#mediarendererupdated" aria-label="Copy link to MediaRendererUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the local video or audio streaming is updated. E.g., when the local video or screen sharing is stopped.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="mediarendererupdated-parameter-renderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**renderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MediaRenderer](/api-reference/websdk4/voximplant/mediarenderer)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Media renderer that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="mediarendererupdated-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MediaRendererKind](/api-reference/websdk4/voximplant/mediarendererkind)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Media renderer type, such as audio, video, or screen sharing
+
+</div>
+
+</div>
+
+</div>

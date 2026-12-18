@@ -1,0 +1,1127 @@
+---
+title: "Call"
+subtitle: "Web SDK v5 API reference"
+---
+
+Interface that represents a call and provides the API to manage it.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">Call</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEvent](/api-reference/websdk5/call/callevents/callevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/websdk5/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEvent](/api-reference/websdk5/call/callevents/callevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/websdk5/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### addStream [#addstream]
+
+<a className="sdk-reference-permalink" href="#addstream" aria-label="Copy link to addStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addStream</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts sending an audio or video stream to the call.
+
+If a video stream is added to a call that was originally started as audio only,
+the remote participant receives the [CallEvent.CallUpgrade](/api-reference/websdk5/call/callevents/callevent#callupgrade) event
+and can accept or reject the request to switch the call to video.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/api-reference/websdk5/call/callstate#failed),
+[CallState.Disconnecting](/api-reference/websdk5/call/callstate#disconnecting), or [CallState.Disconnected](/api-reference/websdk5/call/callstate#disconnected) state
+- [StreamTypeMismatchError](/api-reference/websdk5/core/sharederrors/streamtypemismatcherror) — if the stream is of the [StreamType.ScreenVideo](/api-reference/websdk5/stream/streamtype#screenvideo) type
+- [CallOnHoldError](/api-reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
+- [InactiveStreamError](/api-reference/websdk5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+- [StreamUpdateFailedError](/api-reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addstream-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio or video stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">answer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">settings</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallSettings](/api-reference/websdk5/call/callsettings)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Answers the call. This method should be used only for incoming calls.
+
+Calling this method initiates the connection process. One of the following events
+is triggered as a result:
+- [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) is triggered when the call connects successfully.
+- [CallEvent.Failed](/api-reference/websdk5/call/callevents/callevent#failed) is triggered if the call fails to connect.
+
+Returns a promise that is resolved if the call connection process has started successfully. A resolved promise
+does not mean that the call is connected. You should subscribe to [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) to be
+notified that the call is established.
+
+**Throws**
+
+- [CallWrongDirectionError](/api-reference/websdk5/call/errors/callwrongdirectionerror) — if the method is called for an outgoing call
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is in a state different from [CallState.Created](/api-reference/websdk5/call/callstate#created) or [CallState.Reconnecting](/api-reference/websdk5/call/callstate#reconnecting)
+- [CallInternalError](/api-reference/websdk5/call/errors/callinternalerror) — if the operation has failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-settings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**settings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallSettings](/api-reference/websdk5/call/callsettings)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers, etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hangup</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Terminates the call.
+
+The following events are triggered depending on the call state:
+- [CallEvent.Disconnected](/api-reference/websdk5/call/callevents/callevent#disconnected) is triggered on this call.
+- [CallEvent.Disconnected](/api-reference/websdk5/call/callevents/callevent#disconnected) is triggered on the remote participant side if the call has connected.
+- [CallEvent.Disconnected](/api-reference/websdk5/call/callevents/callevent#disconnected) is triggered on the callee side if an outgoing call is still connecting.
+- [CallEvent.Failed](/api-reference/websdk5/call/callevents/callevent#failed) is triggered on the caller side if an incoming call has not been answered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to send to the Voximplant Cloud.
+Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hold</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Holds or unholds the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/api-reference/websdk5/call/callstate#connected) state
+- [CallOnHoldError](/api-reference/websdk5/call/errors/callonholderror) on the attempt to hold the call that is already on hold
+- [CallNotOnHoldError](/api-reference/websdk5/call/errors/callnotonholderror) on the attempt to resume the call that is currently not on hold
+- [CallInternalError](/api-reference/websdk5/call/errors/callinternalerror) — if the operation has failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to hold or unhold the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### muteMicrophone [#mutemicrophone]
+
+<a className="sdk-reference-permalink" href="#mutemicrophone" aria-label="Copy link to muteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">muteMicrophone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Mutes the audio in the call.
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">reject</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">rejectMode</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RejectMode](/api-reference/websdk5/call/rejectmode)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects an incoming call.
+
+Calling this method terminates the incoming call attempt. The following events are triggered as a result:
+- [CallEvent.Disconnected](/api-reference/websdk5/call/callevents/callevent#disconnected) is triggered on the callee side.
+- [CallEvent.Failed](/api-reference/websdk5/call/callevents/callevent#failed) is triggered on the caller side.
+
+**Throws**
+
+[CallWrongDirectionError](/api-reference/websdk5/call/errors/callwrongdirectionerror) If the method is called for an outgoing call
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-rejectmode">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**rejectMode** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[RejectMode](/api-reference/websdk5/call/rejectmode)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call rejection mode
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to send to the Voximplant Cloud.
+Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEvent](/api-reference/websdk5/call/callevents/callevent)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/websdk5/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a previously registered handler for the specified event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEvent](/api-reference/websdk5/call/callevents/callevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnyCallEvent](/api-reference/websdk5/call/callevents/anycallevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function to remove from the event target
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeStream [#removestream]
+
+<a className="sdk-reference-permalink" href="#removestream" aria-label="Copy link to removeStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeStream</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops sending audio or video stream to the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/api-reference/websdk5/call/callstate#failed),
+[CallState.Disconnecting](/api-reference/websdk5/call/callstate#disconnecting), or [CallState.Disconnected](/api-reference/websdk5/call/callstate#disconnected) state
+- [StreamTypeMismatchError](/api-reference/websdk5/core/sharederrors/streamtypemismatcherror) — if the stream is of the [StreamType.ScreenAudio](/api-reference/websdk5/stream/streamtype#screenaudio) or [StreamType.ScreenVideo](/api-reference/websdk5/stream/streamtype#screenvideo) type
+- [CallOnHoldError](/api-reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
+- [StreamUpdateFailedError](/api-reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removestream-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### replaceStream [#replacestream]
+
+<a className="sdk-reference-permalink" href="#replacestream" aria-label="Copy link to replaceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">replaceStream</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">oldStream</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Replaces the local audio or video stream that is currently being sent to the call with another local audio or video stream.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is in the [CallState.Failed](/api-reference/websdk5/call/callstate#failed),
+[CallState.Disconnecting](/api-reference/websdk5/call/callstate#disconnecting), or [CallState.Disconnected](/api-reference/websdk5/call/callstate#disconnected) state
+- [StreamTypeMismatchError](/api-reference/websdk5/core/sharederrors/streamtypemismatcherror) — if the stream is of [StreamType.ScreenAudio](/api-reference/websdk5/stream/streamtype#screenaudio) or [StreamType.ScreenVideo](/api-reference/websdk5/stream/streamtype#screenvideo) type
+- [InactiveStreamError](/api-reference/websdk5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+- [StreamUpdateFailedError](/api-reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="replacestream-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New local stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="replacestream-parameter-oldstream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**oldStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Stream to replace
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendDTMF [#senddtmf]
+
+<a className="sdk-reference-permalink" href="#senddtmf" aria-label="Copy link to sendDTMF" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendDTMF</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">tones</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends DTMF(s) within the call.
+
+**Throws**
+
+[InvalidArgumentsError](/api-reference/websdk5/core/sharederrors/invalidargumentserror) if the tones parameter is an empty string
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="senddtmf-parameter-tones">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**tones** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+DTMF(s)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendInfo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">mimeType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#36;&#123;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">/</span><span className="sdk-reference-token-punctuation">&#36;&#123;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">body</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends an INFO message within the call.
+
+**Throws**
+
+[InvalidMimeTypeError](/api-reference/websdk5/core/sharederrors/invalidmimetypeerror) if the provided mimeType is in an invalid format
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#36;&#123;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">/</span><span className="sdk-reference-token-punctuation">&#36;&#123;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of the info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom string data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with the message.
+Names should begin with “X-” to be processed by the SDK.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendMessage</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">message</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends a message within the call.
+
+Implemented atop of SIP INFO for communication between the call endpoint and the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### start [#start]
+
+<a className="sdk-reference-permalink" href="#start" aria-label="Copy link to start" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">start</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts the call. This method should be used only for outgoing calls.
+
+Calling this method initiates the call setup. The following events may be triggered as a result:
+- [CallEvent.StartRinging](/api-reference/websdk5/call/callevents/callevent#startringing) is triggered when the remote participant's device starts ringing.
+- [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) is triggered when the call connects successfully.
+- [CallEvent.Failed](/api-reference/websdk5/call/callevents/callevent#failed) is triggered if the call fails to connect, including when the callee rejects the call.
+
+Returns a promise that is resolved if the call connection process has started successfully. A resolved promise
+does not mean that the call is connected. You should subscribe to [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) to be
+notified that the call is established.
+
+**Throws**
+
+- [CallWrongDirectionError](/api-reference/websdk5/call/errors/callwrongdirectionerror) — if the method is called for an incoming call
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is in a state different from [CallState.Created](/api-reference/websdk5/call/callstate#created) or [CallState.Reconnecting](/api-reference/websdk5/call/callstate#reconnecting)
+
+<div className="sdk-reference-member-title">
+
+### startScreenSharing [#startscreensharing]
+
+<a className="sdk-reference-permalink" href="#startscreensharing" aria-label="Copy link to startScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">startScreenSharing</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalScreenSharingStream](/api-reference/websdk5/stream/localscreensharingstream)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts sending a screen sharing stream to the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/api-reference/websdk5/call/callstate#connected) state
+- [CallOnHoldError](/api-reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
+- [InactiveStreamError](/api-reference/websdk5/core/sharederrors/inactivestreamerror) — if the stream is not [active](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active)
+- [StreamUpdateFailedError](/api-reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed or the screen sharing is already being sent to the call
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalScreenSharingStream](/api-reference/websdk5/stream/localscreensharingstream)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of screen sharing streams
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopScreenSharing [#stopscreensharing]
+
+<a className="sdk-reference-permalink" href="#stopscreensharing" aria-label="Copy link to stopScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopScreenSharing</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops sending a screen sharing stream to the call.
+
+Returns a promise that is resolved when the operation is completed.
+
+**Throws**
+
+- [CallWrongStateError](/api-reference/websdk5/call/errors/callwrongstateerror) — if the call is not in the [CallState.Connected](/api-reference/websdk5/call/callstate#connected) state
+- [CallOnHoldError](/api-reference/websdk5/call/errors/callonholderror) — if the call is currently on hold
+- [StreamUpdateFailedError](/api-reference/websdk5/core/sharederrors/streamupdatefailederror) — if the operation has failed or the screen sharing is not currently being sent
+
+<div className="sdk-reference-member-title">
+
+### toggleMicrophone [#togglemicrophone]
+
+<a className="sdk-reference-permalink" href="#togglemicrophone" aria-label="Copy link to toggleMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">toggleMicrophone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Toggles the audio mute status in the call.
+
+<div className="sdk-reference-member-title">
+
+### unmuteMicrophone [#unmutemicrophone]
+
+<a className="sdk-reference-permalink" href="#unmutemicrophone" aria-label="Copy link to unmuteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unmuteMicrophone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Unmutes the audio in the call.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### destination [#destination]
+
+<a className="sdk-reference-permalink" href="#destination" aria-label="Copy link to destination" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">destination</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Destination that the call has been created with
+
+<div className="sdk-reference-member-title">
+
+### direction [#direction]
+
+<a className="sdk-reference-permalink" href="#direction" aria-label="Copy link to direction" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">direction</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallDirection](/api-reference/websdk5/call/calldirection)</span>
+
+</div>
+
+Call direction
+
+<div className="sdk-reference-member-title">
+
+### duration [#duration]
+
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">duration</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Call duration in milliseconds
+
+<div className="sdk-reference-member-title">
+
+### hasScreenSharing [#hasscreensharing]
+
+<a className="sdk-reference-permalink" href="#hasscreensharing" aria-label="Copy link to hasScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">hasScreenSharing</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the screen sharing sending status and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Call id
+
+<div className="sdk-reference-member-title">
+
+### isMicrophoneMuted [#ismicrophonemuted]
+
+<a className="sdk-reference-permalink" href="#ismicrophonemuted" aria-label="Copy link to isMicrophoneMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isMicrophoneMuted</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the audio mute status and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### isOnHold [#isonhold]
+
+<a className="sdk-reference-permalink" href="#isonhold" aria-label="Copy link to isOnHold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isOnHold</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting whether the call is on hold
+
+<div className="sdk-reference-member-title">
+
+### isVideoEnabled [#isvideoenabled]
+
+<a className="sdk-reference-permalink" href="#isvideoenabled" aria-label="Copy link to isVideoEnabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isVideoEnabled</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that indicates whether the video is enabled and allows observing its changes
+
+<div className="sdk-reference-member-title">
+
+### localStreams [#localstreams]
+
+<a className="sdk-reference-permalink" href="#localstreams" aria-label="Copy link to localStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">localStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">Set</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the array of the local audio and video streams that are currently being sent
+
+<div className="sdk-reference-member-title">
+
+### remoteDisplayName [#remotedisplayname]
+
+<a className="sdk-reference-permalink" href="#remotedisplayname" aria-label="Copy link to remoteDisplayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remoteDisplayName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the call participant user display name and observing its changes.
+
+Null for outgoing calls until the [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) event is triggered.
+
+<div className="sdk-reference-member-title">
+
+### remoteSipUri [#remotesipuri]
+
+<a className="sdk-reference-permalink" href="#remotesipuri" aria-label="Copy link to remoteSipUri" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remoteSipUri</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the call participant sip URI and observing its changes.
+
+Null for outgoing calls until the [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) event is triggered.
+
+<div className="sdk-reference-member-title">
+
+### remoteStreams [#remotestreams]
+
+<a className="sdk-reference-permalink" href="#remotestreams" aria-label="Copy link to remoteStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remoteStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">Set</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[RemoteStream](/api-reference/websdk5/stream/remotestream)</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the array of the remote audio and video streams that are currently being received
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">state</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[CallState](/api-reference/websdk5/call/callstate)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the current call state and observing its changes
+
+<div className="sdk-reference-member-title">
+
+### videoSendingStatus [#videosendingstatus]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.2.0</span></span>
+<a className="sdk-reference-permalink" href="#videosendingstatus" aria-label="Copy link to videoSendingStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">videoSendingStatus</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[VideoSendingStatus](/api-reference/websdk5/call/videosendingstatus)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property indicating the current sending status of the local video stream.
+
+This property holds one of the following values:
+- [VideoSendingStatus.Sending](/api-reference/websdk5/call/videosendingstatus#sending): A local video stream is being sent.
+- [VideoSendingStatus.NotSending](/api-reference/websdk5/call/videosendingstatus#notsending): No local video is being sent.
+- [VideoSendingStatus.Pending](/api-reference/websdk5/call/videosendingstatus#pending): A video stream is currently being added, removed, or replaced via the
+[Call.addStream](/api-reference/websdk5/call/call#addstream), [Call.removeStream](/api-reference/websdk5/call/call#removestream), or [Call.replaceStream](/api-reference/websdk5/call/call#replacestream) API.
+
+The initial status when the call is connected is available in the
+[CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) event payload.

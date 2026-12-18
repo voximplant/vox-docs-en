@@ -12,9 +12,9 @@ Before troubleshooting, verify that your scenario adheres to the architecture de
 
 ## Built-in Logger
 
-In addition to standard console.log(), Voximplant provides the [Logger.write()](/reference/voxengine/logger#write) method to record diagnostic messages directly to the cloud session log.
+In addition to standard console.log(), Voximplant provides the [Logger.write()](/api-reference/voxengine/logger#write) method to record diagnostic messages directly to the cloud session log.
 
-Session logs are saved automatically and can be inspected anytime in the [Call history](/reference/management-api/reference/history) section of the Control Panel. Like native console logging, you can pass strings or serializable objects to [Logger.write()](/reference/voxengine/logger#write) to inspect session state:
+Session logs are saved automatically and can be inspected anytime in the [Call history](/api-reference/management-api/reference/history/get-call-history) section of the Control Panel. Like native console logging, you can pass strings or serializable objects to [Logger.write()](/api-reference/voxengine/logger#write) to inspect session state:
 
 ```javascript title="Logger example"
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {

@@ -1,0 +1,70 @@
+---
+title: "IRetransmitEvent"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents the messenger events for the following methods call result:
+* [IConversation.retransmitEvents(long, long, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#retransmitevents),
+* [IConversation.retransmitEventsFrom(long, int, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#retransmiteventsfrom),
+* [IConversation.retransmitEventsTo(long, int, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#retransmiteventsto)
+
+Extends [IMessengerEvent](/api-reference/androidsdk/messaging/imessengerevent) which provides service information (IM user's ID, action, event type).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IRetransmitEvent
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### getEvents [#getevents]
+
+<a className="sdk-reference-permalink" href="#getevents" aria-label="Copy link to getEvents" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[IMessengerEvent](/api-reference/androidsdk/messaging/imessengerevent)&gt;&#160;<span className="sdk-reference-token-member">getEvents</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the list of the event objects that have been retransmitted.
+
+<div className="sdk-reference-member-title">
+
+### getFromSequence [#getfromsequence]
+
+<a className="sdk-reference-permalink" href="#getfromsequence" aria-label="Copy link to getFromSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getFromSequence</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Returns the event sequence number from which the events have been retransmitted.
+
+<div className="sdk-reference-member-title">
+
+### getToSequence [#gettosequence]
+
+<a className="sdk-reference-permalink" href="#gettosequence" aria-label="Copy link to getToSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getToSequence</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Returns the event sequence number to which the events have been retransmitted.

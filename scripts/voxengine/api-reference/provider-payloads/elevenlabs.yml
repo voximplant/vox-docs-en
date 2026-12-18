@@ -1,0 +1,174 @@
+source:
+  provider: elevenlabs
+  updated: 2026-05-07
+  sourceUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+providerPayloads:
+  ElevenLabs.Agents.UserTranscript:
+    partnerEvent: user_transcript
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Final transcription of user speech
+    sourceChecks:
+      - user_transcript
+      - user_transcription_event
+    fields:
+      - name: type
+        type: '"user_transcript"'
+        optional: false
+        description: Provider-defined field.
+      - name: user_transcription_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: user_transcript
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.AgentResponse:
+    partnerEvent: agent_response
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Agent's text response
+    sourceChecks:
+      - agent_response
+      - agent_response_event
+    fields:
+      - name: type
+        type: '"agent_response"'
+        optional: false
+        description: Provider-defined field.
+      - name: agent_response_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: agent_response
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.AgentResponseCorrection:
+    partnerEvent: agent_response_correction
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Corrected response after interruption
+    sourceChecks:
+      - agent_response_correction
+      - agent_response_correction_event
+    fields:
+      - name: type
+        type: '"agent_response_correction"'
+        optional: false
+        description: Provider-defined field.
+      - name: agent_response_correction_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: agent_response_correction
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.Interruption:
+    partnerEvent: interruption
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: User interrupted agent speech
+    sourceChecks:
+      - interruption
+      - interruption_event
+    fields:
+      - name: type
+        type: '"interruption"'
+        optional: false
+        description: Provider-defined field.
+      - name: interruption_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: interruption
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.ConversationInitiationMetadata:
+    partnerEvent: conversation_initiation_metadata
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Initial connection metadata
+    sourceChecks:
+      - conversation_initiation_metadata
+      - conversation_initiation_metadata_event
+    fields:
+      - name: type
+        type: '"conversation_initiation_metadata"'
+        optional: false
+        description: Provider-defined field.
+      - name: conversation_initiation_metadata_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: conversation_initiation_metadata
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.ClientToolCall:
+    partnerEvent: client_tool_call
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Tool for client to execute
+    sourceChecks:
+      - client_tool_call
+    fields:
+      - name: type
+        type: '"client_tool_call"'
+        optional: false
+        description: Provider-defined field.
+      - name: client_tool_call
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: client_tool_call
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.AgentToolResponse:
+    partnerEvent: agent_tool_response
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Result of agent tool execution
+    sourceChecks:
+      - agent_tool_response
+    fields:
+      - name: type
+        type: '"agent_tool_response"'
+        optional: false
+        description: Provider-defined field.
+      - name: agent_tool_response
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: agent_tool_response
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.Ping:
+    partnerEvent: ping
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Keepalive ping from server
+    sourceChecks:
+      - ping
+      - ping_event
+    fields:
+      - name: type
+        type: '"ping"'
+        optional: false
+        description: Provider-defined field.
+      - name: ping_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: ping
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml
+  ElevenLabs.Agents.InternalTentativeAgentResponse:
+    partnerEvent: internal_tentative_agent_response
+    docsUrl: https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket
+    description: Internal tentative agent response (not for public use)
+    sourceChecks:
+      - internal_tentative_agent_response
+      - tentative_agent_response_internal_event
+    fields:
+      - name: type
+        type: '"internal_tentative_agent_response"'
+        optional: false
+        description: Provider-defined field.
+      - name: tentative_agent_response_internal_event
+        type: unknown
+        optional: false
+        description: Provider-defined field.
+    example:
+      type: internal_tentative_agent_response
+    sourceCheckUrl: https://raw.githubusercontent.com/elevenlabs/packages/f61e7282/packages/types/schemas/agent.asyncapi.yaml

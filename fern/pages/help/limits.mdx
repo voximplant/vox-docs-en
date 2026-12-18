@@ -25,7 +25,7 @@ If high-cost destination restrictions or custom security settings are applied to
 * **Idle sessions without calls**: 
   * Terminated after **60 seconds** if no calls and no ACD requests are active.
   * Terminated after **120 minutes** if no calls are active, but at least one ACD request is in progress.
-* **Outgoing call timeout**: All outgoing call methods ([callConference](/reference/voxengine/voxengine#callconference), [callPSTN](/reference/voxengine/voxengine#callpstn), [callSIP](/reference/voxengine/voxengine#callsip), [callUser](/reference/voxengine/voxengine#calluser), [callUserDirect](/reference/voxengine/voxengine#calluserdirect)) trigger the `CallEvents.Failed` event with error code `408` if there is no answer after 60 seconds.
+* **Outgoing call timeout**: All outgoing call methods ([callConference](/api-reference/voxengine/voxengine#callconference), [callPSTN](/api-reference/voxengine/voxengine#callpstn), [callSIP](/api-reference/voxengine/voxengine#callsip), [callUser](/api-reference/voxengine/voxengine#calluser), [callUserDirect](/api-reference/voxengine/voxengine#calluserdirect)) trigger the `CallEvents.Failed` event with error code `408` if there is no answer after 60 seconds.
 * **Termination behavior**: When the `Terminating` event fires, timers and external resources become unavailable. However, the scenario can make one final HTTP request to notify an external service that the session has ended.
 
 ## Call and media limits
@@ -35,7 +35,7 @@ If high-cost destination restrictions or custom security settings are applied to
   * Use the [Conference](/platform/telephony/conferences) module for large multi-party sessions.
 * **Concurrent progressing calls**: Maximum of 10 simultaneous unanswered ("progressing") calls at any given moment. Excess calls fail with `CallEvents.Failed` (`code: 403`, `reason: "Call limit reached"`).
 * **Media players**: Maximum of 10 active media player instances per session.
-* **In-call messaging payload**: The maximum data size that can be transmitted using [sendInfo](/reference/voxengine/call#sendinfo) or [sendMessage](/reference/voxengine/call#sendmessage) on a Call class instance is 8,192 bytes.
+* **In-call messaging payload**: The maximum data size that can be transmitted using [sendInfo](/api-reference/voxengine/call#sendinfo) or [sendMessage](/api-reference/voxengine/call#sendmessage) on a Call class instance is 8,192 bytes.
 
 ## HTTP and network I/O limits
 
@@ -45,7 +45,7 @@ If high-cost destination restrictions or custom security settings are applied to
 * **Concurrent active SMTP requests**: Maximum of 2 active requests. Additional requests are queued up to the simultaneous limit.
 * **Simultaneous SMTP requests**: Maximum of 10 simultaneous requests (active plus queued). Exceeding this limit throws the `Exceeded the SMTP connection count limit!` exception.
 * **Termination request draining**: Before the `Terminating` event finishes, VoxEngine waits up to 90 seconds for pending HTTP/SMTP requests to complete and execute their callbacks. Any remaining queued requests are dropped silently without executing callbacks.
-* **Incoming WebSockets**: The maximum number of incoming WebSocket connections cannot exceed the number of active calls in the session plus 3 (`calls + 3`). Exceeding this triggers the [NewWebSocketFailed](/reference/voxengine/app-events#newwebsocketfailed) event. Existing connections are not automatically closed when a call ends.
+* **Incoming WebSockets**: The maximum number of incoming WebSocket connections cannot exceed the number of active calls in the session plus 3 (`calls + 3`). Exceeding this triggers the [NewWebSocketFailed](/api-reference/voxengine/app-events#newwebsocketfailed) event. Existing connections are not automatically closed when a call ends.
 
 ## SIP protocol limits
 

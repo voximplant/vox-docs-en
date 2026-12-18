@@ -1,0 +1,112 @@
+---
+title: "CallSettings"
+subtitle: "Android SDK v2 API reference"
+---
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> CallSettings
+
+</div>
+
+<div className="sdk-reference-tags sdk-reference-page-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.6.0</span></div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">customData</span>
+
+</div>
+
+Custom string associated with the call session.
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting)
+event or [Call History](https://voximplant.com/docs/references/httpapi/managing_history#getcallhistory) via HTTP API.
+Maximum size is 200 bytes. Use the [ICall.sendMessage(String)](/api-reference/androidsdk/call/icall#sendmessage) method to pass a string over the limit;
+in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios)
+on your backend
+
+<div className="sdk-reference-member-title">
+
+### enableSimulcast [#enablesimulcast]
+
+<a className="sdk-reference-permalink" href="#enablesimulcast" aria-label="Copy link to enableSimulcast" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">enableSimulcast</span>
+
+</div>
+
+Whether simulcast feature should be enabled in a conference call.
+
+Applicable only for video conference calls.
+
+The default value is false for video conference calls.
+
+<div className="sdk-reference-member-title">
+
+### extraHeaders [#extraheaders]
+
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-member">extraHeaders</span>
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with "X-" to be processed by SDK.
+
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+[VideoCodec](/api-reference/androidsdk/call/videocodec)&#160;<span className="sdk-reference-token-member">preferredVideoCodec</span>
+
+</div>
+
+Preferred video codec for a particular call that this CallSettings are applied to.
+The default value is [VideoCodec.AUTO](/api-reference/androidsdk/call/videocodec#auto).
+Overrides [ClientConfig.preferredVideoCodec](/api-reference/androidsdk/client/clientconfig#preferredvideocodec) global configuration.
+
+<div className="sdk-reference-member-title">
+
+### videoFlags [#videoflags]
+
+<a className="sdk-reference-permalink" href="#videoflags" aria-label="Copy link to videoFlags" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+[VideoFlags](/api-reference/androidsdk/call/videoflags)&#160;<span className="sdk-reference-token-member">videoFlags</span>
+
+</div>
+
+Specifies video settings (send and receive) for a new call. Video is enabled by default.

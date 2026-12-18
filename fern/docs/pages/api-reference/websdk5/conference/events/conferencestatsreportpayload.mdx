@@ -1,0 +1,97 @@
+---
+title: "ConferenceStatsReportPayload"
+subtitle: "Web SDK v5 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">ConferenceStatsReportPayload</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### connection [#connection]
+
+<a className="sdk-reference-permalink" href="#connection" aria-label="Copy link to connection" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">connection</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConnectionStatsReport](/api-reference/websdk5/statistics/connectionstatsreport)</span>
+
+</div>
+
+Media connectivity statistics
+
+<div className="sdk-reference-member-title">
+
+### localAudio [#localaudio]
+
+<a className="sdk-reference-permalink" href="#localaudio" aria-label="Copy link to localAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">localAudio</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalAudioStreamStatsReport](/api-reference/websdk5/statistics/localaudiostreamstatsreport)</span>
+
+</div>
+
+Statistics for all active outgoing audio streams in a conference at the moment of the statistics collection
+
+<div className="sdk-reference-member-title">
+
+### localVideo [#localvideo]
+
+<a className="sdk-reference-permalink" href="#localvideo" aria-label="Copy link to localVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">localVideo</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalVideoStreamStatsReport](/api-reference/websdk5/statistics/localvideostreamstatsreport)</span>
+
+</div>
+
+Statistics for all active outgoing video streams in a conference at the moment of the statistics collection
+
+<div className="sdk-reference-member-title">
+
+### remote [#remote]
+
+<a className="sdk-reference-permalink" href="#remote" aria-label="Copy link to remote" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">remote</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[Endpoint.id](/api-reference/websdk5/conference/endpoint#id)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span>&#160;<span className="sdk-reference-token-param">audio</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RemoteAudioStreamStatsReport](/api-reference/websdk5/statistics/remoteaudiostreamstatsreport)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">video</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RemoteVideoStreamStatsReport](/api-reference/websdk5/statistics/remotevideostreamstatsreport)</span>&#160;<span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Endpoint statistics
+
+<div className="sdk-reference-member-title">
+
+### timestamp [#timestamp]
+
+<a className="sdk-reference-permalink" href="#timestamp" aria-label="Copy link to timestamp" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">timestamp</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Time at which the conference statistics are collected, relative to the UNIX epoch (Jan 1, 1970, UTC), in microseconds.

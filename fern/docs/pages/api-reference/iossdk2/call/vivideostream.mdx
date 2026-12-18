@@ -1,0 +1,162 @@
+---
+title: "VIVideoStream"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that represents the video streams. It may be used to add or remove video renderers.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIVideoStream
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addRenderer(\_:) [#addrenderer]
+
+<a className="sdk-reference-permalink" href="#addrenderer" aria-label="Copy link to addRenderer(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;addRenderer(_&#160;renderer:&#160;<span className="sdk-reference-token-type">RTCVideoRenderer</span>)
+
+</div>
+
+Adds a new video renderer to the video stream. UI elements of VIRTCVideoRenderer type are used to display a local preview or a remote video.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addrenderer-parameter-renderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**renderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">RTCVideoRenderer</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New video renderer to be added
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeAllRenderers() [#removeallrenderers]
+
+<a className="sdk-reference-permalink" href="#removeallrenderers" aria-label="Copy link to removeAllRenderers()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;removeAllRenderers()
+
+</div>
+
+Removes all video renderers associated with the video stream.
+
+<div className="sdk-reference-member-title">
+
+### removeRenderer(\_:) [#removerenderer]
+
+<a className="sdk-reference-permalink" href="#removerenderer" aria-label="Copy link to removeRenderer(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;removeRenderer(_&#160;renderer:&#160;<span className="sdk-reference-token-type">RTCVideoRenderer</span>)
+
+</div>
+
+Removes the previously added video renderer from the video stream. UI elements of VIRTCVideoRenderer type are used to display a local preview or a remote video.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removerenderer-parameter-renderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**renderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">RTCVideoRenderer</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Previously added video renderer
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### renderers [#renderers]
+
+<a className="sdk-reference-permalink" href="#renderers" aria-label="Copy link to renderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;renderers:&#160;<span className="sdk-reference-token-type">Set</span>&lt;<span className="sdk-reference-token-type">AnyHashable</span>&gt;&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Video renderers associated with the stream. UI elements of the VIRTCVideoRenderer type are used to display a local preview or a remote video.
+
+<div className="sdk-reference-member-title">
+
+### streamId [#streamid]
+
+<a className="sdk-reference-permalink" href="#streamid" aria-label="Copy link to streamId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;streamId:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Video stream ID.
+
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;type:&#160;<span className="sdk-reference-token-type">[VIVideoStreamType](/api-reference/iossdk2/call/vivideostreamtype)</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Video stream type.

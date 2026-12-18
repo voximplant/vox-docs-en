@@ -1,0 +1,241 @@
+---
+title: "VIClientSessionDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Delegate that may be used to handle events for the connection to the Voximplant Cloud.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VIClientSessionDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### clientSessionDidConnect(\_:) [#clientsessiondidconnect]
+
+<a className="sdk-reference-permalink" href="#clientsessiondidconnect" aria-label="Copy link to clientSessionDidConnect(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;clientSessionDidConnect(_&#160;client:&#160;<span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span>)
+
+</div>
+
+Triggered after the connection to the Voximplant Cloud has been established successfully.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="clientsessiondidconnect-parameter-client">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**client** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Client instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### clientSessionDidDisconnect(\_:) [#clientsessiondiddisconnect]
+
+<a className="sdk-reference-permalink" href="#clientsessiondiddisconnect" aria-label="Copy link to clientSessionDidDisconnect(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;clientSessionDidDisconnect(_&#160;client:&#160;<span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span>)
+
+</div>
+
+Triggered if the connection to the Voximplant Cloud has been closed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="clientsessiondiddisconnect-parameter-client">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**client** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Client instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### client(\_:sessionDidFailConnectWithError:) [#clientsessiondidfailconnectwitherror]
+
+<a className="sdk-reference-permalink" href="#clientsessiondidfailconnectwitherror" aria-label="Copy link to client(_:sessionDidFailConnectWithError:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;client(_&#160;client:&#160;<span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span>,&#160;sessionDidFailConnectWithError&#160;error:&#160;<span className="sdk-reference-token-type">Error</span>)
+
+</div>
+
+Triggered if the connection to the Voximplant Cloud could not be established.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="clientsessiondidfailconnectwitherror-parameter-client">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**client** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Client instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="clientsessiondidfailconnectwitherror-parameter-error">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**error** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Error</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Occurred error. See [VIConnectivityError.Code](/api-reference/iossdk2/client/viconnectivityerrorcode) for the error list
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### clientSessionDidReconnect(\_:) [#clientsessiondidreconnect]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#clientsessiondidreconnect" aria-label="Copy link to clientSessionDidReconnect(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;clientSessionDidReconnect(_&#160;client:&#160;<span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span>)
+
+</div>
+
+Triggered after the connection to the Voximplant Cloud has been established successfully after a reconnect.
+
+After the client is reconnected, [VIClient.clientState](/api-reference/iossdk2/client/viclient#clientstate) is changed to [VIClientState.loggedIn](/api-reference/iossdk2/client/viclientstate#viclientstateloggedin).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="clientsessiondidreconnect-parameter-client">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**client** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Client instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### clientSessionDidStartReconnecting(\_:) [#clientsessiondidstartreconnecting]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#clientsessiondidstartreconnecting" aria-label="Copy link to clientSessionDidStartReconnecting(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;clientSessionDidStartReconnecting(_&#160;client:&#160;<span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span>)
+
+</div>
+
+Triggered if reconnection to the Voximplant Cloud is started.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="clientsessiondidstartreconnecting-parameter-client">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**client** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIClient](/api-reference/iossdk2/client/viclient)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Client instance
+
+</div>
+
+</div>

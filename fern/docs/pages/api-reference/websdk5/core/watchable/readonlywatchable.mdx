@@ -1,0 +1,227 @@
+---
+title: "ReadonlyWatchable"
+subtitle: "Web SDK v5 API reference"
+---
+
+Basic WebSDK reactive type for immutable structures and primitives, the same as [Watchable](/api-reference/websdk5/core/watchable/overview), but with readonly values.
+Setting a new value is ignored without any error, with only a warn message in the console.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">ReadonlyWatchable</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### clear [#clear]
+
+<a className="sdk-reference-permalink" href="#clear" aria-label="Copy link to clear" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">clear</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Clears all observers for this watchable excluding the ones created with [WatchOptions.clearable](/api-reference/websdk5/core/watchable/watchoptions#clearable): false.
+
+<div className="sdk-reference-member-title">
+
+### reset [#reset]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.4.0</span></span>
+<a className="sdk-reference-permalink" href="#reset" aria-label="Copy link to reset" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">reset</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">value</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sets both [Watchable.value](/api-reference/websdk5/core/watchable/watchable#value) and [Watchable.oldValue](/api-reference/websdk5/core/watchable/watchable#oldvalue) to the given or initial value.
+
+The [Watchable.watch](/api-reference/websdk5/core/watchable/watchable#watch) callback is triggered only when the reset value differs from the current [Watchable.value](/api-reference/websdk5/core/watchable/watchable#value).
+It receives the previous content as its second argument, but [Watchable.oldValue](/api-reference/websdk5/core/watchable/watchable#oldvalue) is already reset.
+
+Does not remove watchers.
+
+Note: Teardown is a common use case, since assigning
+`null`
+ is not enough - the watchable holds a reference to the previous value.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reset-parameter-value">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**value** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">T</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Value to reset to. Defaults to the value the watchable was created with or to the value used in the last reset.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unwatch [#unwatch]
+
+<a className="sdk-reference-permalink" href="#unwatch" aria-label="Copy link to unwatch" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unwatch</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">onValueChangeCallback</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/websdk5/core/watchable/onvaluechangecallback)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops triggering the specified callback on the value change.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unwatch-parameter-onvaluechangecallback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**onValueChangeCallback** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/websdk5/core/watchable/onvaluechangecallback)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Observer that should not be triggered anymore
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### watch [#watch]
+
+<a className="sdk-reference-permalink" href="#watch" aria-label="Copy link to watch" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">watch</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">onValueChangeCallback</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/websdk5/core/watchable/onvaluechangecallback)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[WatchOptions](/api-reference/websdk5/core/watchable/watchoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[UnwatchFunction](/api-reference/websdk5/core/watchable/unwatchfunction)</span>
+
+</div>
+
+Subscribes to the value changes.
+
+When the value is changed, the [OnValueChangeCallback](/api-reference/websdk5/core/watchable/onvaluechangecallback) callback is triggered.
+
+Returns [UnwatchFunction](/api-reference/websdk5/core/watchable/unwatchfunction), to unwatch observable value changes.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="watch-parameter-onvaluechangecallback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**onValueChangeCallback** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/websdk5/core/watchable/onvaluechangecallback)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Observer to be triggered when the value is changed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="watch-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[WatchOptions](/api-reference/websdk5/core/watchable/watchoptions)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Options
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### oldValue [#oldvalue]
+
+<a className="sdk-reference-permalink" href="#oldvalue" aria-label="Copy link to oldValue" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">oldValue</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span>
+
+</div>
+
+Previous value of the observable property
+
+<div className="sdk-reference-member-title">
+
+### value [#value]
+
+<a className="sdk-reference-permalink" href="#value" aria-label="Copy link to value" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">value</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span>
+
+</div>
+
+Current value of the observable property

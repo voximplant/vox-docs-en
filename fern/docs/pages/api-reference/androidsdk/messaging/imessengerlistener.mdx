@@ -1,0 +1,808 @@
+---
+title: "IMessengerListener"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to handle messenger events.
+
+Methods are triggered either on:
+* the current user's side only. The events always triggered only on a client
+where messaging methods are called (unless otherwise specified).
+* or both the current user's and other participants' sides.
+
+See the details in the methods' descriptions.
+
+An executor on which all events are received is specified via
+[Voximplant.getClientInstance(Executor, Context, ClientConfig)](/api-reference/androidsdk/voximplant#getclientinstance).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IMessengerListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### isRead [#isread]
+
+<a className="sdk-reference-permalink" href="#isread" aria-label="Copy link to isRead" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">isRead</span><span className="sdk-reference-token-punctuation">(</span>[IConversationServiceEvent](/api-reference/androidsdk/messaging/iconversationserviceevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered for all clients in the conversation as the result of
+[IConversation.markAsRead(long, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#markasread)
+or analogous methods from other Voximplant SDKs and Messaging API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="isread-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationServiceEvent](/api-reference/androidsdk/messaging/iconversationserviceevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation UUID and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCreateConversation [#oncreateconversation]
+
+<a className="sdk-reference-permalink" href="#oncreateconversation" aria-label="Copy link to onCreateConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCreateConversation</span><span className="sdk-reference-token-punctuation">(</span>[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a conversation is created via
+[IMessenger.createConversation(ConversationConfig, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#createconversation)
+or analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncreateconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEditConversation [#oneditconversation]
+
+<a className="sdk-reference-permalink" href="#oneditconversation" aria-label="Copy link to onEditConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onEditConversation</span><span className="sdk-reference-token-punctuation">(</span>[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the conversation properties have been modified as the result of:
+* [IMessenger.joinConversation(String, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#joinconversation)
+* [IMessenger.leaveConversation(String, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#leaveconversation)
+* [IConversation.update(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#update)
+* [IConversation.addParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#addparticipants)
+* [IConversation.removeParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#removeparticipants)
+* [IConversation.editParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#editparticipants)
+* or analogous methods from other Voximplant SDKs and Messaging API
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oneditconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEditMessage [#oneditmessage]
+
+<a className="sdk-reference-permalink" href="#oneditmessage" aria-label="Copy link to onEditMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onEditMessage</span><span className="sdk-reference-token-punctuation">(</span>[IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a message has been edited via
+[IMessage.update(String, List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessage#update) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation with the changed message.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oneditmessage-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with message data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEditUser [#onedituser]
+
+<a className="sdk-reference-permalink" href="#onedituser" aria-label="Copy link to onEditUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onEditUser</span><span className="sdk-reference-token-punctuation">(</span>[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered as the result of
+[IMessenger.editUser(Map, Map, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#edituser),
+[IMessenger.managePushNotifications(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#managepushnotifications) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for the subscribers of the changed user. Use
+[IMessenger.subscribe(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#subscribe) to subscribe for
+user's changes.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onedituser-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with user data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onError [#onerror]
+
+<a className="sdk-reference-permalink" href="#onerror" aria-label="Copy link to onError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onError</span><span className="sdk-reference-token-punctuation">(</span>[IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if an error occurred as the result of any
+Voximplant Android Messaging API methods call.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onerror-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with error details and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onGetConversation [#ongetconversation]
+
+<a className="sdk-reference-permalink" href="#ongetconversation" aria-label="Copy link to onGetConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onGetConversation</span><span className="sdk-reference-token-punctuation">(</span>[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a conversation description is received as the result of the
+[IMessenger.getConversation(String, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getconversation)
+or [IMessenger.getConversations(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getconversations) methods calls.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ongetconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onGetPublicConversations [#ongetpublicconversations]
+
+<a className="sdk-reference-permalink" href="#ongetpublicconversations" aria-label="Copy link to onGetPublicConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onGetPublicConversations</span><span className="sdk-reference-token-punctuation">(</span>[IConversationListEvent](/api-reference/androidsdk/messaging/iconversationlistevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the list of public conversations UUIDs is received as the result of the
+[IMessenger.getPublicConversations(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getpublicconversations) method call.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ongetpublicconversations-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationListEvent](/api-reference/androidsdk/messaging/iconversationlistevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with public conversations UUIDs and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onGetSubscriptionList [#ongetsubscriptionlist]
+
+<a className="sdk-reference-permalink" href="#ongetsubscriptionlist" aria-label="Copy link to onGetSubscriptionList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onGetSubscriptionList</span><span className="sdk-reference-token-punctuation">(</span>[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered as the result of the [IMessenger.getSubscriptionList(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getsubscriptionlist)
+method call.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ongetsubscriptionlist-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with subscription data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onGetUser [#ongetuser]
+
+<a className="sdk-reference-permalink" href="#ongetuser" aria-label="Copy link to onGetUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onGetUser</span><span className="sdk-reference-token-punctuation">(</span>[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered as the result of:
+* [IMessenger.getUser(long, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getuser)
+* [IMessenger.getUser(String, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getuser_2)
+* [IMessenger.getUsersByIMId(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getusersbyimid)
+* [IMessenger.getUsersByName(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getusersbyname)
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ongetuser-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IUserEvent](/api-reference/androidsdk/messaging/iuserevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with user data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoveConversation [#onremoveconversation]
+
+<a className="sdk-reference-permalink" href="#onremoveconversation" aria-label="Copy link to onRemoveConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onRemoveConversation</span><span className="sdk-reference-token-punctuation">(</span>[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a conversation has been removed.
+
+Note that removing is possible via Voximplant Messaging API only.
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremoveconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationEvent](/api-reference/androidsdk/messaging/iconversationevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoveMessage [#onremovemessage]
+
+<a className="sdk-reference-permalink" href="#onremovemessage" aria-label="Copy link to onRemoveMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onRemoveMessage</span><span className="sdk-reference-token-punctuation">(</span>[IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a message has been removed from a conversation via
+[IMessage.remove(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessage#remove) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation with the deleted message.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremovemessage-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with message data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRetransmitEvents [#onretransmitevents]
+
+<a className="sdk-reference-permalink" href="#onretransmitevents" aria-label="Copy link to onRetransmitEvents" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onRetransmitEvents</span><span className="sdk-reference-token-punctuation">(</span>[IRetransmitEvent](/api-reference/androidsdk/messaging/iretransmitevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered as the result of the following methods calls on some conversation
+for this SDK instance:
+* [IConversation.retransmitEvents(long, long, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#retransmitevents),
+* [IConversation.retransmitEventsFrom(long, int, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#retransmiteventsfrom),
+* [IConversation.retransmitEventsTo(long, int, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#retransmiteventsto)
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onretransmitevents-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IRetransmitEvent](/api-reference/androidsdk/messaging/iretransmitevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with retransmitted events and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onSendMessage [#onsendmessage]
+
+<a className="sdk-reference-permalink" href="#onsendmessage" aria-label="Copy link to onSendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onSendMessage</span><span className="sdk-reference-token-punctuation">(</span>[IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a new message has been sent to a conversation via
+[IConversation.sendMessage(String, List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#sendmessage) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsendmessage-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with message data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onSetStatus [#onsetstatus]
+
+<a className="sdk-reference-permalink" href="#onsetstatus" aria-label="Copy link to onSetStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onSetStatus</span><span className="sdk-reference-token-punctuation">(</span>[IStatusEvent](/api-reference/androidsdk/messaging/istatusevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a user status has been changed via
+[IMessenger.setStatus(boolean, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#setstatus) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for the subscribers of the changed user. Use
+[IMessenger.subscribe(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#subscribe) to subscribe for
+a user's changes.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsetstatus-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IStatusEvent](/api-reference/androidsdk/messaging/istatusevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with user status data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onSubscribe [#onsubscribe]
+
+<a className="sdk-reference-permalink" href="#onsubscribe" aria-label="Copy link to onSubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onSubscribe</span><span className="sdk-reference-token-punctuation">(</span>[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered as the result of
+[IMessenger.subscribe(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#subscribe) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered on all logged in clients of the current user
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsubscribe-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with subscription data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onTyping [#ontyping]
+
+<a className="sdk-reference-permalink" href="#ontyping" aria-label="Copy link to onTyping" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onTyping</span><span className="sdk-reference-token-punctuation">(</span>[IConversationServiceEvent](/api-reference/androidsdk/messaging/iconversationserviceevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if some user is typing text in a conversation. Information about typing is
+received via [IConversation.typing(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#typing) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation where typing is performing.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="ontyping-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[IConversationServiceEvent](/api-reference/androidsdk/messaging/iconversationserviceevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation UUID and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onUnsubscribe [#onunsubscribe]
+
+<a className="sdk-reference-permalink" href="#onunsubscribe" aria-label="Copy link to onUnsubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onUnsubscribe</span><span className="sdk-reference-token-punctuation">(</span>[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered as the result of
+[IMessenger.unsubscribe(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#unsubscribe),
+[IMessenger.unsubscribeFromAll(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#unsubscribefromall) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered on all logged in clients of the current user.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onunsubscribe-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type">[ISubscriptionEvent](/api-reference/androidsdk/messaging/isubscriptionevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with subscription data and service information
+
+</div>
+
+</div>

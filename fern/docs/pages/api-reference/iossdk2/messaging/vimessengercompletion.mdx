@@ -1,0 +1,87 @@
+---
+title: "VIMessengerCompletion"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that represents a completion handler that is used to get results of
+methods such as
+[VIConversation.update(completion:)](/api-reference/iossdk2/messaging/viconversation#update),
+[VIMessenger.getUserByName(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getuserbynamecompletion), etc.
+
+A queue on which all events are received is specified via
+[VIClient(delegateQueue:)](/api-reference/iossdk2/client/viclient#initwithdelegatequeue).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIMessengerCompletion
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### init(success:failure:) [#successfailure]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-static">Static</span></span>
+<a className="sdk-reference-permalink" href="#successfailure" aria-label="Copy link to init(success:failure:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">init</span>(success:&#160;@escaping&#160;(<span className="sdk-reference-token-type">ObjectType</span>)&#160;-&gt;&#160;<span className="sdk-reference-token-type">Void</span>,&#160;failure:&#160;@escaping&#160;(<span className="sdk-reference-token-type">[VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)</span>)&#160;-&gt;&#160;<span className="sdk-reference-token-type">Void</span>)&#160;->&#160;<span className="sdk-reference-token-type">Self</span>
+
+</div>
+
+Creates completion handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="successfailure-parameter-success">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**success** <span className="sdk-reference-field-type">@escaping&#160;(<span className="sdk-reference-token-type">ObjectType</span>)&#160;-&gt;&#160;<span className="sdk-reference-token-type">Void</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Triggered when a method call with the specified completion handler is successfully completed.
+ObjectType depends on the called method, e.g., it is [VIUserEvent](/api-reference/iossdk2/messaging/viuserevent) if [VIMessenger.getUserByIMId(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getuserbyimidcompletion)
+is called
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="successfailure-parameter-failure">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**failure** <span className="sdk-reference-field-type">@escaping&#160;(<span className="sdk-reference-token-type">[VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)</span>)&#160;-&gt;&#160;<span className="sdk-reference-token-type">Void</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Triggered when an error occurred as the method call result
+with the specified completion handler
+
+</div>
+
+</div>

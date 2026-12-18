@@ -1,0 +1,192 @@
+---
+title: "VIUser"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that represents user information. Voximplant users are created via
+[the Voximplant control panel](https://manage.voximplant.com/#addUser)
+or
+[HTTP API](https://voximplant.com/docs/references/httpapi/managing_users#adduser).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIUser
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### conversationList [#conversationlist]
+
+<a className="sdk-reference-permalink" href="#conversationlist" aria-label="Copy link to conversationList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;conversationList:&#160;\[<span className="sdk-reference-token-type">NSString</span>\]?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Array of UUIDs of the conversations that the user currently belongs to.
+
+Can be empty array if user does not belong to any conversation or nil if this property is accessed
+__not__ for the current user.
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;customData:&#160;\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Specified user's public custom data available to all users.
+
+A custom data can be set via the
+[VIMessenger.editUser(withCustomData:privateCustomData:completion:)](/api-reference/iossdk2/messaging/vimessenger#edituserwithcustomdataprivatecustomdatacompletion) method.
+
+<div className="sdk-reference-member-title">
+
+### isDeleted [#deleted]
+
+<a className="sdk-reference-permalink" href="#deleted" aria-label="Copy link to isDeleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isDeleted:&#160;<span className="sdk-reference-token-type">Bool</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Whether the user is deleted.
+
+<div className="sdk-reference-member-title">
+
+### displayName [#displayname]
+
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;displayName:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+User's display name which is specified during user creation via
+[the Voximplant control panel](https://manage.voximplant.com/#addUser)
+or
+[HTTP API](https://voximplant.com/docs/references/httpapi/managing_users#adduser).
+
+The display name is available to all users.
+
+<div className="sdk-reference-member-title">
+
+### imId [#imid]
+
+<a className="sdk-reference-permalink" href="#imid" aria-label="Copy link to imId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;imId:&#160;<span className="sdk-reference-token-type">NSNumber</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+IM unique ID that is used to identify users in events and
+specify in user-related methods.
+
+<div className="sdk-reference-member-title">
+
+### leaveConversationList [#leaveconversationlist]
+
+<a className="sdk-reference-permalink" href="#leaveconversationlist" aria-label="Copy link to leaveConversationList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;leaveConversationList:&#160;\[<span className="sdk-reference-token-type">NSString</span>\]?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Array of UUIDs for the conversations that:
+- the user belonged to, but currently is not participating in
+- are not removed
+
+Can be an empty array if a user has not left any conversation or nil if this property is accessed
+__not__ for the current user.
+
+<div className="sdk-reference-member-title">
+
+### name [#name]
+
+<a className="sdk-reference-permalink" href="#name" aria-label="Copy link to name" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;name:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Voximplant user identifier, for example 'username@appname.accname'.
+
+<div className="sdk-reference-member-title">
+
+### notifications [#notifications]
+
+<a className="sdk-reference-permalink" href="#notifications" aria-label="Copy link to notifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;notifications:&#160;\[<span className="sdk-reference-token-type">[VIMessengerNotification](/api-reference/iossdk2/messaging/vimessengernotification)</span>\]?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Array of messenger notifications that the current user is subscribed to.
+
+Note that if the property is accessed __not__ for the current user, the result is nil.
+
+<div className="sdk-reference-member-title">
+
+### privateCustomData [#privatecustomdata]
+
+<a className="sdk-reference-permalink" href="#privatecustomdata" aria-label="Copy link to privateCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;privateCustomData:&#160;\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Private custom data available only to the current user.
+
+Value of this property is nil if this property is accessed
+__not__ for the current user.

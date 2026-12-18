@@ -1,0 +1,259 @@
+---
+title: "VideoStream"
+subtitle: "Android SDK v3 API reference"
+---
+
+Class that [LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream) and [RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream) extend.
+
+Adds and removes video renderers.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> VideoStream
+
+</div>
+
+## Nested types
+
+<div className="sdk-reference-index">
+
+### Interfaces
+
+- [RendererCallback](/api-reference/androidsdk3/android/sdk/calls/videostream/renderercallback)
+- [OnSizeChangedCallback](/api-reference/androidsdk3/android/sdk/calls/videostream/onsizechangedcallback)
+
+### Enumerations
+
+- [Error](/api-reference/androidsdk3/android/sdk/calls/videostream/error)
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addVideoRenderer [#addvideorenderer]
+
+<a className="sdk-reference-permalink" href="#addvideorenderer" aria-label="Copy link to addVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> addVideoRenderer(videoSink: VideoSink, scaleType: [RenderScaleType](/api-reference/androidsdk3/android/sdk/calls/renderscaletype), callback: [RendererCallback](/api-reference/androidsdk3/android/sdk/calls/videostream/renderercallback)): Unit
+
+</div>
+
+Adds a video renderer.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-videosink">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoSink** <span className="sdk-reference-field-type">VideoSink</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+`SurfaceViewRenderer` or `TextureViewRenderer`
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-scaletype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**scaleType** <span className="sdk-reference-field-type">[RenderScaleType](/api-reference/androidsdk3/android/sdk/calls/renderscaletype)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Scale type for the video renderer
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-callback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callback** <span className="sdk-reference-field-type">[RendererCallback](/api-reference/androidsdk3/android/sdk/calls/videostream/renderercallback)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Callback invoked once the video renderer starts or fails to start
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeAllVideoRenderers [#removeallvideorenderers]
+
+<a className="sdk-reference-permalink" href="#removeallvideorenderers" aria-label="Copy link to removeAllVideoRenderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> removeAllVideoRenderers(): Unit
+
+</div>
+
+Removes all video renderers.
+
+<div className="sdk-reference-member-title">
+
+### removeVideoRenderer [#removevideorenderer]
+
+<a className="sdk-reference-permalink" href="#removevideorenderer" aria-label="Copy link to removeVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> removeVideoRenderer(videoSink: VideoSink): Unit
+
+</div>
+
+Removes a previously added video renderer.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removevideorenderer-parameter-videosink">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoSink** <span className="sdk-reference-field-type">VideoSink</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+`SurfaceViewRenderer` or `TextureViewRenderer`
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### toString [#tostring]
+
+<a className="sdk-reference-permalink" href="#tostring" aria-label="Copy link to toString" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> toString(): String
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> id: String
+
+</div>
+
+Video stream ID.
+
+<div className="sdk-reference-member-title">
+
+### onSizeChangedCallback [#onsizechangedcallback]
+
+<a className="sdk-reference-permalink" href="#onsizechangedcallback" aria-label="Copy link to onSizeChangedCallback" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> onSizeChangedCallback: [OnSizeChangedCallback](/api-reference/androidsdk3/android/sdk/calls/videostream/onsizechangedcallback)?
+
+</div>
+
+Callback invoked when the video frame size changes.
+
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> type: [VideoStreamType](/api-reference/androidsdk3/android/sdk/calls/videostreamtype)
+
+</div>
+
+Video stream type.
+
+<div className="sdk-reference-member-title">
+
+### videoRenderers [#videorenderers]
+
+<a className="sdk-reference-permalink" href="#videorenderers" aria-label="Copy link to videoRenderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> videoRenderers: List&lt;VideoSink&gt;
+
+</div>
+
+Video renderers currently attached to this stream.

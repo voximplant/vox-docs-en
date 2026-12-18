@@ -1,0 +1,93 @@
+---
+title: "CallUpgradePayload"
+subtitle: "Web SDK v5 API reference"
+---
+
+If neither [CallUpgradePayload.accept](/api-reference/websdk5/call/callevents/callupgradepayload#accept) nor [CallUpgradePayload.reject](/api-reference/websdk5/call/callevents/callupgradepayload#reject)
+is called within 8 seconds, the request is automatically rejected.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">CallUpgradePayload</span>
+
+</div>
+
+<div className="sdk-reference-tags sdk-reference-page-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.2.0</span></div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### accept [#accept]
+
+<a className="sdk-reference-permalink" href="#accept" aria-label="Copy link to accept" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">accept</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Accepts the call upgrade request and enables video receiving for the call.
+
+To also send local video, use [Call.addStream](/api-reference/websdk5/call/call#addstream) after accepting.
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">reject</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects the call upgrade request.
+
+The call continues as audio only.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### callId [#callid]
+
+<a className="sdk-reference-permalink" href="#callid" aria-label="Copy link to callId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">callId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Call id
+
+<div className="sdk-reference-member-title">
+
+### upgradeStatus [#upgradestatus]
+
+<a className="sdk-reference-permalink" href="#upgradestatus" aria-label="Copy link to upgradeStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">upgradeStatus</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[CallUpgradeStatus](/api-reference/websdk5/call/callupgradestatus)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that reflects the current state of the call upgrade request.
+
+Initially set to [CallUpgradeStatus.Pending](/api-reference/websdk5/call/callupgradestatus#pending).

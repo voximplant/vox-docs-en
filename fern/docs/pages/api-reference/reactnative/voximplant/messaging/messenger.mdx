@@ -1,0 +1,804 @@
+---
+title: "Messenger"
+subtitle: "React Native SDK v1 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Messenger</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### createConversation [#createconversation]
+
+<a className="sdk-reference-permalink" href="#createconversation" aria-label="Copy link to createConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">createConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">conversationConfig</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConversationConfig](/api-reference/reactnative/voximplant/messaging/conversationconfig)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.CreateConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#createconversation)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Creates a new conversation with the extended configuration.Other parties of the conversation (online participants and logged in clients) can be informed about
+the conversation creation via the [MessengerEventTypes.CreateConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#createconversation).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createconversation-parameter-conversationconfig">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationConfig** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConversationConfig](/api-reference/reactnative/voximplant/messaging/conversationconfig)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+ConversationConfig instance with extended conversation parameters
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### editUser [#edituser]
+
+<a className="sdk-reference-permalink" href="#edituser" aria-label="Copy link to editUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">editUser</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">customData</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">privateCustomData</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.EditUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#edituser)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Edits the current user information.Other users that are subscribed to the user can be informed about the editing via the
+[MessengerEventTypes.EditUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#edituser) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New custom data.
+If null, previously set custom data is not to be changed. If empty object, previously set custom data is removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-privatecustomdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**privateCustomData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New private custom data.
+If null, previously set private custom data is not to be changed. If empty object, previously set private custom data is removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getConversation [#getconversation]
+
+<a className="sdk-reference-permalink" href="#getconversation" aria-label="Copy link to getConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">uuid</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getconversation)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets a conversation by its UUID.It is possible if:
+- the user that calls the method is/has been a participant of this conversation
+- the conversation is an available public conversation (see [Messenger.getPublicConversations](/api-reference/reactnative/voximplant/messaging/messenger#getpublicconversations))
+
+Only the client that called the method can be informed about getting conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getConversations [#getconversations]
+
+<a className="sdk-reference-permalink" href="#getconversations" aria-label="Copy link to getConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getConversations</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">uuids</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getconversation)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets the multiple conversations by the list of UUIDs. Maximum 30 conversations.It is possible if:
+- the user that calls the method is/has been a participant of this conversation
+- the conversation is an available public conversation (see [Messenger#getPublicConversations])
+
+Only the client that called the method can be informed about getting conversations.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversations-parameter-uuids">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuids** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of UUIDs. Maximum 30 conversations.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getMe [#getme]
+
+<a className="sdk-reference-permalink" href="#getme" aria-label="Copy link to getMe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getMe</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Gets the full Voximplant user identifier, for example 'username@appname.accname', for the current user.
+
+<div className="sdk-reference-member-title">
+
+### getPublicConversations [#getpublicconversations]
+
+<a className="sdk-reference-permalink" href="#getpublicconversations" aria-label="Copy link to getPublicConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getPublicConversations</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetPublicConversations](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getpublicconversations)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets all public conversations ([Conversation.publicJoin](/api-reference/reactnative/voximplant/messaging/conversation#publicjoin) is true).It is possible to get all public conversations (UUIDs) that have been created by:
+- the current user
+- other users of the same child account
+- users of the main Voximplant developer account
+
+Only the client that called the method can be informed about getting public conversations UUIDs.
+
+<div className="sdk-reference-member-title">
+
+### getSubscriptions [#getsubscriptions]
+
+<a className="sdk-reference-permalink" href="#getsubscriptions" aria-label="Copy link to getSubscriptions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getSubscriptions</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetSubscriptions](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getsubscriptions)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets all current subscriptions, i.e., the array of users the current user is subscribed to.Only the client that called the method can be informed about getting subscriptions.
+
+<div className="sdk-reference-member-title">
+
+### getUserByIMId [#getuserbyimid]
+
+<a className="sdk-reference-permalink" href="#getuserbyimid" aria-label="Copy link to getUserByIMId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getUserByIMId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">userId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getuser)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets information for the user specified by the IM user id.It is possible to get any user of the main Voximplant developer account or its child accounts.
+
+Only the client that called the method can be informed about getting user information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbyimid-parameter-userid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**userId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM User id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUserByName [#getuserbyname]
+
+<a className="sdk-reference-permalink" href="#getuserbyname" aria-label="Copy link to getUserByName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getUserByName</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getuser)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets information for the user specified by the Voximplant user name, e.g., 'username@appname.accname'.It is possible to get any user of the main Voximplant developer account or its child accounts.
+
+Only the client that called the method can be informed about getting user information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbyname-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Voximplant user identifier
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUsersByIMId [#getusersbyimid]
+
+<a className="sdk-reference-permalink" href="#getusersbyimid" aria-label="Copy link to getUsersByIMId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getUsersByIMId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">users</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getuser)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets information for the users specified by the array of the IM user ids. Maximum 50 users.It is possible to get any users of the main Voximplant developer account or its child accounts.
+
+Only the client that called the method can be informed about getting users information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyimid-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getUsersByName [#getusersbyname]
+
+<a className="sdk-reference-permalink" href="#getusersbyname" aria-label="Copy link to getUsersByName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getUsersByName</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">users</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.GetUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#getuser)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets information for the users specified by the array of the Voximplant user names. Maximum 50 users.It is possible to get any users of the main Voximplant developer account or its child accounts.
+
+Only the client that called the method can be informed about getting users information.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyname-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of Voximplant user identifiers
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### joinConversation [#joinconversation]
+
+<a className="sdk-reference-permalink" href="#joinconversation" aria-label="Copy link to joinConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">joinConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">uuid</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.EditConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#editconversation)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Joins the current user to any conversation specified by the UUID.It is possible only on the following conditions:
+- a conversation is created by a user of the main Voximplant developer account or its child accounts
+- public join is enabled ([Conversation.publicJoin](/api-reference/reactnative/voximplant/messaging/conversation#publicjoin) is true)
+- the conversation is not a direct one ([Conversation.direct](/api-reference/reactnative/voximplant/messaging/conversation#direct) is false)
+
+Other parties of the conversation (online participants and logged in clients) can be informed
+about joining to the conversation via the [MessengerEventTypes.EditConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#editconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="joinconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### leaveConversation [#leaveconversation]
+
+<a className="sdk-reference-permalink" href="#leaveconversation" aria-label="Copy link to leaveConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">leaveConversation</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">uuid</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.EditConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#editconversation)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Makes the current user leave a conversation specified by the UUID.It is possible only if the conversation is not a direct one ([Conversation.direct](/api-reference/reactnative/voximplant/messaging/conversation#direct) is false).
+
+After a successful method call the conversation's UUID is added to [User.leaveConversationList](/api-reference/reactnative/voximplant/messaging/user#leaveconversationlist).
+
+Other parties of the conversation (online participants and logged in clients) can be informed
+about leaving the conversation via the [MessengerEventTypes.EditConversation](/api-reference/reactnative/voximplant/messaging/messengereventtypes#editconversation) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="leaveconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### managePushNotifications [#managepushnotifications]
+
+<a className="sdk-reference-permalink" href="#managepushnotifications" aria-label="Copy link to managePushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">managePushNotifications</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">notifications</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MessengerNotification](/api-reference/reactnative/voximplant/messaging/messengernotification)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.EditUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#edituser)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Manages messenger push notification subscriptions for the current user.Other logged in clients (of the current user) can be informed about managing push notifications via
+[MessengerEventTypes.EditUser](/api-reference/reactnative/voximplant/messaging/messengereventtypes#edituser)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="managepushnotifications-parameter-notifications">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notifications** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MessengerNotification](/api-reference/reactnative/voximplant/messaging/messengernotification)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of messenger notification types
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MessengerEventTypes](/api-reference/reactnative/voximplant/messaging/messengereventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a handler for specified event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MessengerEventTypes](/api-reference/reactnative/voximplant/messaging/messengereventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. If not specified, all handlers for the event type are removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MessengerEventTypes](/api-reference/reactnative/voximplant/messaging/messengereventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for specified messenger event.
+Use [Messenger.off](/api-reference/reactnative/voximplant/messaging/messenger#off) method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[MessengerEventTypes](/api-reference/reactnative/voximplant/messaging/messengereventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setStatus [#setstatus]
+
+<a className="sdk-reference-permalink" href="#setstatus" aria-label="Copy link to setStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setStatus</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">online</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.SetStatus](/api-reference/reactnative/voximplant/messaging/messengereventtypes#setstatus)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Sets the current user status.Other users (that are subscribed to the user) and other clients (of the current user) can be informed about
+the status changing via the [MessengerEventTypes.SetStatus](/api-reference/reactnative/voximplant/messaging/messengereventtypes#setstatus) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setstatus-parameter-online">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**online** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the user is available for messaging
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### subscribe [#subscribe]
+
+<a className="sdk-reference-permalink" href="#subscribe" aria-label="Copy link to subscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">subscribe</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">users</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.Subscribe](/api-reference/reactnative/voximplant/messaging/messengereventtypes#subscribe)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Subscribes for other user(s) information and status changes.It is possible to subscribe for any user of the main Voximplant developer account or its child accounts.
+
+Other logged in clients (of the current user) can be informed about the subscription via
+the [MessengerEventTypes.Subscribe](/api-reference/reactnative/voximplant/messaging/messengereventtypes#subscribe) event.
+
+User(s) specified in the 'users' parameter are not informed about the subscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="subscribe-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribe [#unsubscribe]
+
+<a className="sdk-reference-permalink" href="#unsubscribe" aria-label="Copy link to unsubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unsubscribe</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">users</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.Unsubscribe](/api-reference/reactnative/voximplant/messaging/messengereventtypes#unsubscribe)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Unsubscribes from other user(s) information and status changes.Other logged in clients (of the current user) can be informed about the unsubscription via
+the [MessengerEventTypes.Unsubscribe](/api-reference/reactnative/voximplant/messaging/messengereventtypes#unsubscribe) event.
+
+User(s) specified in the 'users' parameter are not informed about the unsubscription.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribe-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Array of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribeFromAll [#unsubscribefromall]
+
+<a className="sdk-reference-permalink" href="#unsubscribefromall" aria-label="Copy link to unsubscribeFromAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unsubscribeFromAll</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[MessengerEventTypes.Unsubscribe](/api-reference/reactnative/voximplant/messaging/messengereventtypes#unsubscribe)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[MessengerEventTypes.Error](/api-reference/reactnative/voximplant/messaging/messengereventtypes#error)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Unsubscribes from all subscriptions.Other logged in clients (of the current user) can be informed about the unsubscription via
+the [MessengerEventTypes.Unsubscribe](/api-reference/reactnative/voximplant/messaging/messengereventtypes#unsubscribe) event.
+
+Other users are not informed about the unsubscription.

@@ -1,0 +1,226 @@
+---
+title: "VIQualityIssueType"
+subtitle: "iOS SDK v2 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">enum</span>&#160;VIQualityIssueType
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### codecMismatch [#viqualityissuetypecodecmismatch]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypecodecmismatch" aria-label="Copy link to codecMismatch" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;codecMismatch
+
+</div>
+
+Indicates that local video is encoded by a codec different from the specified one.
+See [VIQualityIssueDelegate.call(_:didDetectCodecMismatch:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectcodecmismatchissuelevel) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### localVideoDegradation [#viqualityissuetypelocalvideodegradation]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypelocalvideodegradation" aria-label="Copy link to localVideoDegradation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;localVideoDegradation
+
+</div>
+
+Indicates that the video resolution sent to the endpoint is lower than a captured video resolution.
+See [VIQualityIssueDelegate.call(_:didDetectLocalVideoDegradation:targetSize:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectlocalvideodegradationtargetsizeissuelevel)
+for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### highMediaLatency [#viqualityissuetypehighmedialatency]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypehighmedialatency" aria-label="Copy link to highMediaLatency" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;highMediaLatency
+
+</div>
+
+Indicates that network-based media latency is detected in the call.
+See [VIQualityIssueDelegate.call(_:didDetectHighMediaLatency:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetecthighmedialatencyissuelevel) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### iceDisconnected [#viqualityissuetypeicedisconnected]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypeicedisconnected" aria-label="Copy link to iceDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;iceDisconnected
+
+</div>
+
+Indicates that ICE connection is switched to the "disconnected" state during the call.
+See [VIQualityIssueDelegate.call(_:didDetectIceDisconnected:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetecticedisconnected) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### lowBandwidth [#viqualityissuetypelowbandwidth]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypelowbandwidth" aria-label="Copy link to lowBandwidth" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;lowBandwidth
+
+</div>
+
+Indicates that current bitrate is insufficient for sending video in current resolution.
+See [VIQualityIssueDelegate.call(_:didDetectLowBandwidth:targetBitrate:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectlowbandwidthtargetbitrateissuelevel)
+for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### noAudioSignal [#viqualityissuetypenoaudiosignal]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypenoaudiosignal" aria-label="Copy link to noAudioSignal" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;noAudioSignal
+
+</div>
+
+Indicates that no audio is captured by the microphone.
+See [VIQualityIssueDelegate.call(_:didDetectNoAudioSignal:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectnoaudiosignal) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### packetLoss [#viqualityissuetypepacketloss]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypepacketloss" aria-label="Copy link to packetLoss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;packetLoss
+
+</div>
+
+Indicates packet loss for last 2.5 seconds.
+See [VIQualityIssueDelegate.call(_:didDetectPacketLoss:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectpacketlossissuelevel) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### noAudioReceive [#viqualityissuetypenoaudioreceive]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypenoaudioreceive" aria-label="Copy link to noAudioReceive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;noAudioReceive
+
+</div>
+
+Indicates that no audio is received on a remote audio stream.
+
+The issue level obtained from [VICall.issueLevel(forType:)](/api-reference/iossdk2/call/vicall#issuelevelfortype) may be:
+1. [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) that indicates that audio is receiving on all remote audio
+streams
+2. [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) that indicates a problem with audio receive
+on at least one remote audio stream
+
+See [VIQualityIssueDelegate.call(_:didDetectNoAudioReceiveOnStream:fromEndpoint:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectnoaudioreceiveonstreamfromendpointissuelevel) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### noVideoReceive [#viqualityissuetypenovideoreceive]
+
+<a className="sdk-reference-permalink" href="#viqualityissuetypenovideoreceive" aria-label="Copy link to noVideoReceive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;noVideoReceive
+
+</div>
+
+Indicates that no video is received on a remote video stream.
+
+The issue level obtained from [VICall.issueLevel(forType:)](/api-reference/iossdk2/call/vicall#issuelevelfortype) may be:
+1. [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone) that indicates that video is receiving on all remote video
+streams according to their configuration
+2. [VIQualityIssueLevel.critical](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelcritical) that indicates a problem with receiving video
+on at least one remote video stream
+
+See [VIQualityIssueDelegate.call(_:didDetectNoVideoReceiveOnStream:fromEndpoint:issueLevel:)](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectnovideoreceiveonstreamfromendpointissuelevel) for details.
+
+</div>

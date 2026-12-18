@@ -1,0 +1,1258 @@
+---
+title: "VIMessengerDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Delegate that may be used to handle messenger events.
+
+Methods are invoked either on:
+- the current user's side only. The events always invoked only on a client
+where messaging methods are called (unless otherwise specified).
+- or both current user's and other participants' sides.
+
+See the details in the methods' descriptions.
+
+A queue on which all events are received is specified via
+[VIClient(delegateQueue:)](/api-reference/iossdk2/client/viclient#initwithdelegatequeue).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VIMessengerDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didCreateConversation:) [#messengerdidcreateconversation]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidcreateconversation" aria-label="Copy link to messenger(_:didCreateConversation:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didCreateConversation&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>)
+
+</div>
+
+Triggered when a conversation is created via
+[VIMessenger.createConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#createconversationcompletion)
+or analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidcreateconversation-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidcreateconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didEditConversation:) [#messengerdideditconversation]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdideditconversation" aria-label="Copy link to messenger(_:didEditConversation:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didEditConversation&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>)
+
+</div>
+
+Triggered when the conversation properties have been modified as the result of:
+- [VIMessenger.joinConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#joinconversationcompletion)
+- [VIMessenger.leaveConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#leaveconversationcompletion)
+- [VIConversation.update(completion:)](/api-reference/iossdk2/messaging/viconversation#update)
+- [VIConversation.addParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#addparticipantscompletion)
+- [VIConversation.removeParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#removeparticipantscompletion)
+- [VIConversation.editParticipants(_:completion:)](/api-reference/iossdk2/messaging/viconversation#editparticipantscompletion)
+- or analogous methods from other Voximplant SDKs and Messaging API
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdideditconversation-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdideditconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didEditMessage:) [#messengerdideditmessage]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdideditmessage" aria-label="Copy link to messenger(_:didEditMessage:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didEditMessage&#160;event:&#160;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>)
+
+</div>
+
+Triggered when a message has been edited via
+[VIMessage.update(_:payload:completion:)](/api-reference/iossdk2/messaging/vimessage#updatepayloadcompletion) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation with the changed message.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdideditmessage-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdideditmessage-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with message data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didEditUser:) [#messengerdidedituser]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidedituser" aria-label="Copy link to messenger(_:didEditUser:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didEditUser&#160;event:&#160;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>)
+
+</div>
+
+Triggered as the result of
+[VIMessenger.editUser(withCustomData:privateCustomData:completion:)](/api-reference/iossdk2/messaging/vimessenger#edituserwithcustomdataprivatecustomdatacompletion),
+[VIMessenger.managePushNotifications(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#managepushnotificationscompletion) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for the subscribers of the changed user. Use
+[VIMessenger.subscribe(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#subscribecompletion) to subscribe for
+user's changes.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidedituser-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidedituser-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with user data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didGetConversation:) [#messengerdidgetconversation]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidgetconversation" aria-label="Copy link to messenger(_:didGetConversation:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didGetConversation&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>)
+
+</div>
+
+Triggered when a conversation description is received as the result of the
+[VIMessenger.getConversation(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getconversationcompletion)
+or [VIMessenger.getConversations(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getconversationscompletion) methods calls.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetconversation-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didGetPublicConversations:) [#messengerdidgetpublicconversations]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidgetpublicconversations" aria-label="Copy link to messenger(_:didGetPublicConversations:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didGetPublicConversations&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationListEvent](/api-reference/iossdk2/messaging/viconversationlistevent)</span>)
+
+</div>
+
+Triggered when the array of public conversations UUIDs is received as the result of the
+[VIMessenger.getPublicConversations(completion:)](/api-reference/iossdk2/messaging/vimessenger#getpublicconversations) method call.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetpublicconversations-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetpublicconversations-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationListEvent](/api-reference/iossdk2/messaging/viconversationlistevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with public conversations UUIDs and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didGetSubscriptionList:) [#messengerdidgetsubscriptionlist]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidgetsubscriptionlist" aria-label="Copy link to messenger(_:didGetSubscriptionList:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didGetSubscriptionList&#160;event:&#160;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>)
+
+</div>
+
+Triggered as the result of the [VIMessenger.getSubscriptionList(completion:)](/api-reference/iossdk2/messaging/vimessenger#getsubscriptionlist)
+method call.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetsubscriptionlist-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetsubscriptionlist-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with subscription data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didGetUser:) [#messengerdidgetuser]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidgetuser" aria-label="Copy link to messenger(_:didGetUser:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didGetUser&#160;event:&#160;<span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span>)
+
+</div>
+
+Triggered as the result of:
+- [VIMessenger.getUserByIMId(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getuserbyimidcompletion)
+- [VIMessenger.getUserByName(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getuserbynamecompletion)
+- [VIMessenger.getUsersByIMId(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getusersbyimidcompletion)
+- [VIMessenger.getUsersByName(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#getusersbynamecompletion)
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetuser-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidgetuser-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIUserEvent](/api-reference/iossdk2/messaging/viuserevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with user data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didReceiveError:) [#messengerdidreceiveerror]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidreceiveerror" aria-label="Copy link to messenger(_:didReceiveError:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didReceiveError&#160;event:&#160;<span className="sdk-reference-token-type">[VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)</span>)
+
+</div>
+
+Triggered when an error occurred as the result of any
+Voximplant iOS Messaging API methods call.
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidreceiveerror-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidreceiveerror-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with error details and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didReceiveReadConfirmation:) [#messengerdidreceivereadconfirmation]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidreceivereadconfirmation" aria-label="Copy link to messenger(_:didReceiveReadConfirmation:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didReceiveReadConfirmation&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span>)
+
+</div>
+
+Triggered for all clients in the conversation as the result of
+[VIConversation.markAsRead(_:completion:)](/api-reference/iossdk2/messaging/viconversation#markasreadcompletion)
+or analogous methods from other Voximplant SDKs and Messaging API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidreceivereadconfirmation-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidreceivereadconfirmation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation UUID and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didReceiveTypingNotification:) [#messengerdidreceivetypingnotification]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidreceivetypingnotification" aria-label="Copy link to messenger(_:didReceiveTypingNotification:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didReceiveTypingNotification&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span>)
+
+</div>
+
+Triggered when some user is typing text in a conversation. Information about typing is
+received via [VIConversation.](/api-reference/iossdk2/messaging/viconversation#typing) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation where typing is performing.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidreceivetypingnotification-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidreceivetypingnotification-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationServiceEvent](/api-reference/iossdk2/messaging/viconversationserviceevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation UUID and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didRemoveConversation:) [#messengerdidremoveconversation]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidremoveconversation" aria-label="Copy link to messenger(_:didRemoveConversation:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didRemoveConversation&#160;event:&#160;<span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span>)
+
+</div>
+
+Triggered when a conversation has been removed.
+
+Note that removing is possible via Voximplant Messaging API only.
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidremoveconversation-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidremoveconversation-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with conversation data and service info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didRemoveMessage:) [#messengerdidremovemessage]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidremovemessage" aria-label="Copy link to messenger(_:didRemoveMessage:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didRemoveMessage&#160;event:&#160;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>)
+
+</div>
+
+Triggered when a message has been removed from a conversation via
+[VIMessage.remove(completion:)](/api-reference/iossdk2/messaging/vimessage#remove) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation with the deleted message.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidremovemessage-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidremovemessage-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with message data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didRetransmitEvents:) [#messengerdidretransmitevents]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidretransmitevents" aria-label="Copy link to messenger(_:didRetransmitEvents:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didRetransmitEvents&#160;event:&#160;<span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span>)
+
+</div>
+
+Triggered as the result of the following methods calls on some conversation
+for this SDK instance:
+- [VIConversation.retransmitEvents(from:to:completion:)](/api-reference/iossdk2/messaging/viconversation#retransmiteventsfromtocompletion),
+- [VIConversation.retransmitEvents(from:count:completion:)](/api-reference/iossdk2/messaging/viconversation#retransmiteventsfromcountcompletion),
+- [VIConversation.retransmitEvents(to:count:completion:)](/api-reference/iossdk2/messaging/viconversation#retransmiteventstocountcompletion)
+
+Triggered only on the current user's side.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidretransmitevents-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidretransmitevents-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRetransmitEvent](/api-reference/iossdk2/messaging/viretransmitevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with retransmitted events and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didSendMessage:) [#messengerdidsendmessage]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidsendmessage" aria-label="Copy link to messenger(_:didSendMessage:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didSendMessage&#160;event:&#160;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>)
+
+</div>
+
+Triggered when a new message has been sent to a conversation via
+[VIConversation.sendMessage(_:payload:completion:)](/api-reference/iossdk2/messaging/viconversation#sendmessagepayloadcompletion) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for participants that belong to the conversation.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidsendmessage-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidsendmessage-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with message data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didSetStatus:) [#messengerdidsetstatus]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidsetstatus" aria-label="Copy link to messenger(_:didSetStatus:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didSetStatus&#160;event:&#160;<span className="sdk-reference-token-type">[VIStatusEvent](/api-reference/iossdk2/messaging/vistatusevent)</span>)
+
+</div>
+
+Triggered after a user status has been changed via
+[VIMessenger.setStatus(online:completion:)](/api-reference/iossdk2/messaging/vimessenger#setstatuscompletion) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered only for the subscribers of the changed user. Use
+[VIMessenger.subscribe(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#subscribecompletion) to subscribe for
+a user's changes.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidsetstatus-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidsetstatus-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIStatusEvent](/api-reference/iossdk2/messaging/vistatusevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with user status data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didSubscribe:) [#messengerdidsubscribe]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidsubscribe" aria-label="Copy link to messenger(_:didSubscribe:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didSubscribe&#160;event:&#160;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>)
+
+</div>
+
+Triggered as the result of
+[VIMessenger.subscribe(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#subscribecompletion) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered on all logged in clients of the current user
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidsubscribe-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidsubscribe-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with subscription data and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger(\_:didUnsubscribe:) [#messengerdidunsubscribe]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#messengerdidunsubscribe" aria-label="Copy link to messenger(_:didUnsubscribe:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;messenger(_&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>,&#160;didUnsubscribe&#160;event:&#160;<span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span>)
+
+</div>
+
+Triggered as the result of
+[VIMessenger.unsubscribe(_:completion:)](/api-reference/iossdk2/messaging/vimessenger#unsubscribecompletion),
+[VIMessenger.unsubscribeFromAll(completion:)](/api-reference/iossdk2/messaging/vimessenger#unsubscribefromall) or
+analogous methods from other Voximplant SDKs and Messaging API.
+
+Triggered on all logged in clients of the current user.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidunsubscribe-parameter-messenger">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**messenger** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Instance of messenger
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messengerdidunsubscribe-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VISubscriptionEvent](/api-reference/iossdk2/messaging/visubscriptionevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with subscription data and service information
+
+</div>
+
+</div>

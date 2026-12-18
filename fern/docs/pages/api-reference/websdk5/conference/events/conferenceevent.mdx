@@ -1,0 +1,824 @@
+---
+title: "ConferenceEvent"
+subtitle: "Web SDK v5 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">enum</span>&#160;<span className="sdk-reference-token-type">ConferenceEvent</span>
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Connected [#connected]
+
+<a className="sdk-reference-permalink" href="#connected" aria-label="Copy link to Connected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">Connected</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"Connected\""}</span>
+
+</div>
+
+Triggered after a conference has been successfully connected.
+
+Listener is called with [ConferenceConnected](/api-reference/websdk5/conference/events/conferenceconnected) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Disconnected [#disconnected]
+
+<a className="sdk-reference-permalink" href="#disconnected" aria-label="Copy link to Disconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">Disconnected</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"Disconnected\""}</span>
+
+</div>
+
+Triggered after a conference has been disconnected.
+
+Listener is called with [ConferenceDisconnected](/api-reference/websdk5/conference/events/conferencedisconnected) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConferenceDisconnectReason](/api-reference/websdk5/conference/events/conferencedisconnectreason)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Reason that the conference ended with
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### EndpointAdded [#endpointadded]
+
+<a className="sdk-reference-permalink" href="#endpointadded" aria-label="Copy link to EndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">EndpointAdded</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"EndpointAdded\""}</span>
+
+</div>
+
+Triggered after an endpoint is added to a conference.
+
+Listener is called with [ConferenceEndpointAddedPayload](/api-reference/websdk5/conference/events/conferenceendpointaddedpayload) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-newendpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**newEndpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint id
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### EndpointRemoved [#endpointremoved]
+
+<a className="sdk-reference-permalink" href="#endpointremoved" aria-label="Copy link to EndpointRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">EndpointRemoved</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"EndpointRemoved\""}</span>
+
+</div>
+
+Triggered after the endpoint is removed from a conference.
+
+Listener is called with [ConferenceEndpointRemoved](/api-reference/websdk5/conference/events/conferenceendpointremoved) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointremoved-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointremoved-parameter-removedendpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**removedEndpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint id
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Failed [#failed]
+
+<a className="sdk-reference-permalink" href="#failed" aria-label="Copy link to Failed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">Failed</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"Failed\""}</span>
+
+</div>
+
+Triggered if a conference has failed.
+
+Listener is called with [ConferenceFailed](/api-reference/websdk5/conference/events/conferencefailed) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference status code
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference failure reason
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### InfoReceived [#inforeceived]
+
+<a className="sdk-reference-permalink" href="#inforeceived" aria-label="Copy link to InfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">InfoReceived</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"InfoReceived\""}</span>
+
+</div>
+
+Triggered when an INFO message is received within a conference.
+
+Listener is called with [ConferenceInfoReceived](/api-reference/websdk5/conference/events/conferenceinforeceived) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Body of an INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#36;&#123;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">/</span><span className="sdk-reference-token-punctuation">&#36;&#123;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of an INFO message
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MessageReceived [#messagereceived]
+
+<a className="sdk-reference-permalink" href="#messagereceived" aria-label="Copy link to MessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">MessageReceived</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"MessageReceived\""}</span>
+
+</div>
+
+Triggered when a message is received within a conference.
+
+Listener is called with [ConferenceMessageReceived](/api-reference/websdk5/conference/events/conferencemessagereceived) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ScreenSharingFailed [#screensharingfailed]
+
+<a className="sdk-reference-permalink" href="#screensharingfailed" aria-label="Copy link to ScreenSharingFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">ScreenSharingFailed</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"ScreenSharingFailed\""}</span>
+
+</div>
+
+Triggered when screen sharing has failed to start in a conference.
+
+Listener is called with [ConferenceScreenSharingFailed](/api-reference/websdk5/conference/events/conferencescreensharingfailed) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="screensharingfailed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ScreenSharingFailedCode](/api-reference/websdk5/conference/screensharingfailedcode)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference screen sharing status code
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="screensharingfailed-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="screensharingfailed-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference screen sharing failure reason
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ScreenSharingStarted [#screensharingstarted]
+
+<a className="sdk-reference-permalink" href="#screensharingstarted" aria-label="Copy link to ScreenSharingStarted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">ScreenSharingStarted</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"ScreenSharingStarted\""}</span>
+
+</div>
+
+Triggered when screen sharing has started in a conference.
+
+Listener is called with [ConferenceScreenSharingStarted](/api-reference/websdk5/conference/events/conferencescreensharingstarted) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="screensharingstarted-parameter-conferenceid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference id
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StatsReport [#statsreport]
+
+<a className="sdk-reference-permalink" href="#statsreport" aria-label="Copy link to StatsReport" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">StatsReport</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"StatsReport\""}</span>
+
+</div>
+
+Triggered when conference statistics are available for a conference.
+
+Listener is called with [ConferenceStatsReport](/api-reference/websdk5/conference/events/conferencestatsreport) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-connection">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**connection** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConnectionStatsReport](/api-reference/websdk5/statistics/connectionstatsreport)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Media connectivity statistics
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-localaudio">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**localAudio** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalAudioStreamStatsReport](/api-reference/websdk5/statistics/localaudiostreamstatsreport)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Statistics for all active outgoing audio streams in a conference at the moment of the statistics collection
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-localvideo">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**localVideo** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalVideoStreamStatsReport](/api-reference/websdk5/statistics/localvideostreamstatsreport)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Statistics for all active outgoing video streams in a conference at the moment of the statistics collection
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-remote">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**remote** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Record</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[Endpoint.id](/api-reference/websdk5/conference/endpoint#id)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span>&#160;<span className="sdk-reference-token-param">audio</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RemoteAudioStreamStatsReport](/api-reference/websdk5/statistics/remoteaudiostreamstatsreport)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">video</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RemoteVideoStreamStatsReport](/api-reference/websdk5/statistics/remotevideostreamstatsreport)</span>&#160;<span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint statistics
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="statsreport-parameter-timestamp">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**timestamp** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Time at which the conference statistics are collected, relative to the UNIX epoch (Jan 1, 1970, UTC), in microseconds.
+
+</div>
+
+</div>
+
+</div>

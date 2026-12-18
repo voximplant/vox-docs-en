@@ -1,0 +1,352 @@
+---
+title: "MediaRenderer"
+subtitle: "Web SDK v4 API reference"
+---
+
+It is the wrapper for the HTMLMediaElement and its MediaStream.
+  You can get this object on
+  the [HardwareEvents.MediaRendererAdded](/api-reference/websdk4/voximplant/hardware/hardwareevents#mediarendereradded) and
+  [HardwareEvents.MediaRendererRemoved](/api-reference/websdk4/voximplant/hardware/hardwareevents#mediarendererremoved) for local media.
+  For remote media sources, you can get an instance
+  of this object from [Endpoint](/api-reference/websdk4/voximplant/endpoint) or
+  [EndpointEvents.RemoteMediaAdded](/api-reference/websdk4/voximplant/endpointevents#remotemediaadded)
+  or
+  [EndpointEvents.RemoteMediaRemoved](/api-reference/websdk4/voximplant/endpointevents#remotemediaremoved)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">MediaRenderer</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### disable [#disable]
+
+<a className="sdk-reference-permalink" href="#disable" aria-label="Copy link to disable" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">disable</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops receiving incoming media stream from the server. Trigger the [EndpointEvents.MediaRenderDisabled](/api-reference/websdk4/voximplant/endpointevents#mediarenderdisabled) event with the reason [MediaRenderDisablingReason.Manual](/api-reference/websdk4/voximplant/mediarenderdisablingreason#manual)
+
+<div className="sdk-reference-member-title">
+
+### enable [#enable]
+
+<a className="sdk-reference-permalink" href="#enable" aria-label="Copy link to enable" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">enable</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Starts receiving incoming media stream from the server if the one has been disabled via [MediaRenderer.disable](/api-reference/websdk4/voximplant/mediarenderer#disable)
+
+<div className="sdk-reference-member-title">
+
+### playElement [#playelement]
+
+<a className="sdk-reference-permalink" href="#playelement" aria-label="Copy link to playElement" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">playElement</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### render [#render]
+
+<a className="sdk-reference-permalink" href="#render" aria-label="Copy link to render" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">render</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">container</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">HTMLElement</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Render (display) current instance of MediaRenderer to the HTMLElement in the DOM tree. If the container paramater is not specified, the method appends rendering to the body element.
+The method allows to render manually in cases of:
+1. Default rendering is turned off. If you subscribe to the [EndpointEvents.RemoteMediaAdded](/api-reference/websdk4/voximplant/endpointevents#remotemediaadded) event, Web SDK no longer renders the remote audio/video stream automatically so you have to call this method with optional __container__ parameter.
+2. default rendering is active, but you want to change rendering container. Call the method with the specified HTMLElement.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="render-parameter-container">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**container** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">HTMLElement</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+place for rendering.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestVideoSize [#requestvideosize]
+
+<a className="sdk-reference-permalink" href="#requestvideosize" aria-label="Copy link to requestVideoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestVideoSize</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">width</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">height</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns the nearest simulcast layer to the requested resolution.
+Only for conferences in the simulcast mode.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-width">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**width** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-height">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**height** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setVolume [#setvolume]
+
+<a className="sdk-reference-permalink" href="#setvolume" aria-label="Copy link to setVolume" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setVolume</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">level</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Set current MediaRenderer output volume. The range is from 0 to 1.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setvolume-parameter-level">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**level** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### useAudioOutput [#useaudiooutput]
+
+<a className="sdk-reference-permalink" href="#useaudiooutput" aria-label="Copy link to useAudioOutput" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">useAudioOutput</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Set the output audio device for current MediaRenderer. ID can be retrieved via the [AudioDeviceManager.getOutputDevices](/api-reference/websdk4/voximplant/hardware/audiodevicemanager#getoutputdevices) method.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="useaudiooutput-parameter-id">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**id** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### element [#element]
+
+<a className="sdk-reference-permalink" href="#element" aria-label="Copy link to element" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">element</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">HTMLMediaElement</span>
+
+</div>
+
+HTML element where rendering is executed.
+
+<div className="sdk-reference-member-title">
+
+### enabled [#enabled]
+
+<a className="sdk-reference-permalink" href="#enabled" aria-label="Copy link to enabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">enabled</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Unique ID of MediaRender
+
+<div className="sdk-reference-member-title">
+
+### isLocal [#islocal]
+
+<a className="sdk-reference-permalink" href="#islocal" aria-label="Copy link to isLocal" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isLocal</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Source of the media stream. Set to "true" for the local streams, "false" for the remote streams.
+
+<div className="sdk-reference-member-title">
+
+### kind [#kind]
+
+<a className="sdk-reference-permalink" href="#kind" aria-label="Copy link to kind" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">kind</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MediaRendererKind](/api-reference/websdk4/voximplant/mediarendererkind)</span>
+
+</div>
+
+Describe the tag and type of media that is placed in this container.
+  &lt;ul>
+  &lt;li>Kind "audio" means &lt;audio&gt; HTML element and sound-only media stream&lt;/li>
+  &lt;li>Kind "video" means &lt;video&gt; HTML element and either video-only or audio plus video media stream&lt;/li>
+  &lt;li>Kind "sharing" the same as kind "video", but literally tell you "This is screen sharing"&lt;/li>
+  &lt;/ul>
+
+<div className="sdk-reference-member-title">
+
+### stream [#stream]
+
+<a className="sdk-reference-permalink" href="#stream" aria-label="Copy link to stream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">MediaStream</span>
+
+</div>
+
+A source stream sent from/to some Endpoint. The type of a stream is specified via the [MediaRenderer.kind](/api-reference/websdk4/voximplant/mediarenderer#kind) property.
+You can use the property for modifying and filtering source streams. E.g. for face masks and CV (computer vision).
+
+<div className="sdk-reference-member-title">
+
+### videoSize [#videosize]
+
+<a className="sdk-reference-permalink" href="#videosize" aria-label="Copy link to videoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">videoSize</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-param">height</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">width</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">&#125;</span>
+
+</div>

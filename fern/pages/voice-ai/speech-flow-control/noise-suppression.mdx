@@ -9,7 +9,7 @@ Hush noise suppression processes call audio and sends enhanced audio to a destin
 
 For one connector that combines Hush with VAD and turn detection, see [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voice-dsp), which enables noise suppression with optional `noiseSuppressionParameters`. This guide covers the separate Hush media unit.
 
-Create a session with [`Hush.createNoiseSuppression`](/reference/voxengine/hush) and pass parameters such as `attenLimDb`. Bridge audio with [`sendMediaTo`](/reference/voxengine/hush/noise-suppression) and [`stopMediaTo`](/reference/voxengine/hush/noise-suppression). Listen for [`NoiseSuppressionEvents`](/reference/voxengine/hush/noise-suppression-events) such as `ConnectorInformation`, `Error`, and `Reset`.
+Create a session with [`Hush.createNoiseSuppression`](/api-reference/voxengine/hush) and pass parameters such as `attenLimDb`. Bridge audio with [`sendMediaTo`](/api-reference/voxengine/hush/noise-suppression) and [`stopMediaTo`](/api-reference/voxengine/hush/noise-suppression). Listen for [`NoiseSuppressionEvents`](/api-reference/voxengine/hush/noise-suppression-events) such as `ConnectorInformation`, `Error`, and `Reset`.
 
 > **Beta:** Hush noise suppression is currently in beta and temporarily not billed. Billing applies automatically when the feature officially launches.
 
@@ -48,7 +48,7 @@ The example listens for connector information and errors so the scenario can log
 
 It can be difficult to evaluate noise suppression during a live conversation because microphone audio and enhanced playback overlap. To compare the processed audio with the original, route a noisy clip into Hush without sending the live microphone to it, and record the processed output.
 
-Use an audio clip with background noise, such as office, street, or cafe noise. A 16 kHz mono clip works directly; MediaServer can also resample an MP3. After the recorder stops, copy its URL from the scenario logs and compare it with the original in an audio editor. If replaying the same clip in one session, call [`reset()`](/reference/voxengine/hush/noise-suppression#reset) between replays.
+Use an audio clip with background noise, such as office, street, or cafe noise. A 16 kHz mono clip works directly; MediaServer can also resample an MP3. After the recorder stops, copy its URL from the scenario logs and compare it with the original in an audio editor. If replaying the same clip in one session, call [`reset()`](/api-reference/voxengine/hush/noise-suppression#reset) between replays.
 
 ```js
 require(Modules.Hush);
@@ -118,6 +118,6 @@ Keep the caller silent or muted while the clip plays. Do not send the live call 
 
 - [Voice activity detection](/voice-ai/speech-flow-control/voice-activity-detection)
 - [Turn detection](/voice-ai/speech-flow-control/turn-detection)
-- [Hush module API reference](/reference/voxengine/hush)
-- [NoiseSuppression](/reference/voxengine/hush/noise-suppression)
-- [NoiseSuppressionEvents](/reference/voxengine/hush/noise-suppression-events)
+- [Hush module API reference](/api-reference/voxengine/hush)
+- [NoiseSuppression](/api-reference/voxengine/hush/noise-suppression)
+- [NoiseSuppressionEvents](/api-reference/voxengine/hush/noise-suppression-events)

@@ -1,0 +1,353 @@
+---
+title: "VIAudioFile"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Class may be used to play audio files.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIAudioFile
+
+</div>
+
+## Constructors
+
+<div className="sdk-reference-member-title">
+
+### constructor [#file]
+
+<a className="sdk-reference-permalink" href="#file" aria-label="Copy link to constructor" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+VIAudioFile.file(<span className="sdk-reference-token-type">String?</span>&#160;name,&#160;<span className="sdk-reference-token-type">String?</span>&#160;type,&#160;&#123;<span className="sdk-reference-token-type">[VIAudioFileUsage](/api-reference/fluttersdk/hardware/viaudiofileusage)</span>&#160;usage&#160;=&#160;VIAudioFileUsage.unknown&#125;)
+
+</div>
+
+Constructs a [VIAudioFile](/api-reference/fluttersdk/hardware/viaudiofile) to play an audio from a file.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="file-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local audio file name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="file-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local audio file type/format, for example ".mp3"
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="file-parameter-usage">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**usage** <span className="sdk-reference-field-type">[VIAudioFileUsage](/api-reference/fluttersdk/hardware/viaudiofileusage)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file usage mode. ANDROID ONLY.
+
+On android, the audio file should be located in resources "raw" folder.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### constructor [#network]
+
+<a className="sdk-reference-permalink" href="#network" aria-label="Copy link to constructor" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+VIAudioFile.network(<span className="sdk-reference-token-type">String?</span>&#160;url,&#160;&#123;<span className="sdk-reference-token-type">[VIAudioFileUsage](/api-reference/fluttersdk/hardware/viaudiofileusage)</span>&#160;usage&#160;=&#160;VIAudioFileUsage.unknown&#125;)
+
+</div>
+
+Constructs a [VIAudioFile](/api-reference/fluttersdk/hardware/viaudiofile) to play an audio file obtained from the network.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="network-parameter-url">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**url** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+HTTP URL of the stream to play
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="network-parameter-usage">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**usage** <span className="sdk-reference-field-type">[VIAudioFileUsage](/api-reference/fluttersdk/hardware/viaudiofileusage)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file usage mode. ANDROID ONLY.
+
+</div>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### initialize [#initialize]
+
+<a className="sdk-reference-permalink" href="#initialize" aria-label="Copy link to initialize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;initialize()
+
+</div>
+
+Initializes and prepares the audio file to play.
+
+Should be used before any other interactions with the object.
+
+<div className="sdk-reference-member-title">
+
+### play [#play]
+
+<a className="sdk-reference-permalink" href="#play" aria-label="Copy link to play" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;play(<span className="sdk-reference-token-type">bool</span>&#160;looped)
+
+</div>
+
+Starts playing the audio file.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+For all possible errors see [VIAudioFileError](/api-reference/fluttersdk/viaudiofileerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="play-parameter-looped">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**looped** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the audio file should be played repeatedly or once
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="releaseResources" />
+
+<div className="sdk-reference-member-title">
+
+### releaseResources [#releaseresources]
+
+<a className="sdk-reference-permalink" href="#releaseresources" aria-label="Copy link to releaseResources" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;releaseResources()
+
+</div>
+
+Releases all resources allocated for playing audio file.
+
+Should be called even if the file has not been played.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+
+<div className="sdk-reference-member-title">
+
+### stop [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;stop()
+
+</div>
+
+Stops playing of the audio file.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred.
+For all possible errors see [VIAudioFileError](/api-reference/fluttersdk/viaudiofileerror)
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### looped [#looped]
+
+<a className="sdk-reference-permalink" href="#looped" aria-label="Copy link to looped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;looped
+
+</div>
+
+Whether the audio file should be played repeatedly or once
+
+<div className="sdk-reference-member-title">
+
+### name [#name]
+
+<a className="sdk-reference-permalink" href="#name" aria-label="Copy link to name" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;name
+
+</div>
+
+Local audio file name
+
+<a className="sdk-reference-anchor" id="onStopped" />
+
+<div className="sdk-reference-member-title">
+
+### onStopped [#onstopped]
+
+<a className="sdk-reference-permalink" href="#onstopped" aria-label="Copy link to onStopped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIAudioFileStopped](/api-reference/fluttersdk/hardware/viaudiofilestopped)?</span>&#160;onStopped
+
+</div>
+
+Triggered when the audio file playing is stopped.
+
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;type
+
+</div>
+
+Local audio file type/format, for example ".mp3"
+
+<div className="sdk-reference-member-title">
+
+### url [#url]
+
+<a className="sdk-reference-permalink" href="#url" aria-label="Copy link to url" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;url
+
+</div>
+
+HTTP URL of the stream to play

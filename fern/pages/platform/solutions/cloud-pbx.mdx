@@ -34,7 +34,7 @@ With Voximplant, you can build a software-defined cloud PBX featuring:
 To set up a cloud PBX in Voximplant:
 
 1. Create an [application](/platform/getting-started#create-an-application).
-2. Create [users](/platform/getting-started#create-users) for each employee or extension in your PBX (you can automate user provisioning in bulk using the [AddUser](/reference/management-api/reference/users/add-user) Management API method).
+2. Create [users](/platform/getting-started#create-users) for each employee or extension in your PBX (you can automate user provisioning in bulk using the [AddUser](/api-reference/management-api/reference/users/add-user) Management API method).
 3. Create three distinct [scenarios](/platform/getting-started#create-a-scenario) to handle the core call flows:
    * **Incoming calls**: Handles business hours logic, greetings, extension routing, and hunt groups.
    * **Internal extension calls**: Manages internal calling between employees and records sessions.
@@ -95,20 +95,20 @@ function forwardCallToOperator(call) {
   // disable tones processing
   call.handleTones(false);
   nOperatorCalls = 0;
-  // play progress tone, see http://voximplant.com/docs/references/appengine/Call.html#playProgressTone for details
+  // play progress tone, see http://voximplant.com/docs/api-reference/overviews/appengine/Call.html#playProgressTone for details
   call.playProgressTone('RU');
   // call all agents simultaneously
   for (let i in operators) {
     let j = operators[i];
     nOperatorCalls++;
-    // see http://voximplant.com/docs/references/appengine/VoxEngine.html#callUser for details
+    // see http://voximplant.com/docs/api-reference/overviews/appengine/VoxEngine.html#callUser for details
     operatorCalls[j] = VoxEngine.callUser({ username: j, callerid, displayName });
     operatorCalls[j].addEventListener(CallEvents.Failed, function (e) {
       if (typeof activeOperatorCall == 'undefined') {
         delete operatorCalls[e.call.number()];
         nOperatorCalls--;
         if (nOperatorCalls == 0) {
-          // see http://voximplant.com/docs/references/appengine/Call.html#hangup for details
+          // see http://voximplant.com/docs/api-reference/overviews/appengine/Call.html#hangup for details
           call.hangup();
         }
       }
@@ -117,7 +117,7 @@ function forwardCallToOperator(call) {
     operatorCalls[j].addEventListener(CallEvents.Connected, function (e) {
       delete operatorCalls[e.call.number()];
       activeOperatorCall = e.call;
-      // see http://voximplant.com/docs/references/appengine/VoxEngine.html#sendMediaBetween for details
+      // see http://voximplant.com/docs/api-reference/overviews/appengine/VoxEngine.html#sendMediaBetween for details
       VoxEngine.sendMediaBetween(call, e.call);
       activeOperatorCall.addEventListener(CallEvents.Disconnected, VoxEngine.terminate);
       for (let i in operatorCalls) {
@@ -137,7 +137,7 @@ function forwardCallToExtension(call, ext) {
   call.playProgressTone('RU');
   // create new call to user to forward call to extension
   let call2 = VoxEngine.callUser({ username: ext, callerid, displayName });
-  // Add event handlers, see http://voximplant.com/docs/references/appengine/CallEvents.html for details
+  // Add event handlers, see http://voximplant.com/docs/api-reference/overviews/appengine/CallEvents.html for details
   call2.addEventListener(CallEvents.Failed, VoxEngine.terminate);
   call2.addEventListener(CallEvents.Connected, function (e) {
     // join incoming call and call to user/ext
@@ -160,7 +160,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {
     if (hour >= workingHours[day][0] && hour < workingHours[day][1]) {
       /**
        * Working-hours
-       * standard greeting playback, see http://voximplant.com/docs/references/appengine/Call.html#startPlayback for details
+       * standard greeting playback, see http://voximplant.com/docs/api-reference/overviews/appengine/Call.html#startPlayback for details
        */
       e.call.startPlayback(workingHoursGreetingURL, { loop: false });
       e.call.record({ hd_audio: true });
@@ -175,7 +175,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {
   });
 
   e.call.addEventListener(CallEvents.Disconnected, function (e) {
-    // Terminate session, see http://voximplant.com/docs/references/appengine/VoxEngine.html#terminate for details
+    // Terminate session, see http://voximplant.com/docs/api-reference/overviews/appengine/VoxEngine.html#terminate for details
     VoxEngine.terminate();
   });
 
@@ -231,9 +231,9 @@ To place outgoing calls to external phone numbers, you must specify a verified C
 const officeNumber = 'your-callerid-or-some-office-number';
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {
-  // make call to PSTN, see http://voximplant.com/docs/references/appengine/VoxEngine.html#callPSTN for details
+  // make call to PSTN, see http://voximplant.com/docs/api-reference/overviews/appengine/VoxEngine.html#callPSTN for details
   let call2 = VoxEngine.callPSTN(e.destination.substring(1), officeNumber);
-  // use easyProcess function and enable call recording, see http://voximplant.com/docs/references/appengine/VoxEngine.html#easyProcess for details
+  // use easyProcess function and enable call recording, see http://voximplant.com/docs/api-reference/overviews/appengine/VoxEngine.html#easyProcess for details
   VoxEngine.easyProcess(e.call, call2, function (c, c2) {
     c.record({ hd_audio: true });
   });

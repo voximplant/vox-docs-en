@@ -1,0 +1,80 @@
+---
+title: "LoginTokens"
+subtitle: "Web SDK v4 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">LoginTokens</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### accessExpire [#accessexpire]
+
+<a className="sdk-reference-permalink" href="#accessexpire" aria-label="Copy link to accessExpire" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">accessExpire</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Seconds before the access token expiration (in UNIX timestamp format)
+
+<div className="sdk-reference-member-title">
+
+### accessToken [#accesstoken]
+
+<a className="sdk-reference-permalink" href="#accesstoken" aria-label="Copy link to accessToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">accessToken</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+You can use this token for login before accessExpire. Access token TTL is 48 hours. The actual value in ms is returned in the response payload.
+
+<div className="sdk-reference-member-title">
+
+### refreshExpire [#refreshexpire]
+
+<a className="sdk-reference-permalink" href="#refreshexpire" aria-label="Copy link to refreshExpire" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">refreshExpire</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Seconds before the refresh token expiration (in UNIX timestamp format)
+
+<div className="sdk-reference-member-title">
+
+### refreshToken [#refreshtoken]
+
+<a className="sdk-reference-permalink" href="#refreshtoken" aria-label="Copy link to refreshToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">refreshToken</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Refresh token. You can use it 1 time before refreshExpire. Refresh token TTL is 30 days. The actual value in ms is returned in the response payload.

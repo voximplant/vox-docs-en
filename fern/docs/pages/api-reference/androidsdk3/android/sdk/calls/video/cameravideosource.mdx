@@ -1,0 +1,188 @@
+---
+title: "CameraVideoSource"
+subtitle: "Android SDK v3 API reference"
+---
+
+Class that represents a video source that captures frames from the device's camera.
+
+Requires [VICalls.initialize](/api-reference/androidsdk3/android/sdk/calls/vicalls#initialize) and the CAMERA permission. Use [VICalls.getMissingPermissions](/api-reference/androidsdk3/android/sdk/calls/vicalls#getmissingpermissions) to check required permissions before starting video.
+
+Use [selectCameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#selectcameradevice) and [setPreferredResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#setpreferredresolution) to configure the camera before or during a call. Subscribe to capture lifecycle events via [VideoSource.addListener](/api-reference/androidsdk3/android/sdk/calls/video/videosource#addlistener).
+
+Inherits from [VideoSource](/api-reference/androidsdk3/android/sdk/calls/video/videosource).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">object</span> CameraVideoSource
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### selectCameraDevice [#selectcameradevice]
+
+<a className="sdk-reference-permalink" href="#selectcameradevice" aria-label="Copy link to selectCameraDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> selectCameraDevice(cameraDevice: [CameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice)): Unit
+
+</div>
+
+Switches capture to the specified camera device.
+
+Updates [CameraVideoSource.currentCameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#currentcameradevice). If capture is not running, the device gets selected and activated when capture starts.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="selectcameradevice-parameter-cameradevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraDevice** <span className="sdk-reference-field-type">[CameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Camera device from [CameraVideoSource.cameraDevices](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#cameradevices) to select
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setPreferredResolution [#setpreferredresolution]
+
+<a className="sdk-reference-permalink" href="#setpreferredresolution" aria-label="Copy link to setPreferredResolution" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setPreferredResolution(resolution: [CameraResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameraresolution)): Unit
+
+</div>
+
+Sets the preferred capture resolution for all camera devices.
+
+Updates [preferredResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#preferredresolution). The closest supported resolution from each device's [CameraDevice.supportedResolutions](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice#supportedresolutions) is selected. If capture is already running, the new resolution is applied to [currentCameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#currentcameradevice).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setpreferredresolution-parameter-resolution">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**resolution** <span className="sdk-reference-field-type">[CameraResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameraresolution)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Preferred camera resolution for camera capture
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### cameraDevices [#cameradevices]
+
+<a className="sdk-reference-permalink" href="#cameradevices" aria-label="Copy link to cameraDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> cameraDevices: List&lt;[CameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice)&gt;
+
+</div>
+
+List of available camera devices on the Android device.
+
+Pass an element from this list to [selectCameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#selectcameradevice) to switch cameras.
+
+<div className="sdk-reference-member-title">
+
+### cameraOrientation [#cameraorientation]
+
+<a className="sdk-reference-permalink" href="#cameraorientation" aria-label="Copy link to cameraOrientation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> cameraOrientation: [CameraOrientation](/api-reference/androidsdk3/android/sdk/calls/video/cameraorientation) = [CameraOrientation.Screen](/api-reference/androidsdk3/android/sdk/calls/video/cameraorientation#screen)
+
+</div>
+
+Orientation mode used when capturing video frames.
+
+[CameraOrientation.Screen](/api-reference/androidsdk3/android/sdk/calls/video/cameraorientation#screen) follows the screen orientation. [CameraOrientation.Device](/api-reference/androidsdk3/android/sdk/calls/video/cameraorientation#device) follows the device orientation.
+
+<div className="sdk-reference-member-title">
+
+### currentCameraDevice [#currentcameradevice]
+
+<a className="sdk-reference-permalink" href="#currentcameradevice" aria-label="Copy link to currentCameraDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> currentCameraDevice: [CameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice)?
+
+</div>
+
+Camera device used for capture.
+
+Active device while capture is running, or the device used when capture starts. Change it via [selectCameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#selectcameradevice).
+
+Device-specific options such as [CameraDevice.flash](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice#flash) can be configured on this [CameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice).
+
+<div className="sdk-reference-member-title">
+
+### preferredResolution [#preferredresolution]
+
+<a className="sdk-reference-permalink" href="#preferredresolution" aria-label="Copy link to preferredResolution" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> preferredResolution: [CameraResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameraresolution) = [CameraResolution.Medium](/api-reference/androidsdk3/android/sdk/calls/video/cameraresolution#companion_medium)
+
+</div>
+
+Preferred camera resolution.
+
+The closest supported resolution from [CameraResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameraresolution) is selected for each [CameraDevice](/api-reference/androidsdk3/android/sdk/calls/video/cameradevice) in [CameraVideoSource.cameraDevices](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#cameradevices). You can change this value via [CameraVideoSource.setPreferredResolution](/api-reference/androidsdk3/android/sdk/calls/video/cameravideosource#setpreferredresolution).
+
+The default value is [CameraResolution.Medium](/api-reference/androidsdk3/android/sdk/calls/video/cameraresolution#companion_medium) (640x480).

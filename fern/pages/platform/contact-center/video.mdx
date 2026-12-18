@@ -35,10 +35,10 @@ To learn how to create and manage cloud scenarios, see [Create a scenario](/plat
 
 Similar to voice workflows, the primary goal of the scenario is to handle incoming calls and place them into the appropriate SmartQueue. You can use different [routing rules](/platform/getting-started#create-a-routing-rule) or custom logic to distribute calls across queues.
 
-To process incoming video calls, handle the [CallAlerting](/reference/voxengine/app-events#callalerting) event and enqueue the call using the [enqueueTask](/reference/voxengine/voxengine#enqueuetask) method.
+To process incoming video calls, handle the [CallAlerting](/api-reference/voxengine/app-events#callalerting) event and enqueue the call using the [enqueueTask](/api-reference/voxengine/voxengine#enqueuetask) method.
 
 <Warning title="Call scheme parameter">
-For video contact centers, you must specify the call scheme (`CallScheme.Video`) when invoking the [enqueueTask](/reference/voxengine/voxengine#enqueuetask) method.
+For video contact centers, you must specify the call scheme (`CallScheme.Video`) when invoking the [enqueueTask](/api-reference/voxengine/voxengine#enqueuetask) method.
 </Warning>
 
 ```javascript title="Video contact center scenario"

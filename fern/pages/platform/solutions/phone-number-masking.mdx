@@ -358,7 +358,7 @@ if (store.input.length >= 5) {
 
 ### 2. Query Key-Value Storage
 
-Look up the entered order number in storage using [ApplicationStorage.get()](/reference/voxengine/application-storage#get):
+Look up the entered order number in storage using [ApplicationStorage.get()](/api-reference/voxengine/application-storage#get):
 
 ```javascript title="Lookup order in Key-Value Storage"
 store.data.order_number = store.input;
@@ -424,7 +424,7 @@ else {
 
 ### 3. Bridge the call
 
-In `callCourierOrClient()`, notify the caller that the connection is underway, initiate the outgoing call to the callee using [callPSTN()](/reference/voxengine/voxengine#callpstn), and play hold music to the caller:
+In `callCourierOrClient()`, notify the caller that the connection is underway, initiate the outgoing call to the callee using [callPSTN()](/api-reference/voxengine/voxengine#callpstn), and play hold music to the caller:
 
 ```javascript title="Dial destination and play hold music"
 await say(store.data.sub_status === 'Courier' ? phrases.waitForClient : phrases.waitForCourier, call);
@@ -464,7 +464,7 @@ secondCall.addEventListener(CallEvents.Failed, async () => {
 
 ### Text-to-speech helper
 
-Use [call.say()](/reference/voxengine/call#say) to play system prompts to either party. Select a voice from the list of Voximplant TTS providers:
+Use [call.say()](/api-reference/voxengine/call#say) to play system prompts to either party. Select a voice from the list of Voximplant TTS providers:
 
 ```javascript title="Text-to-speech helper"
 function say(text, call = store.call) {
@@ -479,7 +479,7 @@ function say(text, call = store.call) {
 }
 ```
 
-You can also record masked conversations for quality assurance using [call.record()](/reference/voxengine/call#record).
+You can also record masked conversations for quality assurance using [call.record()](/api-reference/voxengine/call#record).
 
 ---
 

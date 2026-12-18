@@ -1,7 +1,15 @@
-# Author documentation checks
+# Documentation checks
 
 Use incoming/outgoing for call direction, STT or speech-to-text, and TTS or text-to-speech. Preserve actual API symbols and code identifiers. Use uppercase environment variable names for secrets, never put secret values in documentation. Verify crosslinks and fragments locally.
 
-Run `npm ci` and `npm run check:author`. The checks enumerate Overview, Voice AI, Platform, SDK and Help navigation and require routed pages to be MDX. The fragment check validates author redirects, their destination fragments, duplicate IDs and links between author routes. It excludes API Reference targets.
+Author pages live under `fern/pages/` and use MDX. Generated reference pages live under `fern/docs/pages/api-reference/`. Preserve canonical route slugs and old anchors; add direct redirects when moving public pages. The API Reference snapshot and its generators were ported from `voximplant/fern-docs` commit `266c26bfa63b35e736acd3f2ffe4b1793043dcec`.
 
-The Fern check uses a temporary projection containing only author pages. Its `broken-links` rule is set to error. Diagnostics explicitly reporting a broken link to `/reference/` are omitted because that tab is outside the projection; the links remain unchanged. Other Fern errors fail the check. With `FERN_TOKEN`, it runs `fern check --warnings`; without a token (including fork pull requests), it uses `fern check --local --warnings`. Missing-redirect warnings explicitly naming excluded Reference URLs are filtered; unknown warnings remain visible. Authenticated checks have not been verified against a live token. This job does not deploy a preview.
+Run `npm ci`, `npm run check:author`, and `npm run check:reference`. The style linter checks author prose. The fragment validator checks routed author and reference MDX. Fern checks the entire site with `broken-links: error` and uses `FERN_TOKEN` for live missing-redirect checks when configured. Without the token, the static check still runs.
+
+## Reference generation
+
+- VoxEngine inputs: `typings/voxengine.d.ts` and `scripts/voxengine/api-reference/voxengine-reference.config.yml`. Run `npm run api-ref:voxengine`, then `npm run api-ref:voxengine:validate`.
+- Management API input: `scripts/management-api/legacy/input.json`. Run `npm run api-ref:management:build`, then `npm run api-ref:management:audit`.
+- Client SDK inputs: `scripts/sdk-reference/`. Run `npm run api-ref:sdk`, `npm run api-ref:sdk:check`, and `npm run api-ref:sdk:test`.
+
+Edit generator inputs and implementation, then regenerate. Generated MDX, OpenAPI, and generated navigation blocks should not receive hand edits. Keep the existing `api-reference` URL prefix and preserve legacy `reference` URLs through redirects. CI validates checked-in snapshots and does not publish the site.

@@ -1,0 +1,750 @@
+---
+title: "EndpointEventTypes"
+subtitle: "React Native SDK v1 API reference"
+---
+
+Events that are triggered when an endpoint is updated/edited, removed or started/stopped to receive stream from another endpoint.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">events</span> EndpointEventTypes
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### InfoUpdated [#infoupdated]
+
+<a className="sdk-reference-permalink" href="#infoupdated" aria-label="Copy link to InfoUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the endpoint information such as display name, user name and sip uri is updated.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="infoupdated-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="infoupdated-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="infoupdated-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RemoteVideoStreamAdded [#remotevideostreamadded]
+
+<a className="sdk-reference-permalink" href="#remotevideostreamadded" aria-label="Copy link to RemoteVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after an endpoint has added video stream to a call.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamadded-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamadded-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamadded-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream added.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RemoteVideoStreamRemoved [#remotevideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#remotevideostreamremoved" aria-label="Copy link to RemoteVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered after an endpoint has removed video stream from a call. Event is not triggered on call end.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamremoved-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamremoved-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamremoved-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamremoved-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream removed.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Removed [#removed]
+
+<a className="sdk-reference-permalink" href="#removed" aria-label="Copy link to Removed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when an endpoint is removed.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removed-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removed-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removed-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StartReceiveVideoStream [#startreceivevideostream]
+
+<a className="sdk-reference-permalink" href="#startreceivevideostream" aria-label="Copy link to StartReceiveVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when video receiving on a remote video stream is started after previously being stopped. Available only for the conference calls.
+The event is triggered if:
+1. [Endpoint.startReceiving](/api-reference/reactnative/voximplant/endpoint#startreceiving) has been called and the request has been processed successfully.
+2. A network issue that caused the Voximplant cloud to stop video receive of the remote video stream is gone.
+
+The event is not triggered if an endpoint that client has started sending video via the [Call.sendVideo](/api-reference/reactnative/voximplant/call#sendvideo) API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivevideostream-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivevideostream-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivevideostream-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivevideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream where video receive is started.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StopReceiveVideoStream [#stopreceivevideostream]
+
+<a className="sdk-reference-permalink" href="#stopreceivevideostream" aria-label="Copy link to StopReceiveVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when video receiving on a remote video stream is stopped. Available only for the conference calls.
+Video receive on a remote video stream can be stopped due to:
+1. [Endpoint.stopReceiving](/api-reference/reactnative/voximplant/endpoint#stopreceiving) has been called and the request has been processed successfully.
+In this case the value of the "reason" parameter is [VideoStreamReceiveStopReason.MANUAL](/api-reference/reactnative/voximplant/videostreamreceivestopreason#manual)
+2. Voximplant cloud has detected a network issue on the client and automatically stopped the video.
+In this case the value of the "reason" parameter is [VideoStreamReceiveStopReason.AUTOMATIC](/api-reference/reactnative/voximplant/videostreamreceivestopreason#automatic)
+
+If the video receive is disabled automatically, it may be automatically enabled as soon as the network condition
+on the device is good and there is enough bandwidth to receive the video on this remote video stream.
+In this case the [EndpointEventsTypes.StartReceiveVideoStream] event is triggered.
+
+The event is not triggered if an endpoint that client has stopped sending video via the [Call.sendVideo](/api-reference/reactnative/voximplant/call#sendvideo) API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivevideostream-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivevideostream-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivevideostream-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivevideostream-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStreamReceiveStopReason](/api-reference/reactnative/voximplant/videostreamreceivestopreason)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Reason for the event, such as video receive is disabled by client or automatically.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivevideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream where video receive is stopped.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### VoiceActivityStarted [#voiceactivitystarted]
+
+<a className="sdk-reference-permalink" href="#voiceactivitystarted" aria-label="Copy link to VoiceActivityStarted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a voice activity of an endpoint is detected in a conference call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="voiceactivitystarted-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="voiceactivitystarted-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="voiceactivitystarted-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### VoiceActivityStopped [#voiceactivitystopped]
+
+<a className="sdk-reference-permalink" href="#voiceactivitystopped" aria-label="Copy link to VoiceActivityStopped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a voice activity of an endpoint is stopped in a conference call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="voiceactivitystopped-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call which endpoint belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="voiceactivitystopped-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="voiceactivitystopped-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>

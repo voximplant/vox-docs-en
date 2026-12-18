@@ -1,0 +1,927 @@
+---
+title: "ICallListener"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to handle call events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> ICallListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onCallAudioStarted [#oncallaudiostarted]
+
+<a className="sdk-reference-permalink" href="#oncallaudiostarted" aria-label="Copy link to onCallAudioStarted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallAudioStarted</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered when the [Call.answer](https://voximplant.com/docs/references/voxengine/call#answer) or [Call.startEarlyMedia](https://voximplant.com/docs/references/voxengine/call#startEarlyMedia) method is called on the scenario side. After receiving this event, the application should stop playing progress tones if they have been playing after the onCallRinging event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallaudiostarted-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallConnected [#oncallconnected]
+
+<a className="sdk-reference-permalink" href="#oncallconnected" aria-label="Copy link to onCallConnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallConnected</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a call has been connected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallDisconnected [#oncalldisconnected]
+
+<a className="sdk-reference-permalink" href="#oncalldisconnected" aria-label="Copy link to onCallDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallDisconnected</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span>, <span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">answeredElsewhere</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a call has been disconnected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncalldisconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncalldisconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncalldisconnected-parameter-answeredelsewhere">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**answeredElsewhere** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the call has been answered on another device via SIP forking
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallFailed [#oncallfailed]
+
+<a className="sdk-reference-permalink" href="#oncallfailed" aria-label="Copy link to onCallFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallFailed</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">code</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">description</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a call has failed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status code of the call failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-description">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**description** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status message of the call failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallReconnected [#oncallreconnected]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.29.0</span></span>
+<a className="sdk-reference-permalink" href="#oncallreconnected" aria-label="Copy link to onCallReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallReconnected</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant Cloud is restored and media streams are active in the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallreconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallReconnecting [#oncallreconnecting]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.29.0</span></span>
+<a className="sdk-reference-permalink" href="#oncallreconnecting" aria-label="Copy link to onCallReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallReconnecting</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection to the Voximplant Cloud is lost due to a network issue, media streams may be interrupted in the call.
+
+Once the connection to the Voximplant Cloud is restored and media streams are active, [ICallListener.onCallReconnected(ICall)](/api-reference/androidsdk/call/icalllistener#oncallreconnected) event is triggered.
+
+Until [ICallListener.onCallReconnected(ICall)](/api-reference/androidsdk/call/icalllistener#oncallreconnected) event is triggered, the following API calls fails with [CallError.RECONNECTING](/api-reference/androidsdk/call/callerror#reconnecting) error:
+1. [ICall.sendVideo(boolean, ICallCompletionHandler)](/api-reference/androidsdk/call/icall#sendvideo)
+2. [ICall.receiveVideo(ICallCompletionHandler)](/api-reference/androidsdk/call/icall#receivevideo)
+3. [ICall.hold(boolean, ICallCompletionHandler)](/api-reference/androidsdk/call/icall#hold)
+4. [ICall.startScreenSharing(Intent, ICallCompletionHandler)](/api-reference/androidsdk/call/icall#startscreensharing)
+
+Until [ICallListener.onCallReconnected(ICall)](/api-reference/androidsdk/call/icalllistener#oncallreconnected) event is triggered, the following events are not triggered:
+1. [ICallListener.onCallStatsReceived(ICall, CallStats)](/api-reference/androidsdk/call/icalllistener#oncallstatsreceived)
+2. any events from [IQualityIssueListener](/api-reference/androidsdk/call/iqualityissuelistener)
+
+While the call is reconnecting, all previously detected quality issues (if any) are reset and their [QualityIssueLevel](/api-reference/androidsdk/call/qualityissuelevel) is set to
+[QualityIssueLevel.NONE](/api-reference/androidsdk/call/qualityissuelevel#none)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallreconnecting-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallRinging [#oncallringing]
+
+<a className="sdk-reference-permalink" href="#oncallringing" aria-label="Copy link to onCallRinging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallRinging</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered when the [Call.ring](https://voximplant.com/docs/references/voxengine/call#ring) method is called on the scenario side. Usually, this event is triggered when the call is arrived to its destination. After receiving this event, the application should start playing progress tones.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallringing-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallringing-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallStatsReceived [#oncallstatsreceived]
+
+<a className="sdk-reference-permalink" href="#oncallstatsreceived" aria-label="Copy link to onCallStatsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onCallStatsReceived</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, [CallStats](/api-reference/androidsdk/call/callstats)&#160;<span className="sdk-reference-token-param">callStats</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered periodically when call statistics are received with an interval configured in [ClientConfig.statsCollectionInterval](/api-reference/androidsdk/client/clientconfig#statscollectioninterval)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallstatsreceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallstatsreceived-parameter-callstats">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callStats** <span className="sdk-reference-field-type">[CallStats](/api-reference/androidsdk/call/callstats)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call statistics
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEndpointAdded [#onendpointadded]
+
+<a className="sdk-reference-permalink" href="#onendpointadded" aria-label="Copy link to onEndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onEndpointAdded</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, [IEndpoint](/api-reference/androidsdk/call/iendpoint)&#160;<span className="sdk-reference-token-param">endpoint</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a new endpoint is added to a call. It is recommended to set an [IEndpointListener](/api-reference/androidsdk/call/iendpointlistener)
+for the new endpoint, when this event is triggered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointadded-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type">[IEndpoint](/api-reference/androidsdk/call/iendpoint)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New endpoint
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onICECompleted [#onicecompleted]
+
+<a className="sdk-reference-permalink" href="#onicecompleted" aria-label="Copy link to onICECompleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onICECompleted</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the ICE connection is complete.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onicecompleted-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onICETimeout [#onicetimeout]
+
+<a className="sdk-reference-permalink" href="#onicetimeout" aria-label="Copy link to onICETimeout" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onICETimeout</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the connection has not been established due to a network connection problem between 2 peers.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onicetimeout-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onLocalVideoStreamAdded [#onlocalvideostreamadded]
+
+<a className="sdk-reference-permalink" href="#onlocalvideostreamadded" aria-label="Copy link to onLocalVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onLocalVideoStreamAdded</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, [ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream)&#160;<span className="sdk-reference-token-param">videoStream</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the local video is added to a call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvideostreamadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvideostreamadded-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onLocalVideoStreamRemoved [#onlocalvideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#onlocalvideostreamremoved" aria-label="Copy link to onLocalVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onLocalVideoStreamRemoved</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, [ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream)&#160;<span className="sdk-reference-token-param">videoStream</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if the local video is removed from a call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvideostreamremoved-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvideostreamremoved-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onMessageReceived [#onmessagereceived]
+
+<a className="sdk-reference-permalink" href="#onmessagereceived" aria-label="Copy link to onMessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onMessageReceived</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">text</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a message is received within a call.
+
+Implemented atop SIP INFO for communication between call endpoint and Voximplant cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onSIPInfoReceived [#onsipinforeceived]
+
+<a className="sdk-reference-permalink" href="#onsipinforeceived" aria-label="Copy link to onSIPInfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onSIPInfoReceived</span><span className="sdk-reference-token-punctuation">(</span>[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-param">call</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">type</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">content</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if an INFO message is received.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsipinforeceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[ICall](/api-reference/androidsdk/call/icall)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsipinforeceived-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsipinforeceived-parameter-content">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**content** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Body of INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsipinforeceived-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
