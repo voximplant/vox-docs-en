@@ -2,9 +2,6 @@
 title: "Responses API example: Deepgram-Groq-Inworld"
 description: "Use the VoxEngine OpenAI Responses client with Groq in a full-cascade Deepgram-Groq-Inworld voice AI pipeline."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 ## Overview
@@ -24,16 +21,18 @@ These can be changed out for any supported VoxEngine modules or external APIs as
 ## Prerequisites
 
 - Store your Groq API key in Voximplant [Secrets](/platform/storage/secret-storage) under `GROQ_API_KEY`.
-- The example imports `Modules.Agentic` and creates [VoiceDSP](/voice-ai/speech-flow-control/agentic-voicedsp) directly; no preceding helper scenario is required.
+- The example imports `Modules.Agentic` and creates [VoiceDSP](/voice-ai/speech-flow-control/agentic-voice-dsp) directly; no preceding helper scenario is required.
 
 ## How it works
 
 - Deepgram transcribes caller audio with interim and final transcripts.
-- `Agentic.createVoiceDSP({ asr: stt, ... })` receives the same Deepgram ASR instance used for call media. It bundles VAD and Smart Turn. `TurnStopped.content` carries the latest transcript after the configured 0.3-second ASR grace window; the sample submits one request from that event.
+- `Agentic.createVoiceDSP({ asr: stt, ... })` receives the same Deepgram `ASR` instance used for call media. It bundles VAD and Smart Turn. `TurnStopped.content` carries the latest transcript after the configured 0.3-second `ASR` grace window; the sample submits one request from that event.
 - The scenario sends completed user turns to Groq through `OpenAI.createResponsesAPIClient({ baseUrl: "https://api.groq.com/openai/v1" })`.
-- Caller audio is sent independently to Deepgram ASR and VoiceDSP. Response text deltas are streamed into Inworld TTS and played back into the call. Optional Inworld credentials can use Voximplant provider billing when omitted.
+- Caller audio is sent independently to Deepgram `ASR` and VoiceDSP. Response text deltas are streamed into Inworld TTS and played back into the call. Optional Inworld credentials can use Voximplant provider billing when omitted.
 
-![Full-cascade flow illustration](../../../assets/features/turn-detection-hero-desktop.svg)
+<div className="themed-figure">
+  <img src="../../../assets/features/turn-detection-hero-desktop.svg" alt="Full-cascade flow illustration" />
+</div>
 
 ## Full-cascade BYO LLM pattern
 
@@ -49,7 +48,7 @@ The complete scenario below implements this flow with VoiceDSP. `TurnStarted` cl
 
 The first accepted text delta signals `signalAssistantTurnStarted()`. After text completion and the next `AudioChunksPlaybackFinished`, the scenario calls `signalAssistantTurnEnded()`. Intermediate playback completions and `ResponseCompleted` do not mark the assistant idle. `TurnIdle` terminates only when no user turn, request, or assistant playback is active.
 
-On call failure, disconnect, ASR/Responses/VoiceDSP/TTS error, or the three-minute demo deadline, the sample closes its clients and stops ASR/TTS. Resources that finish asynchronous setup after hangup are closed immediately.
+On call failure, disconnect, ASR/Responses/VoiceDSP/TTS error, or the three-minute demo deadline, the sample closes its clients and stops `ASR`/TTS. Resources that finish asynchronous setup after hangup are closed immediately.
 
 ## Notes
 
@@ -57,15 +56,15 @@ On call failure, disconnect, ASR/Responses/VoiceDSP/TTS error, or the three-minu
 - Groq's current Responses API support is still limited relative to OpenAI's full stored-context flow. In practice, you should not assume support for features such as `previous_response_id` or `storeContext`. This example keeps each turn independent to stay simple and predictable.
 - If you need multi-turn memory with Groq, manage conversation history locally and resend the full structured input on each request.
 - The included prompt is intentionally short for example readability. Text-expecting models such as Llama usually behave better with a more explicit system prompt that tightly defines tone, grounding, brevity, ambiguity handling, and how to respond to partial caller fragments.
-- Configure bundled VAD, Smart Turn, transcript grace, interruption, and idle behavior through [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voicedsp). It is a VoxEngine module, so the scenario is self-contained.
+- Configure bundled VAD, Smart Turn, transcript grace, interruption, and idle behavior through [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voice-dsp). It is a VoxEngine module, so the scenario is self-contained.
 
 ## More info
 
-- [OpenAI module](/reference/voxengine/openai)
-- [VoiceDSP](/reference/voxengine/agentic/voice-dsp)
-- [VoiceDSP events](/reference/voxengine/agentic/voice-dsp-events)
-- [Inworld module](/reference/voxengine/inworld)
-- [Deepgram ASR profiles](/reference/voxengine/asr-profile-list/deepgram)
+- [OpenAI module](/api-reference/voxengine/openai)
+- [VoiceDSP](/api-reference/voxengine/agentic/voice-dsp)
+- [VoiceDSP events](/api-reference/voxengine/agentic/voice-dsp-events)
+- [Inworld module](/api-reference/voxengine/inworld)
+- [Deepgram `ASR` profiles](/api-reference/voxengine/asr-profile-list/deepgram)
 
 ## Full VoxEngine scenario
 

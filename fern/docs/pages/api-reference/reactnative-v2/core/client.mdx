@@ -1,0 +1,654 @@
+---
+title: "Client"
+subtitle: "React Native SDK v2 API reference"
+---
+
+Client for managing the connection to the Voximplant cloud.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Client</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientEvent.Disconnected](/api-reference/reactnative-v2/core/clientevents/clientevent#disconnected)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientDisconnected](/api-reference/reactnative-v2/core/clientevents/clientdisconnected)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/reactnative-v2/shared/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ClientEvent.Disconnected](/api-reference/reactnative-v2/core/clientevents/clientevent#disconnected)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientDisconnected](/api-reference/reactnative-v2/core/clientevents/clientdisconnected)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/reactnative-v2/shared/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### connect [#connect]
+
+<a className="sdk-reference-permalink" href="#connect" aria-label="Copy link to connect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">connect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConnectOptions](/api-reference/reactnative-v2/core/connectoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Connects to the Voximplant Cloud.
+
+Returns a promise that is resolved when the connection is established.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connect-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConnectOptions](/api-reference/reactnative-v2/core/connectoptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Connect options.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### disconnect [#disconnect]
+
+<a className="sdk-reference-permalink" href="#disconnect" aria-label="Copy link to disconnect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">disconnect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Disconnects from the Voximplant Cloud.
+
+Returns a promise that is resolved when the connection is closed.
+
+<div className="sdk-reference-member-title">
+
+### getInstance [#getinstance]
+
+<a className="sdk-reference-permalink" href="#getinstance" aria-label="Copy link to getInstance" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-member">getInstance</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Client](/api-reference/reactnative-v2/core/client)</span>
+
+</div>
+
+Returns the client instance.
+
+<div className="sdk-reference-member-title">
+
+### handlePushNotification [#handlepushnotification]
+
+<a className="sdk-reference-permalink" href="#handlepushnotification" aria-label="Copy link to handlePushNotification" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">handlePushNotification</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">pushPayload</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[PushPayload](/api-reference/reactnative-v2/core/pushpayload)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Handles an incoming push notification payload.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="handlepushnotification-parameter-pushpayload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**pushPayload** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[PushPayload](/api-reference/reactnative-v2/core/pushpayload)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push notification payload.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### login [#login]
+
+<a className="sdk-reference-permalink" href="#login" aria-label="Copy link to login" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">login</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">password</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LoginResult](/api-reference/reactnative-v2/core/loginresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Logs in to the Voximplant Cloud with a password.
+
+Returns a promise that is resolved to a [LoginResult](/api-reference/reactnative-v2/core/loginresult) object.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Username.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-password">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**password** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Password.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginWithAccessToken [#loginwithaccesstoken]
+
+<a className="sdk-reference-permalink" href="#loginwithaccesstoken" aria-label="Copy link to loginWithAccessToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">loginWithAccessToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">accessToken</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LoginResult](/api-reference/reactnative-v2/core/loginresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Logs in to the Voximplant Cloud with an access token.
+
+Returns a promise that is resolved to a [LoginResult](/api-reference/reactnative-v2/core/loginresult) object.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithaccesstoken-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Username.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithaccesstoken-parameter-accesstoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**accessToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Access token.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginWithOneTimeKey [#loginwithonetimekey]
+
+<a className="sdk-reference-permalink" href="#loginwithonetimekey" aria-label="Copy link to loginWithOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">loginWithOneTimeKey</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">hash</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LoginResult](/api-reference/reactnative-v2/core/loginresult)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Logs in to the Voximplant Cloud with a one-time key.
+
+Returns a promise that is resolved to a [LoginResult](/api-reference/reactnative-v2/core/loginresult) object.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithonetimekey-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Username.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithonetimekey-parameter-hash">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**hash** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+One-time key hash.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### refreshTokens [#refreshtokens]
+
+<a className="sdk-reference-permalink" href="#refreshtokens" aria-label="Copy link to refreshTokens" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">refreshTokens</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">refreshToken</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LoginTokens](/api-reference/reactnative-v2/core/logintokens)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Refreshes login tokens required for [Client.loginWithAccessToken](/api-reference/reactnative-v2/core/client#loginwithaccesstoken).
+
+Returns a promise that is resolved to a [LoginTokens](/api-reference/reactnative-v2/core/logintokens) object.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokens-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Username.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokens-parameter-refreshtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**refreshToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Refresh token.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerForPushNotifications [#registerforpushnotifications]
+
+<a className="sdk-reference-permalink" href="#registerforpushnotifications" aria-label="Copy link to registerForPushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">registerForPushNotifications</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">config</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[PushConfig](/api-reference/reactnative-v2/core/pushconfig)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Registers the device for push notifications.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerforpushnotifications-parameter-config">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**config** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[PushConfig](/api-reference/reactnative-v2/core/pushconfig)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push notification configuration.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientEvent.Disconnected](/api-reference/reactnative-v2/core/clientevents/clientevent#disconnected)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientDisconnected](/api-reference/reactnative-v2/core/clientevents/clientdisconnected)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a previously registered handler for the specified event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ClientEvent.Disconnected](/api-reference/reactnative-v2/core/clientevents/clientevent#disconnected)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ClientDisconnected](/api-reference/reactnative-v2/core/clientevents/clientdisconnected)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function to remove from the event target
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestOneTimeKey [#requestonetimekey]
+
+<a className="sdk-reference-permalink" href="#requestonetimekey" aria-label="Copy link to requestOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestOneTimeKey</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">username</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Generates a one-time login key for the automated login process.
+
+For additional information please see the [guide](https://voximplant.com/docs/guides/sdk/authorization-onetimekey).
+
+Returns a promise that is resolved to the one-time key string.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestonetimekey-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Username.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterFromPushNotifications [#unregisterfrompushnotifications]
+
+<a className="sdk-reference-permalink" href="#unregisterfrompushnotifications" aria-label="Copy link to unregisterFromPushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unregisterFromPushNotifications</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">config</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[PushConfig](/api-reference/reactnative-v2/core/pushconfig)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Unregisters the device from push notifications.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterfrompushnotifications-parameter-config">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**config** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[PushConfig](/api-reference/reactnative-v2/core/pushconfig)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Push notification configuration.
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">state</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/reactnative-v2/shared/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ClientState](/api-reference/reactnative-v2/core/clientstate)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the current client state and observing its changes.

@@ -1,0 +1,187 @@
+---
+title: "IUser"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents user information. Voximplant users are created via
+[the Voximplant control panel](https://manage.voximplant.com/#addUser)
+or
+[HTTP API](https://voximplant.com/docs/references/httpapi/managing_users#adduser).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IUser
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### getConversationList [#getconversationlist]
+
+<a className="sdk-reference-permalink" href="#getconversationlist" aria-label="Copy link to getConversationList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;<span className="sdk-reference-token-member">getConversationList</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the list of UUIDs of the conversations that the user currently belongs to.
+
+Note that if the method is called not for the current user, the result is null.
+
+<div className="sdk-reference-member-title">
+
+### getCustomData [#getcustomdata]
+
+<a className="sdk-reference-permalink" href="#getcustomdata" aria-label="Copy link to getCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;<span className="sdk-reference-token-member">getCustomData</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the specified user's public custom data available to all users.
+
+A custom data can be set via the
+[IMessenger.editUser(Map, Map, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#edituser) method.
+
+<div className="sdk-reference-member-title">
+
+### getDisplayName [#getdisplayname]
+
+<a className="sdk-reference-permalink" href="#getdisplayname" aria-label="Copy link to getDisplayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getDisplayName</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the user's display name which is specified during user creation via
+[the Voximplant control panel](https://manage.voximplant.com/#addUser)
+or
+[HTTP API](https://voximplant.com/docs/references/httpapi/managing_users#adduser).
+
+The display name is available to all users.
+
+<div className="sdk-reference-member-title">
+
+### getIMId [#getimid]
+
+<a className="sdk-reference-permalink" href="#getimid" aria-label="Copy link to getIMId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getIMId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the IM unique ID that is used to identify users in events and
+specify in user-related methods.
+
+<div className="sdk-reference-member-title">
+
+### getLeaveConversationList [#getleaveconversationlist]
+
+<a className="sdk-reference-permalink" href="#getleaveconversationlist" aria-label="Copy link to getLeaveConversationList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;<span className="sdk-reference-token-member">getLeaveConversationList</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the list of UUIDs for the conversations that:
+* the user belonged to, but currently is not participating in
+* are not removed
+
+Note that if the method is called not for the current user, the result is null.
+
+<div className="sdk-reference-member-title">
+
+### getName [#getname]
+
+<a className="sdk-reference-permalink" href="#getname" aria-label="Copy link to getName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getName</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the Voximplant user identifier, for example 'username@appname.accname'.
+
+<div className="sdk-reference-member-title">
+
+### getNotifications [#getnotifications]
+
+<a className="sdk-reference-permalink" href="#getnotifications" aria-label="Copy link to getNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[MessengerNotification](/api-reference/androidsdk/messaging/messengernotification)&gt;&#160;<span className="sdk-reference-token-member">getNotifications</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the list of messenger notifications that the current user is subscribed to.
+
+Note that if the method is called not for the current user, the result is null.
+
+<div className="sdk-reference-member-title">
+
+### getPrivateCustomData [#getprivatecustomdata]
+
+<a className="sdk-reference-permalink" href="#getprivatecustomdata" aria-label="Copy link to getPrivateCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;<span className="sdk-reference-token-member">getPrivateCustomData</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the private custom data available only to the current user.
+
+<div className="sdk-reference-member-title">
+
+### isDeleted [#isdeleted]
+
+<a className="sdk-reference-permalink" href="#isdeleted" aria-label="Copy link to isDeleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isDeleted</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the user is deleted or not.

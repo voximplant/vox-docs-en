@@ -1,0 +1,173 @@
+---
+title: "Changelog"
+subtitle: "Web SDK v5 API reference"
+---
+
+Voximplant Web SDK changelog
+
+## 5.4.0 (Nov 26, 2026)
+
+### General
+
+- Improved SDK packaging: reduced bundle size by removing unused dependencies and optimizing module imports, and eliminated duplicate TypeScript type declarations
+
+### Core module
+
+- Fix: reconnection could take longer than 30 seconds before timing out
+
+- Fix: calling [Client.disconnect](/api-reference/websdk5/core/client#disconnect) during reconnection did not properly clean up the connection
+
+- Fix: subsequent login calls could fail or return a stale result after a disconnect or reconnect
+
+- Improved resource cleanup and memory management for [Watchable](/api-reference/websdk5/core/watchable/watchable) subscriptions and login state handling
+
+- Bug fixes and stability improvements
+
+### Call module
+
+- New API: [CallStatsReportPayload.mos](/api-reference/websdk5/call/callevents/callstatsreportpayload#mos) provides call audio Mean Opinion Score (MOS) metrics calculated using the ITU-T G.107 E-Model, including cumulative (mosG107Avg) and per-interval (mosG107Moment) scores
+
+- Bug fixes and stability improvements
+
+### Conference module
+
+- Bug fixes and stability improvements
+
+### Statistics module
+
+- New API: [LocalAudioStatsReport.packetsLost](/api-reference/websdk5/statistics/localaudiostatsreport#packetslost), [LocalVideoStatsReport.packetsLost](/api-reference/websdk5/statistics/localvideostatsreport#packetslost), and [LocalVideoLayerStats.packetsLost](/api-reference/websdk5/statistics/localvideolayerstats#packetslost) to report packet loss for outgoing audio and video streams
+
+### SmartQueue module
+
+- New API: [CallStatusUpdatedPayload.deferredStatus](/api-reference/websdk5/smartqueue/events/callstatusupdatedpayload#deferredstatus) and [MessagingStatusUpdatedPayload.deferredStatus](/api-reference/websdk5/smartqueue/events/messagingstatusupdatedpayload#deferredstatus) event properties that represent the SmartQueue status set after an active SmartQueue task is completed
+
+### Stream module
+
+- New API: [StreamHelper.VideoProcessor](/api-reference/websdk5/stream/streamhelper#videoprocessor), [VideoProcessorHelper](/api-reference/websdk5/stream/videoprocessorhelper), and [DeviceTrackerHelper.videoProcessing](/api-reference/websdk5/stream/devicetrackerhelper#videoprocessing) to apply [VideoProcessor](/api-reference/websdk5/videoprocessor/overview) effects to local preview and outbound video streams
+
+- New API: video processing error and timeout handling via [DeviceTrackerHelperEvent.VideoProcessingFailed](/api-reference/websdk5/stream/events/devicetrackerhelperevent#videoprocessingfailed), [DeviceTrackerHelperEvent.VideoProcessingAdvancedModelTimeout](/api-reference/websdk5/stream/events/devicetrackerhelperevent#videoprocessingadvancedmodeltimeout), [VideoProcessorHelperEvent.AdvancedModelTimeout](/api-reference/websdk5/stream/videoprocessorhelperevent#advancedmodeltimeout), [Stream.Errors.VideoProcessorHelperFailedToProcess](/api-reference/websdk5/stream/errors/videoprocessorhelperfailedtoprocess), and [Stream.Errors.VideoProcessorAdvancedModelTimeoutError](/api-reference/websdk5/stream/errors/videoprocessoradvancedmodeltimeouterror)
+
+- New API: [AudioProcessingConfig](/api-reference/websdk5/stream/audioprocessingconfig) to configure audio processing options in [DeviceTrackerHelper](/api-reference/websdk5/stream/devicetrackerhelper)
+
+### Video Processor module
+
+- Introduce the [VideoProcessor](/api-reference/websdk5/videoprocessor/overview) module for local video processing effects such as background blur and replacement
+
+### Video Processor Advanced Model module
+
+- Introduce the optional [VideoProcessorAdvancedModel](/api-reference/websdk5/videoprocessoradvancedmodel/videoprocessoradvancedmodel) module for higher-quality background segmentation in [VideoProcessor](/api-reference/websdk5/videoprocessor/overview)
+
+## 5.3.0 (Sep 9, 2026)
+
+### Core module
+
+- Bug fixes and stability improvements
+
+### Call module
+
+- Fix: Call instances and related resources are not released after disconnects, which causes memory leaks
+
+### Conference module
+
+- Fix: Simulcast in outgoing conferences may not work in Chromium-based browsers starting from version 152
+
+- Fix: Conference instances and related resources are not released after disconnects, which causes memory leaks
+
+### Streams module
+
+- Introduce the [VideoRenderer.enablePIPControl](/api-reference/websdk5/stream/videorenderer#enablepipcontrol) API to enable or disable the browser native Picture-in-Picture control for a video renderer. Picture-in-Picture control is disabled by default, including Firefox.
+
+- Fix: Connecting an HDMI monitor incorrectly switches the current audio output to the monitor
+
+- Fix: After granting microphone or camera permissions, the selected device may not match the microphone or camera that is actually used
+
+- Bug fixes and stability improvements
+
+### Core module
+
+- Introduce the [Watchable.reset](/api-reference/websdk5/core/watchable/watchable#reset) API
+
+### Statistics module
+
+- Introduce the [LocalVideoLayerStats.qualityLimitationReason](/api-reference/websdk5/statistics/localvideolayerstats#qualitylimitationreason) API and the [QualityLimitationReason](/api-reference/websdk5/statistics/qualitylimitationreason) enum to indicate whether the quality of an outgoing video stream layer is currently limited and, if so, the reason
+
+- Fix: Statistics report types cannot be imported
+
+### Messaging module
+
+- The Messaging module is no longer part of the public SDK API. It remains in the package but is not documented or supported for application development
+
+## 5.2.0 (Jul 3, 2026)
+
+### Core module
+
+- Introduce [ConnectionNode.NODE_13](/api-reference/websdk5/core/connectionnode#node_13)
+- API changes: the options parameter in the [Core.init](/api-reference/websdk5/core/core#init) API is now optional.
+- Fix: the [Client.connect](/api-reference/websdk5/core/client#connect) API may unexpectedly throw TypeError in
+
+### Call module
+
+- New APIs to handle upgrading an audio-only call to a video call. These APIs provide full control to accept incoming
+- The [CallEvent.Connected](/api-reference/websdk5/call/callevents/callevent#connected) event payload now includes a new videoSendingStatus parameter.
+- Fix: a call is not connected if it is answered during or immediately after a client reconnection.
+- Fix: a call cannot be rejected in a reconnecting state
+- Stability improvements
+
+### Conference module
+
+- Stability improvements
+
+### Stream module
+
+- Major internal refactoring of [DeviceTrackerHelper](/api-reference/websdk5/stream/devicetrackerhelper) that
+- Improvements to device permission requests to more accurately handle browser-specific behaviors
+- Fix: rapid hardware audio device changes (plug/unplug cycles) blocked proper audio routing, resulting in no audio in a call
+
+### Statistics module
+
+- Fix: incorrect collection and reporting of screensharing metrics during calls and conferences.
+
+### SmartQueue module
+
+- Introduce the [SetSmartQueueStatusOptions](/api-reference/websdk5/smartqueue/setsmartqueuestatusoptions) API
+- API change: the [SmartQueue.setCallStatus](/api-reference/websdk5/smartqueue/smartqueue#setcallstatus)  and [SmartQueue.setMessagingStatus](/api-reference/websdk5/smartqueue/smartqueue#setmessagingstatus) APIs accept an optional options parameter.
+
+### Push service module
+
+- Introduce the new module that brings the functionality to receive push notifications for incoming calls, ensuring that the users can be reached even when the browser tab is closed
+
+## 5.1.0 (Feb 3, 2026)
+
+### Core module
+
+- Introduce [ConnectionNode.NODE_12](/api-reference/websdk5/core/connectionnode#node_12)
+- New API to customize the [Watchable](/api-reference/websdk5/core/watchable/watchable) behavior: introduce
+- New API to customize event listeners behavior: introduce the [ListenerOptions.signal](/api-reference/websdk5/core/listeneroptions#signal) and [ListenerOptions.guard](/api-reference/websdk5/core/listeneroptions#guard) API
+- Stability improvements for the Voximplant cloud connection
+
+### Call module
+
+- Fix: [CallSettings.customData](/api-reference/websdk5/call/callsettings#customdata) is not correctly sent to a VoxEngine scenario
+- Fix: [Call.hangup](/api-reference/websdk5/call/call#hangup) for an incoming call that has not been answered yet  behaves now as [Call.reject](/api-reference/websdk5/call/call#reject) with the [RejectMode.Decline](/api-reference/websdk5/call/rejectmode#decline)
+- Fix: [CallEvent.Disconnected.reason](/api-reference/websdk5/call/callevents/callevent#disconnected) is not correct in several cases
+- Handle the case when a camera device is disconnected while a call is in a reconnecting state
+- Stability improvements
+
+### Conference module
+
+- Fix: [ConferenceEvent.Disconnected.reason](/api-reference/websdk5/conference/events/conferenceevent#disconnected) is not correct in several cases
+- Stability improvements
+
+### Streams module
+
+- Introduce the [ScreenSharingVideoQuality](/api-reference/websdk5/stream/screensharingvideoquality) API
+- Introduce the [DevicePermission.requestPermissions](/api-reference/websdk5/stream/devicepermission#requestpermissions) API
+- Improvements for handling browsers responses for permissions requests
+
+## 5.0.0 (Oct 22, 2025)
+
+- New API without Voximplant Web SDK v4 compatibility
+- Modular architecture - separate core, call, conference, messaging, noise suppression, smart queue, stream and
+- Observer-like reactivity system with Watchable variables
+- Full control over audio and video streams on the application side
+- Advanced noise suppression for calls and conferences

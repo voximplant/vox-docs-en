@@ -2,9 +2,6 @@
 title: WhatsApp
 subtitle: Connect WhatsApp Business calling to Voximplant scenarios
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 ## <Icon icon="fa-brands fa-whatsapp" /> Overview
@@ -12,7 +9,9 @@ subtitle: Connect WhatsApp Business calling to Voximplant scenarios
 WhatsApp integration lets you process WhatsApp calls/messages with VoxEngine logic and route them to your Voice AI scenarios.
 Use the integration flow to connect Meta credentials, complete verification, and attach numbers.
 
-![WhatsApp integration overview](../../../assets/getting-started/whatsapp-overview.png)
+<div className="themed-figure">
+  <img src="../../../assets/getting-started/whatsapp-overview.png" alt="WhatsApp integration overview" />
+</div>
 
 ## Prerequisites
 
@@ -50,37 +49,26 @@ Video link: [WhatsApp Business calling setup overview](https://www.youtube.com/w
         In [developers.facebook.com/apps](https://developers.facebook.com/apps), create a **Business** app, add
         **WhatsApp**, and open **WhatsApp > API Setup**.
         Keep your **Temporary Access Token** and **Phone Number ID** available.
-        ![Meta API Setup](../../../assets/getting-started/meta-api-setup.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/meta-api-setup.png" alt="Meta API Setup" />
+        </div>
         {/*![WhatsApp registration](../../../assets/getting-started/whatsapp-registration.png)*/}
     </Step>
     <Step title="Verify and register the WhatsApp number on the Meta side">
-        In WhatsApp Manager, complete verification and registration on the WhatsApp Cloud API side:
-        1. In the **Profile** tab, click **Send verification code**.
-        ![Send verification code](../../../assets/getting-started/wa-send-code.png)
-
-        2. Choose how to receive the code (**SMS** or **phone call**).
-        ![Choose verification method](../../../assets/getting-started/wa-method.png)
-
-        3. Enter the received code and keep it for the registration step.
-        ![Enter verification code](../../../assets/getting-started/wa-code.png)
-
-        4. Open the **Certificate** tab and wait until **Display Name** status becomes **Approved**.
-        ![Display Name status](../../../assets/getting-started/wa-certificate-status.png)
-
-        5. After approval, register the phone number with the Meta Graph API request in the guide or modal.
-        ![Phone registration step](../../../assets/getting-started/wa-registration-approved.png)
-
-        6. Refresh the phone numbers page and confirm the number status is **Connected**.
-        ![Connected status](../../../assets/getting-started/wa-connected.png)
+        Follow the [Meta setup instructions](/platform/messaging/whatsapp-business#meta-whatsapp-cloud-api-setup) to verify and register the number. Confirm its status is **Connected** before continuing.
     </Step>
     <Step title="Create Voximplant application">
         In [manage.voximplant.com](https://manage.voximplant.com), create or open an application for this WhatsApp
         incoming flow.
-        ![Create Voximplant application](../../../assets/getting-started/vox-create-app.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/vox-create-app.png" alt="Create Voximplant application" />
+        </div>
     </Step>
     <Step title="Create an incoming scenario">
         Create your incoming scenario (for example `whatsapp-inbound`) and add the call handling logic.
-        ![WhatsApp incoming scenario code](../../../assets/getting-started/vox-scenario-code.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/vox-scenario-code.png" alt="WhatsApp incoming scenario code" />
+        </div>
 
         ```js title="Minimal incoming WhatsApp scenario"
         VoxEngine.addEventListener(AppEvents.CallAlerting, (event) => {
@@ -93,10 +81,14 @@ Video link: [WhatsApp Business calling setup overview](https://www.youtube.com/w
     </Step>
     <Step title="Connect the WhatsApp number in Voximplant">
         Open **WhatsApp numbers** in your application and click **Add WhatsApp number**.
-        ![WhatsApp numbers in manage.voximplant.com](../../../assets/getting-started/manage-whatsapp-numbers.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/whatsapp-overview.png" alt="WhatsApp numbers in manage.voximplant.com" />
+        </div>
 
         Follow the modal instructions:
-        ![WhatsApp configuration modal](../../../assets/getting-started/vox-whatsapp-config.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/vox-whatsapp-config.png" alt="WhatsApp configuration modal" />
+        </div>
 
         Execute the Meta Graph API requests via cURL.
         <video
@@ -109,15 +101,21 @@ Video link: [WhatsApp Business calling setup overview](https://www.youtube.com/w
             controls
         />
         Then copy the returned `password` into **SIP password**, set the WhatsApp number, and click **Save**.
-        ![Save SIP password](../../../assets/getting-started/vox-sip-save.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/vox-sip-save.png" alt="Save SIP password" />
+        </div>
     </Step>
     <Step title="Create routing rule">
         Create a routing rule and attach the incoming scenario.
         Open your application and go to **Routing**.
-        ![Create a routing rule](../../../assets/getting-started/manage-routing-create-rule.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/manage-routing-create-rule.png" alt="Create a routing rule" />
+        </div>
 
         Click **Create** / **New rule**. The default mask `.*` is fine to process all incoming calls.
-        ![Attach scenarios to a routing rule](../../../assets/getting-started/manage-routing-attach-scenario.png)
+        <div className="themed-figure">
+          <img src="../../../assets/getting-started/manage-routing-attach-scenario.png" alt="Attach scenarios to a routing rule" />
+        </div>
     </Step>
     <Step title="Attach the WhatsApp number to your application">
         Select the available WhatsApp number and attach it to the current application.
@@ -165,9 +163,9 @@ Video link: [Outgoing WhatsApp calling walkthrough](https://www.youtube.com/watc
 </llms-ignore>
 
 ### <Icon icon="fa-duotone fa-solid fa-link" /> More information:
-- [Processing calls in scenarios guide](/voice-ai/inbound-vs-outbound/inbound-calls)
-- [VoxEngine Call class](/reference/voxengine/call)
-- [VoxEngine.callWhatsappUser](/reference/voxengine/voxengine#callwhatsappuser)
+- [Processing calls in scenarios guide](/voice-ai/incoming-vs-outgoing-calls/incoming-calls)
+- [VoxEngine Call class](/api-reference/voxengine/call)
+- [VoxEngine.callWhatsappUser](/api-reference/voxengine/voxengine#callwhatsappuser)
 
 
 ## Multimodal simultaneous voice and messaging support
@@ -178,7 +176,9 @@ For example, you can answer the call, send a welcome message, then continue with
 
 This follows a similar setup procedure as above, but requires an additional server to proxy messages.
 
-![WhatsApp multi-modal architecture](../../../assets/getting-started/whatsapp-multi-modal-achitecture.png)
+<div className="themed-figure">
+  <img src="../../../assets/getting-started/whatsapp-multi-modal-achitecture.png" alt="WhatsApp multi-modal architecture" />
+</div>
 
 
 ### <Icon icon="fa-duotone fa-video" /> Walkthrough and demo
@@ -208,4 +208,4 @@ VoxEngine code sample for the WhatsApp multimodal voice and text flow with `gpt-
 />
 
 Node.js proxy server code:
-- [WhatsApp multimodal proxy server](/voice-ai/network-options/whatsapp-multimodal-server)
+- [WhatsApp multimodal proxy server](/voice-ai/network-options/whatsapp-multimodal-proxy-server)

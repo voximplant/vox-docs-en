@@ -1,0 +1,109 @@
+---
+title: "VIQualityIssueLevel"
+subtitle: "iOS SDK v2 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">enum</span>&#160;VIQualityIssueLevel
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### none [#viqualityissuelevelnone]
+
+<a className="sdk-reference-permalink" href="#viqualityissuelevelnone" aria-label="Copy link to none" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;none
+
+</div>
+
+The quality issue level to indicate that an issue is not detected or is resolved.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### minor [#viqualityissuelevelminor]
+
+<a className="sdk-reference-permalink" href="#viqualityissuelevelminor" aria-label="Copy link to minor" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;minor
+
+</div>
+
+The quality issue level to indicate that an issue may have minor impact on the call quality.
+
+For audio calls it may result in temporary audio artifacts.
+
+For video calls it may result in video artifacts in case of a dynamically changing video stream.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### major [#viqualityissuelevelmajor]
+
+<a className="sdk-reference-permalink" href="#viqualityissuelevelmajor" aria-label="Copy link to major" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;major
+
+</div>
+
+The quality issue level to indicate that a detected issue may have a major impact on the call
+quality.
+
+For audio calls it may result in a corrupted stream (discord or robotic voice) for call participants,
+audio delays and glitches.
+
+For video calls it may result in significant video artifacts (pixelating, blurring, color
+bleeding, flickering, noise), one-way/no video stream between the call participants.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### critical [#viqualityissuelevelcritical]
+
+<a className="sdk-reference-permalink" href="#viqualityissuelevelcritical" aria-label="Copy link to critical" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">case</span>&#160;critical
+
+</div>
+
+The quality issue level to indicate that a detected issue has a critical impact on the call quality.
+
+In most cases it results in lost media stream between call participants or broken functionality.
+
+</div>

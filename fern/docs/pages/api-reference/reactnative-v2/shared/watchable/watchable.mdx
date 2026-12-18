@@ -1,0 +1,175 @@
+---
+title: "Watchable"
+subtitle: "React Native SDK v2 API reference"
+---
+
+Basic reactive type for immutable structures and primitives.
+It uses strict equality check to determine if the
+`value`
+ has changed.
+The value can be set and read any time.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">Watchable</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### clear [#clear]
+
+<a className="sdk-reference-permalink" href="#clear" aria-label="Copy link to clear" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">clear</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Clears all observers for this watchable excluding the ones created with [WatchOptions.clearable](/api-reference/reactnative-v2/shared/watchable/watchoptions#clearable): false.
+
+<div className="sdk-reference-member-title">
+
+### unwatch [#unwatch]
+
+<a className="sdk-reference-permalink" href="#unwatch" aria-label="Copy link to unwatch" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unwatch</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">onValueChangeCallback</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/reactnative-v2/shared/watchable/onvaluechangecallback)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops triggering the specified callback on the value change.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unwatch-parameter-onvaluechangecallback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**onValueChangeCallback** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/reactnative-v2/shared/watchable/onvaluechangecallback)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Observer that should not be triggered anymore
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### watch [#watch]
+
+<a className="sdk-reference-permalink" href="#watch" aria-label="Copy link to watch" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">watch</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">onValueChangeCallback</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/reactnative-v2/shared/watchable/onvaluechangecallback)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[WatchOptions](/api-reference/reactnative-v2/shared/watchable/watchoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[UnwatchFunction](/api-reference/reactnative-v2/shared/watchable/unwatchfunction)</span>
+
+</div>
+
+Subscribes to the value changes.
+
+When the value is changed, the [OnValueChangeCallback](/api-reference/reactnative-v2/shared/watchable/onvaluechangecallback) callback is triggered.
+
+Returns [UnwatchFunction](/api-reference/reactnative-v2/shared/watchable/unwatchfunction), to unwatch observable value changes.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="watch-parameter-onvaluechangecallback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**onValueChangeCallback** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[OnValueChangeCallback](/api-reference/reactnative-v2/shared/watchable/onvaluechangecallback)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Observer to be triggered when the value is changed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="watch-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[WatchOptions](/api-reference/reactnative-v2/shared/watchable/watchoptions)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Options
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### oldValue [#oldvalue]
+
+<a className="sdk-reference-permalink" href="#oldvalue" aria-label="Copy link to oldValue" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">oldValue</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span>
+
+</div>
+
+Previous value of the observable property
+
+<div className="sdk-reference-member-title">
+
+### value [#value]
+
+<a className="sdk-reference-permalink" href="#value" aria-label="Copy link to value" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">value</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">T</span>
+
+</div>
+
+Current value of the observable property

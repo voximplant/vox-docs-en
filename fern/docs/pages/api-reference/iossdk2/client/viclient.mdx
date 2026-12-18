@@ -1,0 +1,1494 @@
+---
+title: "VIClient"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that provides API to connect and log in to the Voximplant Cloud, make and receive audio/video calls.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIClient
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### callConference(\_:settings:) [#callconferencesettings]
+
+<a className="sdk-reference-permalink" href="#callconferencesettings" aria-label="Copy link to callConference(_:settings:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callConference(_&#160;conference:&#160;<span className="sdk-reference-token-type">String</span>,&#160;settings:&#160;<span className="sdk-reference-token-type">[VICallSettings](/api-reference/iossdk2/call/vicallsettings)</span>)&#160;->&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>?
+
+</div>
+
+Creates a call to a dedicated conference without proxy session. The call must be then started via [VICall.start()](/api-reference/iossdk2/call/vicall#start).
+For details see [the video conferencing guide](https://voximplant.com/docs/guides/conferences/howto).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callconferencesettings-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number to call. For SIP compatibility reasons it should be a non-empty string even if the number itself is not used by a Voximplant cloud scenario
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callconferencesettings-parameter-settings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**settings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICallSettings](/api-reference/iossdk2/call/vicallsettings)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:settings:) [#callsettings]
+
+<a className="sdk-reference-permalink" href="#callsettings" aria-label="Copy link to call(_:settings:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;number:&#160;<span className="sdk-reference-token-type">String</span>,&#160;settings:&#160;<span className="sdk-reference-token-type">[VICallSettings](/api-reference/iossdk2/call/vicallsettings)</span>)&#160;->&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>?
+
+</div>
+
+Creates a new call instance. The call must be then started via [VICall.start()](/api-reference/iossdk2/call/vicall#start).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callsettings-parameter-number">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**number** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+SIP URI, username or phone number to make call to. Actual routing is then performed by a VoxEngine scenario
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callsettings-parameter-settings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**settings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICallSettings](/api-reference/iossdk2/call/vicallsettings)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### clientVersion() [#clientversion]
+
+<a className="sdk-reference-permalink" href="#clientversion" aria-label="Copy link to clientVersion()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-keyword">func</span>&#160;clientVersion()&#160;->&#160;<span className="sdk-reference-token-type">String</span>
+
+</div>
+
+Gets the SDK version.
+
+<div className="sdk-reference-member-title">
+
+### connect(to:) [#connectto]
+
+<a className="sdk-reference-permalink" href="#connectto" aria-label="Copy link to connect(to:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;connect(to&#160;node:&#160;<span className="sdk-reference-token-type">[VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode)</span>)&#160;->&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Connects to the Voximplant Cloud. Connectivity check is disabled.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connectto-parameter-node">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**node** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Node the Voximplant account belongs to. Find more information about [VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode) in the [getting started guide](https://voximplant.com/docs/getting-started/platform/ios)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### connect(to:connectivityCheck:gateways:) [#connecttoconnectivitycheckgateways]
+
+<a className="sdk-reference-permalink" href="#connecttoconnectivitycheckgateways" aria-label="Copy link to connect(to:connectivityCheck:gateways:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;connect(to&#160;node:&#160;<span className="sdk-reference-token-type">[VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode)</span>,&#160;connectivityCheck:&#160;<span className="sdk-reference-token-type">Bool</span>,&#160;gateways:&#160;\[<span className="sdk-reference-token-type">Any</span>\]?)&#160;->&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Connects to the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connecttoconnectivitycheckgateways-parameter-node">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**node** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Node the Voximplant account belongs to. Find more information about [VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode) in the [getting started guide](https://voximplant.com/docs/getting-started/platform/ios)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connecttoconnectivitycheckgateways-parameter-connectivitycheck">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**connectivityCheck** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Bool</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Checks whether UDP traffic flows correctly between the device and the Voximplant Cloud. This check reduces connection speed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connecttoconnectivitycheckgateways-parameter-gateways">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**gateways** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of the media gateway servers for connection
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### disconnect() [#disconnect]
+
+<a className="sdk-reference-permalink" href="#disconnect" aria-label="Copy link to disconnect()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;disconnect()
+
+</div>
+
+Disconnects from the Voximplant Cloud.
+
+<div className="sdk-reference-member-title">
+
+### handlePushNotification(\_:) [#handlepushnotification]
+
+<a className="sdk-reference-permalink" href="#handlepushnotification" aria-label="Copy link to handlePushNotification(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;handlePushNotification(_&#160;notification:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)&#160;->&#160;<span className="sdk-reference-token-type">UUID</span>?
+
+</div>
+
+Handles an incoming push notification.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="handlepushnotification-parameter-notification">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notification** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Incoming notification which comes from [PKPushRegistryDelegate pushRegistry:didReceiveIncomingPushWithPayload:forType:withCompletionHandler:](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/2875784-pushregistry?language=objc)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### init(delegateQueue:) [#initwithdelegatequeue]
+
+<a className="sdk-reference-permalink" href="#initwithdelegatequeue" aria-label="Copy link to init(delegateQueue:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">init</span>(delegateQueue&#160;queue:&#160;<span className="sdk-reference-token-type">DispatchQueue</span>)&#160;->&#160;<span className="sdk-reference-token-type">Self</span>
+
+</div>
+
+Initializes a client instance.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithdelegatequeue-parameter-queue">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**queue** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">DispatchQueue</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+All delegate methods are to be called on this queue. The queue should be serial, but not concurrent (the main queue is applicable)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### init(delegateQueue:bundleId:) [#initwithdelegatequeuebundleid]
+
+<a className="sdk-reference-permalink" href="#initwithdelegatequeuebundleid" aria-label="Copy link to init(delegateQueue:bundleId:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">init</span>(delegateQueue&#160;queue:&#160;<span className="sdk-reference-token-type">DispatchQueue</span>,&#160;bundleId:&#160;<span className="sdk-reference-token-type">String</span>?)&#160;->&#160;<span className="sdk-reference-token-type">Self</span>
+
+</div>
+
+Initializes a client instance.
+
+Use this API only if you are going to send push notifications across several iOS apps via a single Voximplant application.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithdelegatequeuebundleid-parameter-queue">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**queue** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">DispatchQueue</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+All delegate methods are to be called on this queue. The queue should be serial, but not concurrent (the main queue is applicable)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithdelegatequeuebundleid-parameter-bundleid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**bundleId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Application bundle id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### login(withUser:oneTimeKey:success:failure:) [#loginwithuseronetimekeysuccessfailure]
+
+<a className="sdk-reference-permalink" href="#loginwithuseronetimekeysuccessfailure" aria-label="Copy link to login(withUser:oneTimeKey:success:failure:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;login(withUser&#160;user:&#160;<span className="sdk-reference-token-type">String</span>,&#160;oneTimeKey:&#160;<span className="sdk-reference-token-type">String</span>,&#160;success:&#160;<span className="sdk-reference-token-type">[VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess)</span>?,&#160;failure:&#160;<span className="sdk-reference-token-type">[VILoginFailure](/api-reference/iossdk2/client/viloginfailure)</span>?)
+
+</div>
+
+Logs in a user with a one time key to the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuseronetimekeysuccessfailure-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuseronetimekeysuccessfailure-parameter-onetimekey">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**oneTimeKey** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Hash that has been generated via the following formula:
+```objectivec
+MD5(oneTimeKey+"|"+MD5(user+":voximplant.com:"+password))
+```
+
+Please note that the user field is a username only, without app name, account name or anything else after "@".
+
+So if you pass myuser@myapp.myacc.voximplant.com as a username, you should only use myuser while computing this hash.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuseronetimekeysuccessfailure-parameter-success">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**success** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to be triggered if the operation is completed successfully
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuseronetimekeysuccessfailure-parameter-failure">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**failure** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILoginFailure](/api-reference/iossdk2/client/viloginfailure)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to be triggered if the operation is failed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### login(withUser:password:success:failure:) [#loginwithuserpasswordsuccessfailure]
+
+<a className="sdk-reference-permalink" href="#loginwithuserpasswordsuccessfailure" aria-label="Copy link to login(withUser:password:success:failure:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;login(withUser&#160;user:&#160;<span className="sdk-reference-token-type">String</span>,&#160;password:&#160;<span className="sdk-reference-token-type">String</span>,&#160;success:&#160;<span className="sdk-reference-token-type">[VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess)</span>?,&#160;failure:&#160;<span className="sdk-reference-token-type">[VILoginFailure](/api-reference/iossdk2/client/viloginfailure)</span>?)
+
+</div>
+
+Logs in a user with a password to the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuserpasswordsuccessfailure-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuserpasswordsuccessfailure-parameter-password">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**password** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+User password
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuserpasswordsuccessfailure-parameter-success">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**success** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to be triggered if the operation is completed successfully
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithuserpasswordsuccessfailure-parameter-failure">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**failure** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILoginFailure](/api-reference/iossdk2/client/viloginfailure)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to be triggered if the operation is failed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### login(withUser:token:success:failure:) [#loginwithusertokensuccessfailure]
+
+<a className="sdk-reference-permalink" href="#loginwithusertokensuccessfailure" aria-label="Copy link to login(withUser:token:success:failure:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;login(withUser&#160;user:&#160;<span className="sdk-reference-token-type">String</span>,&#160;token:&#160;<span className="sdk-reference-token-type">String</span>,&#160;success:&#160;<span className="sdk-reference-token-type">[VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess)</span>?,&#160;failure:&#160;<span className="sdk-reference-token-type">[VILoginFailure](/api-reference/iossdk2/client/viloginfailure)</span>?)
+
+</div>
+
+Logs in a user with an access token to the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithusertokensuccessfailure-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithusertokensuccessfailure-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Access token obtained from authParams
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithusertokensuccessfailure-parameter-success">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**success** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to be triggered if the operation is completed successfully
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithusertokensuccessfailure-parameter-failure">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**failure** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILoginFailure](/api-reference/iossdk2/client/viloginfailure)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to be triggered if the operation is failed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### refreshToken(withUser:token:result:) [#refreshtokenwithusertokenresult]
+
+<a className="sdk-reference-permalink" href="#refreshtokenwithusertokenresult" aria-label="Copy link to refreshToken(withUser:token:result:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;refreshToken(withUser&#160;user:&#160;<span className="sdk-reference-token-type">String</span>,&#160;token:&#160;<span className="sdk-reference-token-type">String</span>,&#160;result:&#160;<span className="sdk-reference-token-type">[VIRefreshTokenResult](/api-reference/iossdk2/client/virefreshtokenresult)</span>?)
+
+</div>
+
+Performs refresh of login tokens required for login via access token.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokenwithusertokenresult-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokenwithusertokenresult-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Refresh token obtained from authParams
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtokenwithusertokenresult-parameter-result">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**result** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRefreshTokenResult](/api-reference/iossdk2/client/virefreshtokenresult)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler after the operation is completed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerIMPushNotificationsToken(\_:completion:) [#registerimpushnotificationstokencompletion]
+
+<a className="sdk-reference-permalink" href="#registerimpushnotificationstokencompletion" aria-label="Copy link to registerIMPushNotificationsToken(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;registerIMPushNotificationsToken(_&#160;imToken:&#160;<span className="sdk-reference-token-type">Data</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Registers Apple Push Notifications tokens.
+
+After calling this API application can receive push notifications from the Voximplant Cloud.
+If the provided token is not nil, but the client is not logged in, the token is to be registered just after login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerimpushnotificationstokencompletion-parameter-imtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for IM push notifications
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerimpushnotificationstokencompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerPushNotificationsToken(\_:imToken:) [#registerpushnotificationstokenimtoken]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-deprecated">Deprecated</span></span>
+<a className="sdk-reference-permalink" href="#registerpushnotificationstokenimtoken" aria-label="Copy link to registerPushNotificationsToken(_:imToken:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;registerPushNotificationsToken(_&#160;voipToken:&#160;<span className="sdk-reference-token-type">Data</span>?,&#160;imToken:&#160;<span className="sdk-reference-token-type">Data</span>?)&#160;->&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Registers Apple Push Notifications tokens.
+
+After calling this API application can receive push notifications from the Voximplant Cloud.
+If the provided tokens are not nil, but the client is not logged in, the tokens are to be registered just after login, despite the API returns NO.
+
+<Warning>
+
+Use [VIClient registerVoIPPushNotificationsToken:completion:] and [VIClient registerIMPushNotificationsToken:completion:] instead.
+
+</Warning>
+
+
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerpushnotificationstokenimtoken-parameter-voiptoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**voipToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for VoIP push notifications which comes from [PKPushRegistryDelegate pushRegistry:didUpdatePushCredentials:forType:](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry?language=objc)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerpushnotificationstokenimtoken-parameter-imtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for IM push notifications
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerVoIPPushNotificationsToken(\_:completion:) [#registervoippushnotificationstokencompletion]
+
+<a className="sdk-reference-permalink" href="#registervoippushnotificationstokencompletion" aria-label="Copy link to registerVoIPPushNotificationsToken(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;registerVoIPPushNotificationsToken(_&#160;voipToken:&#160;<span className="sdk-reference-token-type">Data</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Registers Apple VoIP Push Notifications tokens.
+
+After calling this API application can receive push notifications from the Voximplant Cloud.
+If the provided token is not nil, but the client is not logged in, the token is to be registered just after login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registervoippushnotificationstokencompletion-parameter-voiptoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**voipToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for VoIP push notifications which comes from [PKPushRegistryDelegate pushRegistry:didUpdatePushCredentials:forType:](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry?language=objc)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registervoippushnotificationstokencompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestOneTimeKey(withUser:result:) [#requestonetimekeywithuserresult]
+
+<a className="sdk-reference-permalink" href="#requestonetimekeywithuserresult" aria-label="Copy link to requestOneTimeKey(withUser:result:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;requestOneTimeKey(withUser&#160;user:&#160;<span className="sdk-reference-token-type">String</span>,&#160;result:&#160;<span className="sdk-reference-token-type">[VIOneTimeKeyResult](/api-reference/iossdk2/client/vionetimekeyresult)</span>)
+
+</div>
+
+Generates a one time login key to use in automated login process.
+
+For additional information please see:
+- [VIClient.login(withUser:oneTimeKey:success:failure:)](/api-reference/iossdk2/client/viclient#loginwithuseronetimekeysuccessfailure).
+- [Information about automated login on Voximplant website](https://voximplant.com/docs/quickstart/24/automated-login).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestonetimekeywithuserresult-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestonetimekeywithuserresult-parameter-result">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**result** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIOneTimeKeyResult](/api-reference/iossdk2/client/vionetimekeyresult)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler after the operation is completed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setLogDelegate(\_:) [#setlogdelegate]
+
+<a className="sdk-reference-permalink" href="#setlogdelegate" aria-label="Copy link to setLogDelegate(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-keyword">func</span>&#160;setLogDelegate(_&#160;logDelegate:&#160;<span className="sdk-reference-token-type">[VILogDelegate](/api-reference/iossdk2/client/vilogdelegate)</span>)
+
+</div>
+
+Sets a log delegate to handle the Voximplant iOS SDK log messages.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setlogdelegate-parameter-logdelegate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**logDelegate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILogDelegate](/api-reference/iossdk2/client/vilogdelegate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Log delegate instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setLogLevel(\_:) [#setloglevel]
+
+<a className="sdk-reference-permalink" href="#setloglevel" aria-label="Copy link to setLogLevel(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-keyword">func</span>&#160;setLogLevel(_&#160;logLevel:&#160;<span className="sdk-reference-token-type">[VILogLevel](/api-reference/iossdk2/client/viloglevel)</span>)
+
+</div>
+
+Sets a level for log messages. This method must be called before creating an SDK object instance.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setloglevel-parameter-loglevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**logLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILogLevel](/api-reference/iossdk2/client/viloglevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Log level
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterIMPushNotificationsToken(\_:completion:) [#unregisterimpushnotificationstokencompletion]
+
+<a className="sdk-reference-permalink" href="#unregisterimpushnotificationstokencompletion" aria-label="Copy link to unregisterIMPushNotificationsToken(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;unregisterIMPushNotificationsToken(_&#160;imToken:&#160;<span className="sdk-reference-token-type">Data</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Unregisters Apple Push Notifications tokens.
+
+After calling this API application cannot receive push notifications from the Voximplant Cloud.
+If the provided token is not nil, but the client is not logged in, the token is to be unregistered just after login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterimpushnotificationstokencompletion-parameter-imtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for IM push notification
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterimpushnotificationstokencompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterPushNotificationsToken(\_:imToken:) [#unregisterpushnotificationstokenimtoken]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-deprecated">Deprecated</span></span>
+<a className="sdk-reference-permalink" href="#unregisterpushnotificationstokenimtoken" aria-label="Copy link to unregisterPushNotificationsToken(_:imToken:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;unregisterPushNotificationsToken(_&#160;voipToken:&#160;<span className="sdk-reference-token-type">Data</span>?,&#160;imToken:&#160;<span className="sdk-reference-token-type">Data</span>?)&#160;->&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Unregisters Apple Push Notifications tokens.
+
+After calling this API application cannot receive push notifications from the Voximplant Cloud.
+If the provided tokens are not nil, but the client is not logged in, the tokens are to be unregistered just after login, despite the API returns NO.
+
+<Warning>
+
+Use [VIClient unregisterVoIPPushNotificationsToken:completion:] and [VIClient unregisterIMPushNotificationsToken:completion:] instead.
+
+</Warning>
+
+
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterpushnotificationstokenimtoken-parameter-voiptoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**voipToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for VoIP push notifications which comes from [PKPushRegistryDelegate pushRegistry:didUpdatePushCredentials:forType:](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry?language=objc)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterpushnotificationstokenimtoken-parameter-imtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**imToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for IM push notification
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterVoIPPushNotificationsToken(\_:completion:) [#unregistervoippushnotificationstokencompletion]
+
+<a className="sdk-reference-permalink" href="#unregistervoippushnotificationstokencompletion" aria-label="Copy link to unregisterVoIPPushNotificationsToken(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;unregisterVoIPPushNotificationsToken(_&#160;voipToken:&#160;<span className="sdk-reference-token-type">Data</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Unregisters Apple VoIP Push Notifications tokens.
+
+After calling this API application cannot receive push notifications from the Voximplant Cloud.
+If the provided token is not nil, but the client is not logged in, the token is to be unregistered just after login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregistervoippushnotificationstokencompletion-parameter-voiptoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**voipToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+APNS token for VoIP push notifications which comes from [PKPushRegistryDelegate pushRegistry:didUpdatePushCredentials:forType:](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry?language=objc)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregistervoippushnotificationstokencompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### webrtcVersion() [#webrtcversion]
+
+<a className="sdk-reference-permalink" href="#webrtcversion" aria-label="Copy link to webrtcVersion()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-keyword">func</span>&#160;webrtcVersion()&#160;->&#160;<span className="sdk-reference-token-type">String</span>
+
+</div>
+
+Gets the underlying WebRTC version.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### callManagerDelegate [#callmanagerdelegate]
+
+<a className="sdk-reference-permalink" href="#callmanagerdelegate" aria-label="Copy link to callManagerDelegate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">weak</span>&#160;<span className="sdk-reference-token-keyword">var</span>&#160;callManagerDelegate:&#160;<span className="sdk-reference-token-type">[VIClientCallManagerDelegate](/api-reference/iossdk2/client/viclientcallmanagerdelegate)</span>?
+
+</div>
+
+Call manager delegate that handles incoming call events.
+
+<div className="sdk-reference-member-title">
+
+### calls [#calls]
+
+<a className="sdk-reference-permalink" href="#calls" aria-label="Copy link to calls" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;calls:&#160;\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Dictionary of actual calls with their ids.
+
+<div className="sdk-reference-member-title">
+
+### clientState [#clientstate]
+
+<a className="sdk-reference-permalink" href="#clientstate" aria-label="Copy link to clientState" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;clientState:&#160;<span className="sdk-reference-token-type">[VIClientState](/api-reference/iossdk2/client/viclientstate)</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Current client state.
+
+<div className="sdk-reference-member-title">
+
+### enableForceRelayTraffic [#enableforcerelaytraffic]
+
+<a className="sdk-reference-permalink" href="#enableforcerelaytraffic" aria-label="Copy link to enableForceRelayTraffic" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;enableForceRelayTraffic:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether to force traffic to go through TURN servers
+
+Setting this property enables or disables traffic to go through TURN servers for all calls since next call.
+
+Default is NO.
+
+<div className="sdk-reference-member-title">
+
+### enableVideoAdaptation [#enablevideoadaptation]
+
+<a className="sdk-reference-permalink" href="#enablevideoadaptation" aria-label="Copy link to enableVideoAdaptation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;enableVideoAdaptation:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether a video adaptation for CPU usage and current bandwidth is enabled.
+
+Setting this property enables or disables video adaptation for all calls since next call.
+
+Default is YES.
+
+<div className="sdk-reference-member-title">
+
+### messenger [#messenger]
+
+<a className="sdk-reference-permalink" href="#messenger" aria-label="Copy link to messenger" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;messenger:&#160;<span className="sdk-reference-token-type">[VIMessenger](/api-reference/iossdk2/messaging/vimessenger)</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Gets the instance of messaging subsystem.
+
+Messenger instance.
+
+<div className="sdk-reference-member-title">
+
+### sessionDelegate [#sessiondelegate]
+
+<a className="sdk-reference-permalink" href="#sessiondelegate" aria-label="Copy link to sessionDelegate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">weak</span>&#160;<span className="sdk-reference-token-keyword">var</span>&#160;sessionDelegate:&#160;<span className="sdk-reference-token-type">[VIClientSessionDelegate](/api-reference/iossdk2/client/viclientsessiondelegate)</span>?
+
+</div>
+
+Session delegate that handles events for the connection with the Voximplant Cloud.

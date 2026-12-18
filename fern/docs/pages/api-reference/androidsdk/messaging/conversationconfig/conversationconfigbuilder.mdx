@@ -1,0 +1,278 @@
+---
+title: "ConversationConfigBuilder"
+subtitle: "Android SDK v2 API reference"
+---
+
+Builder for [ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> ConversationConfigBuilder
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### build [#build]
+
+<a className="sdk-reference-permalink" href="#build" aria-label="Copy link to build" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfig](/api-reference/androidsdk/messaging/conversationconfig)&#160;<span className="sdk-reference-token-member">build</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Creates and returns the ConversationConfig object this builder represents.
+
+<div className="sdk-reference-member-title">
+
+### setCustomData [#setcustomdata]
+
+<a className="sdk-reference-permalink" href="#setcustomdata" aria-label="Copy link to setCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">setCustomData</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;<span className="sdk-reference-token-param">customData</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Specifies a custom data of the conversation (up to 5kb).
+
+The custom data can be later changed via [IConversation.setCustomData(Map)](/api-reference/androidsdk/messaging/iconversation#setcustomdata).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcustomdata-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setDirect [#setdirect]
+
+<a className="sdk-reference-permalink" href="#setdirect" aria-label="Copy link to setDirect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">setDirect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">direct</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets the conversation as direct or not (see [ConversationConfig.isDirect()](/api-reference/androidsdk/messaging/conversationconfig#isdirect)).
+
+A direct conversation cannot be uber and/or public.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setdirect-parameter-direct">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**direct** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setParticipants [#setparticipants]
+
+<a className="sdk-reference-permalink" href="#setparticipants" aria-label="Copy link to setParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">setParticipants</span><span className="sdk-reference-token-punctuation">(</span>List&lt;[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&gt;&#160;<span className="sdk-reference-token-param">participants</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets the conversation's participants.
+
+The participants list can be later changed via:
+* [IConversation.addParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#addparticipants)
+* [IConversation.removeParticipants(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#removeparticipants)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">List&lt;[ConversationParticipant](/api-reference/androidsdk/messaging/conversationparticipant)&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of participants
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setPublicJoin [#setpublicjoin]
+
+<a className="sdk-reference-permalink" href="#setpublicjoin" aria-label="Copy link to setPublicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">setPublicJoin</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">publicJoin</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets the conversation as public or not.
+
+It can be later changed via [IConversation.setPublicJoin(boolean)](/api-reference/androidsdk/messaging/iconversation#setpublicjoin).
+
+A public conversation cannot be direct.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setpublicjoin-parameter-publicjoin">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**publicJoin** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether anyone can join the conversation by UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setTitle [#settitle]
+
+<a className="sdk-reference-permalink" href="#settitle" aria-label="Copy link to setTitle" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">setTitle</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">title</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets the conversation title.
+
+It can be later changed via [IConversation.setTitle(String)](/api-reference/androidsdk/messaging/iconversation#settitle).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="settitle-parameter-title">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**title** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation title
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setUber [#setuber]
+
+<a className="sdk-reference-permalink" href="#setuber" aria-label="Copy link to setUber" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ConversationConfigBuilder](/api-reference/androidsdk/messaging/conversationconfig/conversationconfigbuilder)&#160;<span className="sdk-reference-token-member">setUber</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">isUber</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets the conversation as uber or not.
+
+Users in a uber conversation cannot retrieve messages that have been posted to
+the conversation after they quit.
+
+A uber conversation cannot be direct.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setuber-parameter-isuber">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**isUber** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether conversation restricts access to messages.
+
+</div>
+
+</div>

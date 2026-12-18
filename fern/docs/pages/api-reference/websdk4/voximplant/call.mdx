@@ -1,0 +1,888 @@
+---
+title: "Call"
+subtitle: "Web SDK v4 API reference"
+---
+
+The Call class represents a single call or conference, incoming or outgoing.
+For an incoming call/conference, get the call instance from the [IncomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event.
+To create an outgoing call, use the [Client.call](/api-reference/websdk4/voximplant/client#call) API.
+To create an outgoing conference, use the [Client.callConference](/api-reference/websdk4/voximplant/client#callconference) API.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Call</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### active [#active]
+
+<a className="sdk-reference-permalink" href="#active" aria-label="Copy link to active" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">active</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Returns 'true' if a call is active, otherwise returns 'false'. A single call (either incoming or outgoing) is active by default, all other calls are inactive and should be activated via the [setActive](/api-reference/websdk4/voximplant/call#setactive) method. Only the active call sends and receives an audio/video stream.
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">answer</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">customData</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">useVideo</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoFlags](/api-reference/websdk4/voximplant/videoflags)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">H264first</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Answers the incoming call. There are two methods for an [Events.IncomingCall](/api-reference/websdk4/voximplant/events#incomingcall): [Call.answer](/api-reference/websdk4/voximplant/call#answer) and [Call.decline](/api-reference/websdk4/voximplant/call#decline). Voice can be sended only after the [Call.answer](/api-reference/websdk4/voximplant/call#answer) method call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Set custom string associated with call session. It can be later obtained from [Call History](https://voximplant.com/docs/references/httpapi/history#getcallhistory) via the HTTP API, see the custom_data field in [result](https://voximplant.com/docs/references/httpapi/structure/callsessioninfotype). Custom data can be retrieved on the part of Voxengine via the [customData](https://voximplant.com/docs/references/voxengine/voxengine/customdata) method. Maximum size is 200 bytes.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-extraheaders">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**extraHeaders** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that are sent to another participant after accepting an incoming call. Header names have to begin with the 'X-' prefix. The "X-" headers could be handled only by SIP phones/devices.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-usevideo">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**useVideo** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoFlags](/api-reference/websdk4/voximplant/videoflags)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[A set of flags](/api-reference/websdk4/voximplant/videoflags) defining if sending and receiving video is allowed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-h264first">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**H264first** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Use H264 video codec, if exist
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### decline [#decline]
+
+<a className="sdk-reference-permalink" href="#decline" aria-label="Copy link to decline" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">decline</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects the incoming call on all devices, where the current user logged in.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="decline-parameter-extraheaders">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**extraHeaders** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that should be sent after rejecting incoming call. Parameter names should start with "X-" to be processed by application
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### displayName [#displayname]
+
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">displayName</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getCallDuration [#getcallduration]
+
+<a className="sdk-reference-permalink" href="#getcallduration" aria-label="Copy link to getCallDuration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getCallDuration</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getEndpoints [#getendpoints]
+
+<a className="sdk-reference-permalink" href="#getendpoints" aria-label="Copy link to getEndpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getEndpoints</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Endpoint](/api-reference/websdk4/voximplant/endpoint)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>
+
+</div>
+
+Gets all current [Endpoint](/api-reference/websdk4/voximplant/endpoint)s in the call.
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hangup</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">p</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-extraheaders">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**extraHeaders** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">p</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### headers [#headers]
+
+<a className="sdk-reference-permalink" href="#headers" aria-label="Copy link to headers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">headers</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span>
+
+</div>
+
+Returns headers
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### isMicrophoneMuted [#ismicrophonemuted]
+
+<a className="sdk-reference-permalink" href="#ismicrophonemuted" aria-label="Copy link to isMicrophoneMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">isMicrophoneMuted</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Returns the current state of the microphone in this call.
+
+<div className="sdk-reference-member-title">
+
+### muteMicrophone [#mutemicrophone]
+
+<a className="sdk-reference-permalink" href="#mutemicrophone" aria-label="Copy link to muteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">muteMicrophone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### mutePlayback [#muteplayback]
+
+<a className="sdk-reference-permalink" href="#muteplayback" aria-label="Copy link to mutePlayback" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">mutePlayback</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Mutes the sound from all participants
+
+<div className="sdk-reference-member-title">
+
+### number [#number]
+
+<a className="sdk-reference-permalink" href="#number" aria-label="Copy link to number" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">number</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEvents](/api-reference/websdk4/voximplant/callevents)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Remove a handler for the specified event. The method is a shorter equivalent for *removeEventListener*. If a number of events has the same function as a handler, the method can be called multiple times with the same handler argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEvents](/api-reference/websdk4/voximplant/callevents)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name (i.e. [CallEvents.Connected](/api-reference/websdk4/voximplant/callevents#connected)). See [CallEvents](/api-reference/websdk4/voximplant/callevents).
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function, if not specified all event handlers for the specified event are removed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEvents](/api-reference/websdk4/voximplant/callevents)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">EventListenerOption</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Register a handler for the specified event. The method is a shorter equivalent for *addEventListener*. One event can have more than one handler; handlers are executed in order of registration.
+Use the [Call.off](/api-reference/websdk4/voximplant/call#off) method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEvents](/api-reference/websdk4/voximplant/callevents)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name (i.e. [CallEvents.Connected](/api-reference/websdk4/voximplant/callevents#connected). See [CallEvents](/api-reference/websdk4/voximplant/callevents).
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. A single parameter is passed - object with event information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">EventListenerOption</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">reject</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects the incoming call on the side of Web SDK.If a call is initiated from a PSTN, the network receives the "reject" command; in case of a call from another SDK client, it receives the [CallEvents.Failed](/api-reference/websdk4/voximplant/callevents#failed) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-extraheaders">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**extraHeaders** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that should be sent after rejecting incoming call. Parameter names should start with "X-" to be processed by application
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendInfo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">mimeType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">body</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Send Info (SIP INFO) message inside the callYou can get this message via the Voxengine [CallEvents.InfoReceived](/api-reference/websdk4/voximplant/callevents#inforeceived) event in our cloud.
+
+You can get this message in Web SDK on other side via the [CallEvents.InfoReceived](/api-reference/websdk4/voximplant/callevents#inforeceived) event; see the similar events for the [iOS](https://voximplant.com/docs/references/iossdk/call/vicalldelegate#calldidreceiveinfotypeheaders) and [Android](https://voximplant.com/docs/references/androidsdk/call/icalllistener#onsipinforeceived) SDKs.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of the message, e.g. "text/plain", "multipart/mixed" etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message content
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-extraheaders">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**extraHeaders** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">&#125;</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers to be passed with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendMessage</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">msg</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-msg">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**msg** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendTone [#sendtone]
+
+<a className="sdk-reference-permalink" href="#sendtone" aria-label="Copy link to sendTone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendTone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">key</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends a tone (DTMF). It triggers the [CallEvents.ToneReceived](https://voximplant.com/docs/references/voxengine/callevents#tonereceived) event in our cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendtone-parameter-key">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**key** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Send tone according to pressed key: 0-9 , * , #
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendVideo [#sendvideo]
+
+<a className="sdk-reference-permalink" href="#sendvideo" aria-label="Copy link to sendVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">flag</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[CallEvents.Updated](/api-reference/websdk4/voximplant/callevents#updated)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendvideo-parameter-flag">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**flag** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setActive [#setactive]
+
+<a className="sdk-reference-permalink" href="#setactive" aria-label="Copy link to setActive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setActive</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">flag</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[CallEvents.Updated](/api-reference/websdk4/voximplant/callevents#updated)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Makes a call active, i.e. change the [active](/api-reference/websdk4/voximplant/call#active) flag to 'true'.
+A single call (either incoming or outgoing) is active by default, all other calls are inactive and should be activated.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setactive-parameter-flag">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**flag** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### shareScreen [#sharescreen]
+
+<a className="sdk-reference-permalink" href="#sharescreen" aria-label="Copy link to shareScreen" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">shareScreen</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">showLocalView</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">replaceVideo</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[CallEvents.Updated](/api-reference/websdk4/voximplant/callevents#updated)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts screen sharing and replaces local and sent video. Since the 4.6.0 version, the `showLocalView` and `replaceVideo` arguments are deprecated.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sharescreen-parameter-showlocalview">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**showLocalView** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sharescreen-parameter-replacevideo">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**replaceVideo** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">state</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallState](/api-reference/websdk4/voximplant/callstate)</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopSharingScreen [#stopsharingscreen]
+
+<a className="sdk-reference-permalink" href="#stopsharingscreen" aria-label="Copy link to stopSharingScreen" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopSharingScreen</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[SharingStopped](/api-reference/websdk4/voximplant/eventhandlers/sharingstopped)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops screen sharing started via the `shareScreen()` method. Since the 4.6.0 version, the `BeforeMediaRendererRemoved` and `MediaRendererRemoved` events are deprecated for the local video. Use `MediaRendererUpdated` instead.
+
+<div className="sdk-reference-member-title">
+
+### unmuteMicrophone [#unmutemicrophone]
+
+<a className="sdk-reference-permalink" href="#unmutemicrophone" aria-label="Copy link to unmuteMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unmuteMicrophone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unmutePlayback [#unmuteplayback]
+
+<a className="sdk-reference-permalink" href="#unmuteplayback" aria-label="Copy link to unmutePlayback" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">unmutePlayback</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Unmutes the sound from all participants
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### rearangeCodecs [#rearangecodecs]
+
+<a className="sdk-reference-permalink" href="#rearangecodecs" aria-label="Copy link to rearangeCodecs" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">rearangeCodecs</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">codecList</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">CodecSorterUserCodecList</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">incoming</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">CodecSorterUserCodecList</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Callback for a manual rearrangement or setup compatible codec list. If an unknown/unsupported codec is set, the parameter is ignored

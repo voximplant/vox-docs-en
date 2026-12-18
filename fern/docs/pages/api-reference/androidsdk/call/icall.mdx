@@ -1,0 +1,963 @@
+---
+title: "ICall"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API for call operations like answer, reject, hang up,
+and mid-call operations like hold, start/stop video and others.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> ICall
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addCallListener [#addcalllistener]
+
+<a className="sdk-reference-permalink" href="#addcalllistener" aria-label="Copy link to addCallListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">addCallListener</span><span className="sdk-reference-token-punctuation">(</span>[ICallListener](/api-reference/androidsdk/call/icalllistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Adds an ICallListener listener to handle call events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addcalllistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[ICallListener](/api-reference/androidsdk/call/icalllistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+ICallListener listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">answer</span><span className="sdk-reference-token-punctuation">(</span>[CallSettings](/api-reference/androidsdk/call/callsettings)&#160;<span className="sdk-reference-token-param">callSettings</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Answers the incoming call.
+
+**Throws**
+
+[CallException](/api-reference/androidsdk/call/callexception) if the call is already answered or in case if RECORD_AUDIO (for audio and video call)
+                       or CAMERA (for video call) permissions are not granted.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-callsettings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callSettings** <span className="sdk-reference-field-type">[CallSettings](/api-reference/androidsdk/call/callsettings)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getCallDuration [#getcallduration]
+
+<a className="sdk-reference-permalink" href="#getcallduration" aria-label="Copy link to getCallDuration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getCallDuration</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the call duration.
+
+<div className="sdk-reference-member-title">
+
+### getCallId [#getcallid]
+
+<a className="sdk-reference-permalink" href="#getcallid" aria-label="Copy link to getCallId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getCallId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the call's ID.
+
+<div className="sdk-reference-member-title">
+
+### getCurrentQualityIssues [#getcurrentqualityissues]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.6.0</span></span>
+<a className="sdk-reference-permalink" href="#getcurrentqualityissues" aria-label="Copy link to getCurrentQualityIssues" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+Map&lt;[QualityIssue](/api-reference/androidsdk/call/qualityissue), [QualityIssueLevel](/api-reference/androidsdk/call/qualityissuelevel)&gt;&#160;<span className="sdk-reference-token-member">getCurrentQualityIssues</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the current status for all quality issues.
+
+<div className="sdk-reference-member-title">
+
+### getEndpoints [#getendpoints]
+
+<a className="sdk-reference-permalink" href="#getendpoints" aria-label="Copy link to getEndpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[IEndpoint](/api-reference/androidsdk/call/iendpoint)&gt;&#160;<span className="sdk-reference-token-member">getEndpoints</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the list of endpoints associated with the call.
+
+<div className="sdk-reference-member-title">
+
+### getLocalAudioStreams [#getlocalaudiostreams]
+
+<a className="sdk-reference-permalink" href="#getlocalaudiostreams" aria-label="Copy link to getLocalAudioStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[ILocalAudioStream](/api-reference/androidsdk/call/ilocalaudiostream)&gt;&#160;<span className="sdk-reference-token-member">getLocalAudioStreams</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets all active local audio streams of the call.
+
+<div className="sdk-reference-member-title">
+
+### getLocalVideoStreams [#getlocalvideostreams]
+
+<a className="sdk-reference-permalink" href="#getlocalvideostreams" aria-label="Copy link to getLocalVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+List&lt;[ILocalVideoStream](/api-reference/androidsdk/call/ilocalvideostream)&gt;&#160;<span className="sdk-reference-token-member">getLocalVideoStreams</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets all active local video streams of the call.
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">hangup</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Hangs up the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with "X-" to be processed by SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">hold</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">enable</span>, [ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Holds or unholds the call.
+
+Starting with 2.23.0 hold functionality is not supported in conference calls.
+In case of conference call the API fails with [CallError.INCORRECT_OPERATION](/api-reference/androidsdk/call/callerror#incorrect_operation)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the call should be put on hold
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation.
+               Starting Voximplant Android SDK 2.3.6 this operation fails
+               if the call is not established,
+               i.e. [ICallListener.onCallConnected(ICall, Map)](/api-reference/androidsdk/call/icalllistener#oncallconnected) is not triggered
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### isAudioSending [#isaudiosending]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.31.0</span></span>
+<a className="sdk-reference-permalink" href="#isaudiosending" aria-label="Copy link to isAudioSending" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isAudioSending</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether audio is sent into the call.
+
+Returns false if the call has ended, i.e. one of the following events has been triggered:
+1. [ICallListener.onCallDisconnected(ICall, Map, boolean)](/api-reference/androidsdk/call/icalllistener#oncalldisconnected)
+2. [ICallListener.onCallFailed(ICall, int, String, Map)](/api-reference/androidsdk/call/icalllistener#oncallfailed)
+
+If the call is currently reconnecting, audio sending status is not changed to false.
+
+To start or stop sending audio in the call, [ICall.sendAudio(boolean)](/api-reference/androidsdk/call/icall#sendaudio) API should be used.
+
+<div className="sdk-reference-member-title">
+
+### isVideoEnabled [#isvideoenabled]
+
+<a className="sdk-reference-permalink" href="#isvideoenabled" aria-label="Copy link to isVideoEnabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isVideoEnabled</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether video is enabled in the call.
+
+<div className="sdk-reference-member-title">
+
+### receiveVideo [#receivevideo]
+
+<a className="sdk-reference-permalink" href="#receivevideo" aria-label="Copy link to receiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">receiveVideo</span><span className="sdk-reference-token-punctuation">(</span>[ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Starts receiving video if video receiving has not been enabled on the call start. Stopping video receiving during the call
+is not supported.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="receivevideo-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation.
+               Starting Voximplant Android SDK 2.3.6 this operation fails
+               if the call is not established,
+               i.e. [ICallListener.onCallConnected(ICall, Map)](/api-reference/androidsdk/call/icalllistener#oncallconnected) is not triggered
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">reject</span><span className="sdk-reference-token-punctuation">(</span>[RejectMode](/api-reference/androidsdk/call/rejectmode)&#160;<span className="sdk-reference-token-param">mode</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Rejects the incoming call.
+
+**Throws**
+
+[CallException](/api-reference/androidsdk/call/callexception) if the call is already answered or ended
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-mode">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mode** <span className="sdk-reference-field-type">[RejectMode](/api-reference/androidsdk/call/rejectmode)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Specify [RejectMode](/api-reference/androidsdk/call/rejectmode)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent to the Voximplant cloud. Names should begin with "X-" to be processed by SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeCallListener [#removecalllistener]
+
+<a className="sdk-reference-permalink" href="#removecalllistener" aria-label="Copy link to removeCallListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">removeCallListener</span><span className="sdk-reference-token-punctuation">(</span>[ICallListener](/api-reference/androidsdk/call/icalllistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Removes a previously added ICallListener.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removecalllistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[ICallListener](/api-reference/androidsdk/call/icalllistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+ICallListener listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendAudio [#sendaudio]
+
+<a className="sdk-reference-permalink" href="#sendaudio" aria-label="Copy link to sendAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendAudio</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Enables or disables audio transfer from the microphone into the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendaudio-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether audio should be sent
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendDTMF [#senddtmf]
+
+<a className="sdk-reference-permalink" href="#senddtmf" aria-label="Copy link to sendDTMF" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendDTMF</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">tone</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sends DTMFs into the call. DTMFs are sent only if the call is established,
+i.e. [ICallListener.onCallConnected(ICall, Map)](/api-reference/androidsdk/call/icalllistener#oncallconnected) is triggered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="senddtmf-parameter-tone">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**tone** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+DTMFs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendInfo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">mimeType</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">content</span>, <span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sends an INFO message within the call.
+
+INFO message is sent if the call is establishing (i.e.
+[ICall.start()](/api-reference/androidsdk/call/icall#start)  or [ICall.answer(CallSettings)](/api-reference/androidsdk/call/icall#answer)  are called) or
+is established (i.e. [ICallListener.onCallConnected(ICall, Map)](/api-reference/androidsdk/call/icalllistener#oncallconnected) is triggered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-content">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**content** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom string data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with message. Names should begin with "X-" to be processed by SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendMessage</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">text</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sends a message within the call.
+
+Implemented atop SIP INFO for communication between call endpoint and Voximplant cloud.
+
+The message is sent if the call is establishing (i.e.
+[ICall.start()](/api-reference/androidsdk/call/icall#start)  or [ICall.answer(CallSettings)](/api-reference/androidsdk/call/icall#answer)  are called) or
+is established (i.e. [ICallListener.onCallConnected(ICall, Map)](/api-reference/androidsdk/call/icalllistener#oncallconnected) is triggered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendVideo [#sendvideo]
+
+<a className="sdk-reference-permalink" href="#sendvideo" aria-label="Copy link to sendVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">enable</span>, [ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Starts or stops sending video into the call.
+
+Other call participants receive [IEndpointListener.onRemoteVideoStreamAdded(IEndpoint, IRemoteVideoStream)](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamadded)
+or [IEndpointListener.onRemoteVideoStreamRemoved(IEndpoint, IRemoteVideoStream)](/api-reference/androidsdk/call/iendpointlistener#onremotevideostreamremoved) events.
+
+Starting with the version 2.20.4 the API behaves the same way for conference and video calls.
+
+For the version 2.20.3 and below for the conference video call mutes or un-mutes video sending (video stream in the 'muted'
+state still consumes a small bandwidth).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendvideo-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether video should be sent
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendvideo-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation.
+               Starting Voximplant Android SDK 2.3.6 this operation fails
+               if the call is not established,
+               i.e. [ICallListener.onCallConnected(ICall, Map)](/api-reference/androidsdk/call/icalllistener#oncallconnected) is not triggered
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setQualityIssueListener [#setqualityissuelistener]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.6.0</span></span>
+<a className="sdk-reference-permalink" href="#setqualityissuelistener" aria-label="Copy link to setQualityIssueListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setQualityIssueListener</span><span className="sdk-reference-token-punctuation">(</span>[IQualityIssueListener](/api-reference/androidsdk/call/iqualityissuelistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an IQualityIssueListener to monitor issues that affect the call quality.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setqualityissuelistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IQualityIssueListener](/api-reference/androidsdk/call/iqualityissuelistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IQualityListener instance or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### start [#start]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.6.0</span></span>
+<a className="sdk-reference-permalink" href="#start" aria-label="Copy link to start" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">start</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Starts the outgoing call.
+
+**Throws**
+
+[CallException](/api-reference/androidsdk/call/callexception) if the call is already started, if RECORD_AUDIO (for audio and video call) or CAMERA (for video call) permissions are not granted,
+                       if the method is called for incoming call
+
+<div className="sdk-reference-member-title">
+
+### startScreenSharing [#startscreensharing]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.18.0</span></span>
+<a className="sdk-reference-permalink" href="#startscreensharing" aria-label="Copy link to startScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">startScreenSharing</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">Intent</span>&#160;<span className="sdk-reference-token-param">permissionResultData</span>, [ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)&#160;<span className="sdk-reference-token-param">handler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Starts screen sharing.
+
+Requires Android API 21.
+
+Before calling this method, it is required to get user permission to start screen sharing via
+[ScreenCaptureIntent](https://developer.android.com/reference/android/media/projection/MediaProjectionManager#createScreenCaptureIntent()).
+
+Video of the screen is sent in HD quality (720p).
+
+Use [ICall.sendVideo(boolean, ICallCompletionHandler)](/api-reference/androidsdk/call/icall#sendvideo) to stop screen sharing:
+1. with "enable" parameter as "true" - starts sending video from camera or [ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource)
+2. with "enable" parameter as "false" - stops sending video within the call
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-permissionresultdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**permissionResultData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Intent</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Intent that return result data of screen capture request
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-handler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**handler** <span className="sdk-reference-field-type">[ICallCompletionHandler](/api-reference/androidsdk/call/icallcompletionhandler)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### useCustomVideoSource [#usecustomvideosource]
+
+<a className="sdk-reference-permalink" href="#usecustomvideosource" aria-label="Copy link to useCustomVideoSource" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">useCustomVideoSource</span><span className="sdk-reference-token-punctuation">(</span>[ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource)&#160;<span className="sdk-reference-token-param">videoSource</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an [ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource) instance for the call to send video frames instead of the camera.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="usecustomvideosource-parameter-videosource">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoSource** <span className="sdk-reference-field-type">[ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[ICustomVideoSource](/api-reference/androidsdk/hardware/icustomvideosource) instance
+
+</div>
+
+</div>

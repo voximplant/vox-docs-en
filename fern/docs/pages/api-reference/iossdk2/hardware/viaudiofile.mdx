@@ -1,0 +1,249 @@
+---
+title: "VIAudioFile"
+subtitle: "iOS SDK v2 API reference"
+---
+
+File player that automatically prepares audio session and plays sounds.
+
+Supported file formats are: .caf, .wav, .aiff, .aifc, .mp3, .ac3
+
+Limitations:
+- Playing audio file is not supported while there is an active connected call.
+- Playing audio file may be interrupted if audio within a call is started.
+- Playing audio file stops if Siri or CallKit is activated.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIAudioFile
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### init(data:looped:) [#initwithdatalooped]
+
+<a className="sdk-reference-permalink" href="#initwithdatalooped" aria-label="Copy link to init(data:looped:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">init</span>(data&#160;audioFileData:&#160;<span className="sdk-reference-token-type">Data</span>,&#160;looped:&#160;<span className="sdk-reference-token-type">Bool</span>)&#160;->&#160;<span className="sdk-reference-token-type">Self</span>?
+
+</div>
+
+Initializes the audio file instance.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithdatalooped-parameter-audiofiledata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioFileData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Data</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file Data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithdatalooped-parameter-looped">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**looped** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Bool</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to play audio file repeatedly in loop or once
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### init(url:looped:) [#initwithurllooped]
+
+<a className="sdk-reference-permalink" href="#initwithurllooped" aria-label="Copy link to init(url:looped:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">init</span>(url&#160;audioFileURL:&#160;<span className="sdk-reference-token-type">URL</span>,&#160;looped:&#160;<span className="sdk-reference-token-type">Bool</span>)&#160;->&#160;<span className="sdk-reference-token-type">Self</span>?
+
+</div>
+
+Initializes the audio file instance.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithurllooped-parameter-audiofileurl">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioFileURL** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">URL</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file URL
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithurllooped-parameter-looped">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**looped** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Bool</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to play audio file repeatedly in loop or once
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### play() [#play]
+
+<a className="sdk-reference-permalink" href="#play" aria-label="Copy link to play()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;play()
+
+</div>
+
+Starts playing the audio file repeatedly or once based on [VIAudioFile.looped](/api-reference/iossdk2/hardware/viaudiofile#looped) property.
+
+If the audio file is already playing, calling this method results in [VIAudioFileDelegate.audioFile(_:didStartPlaying:)](/api-reference/iossdk2/hardware/viaudiofiledelegate#audiofiledidstartplaying) event with an error.
+
+<div className="sdk-reference-member-title">
+
+### stop() [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;stop()
+
+</div>
+
+Stops playing the audio file.
+
+Calling this method has no effect if the audio file is not playing.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### delegate [#delegate]
+
+<a className="sdk-reference-permalink" href="#delegate" aria-label="Copy link to delegate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">weak</span>&#160;<span className="sdk-reference-token-keyword">var</span>&#160;delegate:&#160;<span className="sdk-reference-token-type">[VIAudioFileDelegate](/api-reference/iossdk2/hardware/viaudiofiledelegate)</span>?
+
+</div>
+
+Delegate that handles events related to audio file playing process.
+
+<div className="sdk-reference-member-title">
+
+### delegateQueue [#delegatequeue]
+
+<a className="sdk-reference-permalink" href="#delegatequeue" aria-label="Copy link to delegateQueue" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;delegateQueue:&#160;<span className="sdk-reference-token-type">DispatchQueue</span>?
+
+</div>
+
+All delegates methods are called on this queue. The queue should be serial, but not concurrent (the main queue is applicable).
+
+If not specified, the main queue is used.
+
+<div className="sdk-reference-member-title">
+
+### looped [#looped]
+
+<a className="sdk-reference-permalink" href="#looped" aria-label="Copy link to looped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;looped:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether to play audio file repeatedly in loop or once.
+
+<div className="sdk-reference-member-title">
+
+### url [#url]
+
+<a className="sdk-reference-permalink" href="#url" aria-label="Copy link to url" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;url:&#160;<span className="sdk-reference-token-type">URL</span>?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Audio file's URL.

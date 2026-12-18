@@ -1,0 +1,990 @@
+---
+title: "VICallDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Delegate that may be used to handle the call events.
+
+To receive and handle call events on the application side, add this delegate to the call via [VICall.addDelegate](/api-reference/iossdk2/call/vicall#adddelegate). Find more information and usage example in the [Processing calls in SDKs](https://voximplant.com/docs/guides/calls/voice) article.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VICallDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didAdd:) [#calldidaddendpoint]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidaddendpoint" aria-label="Copy link to call(_:didAdd:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didAdd&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>)
+
+</div>
+
+Triggered after an endpoint is added to the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidaddendpoint-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidaddendpoint-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that has been added to the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didAddLocalVideoStream:) [#calldidaddlocalvideostream]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidaddlocalvideostream" aria-label="Copy link to call(_:didAddLocalVideoStream:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didAddLocalVideoStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VILocalVideoStream](/api-reference/iossdk2/call/vilocalvideostream)</span>)
+
+</div>
+
+Triggered when a local video stream is added to the call. The event is triggered on the main thread.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidaddlocalvideostream-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidaddlocalvideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILocalVideoStream](/api-reference/iossdk2/call/vilocalvideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream that is added to the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didConnectWithHeaders:) [#calldidconnectwithheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidconnectwithheaders" aria-label="Copy link to call(_:didConnectWithHeaders:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didConnectWithHeaders&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Triggered after a call has been successfully connected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidconnectwithheaders-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidconnectwithheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didDisconnectWithHeaders:answeredElsewhere:) [#calldiddisconnectwithheadersansweredelsewhere]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldiddisconnectwithheadersansweredelsewhere" aria-label="Copy link to call(_:didDisconnectWithHeaders:answeredElsewhere:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didDisconnectWithHeaders&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?,&#160;answeredElsewhere:&#160;<span className="sdk-reference-token-type">NSNumber</span>)
+
+</div>
+
+Triggered after a call has been disconnected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddisconnectwithheadersansweredelsewhere-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddisconnectwithheadersansweredelsewhere-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldiddisconnectwithheadersansweredelsewhere-parameter-answeredelsewhere">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**answeredElsewhere** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">NSNumber</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the call has been answered on another device
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didFailWithError:headers:) [#calldidfailwitherrorheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidfailwitherrorheaders" aria-label="Copy link to call(_:didFailWithError:headers:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didFailWithError&#160;error:&#160;<span className="sdk-reference-token-type">Error</span>,&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Triggered if a call failed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidfailwitherrorheaders-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidfailwitherrorheaders-parameter-error">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**error** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Error</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Error that contains status code and status message of the call failure. See [VICallFailError.Code](/api-reference/iossdk2/call/vicallfailerrorcode) for possible reasons
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidfailwitherrorheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didReceiveInfo:type:headers:) [#calldidreceiveinfotypeheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidreceiveinfotypeheaders" aria-label="Copy link to call(_:didReceiveInfo:type:headers:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didReceiveInfo&#160;body:&#160;<span className="sdk-reference-token-type">String</span>,&#160;type:&#160;<span className="sdk-reference-token-type">String</span>,&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Triggered when an INFO message is received within the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceiveinfotypeheaders-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceiveinfotypeheaders-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Body of INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceiveinfotypeheaders-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceiveinfotypeheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didReceiveMessage:headers:) [#calldidreceivemessageheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidreceivemessageheaders" aria-label="Copy link to call(_:didReceiveMessage:headers:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didReceiveMessage&#160;message:&#160;<span className="sdk-reference-token-type">String</span>,&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Triggered when a message is received within a call. Implemented atop of SIP INFO for communication between the call endpoint and the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceivemessageheaders-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceivemessageheaders-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceivemessageheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didReceiveStatistics:) [#calldidreceivestatistics]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidreceivestatistics" aria-label="Copy link to call(_:didReceiveStatistics:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didReceiveStatistics&#160;stat:&#160;<span className="sdk-reference-token-type">[VICallStats](/api-reference/iossdk2/call/vicallstats)</span>)
+
+</div>
+
+Triggered when call statistics are available for the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceivestatistics-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreceivestatistics-parameter-stat">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stat** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICallStats](/api-reference/iossdk2/call/vicallstats)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call statistics
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### callDidReconnect(\_:) [#calldidreconnect]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidreconnect" aria-label="Copy link to callDidReconnect(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callDidReconnect(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>)
+
+</div>
+
+Triggered if the connection to the Voximplant Cloud is restored and media stream are active in the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidreconnect-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:didRemoveLocalVideoStream:) [#calldidremovelocalvideostream]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidremovelocalvideostream" aria-label="Copy link to call(_:didRemoveLocalVideoStream:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;didRemoveLocalVideoStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VILocalVideoStream](/api-reference/iossdk2/call/vilocalvideostream)</span>)
+
+</div>
+
+Triggered when a local video stream is removed from the call. The event is triggered on the main thread.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidremovelocalvideostream-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidremovelocalvideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VILocalVideoStream](/api-reference/iossdk2/call/vilocalvideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream that is removed from the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### callDidStartAudio(\_:) [#calldidstartaudio]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidstartaudio" aria-label="Copy link to callDidStartAudio(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callDidStartAudio(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>)
+
+</div>
+
+Triggered when the [Call.answer](https://voximplant.com/docs/references/voxengine/call#answer) or [Call.startEarlyMedia](https://voximplant.com/docs/references/voxengine/call#startearlymedia) method is called on the scenario side. After receiving this event, the application should stop playing progress tones if they have been playing after the [VICallDelegate.call(_:startRingingWithHeaders:)](/api-reference/iossdk2/call/vicalldelegate#callstartringingwithheaders) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidstartaudio-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### callDidStartReconnecting(\_:) [#calldidstartreconnecting]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#calldidstartreconnecting" aria-label="Copy link to callDidStartReconnecting(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callDidStartReconnecting(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>)
+
+</div>
+
+Triggered if the connection to the Voximplant Cloud is lost due to a network issue and media streams may be interrupted in the call.
+
+Once the connection to the Voximplant Cloud is restored and the media streams are active, [VICallDelegate.callDidReconnect(_:)](/api-reference/iossdk2/call/vicalldelegate#calldidreconnect) event is invoked.
+
+Until [VICallDelegate.callDidReconnect(_:)](/api-reference/iossdk2/call/vicalldelegate#calldidreconnect) event is invoked, the following API calls fail with [VICallError.Code.reconnecting](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodereconnecting) error:
+1. [VICall.setSendVideo(_:completion:)](/api-reference/iossdk2/call/vicall#setsendvideocompletion)
+2. [VICall.startReceiveVideo(completion:)](/api-reference/iossdk2/call/vicall#startreceivevideowithcompletion)
+3. [VICall.setHold(_:completion:)](/api-reference/iossdk2/call/vicall#setholdcompletion)
+4. [VICall.startInAppScreenSharing(_:)](/api-reference/iossdk2/call/vicall#startinappscreensharing)
+
+Until [VICallDelegate.callDidReconnect(_:)](/api-reference/iossdk2/call/vicalldelegate#calldidreconnect) event is invoked, the following events are not invoked:
+1. [VICallDelegate.call(_:didReceiveStatistics:)](/api-reference/iossdk2/call/vicalldelegate#calldidreceivestatistics)
+2. any events from [VIQualityIssueDelegate](/api-reference/iossdk2/call/viqualityissuedelegate)
+
+While the call is reconnecting, all previously detected quality issues (if any) are reset and their [VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel) is set to [VIQualityIssueLevel.none](/api-reference/iossdk2/call/viqualityissuelevel#viqualityissuelevelnone)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calldidstartreconnecting-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### call(\_:startRingingWithHeaders:) [#callstartringingwithheaders]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#callstartringingwithheaders" aria-label="Copy link to call(_:startRingingWithHeaders:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;call(_&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>,&#160;startRingingWithHeaders&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Triggered when the [Call.ring](https://voximplant.com/docs/references/voxengine/call#ring) method is called on the scenario side. Usually, this event is triggered when the call is arrived to its destination. After receiving this event, the application should start playing progress tones.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callstartringingwithheaders-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callstartringingwithheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional headers passed with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### iceComplete(for:) [#icecompleteforcall]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#icecompleteforcall" aria-label="Copy link to iceComplete(for:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;iceComplete(for&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>)
+
+</div>
+
+Triggered when the ICE connection is complete.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icecompleteforcall-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### iceTimeout(for:) [#icetimeoutforcall]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#icetimeoutforcall" aria-label="Copy link to iceTimeout(for:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;iceTimeout(for&#160;call:&#160;<span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span>)
+
+</div>
+
+Triggered if the ICE connection has not been established due to network connection problem between 2 peers.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icetimeoutforcall-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICall](/api-reference/iossdk2/call/vicall)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>

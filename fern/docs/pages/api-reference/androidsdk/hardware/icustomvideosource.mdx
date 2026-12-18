@@ -1,0 +1,279 @@
+---
+title: "ICustomVideoSource"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents alternative video frame source for a call. The interface may be used to
+send video frames from alternative to camera video source.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> ICustomVideoSource
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### release [#release]
+
+<a className="sdk-reference-permalink" href="#release" aria-label="Copy link to release" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">release</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Releases the CustomVideoSource instance.
+
+<div className="sdk-reference-member-title">
+
+### sendFrame [#sendframe]
+
+<a className="sdk-reference-permalink" href="#sendframe" aria-label="Copy link to sendFrame" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendFrame</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">byte\[\]</span>&#160;<span className="sdk-reference-token-param">frame</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">width</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">height</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sends a video frame. The video frame should be in the I420 format.
+
+**Throws**
+
+IllegalArgumentException if width and height do not match video frame width and height
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendframe-parameter-frame">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**frame** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">byte\[\]</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video frame in the I420 format
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendframe-parameter-width">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**width** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video frame width
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendframe-parameter-height">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**height** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video frame height
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendFrame [#sendframe_2]
+
+<a className="sdk-reference-permalink" href="#sendframe_2" aria-label="Copy link to sendFrame" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">sendFrame</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">textureId</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">width</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">height</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sends a video frame. The texture should be in the RGB format.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendframe_2-parameter-textureid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**textureId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+RGB Texture handle
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendframe_2-parameter-width">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**width** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video frame width
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendframe_2-parameter-height">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**height** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video frame height
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCustomVideoSourceListener [#setcustomvideosourcelistener]
+
+<a className="sdk-reference-permalink" href="#setcustomvideosourcelistener" aria-label="Copy link to setCustomVideoSourceListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setCustomVideoSourceListener</span><span className="sdk-reference-token-punctuation">(</span>[ICustomVideoSourceListener](/api-reference/androidsdk/hardware/icustomvideosourcelistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an [ICustomVideoSourceListener](/api-reference/androidsdk/hardware/icustomvideosourcelistener) to monitor its events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcustomvideosourcelistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[ICustomVideoSourceListener](/api-reference/androidsdk/hardware/icustomvideosourcelistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+ICustomVideoSourceListener instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setSurfaceTextureHelper [#setsurfacetexturehelper]
+
+<a className="sdk-reference-permalink" href="#setsurfacetexturehelper" aria-label="Copy link to setSurfaceTextureHelper" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setSurfaceTextureHelper</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">SurfaceTextureHelper</span>&#160;<span className="sdk-reference-token-param">helper</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets a WebRTC SurfaceTextureHelper created externally on the application side.
+
+SurfaceTextureHelper may be used to send video frames previously rendered to a surface,
+for example, from external implementation of android Camera and its preview.
+
+SurfaceTextureHelper should be created with a shared [ClientConfig.eglBase](/api-reference/androidsdk/client/clientconfig#eglbase) context.
+
+This context is used for video encoding/decoding and video rendering.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setsurfacetexturehelper-parameter-helper">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**helper** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">SurfaceTextureHelper</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+SurfaceTextureHelper instance
+
+</div>
+
+</div>

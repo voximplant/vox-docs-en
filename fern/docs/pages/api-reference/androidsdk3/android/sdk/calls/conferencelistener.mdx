@@ -1,0 +1,770 @@
+---
+title: "ConferenceListener"
+subtitle: "Android SDK v3 API reference"
+---
+
+Interface that handles conference events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> ConferenceListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onConferenceConnected [#onconferenceconnected]
+
+<a className="sdk-reference-permalink" href="#onconferenceconnected" aria-label="Copy link to onConferenceConnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceConnected(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference), headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Triggered when conference is connected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferenceconnected-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferenceconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceDisconnected [#onconferencedisconnected]
+
+<a className="sdk-reference-permalink" href="#onconferencedisconnected" aria-label="Copy link to onConferenceDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceDisconnected(<br />&#160;&#160;&#160;&#160;conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference),<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?,<br />&#160;&#160;&#160;&#160;disconnectReason: [ConferenceDisconnectReason](/api-reference/androidsdk3/android/sdk/calls/conferencedisconnectreason)<br />): Unit
+
+</div>
+
+Triggered when the conference is disconnected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencedisconnected-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencedisconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencedisconnected-parameter-disconnectreason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**disconnectReason** <span className="sdk-reference-field-type">[ConferenceDisconnectReason](/api-reference/androidsdk3/android/sdk/calls/conferencedisconnectreason)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceFailed [#onconferencefailed]
+
+<a className="sdk-reference-permalink" href="#onconferencefailed" aria-label="Copy link to onConferenceFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceFailed(<br />&#160;&#160;&#160;&#160;conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference),<br />&#160;&#160;&#160;&#160;code: Int,<br />&#160;&#160;&#160;&#160;description: String?,<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?<br />): Unit
+
+</div>
+
+Triggered if conference is failed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type">Int</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status code of the conference failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-description">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**description** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status message of the conference failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencefailed-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceReconnected [#onconferencereconnected]
+
+<a className="sdk-reference-permalink" href="#onconferencereconnected" aria-label="Copy link to onConferenceReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceReconnected(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference)): Unit
+
+</div>
+
+Triggered when the connection to the Voximplant Cloud is restored and media stream are active in the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencereconnected-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceReconnecting [#onconferencereconnecting]
+
+<a className="sdk-reference-permalink" href="#onconferencereconnecting" aria-label="Copy link to onConferenceReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceReconnecting(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference)): Unit
+
+</div>
+
+Triggered when the connection to the Voximplant Cloud is lost due to a network issues and media streams may be interrupted in the conference.
+
+Once the connection to the Voximplant Cloud is restored and media streams are active, [ConferenceListener.onConferenceReconnected](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencereconnected) event is triggered.
+
+Until [ConferenceListener.onConferenceReconnected](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onconferencereconnected) event is invoked, the following API calls fail with [CallError.InvalidCallState](/api-reference/androidsdk3/android/sdk/calls/callerror#invalidcallstate) error:
+
+1. [Conference.startScreenSharing](/api-reference/androidsdk3/android/sdk/calls/conference#startscreensharing)
+1. [Conference.stopScreenSharing](/api-reference/androidsdk3/android/sdk/calls/conference#stopscreensharing)
+1. [Conference.addVideoStream](/api-reference/androidsdk3/android/sdk/calls/conference#addvideostream)
+1. [Conference.removeVideoStream](/api-reference/androidsdk3/android/sdk/calls/conference#removevideostream)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencereconnecting-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onConferenceStatsReceived [#onconferencestatsreceived]
+
+<a className="sdk-reference-permalink" href="#onconferencestatsreceived" aria-label="Copy link to onConferenceStatsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onConferenceStatsReceived(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference), conferenceStats: [ConferenceStats](/api-reference/androidsdk3/android/sdk/calls/stats/conferencestats)): Unit
+
+</div>
+
+Triggered periodically with interval configured with CallManagerConfig.statsCollectionInterval with conference statistics.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencestatsreceived-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onconferencestatsreceived-parameter-conferencestats">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conferenceStats** <span className="sdk-reference-field-type">[ConferenceStats](/api-reference/androidsdk3/android/sdk/calls/stats/conferencestats)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference statistics
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEndpointAdded [#onendpointadded]
+
+<a className="sdk-reference-permalink" href="#onendpointadded" aria-label="Copy link to onEndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onEndpointAdded(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference), endpoint: [Endpoint](/api-reference/androidsdk3/android/sdk/calls/endpoint)): Unit
+
+</div>
+
+Triggered when new endpoint is added to the conference. It is recommended to set [Endpoint.setEndpointListener](/api-reference/androidsdk3/android/sdk/calls/endpoint#setendpointlistener) for the new endpoint, when this event is triggered.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointadded-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointadded-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/api-reference/androidsdk3/android/sdk/calls/endpoint)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New endpoint
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onEndpointRemoved [#onendpointremoved]
+
+<a className="sdk-reference-permalink" href="#onendpointremoved" aria-label="Copy link to onEndpointRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onEndpointRemoved(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference), endpoint: [Endpoint](/api-reference/androidsdk3/android/sdk/calls/endpoint)): Unit
+
+</div>
+
+Triggered after endpoint is removed from the conference. Event is not triggered on conference end.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointremoved-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onendpointremoved-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type">[Endpoint](/api-reference/androidsdk3/android/sdk/calls/endpoint)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Removed endpoint
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onInfoReceived [#oninforeceived]
+
+<a className="sdk-reference-permalink" href="#oninforeceived" aria-label="Copy link to onInfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onInfoReceived(<br />&#160;&#160;&#160;&#160;conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference),<br />&#160;&#160;&#160;&#160;type: String,<br />&#160;&#160;&#160;&#160;content: String,<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?<br />): Unit
+
+</div>
+
+Triggered when an INFO message is received.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-content">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**content** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Body of INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onLocalVoiceActivityChanged [#onlocalvoiceactivitychanged]
+
+<a className="sdk-reference-permalink" href="#onlocalvoiceactivitychanged" aria-label="Copy link to onLocalVoiceActivityChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onLocalVoiceActivityChanged(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference), voiceDetected: Boolean): Unit
+
+</div>
+
+Triggered when a voice activity is detected from the current participant.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvoiceactivitychanged-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onlocalvoiceactivitychanged-parameter-voicedetected">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**voiceDetected** <span className="sdk-reference-field-type">Boolean</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onMessageReceived [#onmessagereceived]
+
+<a className="sdk-reference-permalink" href="#onmessagereceived" aria-label="Copy link to onMessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onMessageReceived(conference: [Conference](/api-reference/androidsdk3/android/sdk/calls/conference), text: String): Unit
+
+</div>
+
+Triggered when a message is received within the conference.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type">[Conference](/api-reference/androidsdk3/android/sdk/calls/conference)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message
+
+</div>
+
+</div>

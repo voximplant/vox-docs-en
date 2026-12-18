@@ -1,0 +1,723 @@
+---
+title: "Call"
+subtitle: "React Native SDK v1 API reference"
+---
+
+Class that provides API for call operations like answer, reject, hang up, and mid-call operations like hold, start/stop video, and others.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Call</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### answer [#answer]
+
+<a className="sdk-reference-permalink" href="#answer" aria-label="Copy link to answer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">answer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">callSettings</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative/voximplant/callsettings)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Answers an incoming call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answer-parameter-callsettings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callSettings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallSettings](/api-reference/reactnative/voximplant/callsettings)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of call settings.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### currentQualityIssues [#currentqualityissues]
+
+<a className="sdk-reference-permalink" href="#currentqualityissues" aria-label="Copy link to currentQualityIssues" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">currentQualityIssues</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-punctuation">&#123;</span><span className="sdk-reference-token-param">QualityEventTypes</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span><span className="sdk-reference-token-punctuation">&#125;</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[CallError](/api-reference/reactnative/voximplant/callerror)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns current status for all quality issues.
+
+<div className="sdk-reference-member-title">
+
+### decline [#decline]
+
+<a className="sdk-reference-permalink" href="#decline" aria-label="Copy link to decline" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">decline</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects an incoming call on all devices, where this user is logged in.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="decline-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that should be sent after rejecting incoming call. Parameter names should start with "X-" to be processed by application
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getDuration [#getduration]
+
+<a className="sdk-reference-permalink" href="#getduration" aria-label="Copy link to getDuration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getDuration</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[CallError](/api-reference/reactnative/voximplant/callerror)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Gets the call duration in seconds.
+
+<div className="sdk-reference-member-title">
+
+### getEndpoints [#getendpoints]
+
+<a className="sdk-reference-permalink" href="#getendpoints" aria-label="Copy link to getEndpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getEndpoints</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>
+
+</div>
+
+Gets all current Endpoints in the call.
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hangup</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Hangs up the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that should be sent after disconnecting/cancelling call. Parameter names should start with "X-" to be processed by application
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hold [#hold]
+
+<a className="sdk-reference-permalink" href="#hold" aria-label="Copy link to hold" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">hold</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[CallEventTypes.CallOperationFailed](/api-reference/reactnative/voximplant/calleventtypes#calloperationfailed)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Holds or unholds the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hold-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the call should be put on hold
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEventTypes](/api-reference/reactnative/voximplant/calleventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a handler for the specified call event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEventTypes](/api-reference/reactnative/voximplant/calleventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. If not specified, all handlers for the event are removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CallEventTypes](/api-reference/reactnative/voximplant/calleventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified call event.
+One event can have more than one handler.
+Use the [Call.off](/api-reference/reactnative/voximplant/call#off) method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallEventTypes](/api-reference/reactnative/voximplant/calleventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. A single parameter is passed - object with event information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### receiveVideo [#receivevideo]
+
+<a className="sdk-reference-permalink" href="#receivevideo" aria-label="Copy link to receiveVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">receiveVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[CallEventTypes.CallOperationFailed](/api-reference/reactnative/voximplant/calleventtypes#calloperationfailed)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts receiving video if video receive has been disabled before. Stop receiving video during the call is not supported.
+
+<div className="sdk-reference-member-title">
+
+### reject [#reject]
+
+<a className="sdk-reference-permalink" href="#reject" aria-label="Copy link to reject" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">reject</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">headers</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Rejects an incoming call on the part of React Native SDK.
+If a call is initiated from the PSTN, the network receives the "reject" command.
+In case of a call from another React Native SDK client, it receives the [CallEventTypes.Failed](/api-reference/reactnative/voximplant/calleventtypes#failed) event with the 603 code.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="reject-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that should be sent after rejecting incoming call. Parameter names should start with "X-" to be processed by application
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendAudio [#sendaudio]
+
+<a className="sdk-reference-permalink" href="#sendaudio" aria-label="Copy link to sendAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendAudio</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Enables/disables audio transfer from the microphone into the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendaudio-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether audio should be sent
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendInfo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">mimeType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">body</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">extraHeaders</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">object</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends an info (SIP INFO) message into the call.
+You can get this message via the Voxengine [CallEventTypes.InfoReceived](https://voximplant.com/docs/references/voxengine/callevents#inforeceived)
+event in the Voximplant cloud.
+You can get this message in React Native SDK on other side via the [CallEventTypes.InfoReceived](/api-reference/reactnative/voximplant/calleventtypes#inforeceived) event; see the similar
+events for the [Web](https://voximplant.com/docs/references/websdk),
+[iOS](https://voximplant.com/docs/references/iossdk) and [Android](https://voximplant.com/docs/references/androidsdk) SDKs.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of the message, for example "text/plain", "multipart/mixed" etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message content
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-extraheaders">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**extraHeaders** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional custom parameters (SIP headers) that should be sent after rejecting incoming call. Parameter names should start with "X-" to be processed by application
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendMessage</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">message</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends a text message. It is a special case of the [Call.sendInfo](/api-reference/reactnative/voximplant/call#sendinfo) method as it allows to send messages only of "text/plain" type.
+You can get this message via the Voxengine [CallEventTypes.MessageReceived](https://voximplant.com/docs/references/voxengine/callevents#messagereceived) event in our cloud.
+You can get this message in React Native SDK on other side via the [CallEventTypes.MessageReceived](/api-reference/reactnative/voximplant/calleventtypes#messagereceived) event; see the similar
+events for the [Web](https://voximplant.com/docs/references/websdk), [iOS](https://voximplant.com/docs/references/iossdk) and [Android](https://voximplant.com/docs/references/androidsdk) SDKs.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendTone [#sendtone]
+
+<a className="sdk-reference-permalink" href="#sendtone" aria-label="Copy link to sendTone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendTone</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">key</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sends a tone (DTMF). It triggers the [CallEventTypes.ToneReceived](https://voximplant.com/docs/references/appengine/CallEvents.html#CallEvents_ToneReceived) event in the Voximplant cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendtone-parameter-key">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**key** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Send tone according to pressed key: 0-9 , * , #
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendVideo [#sendvideo]
+
+<a className="sdk-reference-permalink" href="#sendvideo" aria-label="Copy link to sendVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">enable</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-type">[CallEventTypes.CallOperationFailed](/api-reference/reactnative/voximplant/calleventtypes#calloperationfailed)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts/stops sending video from the call.
+In case if a remote participant uses a React Native SDK client, it receives either
+the [EndpointEventTypes.RemoteVideoStreamAdded](/api-reference/reactnative/voximplant/endpointeventtypes#remotevideostreamadded) or [EndpointEventTypes.RemoteVideoStreamRemoved](/api-reference/reactnative/voximplant/endpointeventtypes#remotevideostreamremoved) event accordingly.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendvideo-parameter-enable">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enable** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether video should be sent
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### callId [#callid]
+
+<a className="sdk-reference-permalink" href="#callid" aria-label="Copy link to callId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">callId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The call id
+
+<div className="sdk-reference-member-title">
+
+### callKitUUID [#callkituuid]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-platform">iOS</span></span>
+<a className="sdk-reference-permalink" href="#callkituuid" aria-label="Copy link to callKitUUID" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">callKitUUID</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+CallKit UUID that may be used to match an incoming call with a push notification received before.
+Always null for outgoing calls on Call instance creation.
+
+For outgoing calls it is recommended to set CXStartCallAction.callUUID value to this property on
+handling CXStartCallAction
+
+<div className="sdk-reference-member-title">
+
+### localVideoStreams [#localvideostreams]
+
+<a className="sdk-reference-permalink" href="#localvideostreams" aria-label="Copy link to localVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">localVideoStreams</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>
+
+</div>
+
+Local video streams
+
+<div className="sdk-reference-member-title">
+
+### qualityIssues [#qualityissues]
+
+<a className="sdk-reference-permalink" href="#qualityissues" aria-label="Copy link to qualityIssues" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">qualityIssues</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[QualitySubscriber](/api-reference/reactnative/voximplant/qualitysubscriber)</span>
+
+</div>
+
+Instance of a class that provides API to subscribe to call quality issues events.

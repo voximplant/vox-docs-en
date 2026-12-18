@@ -9,7 +9,7 @@ If you use the deprecated OpenAI realtime client in your application, this guide
 Follow the steps below to migrate to the GA version:
 
 1. Remove the `Beta` namespace for the GA RealtimeAPI Client. For example, `OpenAI.Beta.functionName` becomes `OpenAI.functionName`, the same for events, etc.
-2. [RealtimeAPIClientParameters](/reference/voxengine/openai#realtimeapiclientparameters) now have the [type parameter](/reference/voxengine/openai/realtime-api-client-type) that lets developers choose between two API modes (realtime/transcription).
+2. [RealtimeAPIClientParameters](/api-reference/voxengine/openai#realtimeapiclientparameters) now have the [type parameter](/api-reference/voxengine/openai/realtime-api-client-type) that lets developers choose between two API modes (realtime/transcription).
 3. `RealtimeAPIClient` methods related to the API communication (`sessionUpdate`, `responseCreate`, `conversationItemCreate`, etc.) expect parameters to be a full object as it is described in the OpenAI Realtime API reference, except the `"type"` field on the top level, which is determined by the method name itself.
 
 For example, the beta client calls `sessionUpdate` in this form:

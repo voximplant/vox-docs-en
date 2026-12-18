@@ -1,0 +1,1086 @@
+---
+title: "CallEventTypes"
+subtitle: "React Native SDK v1 API reference"
+---
+
+The events that are triggered by [Call](/api-reference/reactnative/voximplant/call) instance.
+Use [Call.on](/api-reference/reactnative/voximplant/call#on) to subscribe on any of these events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">events</span> CallEventTypes
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CallOperationFailed [#calloperationfailed]
+
+<a className="sdk-reference-permalink" href="#calloperationfailed" aria-label="Copy link to CallOperationFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered due to a call operation failure by the [Call.hold](/api-reference/reactnative/voximplant/call#hold), [Call.sendVideo](/api-reference/reactnative/voximplant/call#sendvideo), and [Call.receiveVideo](/api-reference/reactnative/voximplant/call#receivevideo) methods.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calloperationfailed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallError](/api-reference/reactnative/voximplant/callerror)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Error code.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calloperationfailed-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Error description.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="calloperationfailed-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CallReconnected [#callreconnected]
+
+<a className="sdk-reference-permalink" href="#callreconnected" aria-label="Copy link to CallReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the connection to the Voximplant cloud is restored and media stream are active in the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callreconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callreconnected-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CallReconnecting [#callreconnecting]
+
+<a className="sdk-reference-permalink" href="#callreconnecting" aria-label="Copy link to CallReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the connection to the Voximplant cloud is lost due to a network issue and media streams may be interrupted in a call.
+Until [CallEventTypes.CallReconnected](/api-reference/reactnative/voximplant/calleventtypes#callreconnected) event is triggered, the following API calls fail with [CallError.RECONNECTING](/api-reference/reactnative/voximplant/callerror#reconnecting) error:
+1. [Call.sendVideo](/api-reference/reactnative/voximplant/call#sendvideo)
+2. [Call.receiveVideo](/api-reference/reactnative/voximplant/call#receivevideo)
+3. [Call.hold](/api-reference/reactnative/voximplant/call#hold)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callreconnecting-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callreconnecting-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Connected [#connected]
+
+<a className="sdk-reference-permalink" href="#connected" aria-label="Copy link to Connected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a realible connection is established for the call.
+Depending on network conditions there can be a 2-3 seconds delay between first audio data and this event.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers are received with the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Disconnected [#disconnected]
+
+<a className="sdk-reference-permalink" href="#disconnected" aria-label="Copy link to Disconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a call has been disconnected.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-answeredelsewhere">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**answeredElsewhere** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the call has been answered on another device via SIP forking.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers are received with the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### EndpointAdded [#endpointadded]
+
+<a className="sdk-reference-permalink" href="#endpointadded" aria-label="Copy link to EndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a new Endpoint is created. [Endpoint](/api-reference/reactnative/voximplant/endpoint) represents an another participant in your call or conference.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/reactnative/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New endpoint.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Failed [#failed]
+
+<a className="sdk-reference-permalink" href="#failed" aria-label="Copy link to Failed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a call has failed.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call status code.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers are received with the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status message of a call failure (i.e. Busy Here).
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ICECompleted [#icecompleted]
+
+<a className="sdk-reference-permalink" href="#icecompleted" aria-label="Copy link to ICECompleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the ICE connection is complete.
+Handler function receives [CallEventTypes.ICECompleted](/api-reference/reactnative/voximplant/calleventtypes#icecompleted) params as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icecompleted-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icecompleted-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ICETimeout [#icetimeout]
+
+<a className="sdk-reference-permalink" href="#icetimeout" aria-label="Copy link to ICETimeout" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the connection has not been established due to a network connection problem between 2 peers.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icetimeout-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icetimeout-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### InfoReceived [#inforeceived]
+
+<a className="sdk-reference-permalink" href="#inforeceived" aria-label="Copy link to InfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when an INFO message is received.
+Handler function receives the event with the following parameters as an argument.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### LocalVideoStreamAdded [#localvideostreamadded]
+
+<a className="sdk-reference-permalink" href="#localvideostreamadded" aria-label="Copy link to LocalVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the local video is added to a call.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideostreamadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideostreamadded-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideostreamadded-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### LocalVideoStreamRemoved [#localvideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#localvideostreamremoved" aria-label="Copy link to LocalVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the local video is removed from a call.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideostreamremoved-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideostreamremoved-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideostreamremoved-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStream](/api-reference/reactnative/voximplant/videostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MessageReceived [#messagereceived]
+
+<a className="sdk-reference-permalink" href="#messagereceived" aria-label="Copy link to MessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a text message is received.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ProgressToneStart [#progresstonestart]
+
+<a className="sdk-reference-permalink" href="#progresstonestart" aria-label="Copy link to ProgressToneStart" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a progress tone playback should start.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestart-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestart-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">object</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers are received with the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestart-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ProgressToneStop [#progresstonestop]
+
+<a className="sdk-reference-permalink" href="#progresstonestop" aria-label="Copy link to ProgressToneStop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a progress tone playback should stop.
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestop-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/reactnative/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestop-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>

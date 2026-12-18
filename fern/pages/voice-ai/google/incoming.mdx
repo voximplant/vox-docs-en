@@ -1,10 +1,7 @@
 ---
-title: "Example: Answering an incoming call"
+title: "Gemini Live: Answering an incoming call"
 description: "This example answers an incoming Voximplant call and bridges audio to Gemini Live API for real-time speech-to-speech conversations."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example answers an incoming Voximplant call and bridges audio to Gemini Live API for real-time speech-to-speech conversations.
@@ -19,11 +16,11 @@ This example answers an incoming Voximplant call and bridges audio to Gemini Liv
 ## Prerequisites
 
 - Set up an incoming entrypoint for the caller:
-  - [Phone number](/platform/getting-started/buy-a-phone-number)
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
-  - [App user](/platform/getting-started/create-users)
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
+  - [App user](/platform/getting-started#create-users)
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Store your Gemini API key in Voximplant [Secrets](/platform/storage/secret-storage) under `GEMINI_API_KEY`.
 
 ## Session setup
@@ -93,7 +90,7 @@ For illustration, the example also logs **all Gemini events**:
   `gemini-3.1-flash-live-preview` samples should move to `gemini-3.8-live` and drop `thinkingConfig`. Older `gemini-2.5-flash-native-audio-preview-12-2025` samples used `sendClientContent(...)` for the greeting and `thinkingBudget` instead of the `3.1` `thinkingLevel` field.
 </Warning>
 
-[See the VoxEngine API reference for more details](/reference/voxengine/gemini).
+[See the VoxEngine API reference for more details](/api-reference/voxengine/gemini).
 ## Full VoxEngine scenario
 
 <Code

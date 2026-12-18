@@ -1,0 +1,257 @@
+---
+title: "VIConversationConfig"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Configuration either to create a new conversation or restore a previously created conversation:
+- [VIMessenger.createConversation](/api-reference/fluttersdk/messaging/vimessenger#createconversation)
+- [VIMessenger.recreateConversation](/api-reference/fluttersdk/messaging/vimessenger#recreateconversation)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIConversationConfig
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<a className="sdk-reference-anchor" id="VIConversationConfig" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#constructor]
+
+<a className="sdk-reference-permalink" href="#constructor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+VIConversationConfig(&#123;<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;direct&#160;=&#160;false,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;publicJoin&#160;=&#160;false,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;uber&#160;=&#160;false,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">String?</span>&#160;title,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;customData&#160;=&#160;const &#123;&#125;,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>&#160;participants&#160;=&#160;const \[\]<br />&#125;)
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-direct">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**direct** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-publicjoin">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**publicJoin** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-uber">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uber** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-title">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**title** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type">Map&lt;String, Object&gt;</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="customData" />
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Map&lt;String, Object&gt;</span>&#160;customData
+
+</div>
+
+Gets the custom data
+
+<div className="sdk-reference-member-title">
+
+### direct [#direct]
+
+<a className="sdk-reference-permalink" href="#direct" aria-label="Copy link to direct" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;direct
+
+</div>
+
+Whether a conversation is configured as direct or not.
+
+There can be only 2 participants in a direct conversation which is unique and the only one for these participants.
+There cannot be more than 1 direct conversation for the same 2 users.
+
+If one of these users tries to create a new direct conversation with the same participant
+via [VIMessenger.createConversation](/api-reference/fluttersdk/messaging/vimessenger#createconversation),
+the method returns the UUID of the already existing direct conversation.
+
+A direct conversation cannot be uber and/or public.
+
+<div className="sdk-reference-member-title">
+
+### participants [#participants]
+
+<a className="sdk-reference-permalink" href="#participants" aria-label="Copy link to participants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;[VIConversationParticipant](/api-reference/fluttersdk/messaging/viconversationparticipant)&gt;</span>&#160;participants
+
+</div>
+
+Gets the list of conversation participants
+
+<a className="sdk-reference-anchor" id="publicJoin" />
+
+<div className="sdk-reference-member-title">
+
+### publicJoin [#publicjoin]
+
+<a className="sdk-reference-permalink" href="#publicjoin" aria-label="Copy link to publicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;publicJoin
+
+</div>
+
+Whether a conversation is configured as public or not.
+
+If true, any user can join the conversation via [VIMessenger.joinConversation](/api-reference/fluttersdk/messaging/vimessenger#joinconversation) by specifying its UUID.
+Use the [VIMessenger.getPublicConversations](/api-reference/fluttersdk/messaging/vimessenger#getpublicconversations) method to retrieve all public conversations' UUIDs.
+
+A public conversation cannot be direct.
+
+<div className="sdk-reference-member-title">
+
+### title [#title]
+
+<a className="sdk-reference-permalink" href="#title" aria-label="Copy link to title" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;title
+
+</div>
+
+Gets the title
+
+<div className="sdk-reference-member-title">
+
+### uber [#uber]
+
+<a className="sdk-reference-permalink" href="#uber" aria-label="Copy link to uber" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;uber
+
+</div>
+
+Whether a conversation is configured as uber or not.
+
+Users in a uber conversation cannot retrieve messages that have been sent to the conversation after they quit.
+
+A uber conversation cannot be direct.

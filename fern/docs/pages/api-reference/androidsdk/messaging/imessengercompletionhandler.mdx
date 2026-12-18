@@ -1,0 +1,99 @@
+---
+title: "IMessengerCompletionHandler"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents a completion handler that is used to get results of
+methods such as
+[IConversation.update(IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/iconversation#update),
+[IMessenger.getUser(long, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#getuser), etc.
+
+An executor on which all events are received is specified via
+[Voximplant.getClientInstance(Executor, Context, ClientConfig)](/api-reference/androidsdk/voximplant#getclientinstance).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IMessengerCompletionHandler
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onError [#onerror]
+
+<a className="sdk-reference-permalink" href="#onerror" aria-label="Copy link to onError" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onError</span><span className="sdk-reference-token-punctuation">(</span>[IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)&#160;<span className="sdk-reference-token-param">errorEvent</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if an error occurred as the method call result
+with the specified completion handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onerror-parameter-errorevent">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**errorEvent** <span className="sdk-reference-field-type">[IErrorEvent](/api-reference/androidsdk/messaging/ierrorevent)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with error details and service information
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onSuccess [#onsuccess]
+
+<a className="sdk-reference-permalink" href="#onsuccess" aria-label="Copy link to onSuccess" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">onSuccess</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">T</span>&#160;<span className="sdk-reference-token-param">resultEvent</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Triggered if a method call with the specified completion handler is successfully completed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onsuccess-parameter-resultevent">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**resultEvent** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">T</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event object with result data and service information
+
+</div>
+
+</div>

@@ -1,0 +1,121 @@
+---
+title: "ReplaceBackgroundOptions"
+subtitle: "Web SDK v5 API reference"
+---
+
+Background replacement options.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">ReplaceBackgroundOptions</span>
+
+</div>
+
+<div className="sdk-reference-tags sdk-reference-page-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.4.0</span></div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### fit [#fit]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#fit" aria-label="Copy link to fit" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">fit</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[BackgroundFit](/api-reference/websdk5/videoprocessor/backgroundfit)</span>
+
+</div>
+
+How the background image is resized to fit the stream size.
+The default value is [BackgroundFit.Cover](/api-reference/websdk5/videoprocessor/backgroundfit#cover).
+
+<div className="sdk-reference-member-title">
+
+### mirror [#mirror]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#mirror" aria-label="Copy link to mirror" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">mirror</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether to mirror the background image horizontally. The default value is false.
+
+<div className="sdk-reference-member-title">
+
+### mode [#mode]
+
+<a className="sdk-reference-permalink" href="#mode" aria-label="Copy link to mode" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">mode</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoProcessingMode.ReplaceBackground](/api-reference/websdk5/videoprocessor/videoprocessingmode#replacebackground)</span>
+
+</div>
+
+Video processing mode set to [VideoProcessingMode.ReplaceBackground](/api-reference/websdk5/videoprocessor/videoprocessingmode#replacebackground)
+
+<div className="sdk-reference-member-title">
+
+### replacer [#replacer]
+
+<a className="sdk-reference-permalink" href="#replacer" aria-label="Copy link to replacer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">replacer</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Blob</span>
+
+</div>
+
+Background image to replace the original background with
+
+<div className="sdk-reference-member-title">
+
+### segmentationModel [#segmentationmodel]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#segmentationmodel" aria-label="Copy link to segmentationModel" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">segmentationModel</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SegmentationModel](/api-reference/websdk5/videoprocessor/segmentationmodel)</span>
+
+</div>
+
+Segmentation model for background masking. The default value is
+[SegmentationModel.Auto](/api-reference/websdk5/videoprocessor/segmentationmodel#auto), which starts with
+[SegmentationModel.Basic](/api-reference/websdk5/videoprocessor/segmentationmodel#basic) and switches to
+[SegmentationModel.Advanced](/api-reference/websdk5/videoprocessor/segmentationmodel#advanced) when
+[VideoProcessorAdvancedModel](/api-reference/websdk5/videoprocessoradvancedmodel/videoprocessoradvancedmodel) is registered.

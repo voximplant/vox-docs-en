@@ -1,0 +1,809 @@
+---
+title: "DeviceTrackerHelper"
+subtitle: "Web SDK v5 API reference"
+---
+
+Device tracker helper that simplifies handling audio and video device changes during an active call or conference.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">DeviceTrackerHelper</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[DeviceTrackerHelperEvent](/api-reference/websdk5/stream/events/devicetrackerhelperevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Errors](/api-reference/websdk5/videoprocessor/errors/overview)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Adds a listener for device tracker helper events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[DeviceTrackerHelperEvent](/api-reference/websdk5/stream/events/devicetrackerhelperevent)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Errors](/api-reference/websdk5/videoprocessor/errors/overview)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### attachCall [#attachcall]
+
+<a className="sdk-reference-permalink" href="#attachcall" aria-label="Copy link to attachCall" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">attachCall</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Call](/api-reference/websdk5/call/call)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Connects a conference instance to the device tracker helper. Only one [Conference](/api-reference/websdk5/conference/conference) or [Call](/api-reference/websdk5/call/call) instance
+can be connected to the device helper.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="attachcall-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk5/call/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### attachConference [#attachconference]
+
+<a className="sdk-reference-permalink" href="#attachconference" aria-label="Copy link to attachConference" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">attachConference</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">conference</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Conference](/api-reference/websdk5/conference/conference)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Connects a conference instance to the device tracker helper. Only one [Conference](/api-reference/websdk5/conference/conference) or [Call](/api-reference/websdk5/call/call) instance
+can be connected to the device helper.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="attachconference-parameter-conference">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conference** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Conference](/api-reference/websdk5/conference/conference)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conference instance
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### clear [#clear]
+
+<a className="sdk-reference-permalink" href="#clear" aria-label="Copy link to clear" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">clear</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops all streams managed by the device tracker helper and releases all resources.
+
+<div className="sdk-reference-member-title">
+
+### disableTracker [#disabletracker]
+
+<a className="sdk-reference-permalink" href="#disabletracker" aria-label="Copy link to disableTracker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">disableTracker</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Disables the helper.
+
+<div className="sdk-reference-member-title">
+
+### enableTracker [#enabletracker]
+
+<a className="sdk-reference-permalink" href="#enabletracker" aria-label="Copy link to enableTracker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">enableTracker</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Enables the helper.
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[DeviceTrackerHelperEvent](/api-reference/websdk5/stream/events/devicetrackerhelperevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Errors](/api-reference/websdk5/videoprocessor/errors/overview)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a listener for device tracker helper events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[DeviceTrackerHelperEvent](/api-reference/websdk5/stream/events/devicetrackerhelperevent)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Errors](/api-reference/websdk5/videoprocessor/errors/overview)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startPreviewVideo [#startpreviewvideo]
+
+<a className="sdk-reference-permalink" href="#startpreviewvideo" aria-label="Copy link to startPreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">startPreviewVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Creates a local video stream for the local preview.
+
+Returns a promise that is resolved when the operation is completed.
+
+If the operation is completed successfully, [DeviceTrackerHelper.previewVideoStream](/api-reference/websdk5/stream/devicetrackerhelper#previewvideostream) is updated.
+
+<div className="sdk-reference-member-title">
+
+### startSendingVideo [#startsendingvideo]
+
+<a className="sdk-reference-permalink" href="#startsendingvideo" aria-label="Copy link to startSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">startSendingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts sending video to a call or conference.
+
+Returns a promise that is resolved when the operation is completed.
+
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/api-reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+
+<div className="sdk-reference-member-title">
+
+### stopPreviewVideo [#stoppreviewvideo]
+
+<a className="sdk-reference-permalink" href="#stoppreviewvideo" aria-label="Copy link to stopPreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopPreviewVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Closes a local video stream created for the local preview and releases its resources.
+
+Returns a promise that is resolved when the operation is completed.
+
+<div className="sdk-reference-member-title">
+
+### stopSendingVideo [#stopsendingvideo]
+
+<a className="sdk-reference-permalink" href="#stopsendingvideo" aria-label="Copy link to stopSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stopSendingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops sending video to a call or conference.
+
+Returns a promise that is resolved when the operation is completed.
+
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/api-reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+
+<div className="sdk-reference-member-title">
+
+### togglePreviewVideo [#togglepreviewvideo]
+
+<a className="sdk-reference-permalink" href="#togglepreviewvideo" aria-label="Copy link to togglePreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">togglePreviewVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Creates or closes a local video stream for the local preview.
+
+Returns a promise that is resolved when the operation is completed.
+
+<div className="sdk-reference-member-title">
+
+### toggleSendingVideo [#togglesendingvideo]
+
+<a className="sdk-reference-permalink" href="#togglesendingvideo" aria-label="Copy link to toggleSendingVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">toggleSendingVideo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Toggles the video sending state in a call or conference (starts sending video if the video is not sent or
+stops sending video if it is currently being sent).
+
+Returns a promise that is resolved when the operation is completed.
+
+This method does not throw an error in case of a failure, however, in this case [DeviceTrackerHelper.shouldSendVideo](/api-reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is not changed.
+
+<div className="sdk-reference-member-title">
+
+### toggleTracker [#toggletracker]
+
+<a className="sdk-reference-permalink" href="#toggletracker" aria-label="Copy link to toggleTracker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">toggleTracker</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Toggles the helper state (disables it if it is enabled and enables it if it is disabled).
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### audioProcessing [#audioprocessing]
+
+<a className="sdk-reference-permalink" href="#audioprocessing" aria-label="Copy link to audioProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">audioProcessing</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioProcessingConfig](/api-reference/websdk5/stream/audioprocessingconfig)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting the audio processing configuration —
+either an [AudioProcessingPreset](/api-reference/websdk5/stream/audioprocessingpreset) or an [AudioProcessingExtendedConfig](/api-reference/websdk5/stream/audioprocessingextendedconfig).
+
+Treat the assigned config as immutable. To change settings, assign a new object;
+mutating a previously-assigned config will not be observed.
+
+<div className="sdk-reference-member-title">
+
+### audioStream [#audiostream]
+
+<a className="sdk-reference-permalink" href="#audiostream" aria-label="Copy link to audioStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">audioStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the currently active local audio stream and observe its changes.
+
+The audio stream updates if:
+  - the audio processing type changed
+  - the current microphone has changed
+  - the current microphone has been detached from the device
+  - a new headset attached
+
+<div className="sdk-reference-member-title">
+
+### bypassAudioProcessing [#bypassaudioprocessing]
+
+<a className="sdk-reference-permalink" href="#bypassaudioprocessing" aria-label="Copy link to bypassAudioProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">bypassAudioProcessing</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that indicates if the audio processing should be applied.
+
+Affects only [AudioProcessingPreset.Balanced](/api-reference/websdk5/stream/audioprocessingpreset#balanced), [AudioProcessingPreset.Aggressive](/api-reference/websdk5/stream/audioprocessingpreset#aggressive), or any
+[AudioProcessingExtendedConfig](/api-reference/websdk5/stream/audioprocessingextendedconfig) whose
+`externalNoiseSuppression`
+ is
+[ExternalNoiseSuppression.Balanced](/api-reference/websdk5/stream/externalnoisesuppression#balanced) or [ExternalNoiseSuppression.Aggressive](/api-reference/websdk5/stream/externalnoisesuppression#aggressive).
+
+<div className="sdk-reference-member-title">
+
+### cameraConfig [#cameraconfig]
+
+<a className="sdk-reference-permalink" href="#cameraconfig" aria-label="Copy link to cameraConfig" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">cameraConfig</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[VideoConfig](/api-reference/websdk5/stream/videoconfig)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting the current video configuration for a call or conference.
+
+<div className="sdk-reference-member-title">
+
+### cameras [#cameras]
+
+<a className="sdk-reference-permalink" href="#cameras" aria-label="Copy link to cameras" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">cameras</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[InputDevice](/api-reference/websdk5/stream/inputdevice)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the list of currently available camera devices.
+
+<div className="sdk-reference-member-title">
+
+### currentCamera [#currentcamera]
+
+<a className="sdk-reference-permalink" href="#currentcamera" aria-label="Copy link to currentCamera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">currentCamera</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[InputDevice](/api-reference/websdk5/stream/inputdevice)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting the currently active camera.
+
+When a new camera connects, camera selection remains unchanged (no automatic switch occurs).
+
+When the active camera disconnects:
+
+- [DeviceTrackerHelper.shouldSendVideo](/api-reference/websdk5/stream/devicetrackerhelper#shouldsendvideo) is set to false
+- [DeviceTrackerHelper.videoStream](/api-reference/websdk5/stream/devicetrackerhelper#videostream) is stopped and set to null
+- [DeviceTrackerHelper.shouldPreviewVideo](/api-reference/websdk5/stream/devicetrackerhelper#shouldpreviewvideo) is set to false
+- [DeviceTrackerHelper.previewVideoStream](/api-reference/websdk5/stream/devicetrackerhelper#previewvideostream) is stopped and set to null
+- [DeviceTrackerHelper.currentCamera](/api-reference/websdk5/stream/devicetrackerhelper#currentcamera) is updated to point to an alternative available camera, with a fallback to null if none remain
+
+<div className="sdk-reference-member-title">
+
+### currentMicrophone [#currentmicrophone]
+
+<a className="sdk-reference-permalink" href="#currentmicrophone" aria-label="Copy link to currentMicrophone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">currentMicrophone</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[InputDevice](/api-reference/websdk5/stream/inputdevice)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting and changing the currently active microphone.
+
+When a new microphone is connected:
+
+- audio routing automatically switches to the new microphone (excluding microphones paired with a camera).
+- [DeviceTrackerHelper.audioStream](/api-reference/websdk5/stream/devicetrackerhelper#audiostream) is updated with the new microphone track and attached to active calls or conferences.
+
+When the active microphone is disconnected:
+- the current audio stream stops and is removed from any active call or conference.
+- a fallback available microphone is selected automatically.
+- [DeviceTrackerHelper.audioStream](/api-reference/websdk5/stream/devicetrackerhelper#audiostream) is updated with the fallback microphone track and attached to the active call or conference.
+
+<div className="sdk-reference-member-title">
+
+### currentSpeaker [#currentspeaker]
+
+<a className="sdk-reference-permalink" href="#currentspeaker" aria-label="Copy link to currentSpeaker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">currentSpeaker</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[OutputDevice](/api-reference/websdk5/stream/outputdevice)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting the currently active speaker.
+
+When a new speaker is connected:
+
+- audio routing is automatically switched to the new speaker if it is part of a headset, updating all [Renderer](/api-reference/websdk5/stream/renderer) output devices.
+- no automatic switch is performed if the new device is a standalone speaker (e.g., an HDMI display) and a speaker is already active.
+- the new speaker is selected automatically if no active speaker was previously selected.
+
+When the active speaker is disconnected:
+
+- [DeviceTrackerHelper.currentSpeaker](/api-reference/websdk5/stream/devicetrackerhelper#currentspeaker) is reassigned to another available speaker, or to null if no alternative exists.
+- all [Renderer](/api-reference/websdk5/stream/renderer) output devices are updated to reflect the change.
+
+<div className="sdk-reference-member-title">
+
+### enabled [#enabled]
+
+<a className="sdk-reference-permalink" href="#enabled" aria-label="Copy link to enabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">enabled</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the helper is enabled.
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Instance id.
+
+<div className="sdk-reference-member-title">
+
+### isAudioStreamUpdating [#isaudiostreamupdating]
+
+<a className="sdk-reference-permalink" href="#isaudiostreamupdating" aria-label="Copy link to isAudioStreamUpdating" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isAudioStreamUpdating</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows observing if a local audio stream is currently being updated.
+
+<div className="sdk-reference-member-title">
+
+### isPreviewVideoStreamUpdating [#ispreviewvideostreamupdating]
+
+<a className="sdk-reference-permalink" href="#ispreviewvideostreamupdating" aria-label="Copy link to isPreviewVideoStreamUpdating" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isPreviewVideoStreamUpdating</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows observing if a video stream for a local preview is currently being updated.
+
+<div className="sdk-reference-member-title">
+
+### isVideoStreamUpdating [#isvideostreamupdating]
+
+<a className="sdk-reference-permalink" href="#isvideostreamupdating" aria-label="Copy link to isVideoStreamUpdating" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">isVideoStreamUpdating</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows observing if a local video stream is currently being updated.
+
+<div className="sdk-reference-member-title">
+
+### microphones [#microphones]
+
+<a className="sdk-reference-permalink" href="#microphones" aria-label="Copy link to microphones" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">microphones</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[InputDevice](/api-reference/websdk5/stream/inputdevice)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the list of currently available microphone devices.
+
+<div className="sdk-reference-member-title">
+
+### previewVideoStream [#previewvideostream]
+
+<a className="sdk-reference-permalink" href="#previewvideostream" aria-label="Copy link to previewVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">previewVideoStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting a video stream preview.
+
+The preview video stream is not sending in a call or conference, but may be used to show the local preview before
+a call or conference starts or in the video settings of the active call or conference.
+
+<div className="sdk-reference-member-title">
+
+### shouldPreviewVideo [#shouldpreviewvideo]
+
+<a className="sdk-reference-permalink" href="#shouldpreviewvideo" aria-label="Copy link to shouldPreviewVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">shouldPreviewVideo</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows starting or stopping a preview video stream.
+
+<div className="sdk-reference-member-title">
+
+### shouldSendVideo [#shouldsendvideo]
+
+<a className="sdk-reference-permalink" href="#shouldsendvideo" aria-label="Copy link to shouldSendVideo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">shouldSendVideo</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting the video sending status in a call or conference.
+
+<div className="sdk-reference-member-title">
+
+### speakers [#speakers]
+
+<a className="sdk-reference-permalink" href="#speakers" aria-label="Copy link to speakers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">speakers</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[OutputDevice](/api-reference/websdk5/stream/outputdevice)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the list of currently available speaker devices.
+
+<div className="sdk-reference-member-title">
+
+### videoProcessing [#videoprocessing]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 5.4.0</span></span>
+<a className="sdk-reference-permalink" href="#videoprocessing" aria-label="Copy link to videoProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">videoProcessing</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Watchable](/api-reference/websdk5/core/watchable/watchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[ProcessVideoStreamOptions](/api-reference/websdk5/stream/processvideostreamoptions)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting and setting video processing options.
+
+When set to a non-null value, local preview and outbound video streams are processed
+through the VideoProcessor module. Set to null to disable video processing.
+
+The VideoProcessor module should be registered before using this option.
+
+If video processing has failed or is not available on the current device, videoProcessing is reset to null.
+Add a listener to [DeviceTrackerHelperEvent.VideoProcessingFailed](/api-reference/websdk5/stream/events/devicetrackerhelperevent#videoprocessingfailed) to catch processing errors.
+
+
+**See:** [VideoProcessor.isVideoProcessingAvailable](/api-reference/websdk5/videoprocessor/videoprocessor#isvideoprocessingavailable)
+
+**See also**
+
+[VideoProcessor.isVideoProcessingAvailable](/api-reference/websdk5/videoprocessor/videoprocessor#isvideoprocessingavailable)
+
+<div className="sdk-reference-member-title">
+
+### videoStream [#videostream]
+
+<a className="sdk-reference-permalink" href="#videostream" aria-label="Copy link to videoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">videoStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the currently active local video stream and observe its changes.
+
+The video stream is set to null and removed from the call/conference if the current input device detach.

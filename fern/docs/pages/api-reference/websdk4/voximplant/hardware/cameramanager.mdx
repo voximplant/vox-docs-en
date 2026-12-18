@@ -1,0 +1,258 @@
+---
+title: "CameraManager"
+subtitle: "Web SDK v4 API reference"
+---
+
+Interface that may be used to manage cameras on Android device.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">CameraManager</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### get [#get]
+
+<a className="sdk-reference-permalink" href="#get" aria-label="Copy link to get" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">get</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CameraManager](/api-reference/websdk4/voximplant/hardware/cameramanager)</span>
+
+</div>
+
+Get the CameraManager instance
+
+<div className="sdk-reference-member-title">
+
+### getCallVideoSettings [#getcallvideosettings]
+
+<a className="sdk-reference-permalink" href="#getcallvideosettings" aria-label="Copy link to getCallVideoSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getCallVideoSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams)</span>
+
+</div>
+
+Return video settings of the specified call as the [CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams) object.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getcallvideosettings-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getDefaultVideoSettings [#getdefaultvideosettings]
+
+<a className="sdk-reference-permalink" href="#getdefaultvideosettings" aria-label="Copy link to getDefaultVideoSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getDefaultVideoSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams)</span>
+
+</div>
+
+Return default video settings as the [CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams) object.
+
+<div className="sdk-reference-member-title">
+
+### getInputDevices [#getinputdevices]
+
+<a className="sdk-reference-permalink" href="#getinputdevices" aria-label="Copy link to getInputDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getInputDevices</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[VideoSourceInfo](/api-reference/websdk4/voximplant/videosourceinfo)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Return available video input devices (web camera(s)).
+
+<div className="sdk-reference-member-title">
+
+### loadResolutionTestResult [#loadresolutiontestresult]
+
+<a className="sdk-reference-permalink" href="#loadresolutiontestresult" aria-label="Copy link to loadResolutionTestResult" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">loadResolutionTestResult</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">data</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">any</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Restoring a camera resolution test result previously got by [testResolutions](/api-reference/websdk4/voximplant/hardware/cameramanager#testresolutions)
+function.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loadresolutiontestresult-parameter-data">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**data** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">any</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCallVideoSettings [#setcallvideosettings]
+
+<a className="sdk-reference-permalink" href="#setcallvideosettings" aria-label="Copy link to setCallVideoSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setCallVideoSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">call</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">params</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Set video settings for the specified call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcallvideosettings-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcallvideosettings-parameter-params">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**params** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setDefaultVideoSettings [#setdefaultvideosettings]
+
+<a className="sdk-reference-permalink" href="#setdefaultvideosettings" aria-label="Copy link to setDefaultVideoSettings" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setDefaultVideoSettings</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">params</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Set default video settings for calls.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setdefaultvideosettings-parameter-params">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**params** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CameraParams](/api-reference/websdk4/voximplant/hardware/cameraparams)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### testResolutions [#testresolutions]
+
+<a className="sdk-reference-permalink" href="#testresolutions" aria-label="Copy link to testResolutions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">testResolutions</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">cameraId</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">any</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Start camera resolution test for each video source in system.
+
+*Attention!* This procedure may take a lot of time and send multiple Camera requests for
+the Mozilla Firefox and Apple Safari browsers!
+
+Please, do not run it without warning user's request and attention.
+
+After running this function, please, save result to a browser storage (like LocalStorage or IndexedDB) and use it
+in future with the [loadResolutionTestResult](/api-reference/websdk4/voximplant/hardware/cameramanager#loadresolutiontestresult) function to restore
+results.
+This function is mandatory only if you use Hardware.VideoQuality.VIDEO_QUALITY_HIGH,Hardware.VideoQuality.VIDEO_QUALITY_MEDIUM or
+Hardware.VideoQuality.VIDEO_QUALITY_LOW enums as video settings and strongly not recommended to use in another case.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="testresolutions-parameter-cameraid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**cameraId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>

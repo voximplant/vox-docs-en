@@ -1,0 +1,40 @@
+{
+  "name": "author-docs-checks",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "fern-api": "5.242.0",
+    "remark-math": "6.0.0",
+    "remark-mdx": "3.1.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.8.3",
+    "ts-morph": "28.0.0"
+  },
+  "scripts": {
+    "docs:style": "node scripts/check-style-guide.mjs",
+    "docs:style:test": "node --test scripts/check-style-guide.test.mjs",
+    "docs:fragments": "node scripts/check-doc-fragments.mjs",
+    "check:author": "npm run docs:style:test && npm run docs:style && npm run docs:fragments && npm run docs:fern",
+    "docs:fern": "node scripts/check-fern.mjs",
+    "api-ref:management:build": "node scripts/management-api/build-management-api.mjs",
+    "api-ref:management:audit": "node scripts/management-api/audit-management-api.mjs",
+    "api-ref:management:check-generated": "node scripts/management-api/check-generated.mjs",
+    "api-ref:sdk": "node scripts/sdk-reference/docc/build-docc.mjs && node scripts/sdk-reference/voxdoc/generate.mjs && node scripts/sdk-reference/changelogs/generate.mjs && node scripts/sdk-reference/integrate.mjs",
+    "api-ref:sdk:check": "node scripts/sdk-reference/docc/build-docc.mjs --check && node scripts/sdk-reference/voxdoc/generate.mjs --check && node scripts/sdk-reference/changelogs/generate.mjs --check && node scripts/sdk-reference/integrate.mjs --check && node scripts/sdk-reference/check-output.mjs",
+    "api-ref:sdk:test": "node --test scripts/sdk-reference/docc/test.mjs scripts/sdk-reference/docc/swift-signature.test.mjs scripts/sdk-reference/voxdoc/test.mjs scripts/sdk-reference/voxdoc/navigation.test.mjs scripts/sdk-reference/voxdoc/ts-highlight.test.mjs scripts/sdk-reference/voxdoc/swift-highlight.test.mjs scripts/sdk-reference/platforms/contract.test.mjs scripts/sdk-reference/platforms/reactnative/test.mjs scripts/sdk-reference/platforms/reactnative-v2/test.mjs scripts/sdk-reference/platforms/web4/test.mjs scripts/sdk-reference/platforms/androidsdk/test.mjs scripts/sdk-reference/platforms/flutter/dart-signature.test.mjs scripts/sdk-reference/platforms/flutter/flutter-reference.test.mjs scripts/sdk-reference/platforms/iossdk2/test.mjs scripts/shared/legacy-doc-links.test.mjs scripts/sdk-reference/changelogs/test.mjs",
+    "api-ref:voxengine": "node scripts/voxengine/api-reference/build-voxengine-mdx.mjs",
+    "api-ref:voxengine:test-payloads": "node scripts/voxengine/api-reference/test-provider-payloads.mjs",
+    "api-ref:voxengine:validate": "node scripts/voxengine/api-reference/validate-generated-output.mjs",
+    "api-ref:voxengine:check-generated": "npm run api-ref:voxengine && npm run api-ref:voxengine:validate && git diff --exit-code -- fern/docs.yml fern/docs/pages/api-reference/voxengine",
+    "api-ref:voxengine:import-payloads": "node scripts/voxengine/api-reference/payload-importers/index.mjs",
+    "api-ref:voxengine:check-openai-realtime": "node scripts/voxengine/api-reference/payload-importers/openai-realtime.mjs --check",
+    "docs:dev": "node node_modules/fern-api/cli.cjs docs dev",
+    "check": "npm run docs:fern",
+    "docs:links": "npm run check && npm run docs:fragments",
+    "check:reference": "npm run api-ref:voxengine:check-generated && npm run api-ref:management:check-generated && npm run api-ref:sdk:check && npm run api-ref:sdk:test"
+  }
+}

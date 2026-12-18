@@ -1,0 +1,317 @@
+---
+title: "LocalScreenSharingStream"
+subtitle: "Web SDK v5 API reference"
+---
+
+Interface that represents a local screen sharing stream.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">LocalScreenSharingStream</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamEvent.Ended](/api-reference/websdk5/stream/events/streamevent#ended)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamEnded](/api-reference/websdk5/stream/events/streamended)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[StreamEvent.Ended](/api-reference/websdk5/stream/events/streamevent#ended)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamEnded](/api-reference/websdk5/stream/events/streamended)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### close [#close]
+
+<a className="sdk-reference-permalink" href="#close" aria-label="Copy link to close" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">close</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Stops capturing media and releases all resources.
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamEvent.Ended](/api-reference/websdk5/stream/events/streamevent#ended)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamEnded](/api-reference/websdk5/stream/events/streamended)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[StreamEvent.Ended](/api-reference/websdk5/stream/events/streamevent#ended)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamEnded](/api-reference/websdk5/stream/events/streamended)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### config [#config]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#config" aria-label="Copy link to config" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">config</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ScreenSharingConfig](/api-reference/websdk5/stream/screensharingconfig)</span>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Stream id
+
+<div className="sdk-reference-member-title">
+
+### source [#source]
+
+<a className="sdk-reference-permalink" href="#source" aria-label="Copy link to source" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">source</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-string">{"\"local\""}</span>
+
+</div>
+
+Stream source type (local)
+
+<div className="sdk-reference-member-title">
+
+### sourceDeviceId [#sourcedeviceid]
+
+<a className="sdk-reference-permalink" href="#sourcedeviceid" aria-label="Copy link to sourceDeviceId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">sourceDeviceId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Media device id that produces media data for the local stream
+
+<div className="sdk-reference-member-title">
+
+### sourceStream [#sourcestream]
+
+<a className="sdk-reference-permalink" href="#sourcestream" aria-label="Copy link to sourceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">sourceStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)</span>
+
+</div>
+
+[MediaStream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object
+
+<div className="sdk-reference-member-title">
+
+### track [#track]
+
+<a className="sdk-reference-permalink" href="#track" aria-label="Copy link to track" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">track</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack)</span>
+
+</div>
+
+[MediaStreamTrack](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) object
+
+<div className="sdk-reference-member-title">
+
+### type [#type]
+
+<a className="sdk-reference-permalink" href="#type" aria-label="Copy link to type" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">type</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[StreamType.ScreenVideo](/api-reference/websdk5/stream/streamtype#screenvideo)</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[StreamType.ScreenAudio](/api-reference/websdk5/stream/streamtype#screenaudio)</span>
+
+</div>
+
+Stream type

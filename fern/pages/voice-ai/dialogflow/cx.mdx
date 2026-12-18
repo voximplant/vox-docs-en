@@ -16,7 +16,7 @@ These sections also explain how to enable Dialogflow CX’s telephony integratio
 - Playing pre-recorded messages
 - Live agent handoff
 
-Dialogflow CX, Google Cloud’s latest interface for Dialogflow, is designed specifically for customer experience applications. **Dialogflow ES** users (formerly known as **Dialogflow**) can refer to the [Dialogflow ES guide](/voice-ai/dialogflow/es) for more information.
+Dialogflow CX, Google Cloud’s latest interface for Dialogflow, is designed specifically for customer experience applications. **Dialogflow ES** users (formerly known as **Dialogflow**) can refer to the [Dialogflow ES guide](/voice-ai/dialogflow/dialogflow-es) for more information.
 
 <Info title="Already have one-click integration and want to go straight to outgoing calling?">
   Scroll down to the last two sections: **Outgoing calling** and **Call lists**
@@ -28,33 +28,45 @@ This article assumes you already have a Dialogflow CX agent configured. See [Goo
 
 Start with the *One-click telephony integration*. Go to the [Google Cloud Dialogflow CX console](https://dialogflow.cloud.google.com/cx) and select your **agent**. Then from the **Manage** menu, select **Integrations**, and click **Connect** on Voximplant:
 
-![Go to Google Cloud Dialogflow CX console](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-1.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-1.png" alt="Go to Google Cloud Dialogflow CX console" />
+</div>
 
 You are prompted to specify an integration name with a language and environment.
 
-![Create a new integration](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-2.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-2.png" alt="Create a new integration" />
+</div>
 
 Note that you can create multiple independent integrations with Voximplant, each with different parameters.
 
 You then need to give Voximplant permission to access your Dialogflow account. If you are not already [signed into Voximplant](https://manage.voximplant.com/auth/), you are prompted to sign in or create an account.
 
-![Sign in or create an account](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-3.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-3.png" alt="Sign in or create an account" />
+</div>
 
 Once you are signed in, you have the option to select an existing phone number from your Voximplant account or purchase a new one. However, if you choose to use an existing phone number, please ensure that it is not already associated with any applications.
 
 When purchasing a new phone number, choose the appropriate settings.
 
-![Purchase a phone number](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-4.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-4.png" alt="Purchase a phone number" />
+</div>
 
 Once you select your phone number you are directed back to the Dialogflow CX console:
 
-![Manage the integration](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-5.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-5.png" alt="Manage the integration" />
+</div>
 
 From here, you can use the three-dots menu and choose **Manage** to log in to the Voximplant Management console or **Disconnect** to destroy the connection. If you have issues or stop during the *One-click integration* procedure, resume the integration at the current step.
 
 If you click on **Manage** to go to the Voximplant console and click **Applications** or visit the [Voximplant Control Panel - Applications](https://manage.voximplant.com/applications) directly, you see the new application.
 
-![Your application](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-6.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-6.png" alt="Your application" />
+</div>
 
 Subsequent integrations with the same Dialogflow CX agent are linked to the same application. You can always manage your numbers from within Voximplant through the **Numbers** menu.
 
@@ -66,7 +78,9 @@ The Voximplant Dialogflow CX offers a range of telephony interaction capabilitie
 
 To configure the no speech timeout period and enable barge-in, you should first enable **Advanced Speech Settings** from the **Agent settings** screen:
 
-![Agent settings](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-7.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-7.png" alt="Agent settings" />
+</div>
 
 Once enabled, you can modify these settings within each flow and route.
 
@@ -75,7 +89,7 @@ Once enabled, you can modify these settings within each flow and route.
 Dialogflow CX includes several built-in event handlers for when a user does not respond to a prompt: `sys.no-input-default`, `sys-no-input-1`, etc. See the [Dialogflow CX Handler documentation](https://cloud.google.com/dialogflow/cx/docs/concept/handler#event-built-in) for details. These events are triggered after the specified no-speech timeout.
 
 <Warning title="Please note">
-  The no-speech timeout timer begins as soon as a prompt is returned at the beginning of speech synthesis. If the no-speech timeout is too short, it can trigger before the prompt finishes playback. Make sure you set this value to a large enough number that your prompts have time to finish and your users have a chance to respond.
+  The no-speech timeout timer begins as soon as a prompt is returned at the beginning of text-to-speech. If the no-speech timeout is too short, it can trigger before the prompt finishes playback. Make sure you set this value to a large enough number that your prompts have time to finish and your users have a chance to respond.
 </Warning>
 
 ### Barge-in
@@ -94,11 +108,13 @@ Pressed DTMF digits pass into Dialogflow as text numbers and `dtmf_digits_432*`,
 
 Optionally, you can use an **Entity** to identify DTMF entries via a regular expression.
 
-![Entities](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-8.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-8.png" alt="Entities" />
+</div>
 
 ### Sending events
 
-You can send supported events from Voximplant's side for Dialogflow CX's [event handler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/EventHandler) to process the event. To send the event, define `sendEvent`in the [MarkerReached](/reference/voxengine/ccai/events/participant#markerreached). Please note that you need to **stop the outgoing media** to the conversation participant for Dialogflow CX to receive the event. Then use the [analyzeContent](/reference/voxengine/ccai/participant#analyzecontent) method to send the event as shown in the code example:
+You can send supported events from Voximplant's side for Dialogflow CX's [event handler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/EventHandler) to process the event. To send the event, define `sendEvent`in the [MarkerReached](/api-reference/voxengine/ccai/events/participant#markerreached). Please note that you need to **stop the outgoing media** to the conversation participant for Dialogflow CX to receive the event. Then use the [analyzeContent](/api-reference/voxengine/ccai/participant#analyzecontent) method to send the event as shown in the code example:
 
 ```javascript title="Sending events"
 conversationParticipant.addEventListener(CCAI.Events.Participant.MarkerReached, (e) => {
@@ -118,7 +134,9 @@ The Dialogflow CX console only handles DTMF entries as parameters. Make sure the
 
 You can specify the maximum number of digits to recognize, and optionally, you can also specify the finish digit.
 
-![Parameters setup](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-9.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-9.png" alt="Parameters setup" />
+</div>
 
 See the Dialogflow CX [parameter documentation](https://cloud.google.com/dialogflow/cx/docs/concept/parameter#dtmf) for more information.
 
@@ -147,7 +165,9 @@ conversationParticipant.analyzeContent({
 
 The Dialogflow CX console includes an option to specify an audio URL:
 
-![Audio file to play](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-10.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-10.png" alt="Audio file to play" />
+</div>
 
 Voximplant’s Dialogflow Connector seamlessly integrates with CX telephony, enabling the playback of sounds without the need for any additional VoxEngine application logic.
 
@@ -159,7 +179,9 @@ Dialogflow CX offers a **Live agent handoff** option within the routes options o
 
 You can also pass arbitrary data in JSON format along with the request. For instance, you could specify a particular call center or department for proper routing within VoxEngine.
 
-![Specific call center](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-11.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-11.png" alt="Specific call center" />
+</div>
 
 See the Dialogflow CX [fulfillment documentation](https://cloud.google.com/dialogflow/cx/docs/concept/fulfillment#handoff) for more information.
 
@@ -182,7 +204,7 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) =
 
 ```
 
-Then, after the [PlaybackFinished](/reference/voxengine/ccai/events/participant#playbackfinished) event indicates that any preceding synthesized speech or audio finishes, check the `transfer` value, place an outgoing call with [VoxEngine.callPSTN](/reference/voxengine/voxengine#callpstn), and connect the media with [VoxEngine.easyProcess](/reference/voxengine/voxengine#easyprocess). Enter the destination phone number, such as your call center, and one of your caller IDs in the `callPSTN` function.
+Then, after the [PlaybackFinished](/api-reference/voxengine/ccai/events/participant#playbackfinished) event indicates that any preceding synthesized speech or audio finishes, check the `transfer` value, place an outgoing call with [VoxEngine.callPSTN](/api-reference/voxengine/voxengine#callpstn), and connect the media with [VoxEngine.easyProcess](/api-reference/voxengine/voxengine#easyprocess). Enter the destination phone number, such as your call center, and one of your caller IDs in the `callPSTN` function.
 
 ```javascript title="Initiate a call"
 conversationParticipant.addEventListener(CCAI.Events.Participant.PlaybackFinished, (e) => {
@@ -242,25 +264,31 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.PlaybackFinishe
 
 Place the outgoing call with the standard `VoxEngine.callPSTN` template, and add an event listener that starts `easyProcess` only after the outgoing call connects.
 
-Then add the optional callback to send an event via the [conversation](/reference/voxengine/ccai/conversation) object that [conversation.addParticipant](/reference/voxengine/ccai/conversation#addparticipant) returns earlier in the default template. In this case, send a `TRANSFER_SUCCESS` event, then call the template `endConversation` function to end the Dialogflow CX connection.
+Then add the optional callback to send an event via the [conversation](/api-reference/voxengine/ccai/conversation) object that [conversation.addParticipant](/api-reference/voxengine/ccai/conversation#addparticipant) returns earlier in the default template. In this case, send a `TRANSFER_SUCCESS` event, then call the template `endConversation` function to end the Dialogflow CX connection.
 
 See the Dialogflow CX [QueryInput documentation](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#google.cloud.dialogflow.cx.v3.QueryInput) for options and the format for sending query input.
 
-In addition to the [CallEvents.Connected](/reference/voxengine/call#connected) event, add a [CallEvents.Failed](/reference/voxengine/call#failed) handler that sends a `TRANSFER_FAIL` event to Dialogflow.
+In addition to the [CallEvents.Connected](/api-reference/voxengine/call#connected) event, add a [CallEvents.Failed](/api-reference/voxengine/call#failed) handler that sends a `TRANSFER_FAIL` event to Dialogflow.
 
 ### Dialogflow CX setup
 
 In this scenario, create a separate **Live Agent** page that loads after a **transfer** intent. Configure the **Entry fulfillment** in a manner similar to the *Call transfer* example provided earlier.
 
-![Create a distinct Live Agent page](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-12.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-12.png" alt="Create a distinct Live Agent page" />
+</div>
 
 Dialogflow CX enables you to create custom events by navigating to the **Event handlers** section on your page. Click on the **plus sign** next to **Event handlers** or select **Add event handler** from the Event handlers frame.
 
-![Add event handler](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-13.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-13.png" alt="Add event handler" />
+</div>
 
 Then click on **Use custom event** and enter the event name you specify in VoxEngine. Add any fulfillment and specify the transition flow or page.
 
-![Set up the event](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-14.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-14.png" alt="Set up the event" />
+</div>
 
 Make sure to repeat this for each custom event you specify in VoxEngine. `TRANSFER_SUCCESS` might transition to **End Session**, and `TRANSFER_FAILED` could go to another page to handle the error or try different **Live agent handoff** details.
 
@@ -292,7 +320,7 @@ conversationParticipant = conversation.addParticipant({
 
 You can use any Google Cloud text-to-speech voice, including voices for different languages. See the list of available Google Cloud text-to-speech voices [here](https://cloud.google.com/text-to-speech/docs/voices).
 
-If you need to use a non-Google voice for any reason, you can process the agent's response event, then read the reply to your customer with the Voximplant [speech synthesis](/voice-ai/speech/openai-tts) engine:
+If you need to use a non-Google voice for any reason, you can process the agent's response event, then read the reply to your customer with the Voximplant [text-to-speech](/voice-ai/speech-guides/open-ai-tts-voices) engine:
 
 ```javascript title="Use a non-default voice"
 conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) => {
@@ -300,14 +328,14 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) =
     // you can use both the call.say() and the VoxEngine.createTTSPlayer() methods
     call.say(e.response.replyText, { voice: VoiceList.Microsoft.Neural.es_CO_GonzaloNeural });
   }
-}
+});
 ```
 
-Alternatively, you may use the [VoiceList.Google](/reference/voxengine/voice-list/google) equivalents instead to align with other Voximplant-based speech synthesis used in your scenario – i.e. `voice: { name: VoiceList.Google.en_US_Wavenet_C.voice }`. See the Voximplant’s [VoiceList](/reference/voxengine/voice-list/google) reference documentation for the list of available Google voices.
+Alternatively, you may use the [VoiceList.Google](/api-reference/voxengine/voice-list/google) equivalents instead to align with other Voximplant-based text-to-speech used in your scenario – i.e. `voice: { name: VoiceList.Google.en_US_Wavenet_C.voice }`. See the Voximplant’s [VoiceList](/api-reference/voxengine/voice-list/google) reference documentation for the list of available Google voices.
 
 ## Outgoing calling
 
-If you want to use this scenario with outgoing calling, you need to remove the [AppEvents.CallAlerting](/reference/voxengine/app-events#callalerting) code block and create a new [AppEvents.Started](/reference/voxengine/app-events#started) block. The important part is the [callPSTN](/reference/voxengine/voxengine#callpstn) method, which places a call when the scenario starts. Use the following logic:
+If you want to use this scenario with outgoing calling, you need to remove the [AppEvents.CallAlerting](/api-reference/voxengine/app-events#callalerting) code block and create a new [AppEvents.Started](/api-reference/voxengine/app-events#started) block. The important part is the [callPSTN](/api-reference/voxengine/voxengine#callpstn) method, which places a call when the scenario starts. Use the following logic:
 
 ```javascript title="AppEvents.Started code block"
 VoxEngine.addEventListener(AppEvents.Started, (e) => {
@@ -346,9 +374,11 @@ Everything else remains unchanged.
 
 Now, you simply need to initiate the scenario. To do this, navigate to the **Rules** section and execute the rule linked to your scenario:
 
-![Start the scenario](../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-15.png)
+<div className="themed-figure">
+  <img src="../../../assets/voice-ai/dialogflow/guides-integrations-dialogflow-cx-15.png" alt="Start the scenario" />
+</div>
 
-Or use the [StartScenarios](/reference/management-api/reference/scenarios/start-scenarios) method of the Management API. Do not forget to specify the phone number as script custom data. Otherwise, there is no number to call.
+Or use the [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) method of the Management API. Do not forget to specify the phone number as script custom data. Otherwise, there is no number to call.
 
 ## Call lists
 

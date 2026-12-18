@@ -1,0 +1,178 @@
+---
+title: "IRemoteVideoStream"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents remote video streams.
+
+Extends [IVideoStream](/api-reference/androidsdk/call/ivideostream) which provides functionality to add or remove video renderers.
+
+For conference calls it also provides additional functionality to start or stop receiving video
+from the stream and to request video in another size.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IRemoteVideoStream
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### getFrameHeight [#getframeheight]
+
+<a className="sdk-reference-permalink" href="#getframeheight" aria-label="Copy link to getFrameHeight" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">getFrameHeight</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+The current frame height of the video stream.
+
+<div className="sdk-reference-member-title">
+
+### getFrameWidth [#getframewidth]
+
+<a className="sdk-reference-permalink" href="#getframewidth" aria-label="Copy link to getFrameWidth" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">getFrameWidth</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+The current frame width of the video stream.
+
+<div className="sdk-reference-member-title">
+
+### isReceiving [#isreceiving]
+
+<a className="sdk-reference-permalink" href="#isreceiving" aria-label="Copy link to isReceiving" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-member">isReceiving</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Whether the video stream is receiving video.
+
+Valid only for conferences.
+
+<div className="sdk-reference-member-title">
+
+### requestVideoSize [#requestvideosize]
+
+<a className="sdk-reference-permalink" href="#requestvideosize" aria-label="Copy link to requestVideoSize" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">requestVideoSize</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">width</span>, <span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-param">height</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Requests the specified video size for the video stream.
+
+The stream resolution may be changed to the closest to the specified width and height.
+
+Valid only for conferences.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-width">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**width** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Requested width of the video stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestvideosize-parameter-height">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**height** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">int</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Requested height of the video stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startReceiving [#startreceiving]
+
+<a className="sdk-reference-permalink" href="#startreceiving" aria-label="Copy link to startReceiving" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">startReceiving</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Starts receiving video on the remote video stream. Available only for conference calls.
+
+If the video is already receiving, this method call is ignored.
+
+If the request is processed successfully, [IEndpointListener.onStartReceivingVideoStream(IEndpoint, IRemoteVideoStream)](/api-reference/androidsdk/call/iendpointlistener#onstartreceivingvideostream)
+event is triggered.
+
+<div className="sdk-reference-member-title">
+
+### stopReceiving [#stopreceiving]
+
+<a className="sdk-reference-permalink" href="#stopreceiving" aria-label="Copy link to stopReceiving" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">stopReceiving</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Stops receiving video on the remote video stream. Available only for conference calls.
+
+If the request is processed successfully,
+[IEndpointListener.onStopReceivingVideoStream(IEndpoint, IRemoteVideoStream, VideoStreamReceiveStopReason)](/api-reference/androidsdk/call/iendpointlistener#onstopreceivingvideostream)
+event is triggered with the reason [VideoStreamReceiveStopReason.MANUAL](/api-reference/androidsdk/call/videostreamreceivestopreason#manual)

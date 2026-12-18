@@ -1,0 +1,1272 @@
+---
+title: "VIMessenger"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Interface that may be used to control messaging functions.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIMessenger
+
+</div>
+
+## Methods
+
+<a className="sdk-reference-anchor" id="createConversation" />
+
+<div className="sdk-reference-member-title">
+
+### createConversation [#createconversation]
+
+<a className="sdk-reference-permalink" href="#createconversation" aria-label="Copy link to createConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;createConversation(<span className="sdk-reference-token-type">[VIConversationConfig](/api-reference/fluttersdk/messaging/viconversationconfig)</span>&#160;config)
+
+</div>
+
+Creates a new conversation with the extended configuration.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about the conversation creation
+via the [VIMessenger.onCreateConversation](/api-reference/fluttersdk/messaging/vimessenger#oncreateconversation) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createconversation-parameter-config">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**config** <span className="sdk-reference-field-type">[VIConversationConfig](/api-reference/fluttersdk/messaging/viconversationconfig)</span>
+
+</div>
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="editUser" />
+
+<div className="sdk-reference-member-title">
+
+### editUser [#edituser]
+
+<a className="sdk-reference-permalink" href="#edituser" aria-label="Copy link to editUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent)&gt;</span>&#160;editUser(<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">Map&lt;String, Object&gt;?</span>&#160;customData,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">Map&lt;String, Object&gt;?</span>&#160;privateCustomData<br />)
+
+</div>
+
+Edits the current user information.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type">Map&lt;String, Object&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New custom data. If null, previously set custom data is not changed. If empty map, previously set custom data is removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="edituser-parameter-privatecustomdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**privateCustomData** <span className="sdk-reference-field-type">Map&lt;String, Object&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New private custom data. If null, previously set private custom data is not changed. If empty map, previously set private custom data is removed.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getConversation" />
+
+<div className="sdk-reference-member-title">
+
+### getConversation [#getconversation]
+
+<a className="sdk-reference-permalink" href="#getconversation" aria-label="Copy link to getConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;getConversation(<span className="sdk-reference-token-type">String</span>&#160;uuid)
+
+</div>
+
+Gets a conversation by its UUID.
+
+It is possible if:
+- the user that calls the method is/has been a participant of this conversation
+- the conversation is an available public conversation (see [VIMessenger.getPublicConversations](/api-reference/fluttersdk/messaging/vimessenger#getpublicconversations))
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getConversations" />
+
+<div className="sdk-reference-member-title">
+
+### getConversations [#getconversations]
+
+<a className="sdk-reference-permalink" href="#getconversations" aria-label="Copy link to getConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;List&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;&gt;</span>&#160;getConversations(<span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;uuids)
+
+</div>
+
+Gets multiple conversations by the list of UUIDs. Maximum 30 conversations.
+
+It is possible if:
+- the user that calls the method is/was a participant of these conversations
+- the conversations are the available public conversations (see [VIMessenger.getPublicConversations](/api-reference/fluttersdk/messaging/vimessenger#getpublicconversations))
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns List of [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instances.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getconversations-parameter-uuids">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuids** <span className="sdk-reference-field-type">List&lt;String&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of conversation UUIDs. Maximum 30 conversations.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getPublicConversations" />
+
+<div className="sdk-reference-member-title">
+
+### getPublicConversations [#getpublicconversations]
+
+<a className="sdk-reference-permalink" href="#getpublicconversations" aria-label="Copy link to getPublicConversations" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationListEvent](/api-reference/fluttersdk/messaging/viconversationlistevent)&gt;</span>&#160;getPublicConversations()
+
+</div>
+
+Gets all public conversations ([VIConversation.publicJoin](/api-reference/fluttersdk/messaging/viconversation#publicjoin) is true).
+
+It is possible to get all public conversations (UUIDs) that are created by:
+
+- the current user
+- other users of the same child account
+- users of the main Voximplant developer account
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationListEvent](/api-reference/fluttersdk/messaging/viconversationlistevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+<a className="sdk-reference-anchor" id="getSubscriptions" />
+
+<div className="sdk-reference-member-title">
+
+### getSubscriptions [#getsubscriptions]
+
+<a className="sdk-reference-permalink" href="#getsubscriptions" aria-label="Copy link to getSubscriptions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent)&gt;</span>&#160;getSubscriptions()
+
+</div>
+
+Gets all current subscriptions, i.e., the list of users the current user is subscribed to.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+<a className="sdk-reference-anchor" id="getUserByIMId" />
+
+<div className="sdk-reference-member-title">
+
+### getUserByIMId [#getuserbyimid]
+
+<a className="sdk-reference-permalink" href="#getuserbyimid" aria-label="Copy link to getUserByIMId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent)&gt;</span>&#160;getUserByIMId(<span className="sdk-reference-token-type">int</span>&#160;userId)
+
+</div>
+
+Gets the information for a user specified by the IM user id.
+
+It is possible to get any user of the main Voximplant developer account or its child accounts.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbyimid-parameter-userid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**userId** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IM User id
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getUserByName" />
+
+<div className="sdk-reference-member-title">
+
+### getUserByName [#getuserbyname]
+
+<a className="sdk-reference-permalink" href="#getuserbyname" aria-label="Copy link to getUserByName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent)&gt;</span>&#160;getUserByName(<span className="sdk-reference-token-type">String</span>&#160;username)
+
+</div>
+
+Gets the information for a user specified by the Voximplant user name, e.g., 'username@appname.accname'.
+
+It is possible to get any user of the main Voximplant developer account or its child accounts.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getuserbyname-parameter-username">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**username** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Voximplant user identifier
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getUsersByIMId" />
+
+<div className="sdk-reference-member-title">
+
+### getUsersByIMId [#getusersbyimid]
+
+<a className="sdk-reference-permalink" href="#getusersbyimid" aria-label="Copy link to getUsersByIMId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;List&lt;[VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent)&gt;&gt;</span>&#160;getUsersByIMId(<span className="sdk-reference-token-type">List&lt;int&gt;</span>&#160;users)
+
+</div>
+
+Gets the information for users specified by the list of the IM user ids. Maximum 50 users.
+
+It is possible to get any users of the main Voximplant developer account or its child accounts.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns List of [VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent) instances.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyimid-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">List&lt;int&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of IM user ids
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getUsersByName" />
+
+<div className="sdk-reference-member-title">
+
+### getUsersByName [#getusersbyname]
+
+<a className="sdk-reference-permalink" href="#getusersbyname" aria-label="Copy link to getUsersByName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;List&lt;[VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent)&gt;&gt;</span>&#160;getUsersByName(<span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;users)
+
+</div>
+
+Gets the information for users specified by the list of the Voximplant user names. Maximum 50 users.
+
+It is possible to get any users of the main Voximplant developer account or its child accounts.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns List of [VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent) instances.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getusersbyname-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">List&lt;String&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of Voximplant user identifiers, e.g., 'username@appname.accname'
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="joinConversation" />
+
+<div className="sdk-reference-member-title">
+
+### joinConversation [#joinconversation]
+
+<a className="sdk-reference-permalink" href="#joinconversation" aria-label="Copy link to joinConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;joinConversation(<span className="sdk-reference-token-type">String</span>&#160;uuid)
+
+</div>
+
+Joins the current user to any conversation specified by the UUID.
+
+It is possible only on the following conditions:
+
+- a conversation is created by a user of the main Voximplant developer account or its child accounts
+- public join is enabled ([VIConversation.publicJoin](/api-reference/fluttersdk/messaging/viconversation#publicjoin) is true)
+- the conversation is not a direct one ([VIConversation.direct](/api-reference/fluttersdk/messaging/viconversation#direct) is false)
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about joining to the conversation
+via the [VIMessenger.onEditConversation](/api-reference/fluttersdk/messaging/vimessenger#oneditconversation) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="joinconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="leaveConversation" />
+
+<div className="sdk-reference-member-title">
+
+### leaveConversation [#leaveconversation]
+
+<a className="sdk-reference-permalink" href="#leaveconversation" aria-label="Copy link to leaveConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent)&gt;</span>&#160;leaveConversation(<span className="sdk-reference-token-type">String</span>&#160;uuid)
+
+</div>
+
+Makes the current user to leave a conversation specified by the UUID.
+
+It is possible only if the conversation is not a direct one ([VIConversation.direct](/api-reference/fluttersdk/messaging/viconversation#direct) is false)
+After a successful method call the conversation's UUID is added to [VIUser.leaveConversationList](/api-reference/fluttersdk/messaging/viuser#leaveconversationlist).
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about leaving the conversation
+via the [VIMessenger.onEditConversation](/api-reference/fluttersdk/messaging/vimessenger#oneditconversation) callback.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIConversationEvent](/api-reference/fluttersdk/messaging/viconversationevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="leaveconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="managePushNotifications" />
+
+<div className="sdk-reference-member-title">
+
+### managePushNotifications [#managepushnotifications]
+
+<a className="sdk-reference-permalink" href="#managepushnotifications" aria-label="Copy link to managePushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent)&gt;</span>&#160;managePushNotifications(<span className="sdk-reference-token-type">List&lt;[VIMessengerNotification](/api-reference/fluttersdk/messaging/vimessengernotification)&gt;?</span>&#160;notifications)
+
+</div>
+
+Manages messenger push notification subscriptions for the current user.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIUserEvent](/api-reference/fluttersdk/messaging/viuserevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="managepushnotifications-parameter-notifications">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notifications** <span className="sdk-reference-field-type">List&lt;[VIMessengerNotification](/api-reference/fluttersdk/messaging/vimessengernotification)&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of [VIMessengerNotification](/api-reference/fluttersdk/messaging/vimessengernotification)
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="recreateConversation" />
+
+<div className="sdk-reference-member-title">
+
+### recreateConversation [#recreateconversation]
+
+<a className="sdk-reference-permalink" href="#recreateconversation" aria-label="Copy link to recreateConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">[VIConversation](/api-reference/fluttersdk/messaging/viconversation)</span>&#160;recreateConversation(<span className="sdk-reference-token-type">String</span>&#160;uuid,&#160;&#123;<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">[VIConversationConfig](/api-reference/fluttersdk/messaging/viconversationconfig)</span>&#160;conversationConfig,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">int</span>&#160;lastSequence,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">int</span>&#160;lastUpdateTime,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">int</span>&#160;createdTime<br />&#125;)
+
+</div>
+
+Recreates a conversation.
+
+Note that this method does not create a conversation, but restore a previously created conversation from a local storage (database).
+
+Returns [VIConversation](/api-reference/fluttersdk/messaging/viconversation) instance or null if uuid is null.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation UUID
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-conversationconfig">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationConfig** <span className="sdk-reference-field-type">[VIConversationConfig](/api-reference/fluttersdk/messaging/viconversationconfig)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Conversation config
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-lastsequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**lastSequence** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sequence of the last event stored in a local storage (database)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-lastupdatetime">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**lastUpdateTime** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UNIX timestamp that specifies the time of the last event stored in a local storage (database)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreateconversation-parameter-createdtime">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**createdTime** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UNIX timestamp that specifies the time of the conversation creation
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="recreateMessage" />
+
+<div className="sdk-reference-member-title">
+
+### recreateMessage [#recreatemessage]
+
+<a className="sdk-reference-permalink" href="#recreatemessage" aria-label="Copy link to recreateMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">[VIMessage](/api-reference/fluttersdk/messaging/vimessage)</span>&#160;recreateMessage(<span className="sdk-reference-token-type">String</span>&#160;uuid,&#160;<span className="sdk-reference-token-type">String</span>&#160;conversationUuid,&#160;&#123;<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">String</span>&#160;text,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">List&lt;Map&lt;String, Object&gt;&gt;</span>&#160;payload,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">int</span>&#160;sequence&#160;=&#160;0<br />&#125;)
+
+</div>
+
+Recreates a message.
+
+Note that this method does not create a message, but restore a previously created message from a local storage (database).
+
+Returns [VIMessage](/api-reference/fluttersdk/messaging/vimessage) instance or null if uuid or conversationUuid is null.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-uuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**uuid** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Universally unique identifier of message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-conversationuuid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**conversationUuid** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+UUID of the conversation this message belongs to
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Text of this message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type">List&lt;Map&lt;String, Object&gt;&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of payload objects associated with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="recreatemessage-parameter-sequence">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sequence** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message sequence number
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="setStatus" />
+
+<div className="sdk-reference-member-title">
+
+### setStatus [#setstatus]
+
+<a className="sdk-reference-permalink" href="#setstatus" aria-label="Copy link to setStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIStatusEvent](/api-reference/fluttersdk/messaging/vistatusevent)&gt;</span>&#160;setStatus(<span className="sdk-reference-token-type">bool</span>&#160;online)
+
+</div>
+
+Sets the current user status.
+
+Other users (that are subscribed to the user) and other clients (of the current user)
+can be informed about the status changing via the [VIMessenger.onSetStatus](/api-reference/fluttersdk/messaging/vimessenger#onsetstatus)
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VIStatusEvent](/api-reference/fluttersdk/messaging/vistatusevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setstatus-parameter-online">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**online** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the user is available for messaging
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### subscribe [#subscribe]
+
+<a className="sdk-reference-permalink" href="#subscribe" aria-label="Copy link to subscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent)&gt;</span>&#160;subscribe(<span className="sdk-reference-token-type">List&lt;int&gt;</span>&#160;users)
+
+</div>
+
+Subscribes for other user(s) information and status changes.
+
+It is possible to subscribe for any user of the main Voximplant developer account or its child accounts.
+
+Other logged in clients (of the current user) can be informed about the subscription
+via the [VIMessenger.onSubscribe](/api-reference/fluttersdk/messaging/vimessenger#onsubscribe) callback.
+User(s) specified in the 'users' parameter are not informed about the subscription.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="subscribe-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">List&lt;int&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of IM user ids
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unsubscribe [#unsubscribe]
+
+<a className="sdk-reference-permalink" href="#unsubscribe" aria-label="Copy link to unsubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent)&gt;</span>&#160;unsubscribe(<span className="sdk-reference-token-type">List&lt;int&gt;</span>&#160;users)
+
+</div>
+
+Unsubscribes from other user(s) information and status changes.
+
+It is possible to subscribe for any user of the main Voximplant developer account or its child accounts.
+
+Other logged in clients (of the current user) can be informed about the unsubscription
+via the [VIMessenger.onSubscribe](/api-reference/fluttersdk/messaging/vimessenger#onsubscribe) callback.
+User(s) specified in the 'users' parameter are not informed about the unsubscription.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unsubscribe-parameter-users">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**users** <span className="sdk-reference-field-type">List&lt;int&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of IM user ids
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="unsubscribeFromAll" />
+
+<div className="sdk-reference-member-title">
+
+### unsubscribeFromAll [#unsubscribefromall]
+
+<a className="sdk-reference-permalink" href="#unsubscribefromall" aria-label="Copy link to unsubscribeFromAll" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent)&gt;</span>&#160;unsubscribeFromAll()
+
+</div>
+
+Unsubscribes from all subscriptions.
+
+Other logged in clients (of the current user) can be informed about the unsubscription
+via the [VIMessenger.onSubscribe](/api-reference/fluttersdk/messaging/vimessenger#onsubscribe) callback.
+User(s) specified in the 'users' parameter are not informed about the unsubscription.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if operation failed, otherwise returns [VISubscriptionEvent](/api-reference/fluttersdk/messaging/visubscriptionevent) instance.
+For all possible errors see [VIMessagingError](/api-reference/fluttersdk/vimessagingerror)
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### me [#me]
+
+<a className="sdk-reference-permalink" href="#me" aria-label="Copy link to me" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;me
+
+</div>
+
+Gets the Voximplant user identifier for the current user, e.g., 'username@appname.accname'
+
+<a className="sdk-reference-anchor" id="onCreateConversation" />
+
+<div className="sdk-reference-member-title">
+
+### onCreateConversation [#oncreateconversation]
+
+<a className="sdk-reference-permalink" href="#oncreateconversation" aria-label="Copy link to onCreateConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICreateConversation](/api-reference/fluttersdk/messaging/vicreateconversation)?</span>&#160;onCreateConversation
+
+</div>
+
+Triggered when a new conversation is created
+with the current user.
+
+<a className="sdk-reference-anchor" id="onEditConversation" />
+
+<div className="sdk-reference-member-title">
+
+### onEditConversation [#oneditconversation]
+
+<a className="sdk-reference-permalink" href="#oneditconversation" aria-label="Copy link to onEditConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIEditConversation](/api-reference/fluttersdk/messaging/vieditconversation)?</span>&#160;onEditConversation
+
+</div>
+
+Triggered when the properties of a conversation
+the current user belongs to are modified.
+
+<a className="sdk-reference-anchor" id="onEditMessage" />
+
+<div className="sdk-reference-member-title">
+
+### onEditMessage [#oneditmessage]
+
+<a className="sdk-reference-permalink" href="#oneditmessage" aria-label="Copy link to onEditMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIEditMessage](/api-reference/fluttersdk/messaging/vieditmessage)?</span>&#160;onEditMessage
+
+</div>
+
+Triggered when a message has been edited.
+
+<a className="sdk-reference-anchor" id="onEditUser" />
+
+<div className="sdk-reference-member-title">
+
+### onEditUser [#onedituser]
+
+<a className="sdk-reference-permalink" href="#onedituser" aria-label="Copy link to onEditUser" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIEditUser](/api-reference/fluttersdk/messaging/viedituser)?</span>&#160;onEditUser
+
+</div>
+
+Triggered when an user changes.
+
+<a className="sdk-reference-anchor" id="onRead" />
+
+<div className="sdk-reference-member-title">
+
+### onRead [#onread]
+
+<a className="sdk-reference-permalink" href="#onread" aria-label="Copy link to onRead" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIIsRead](/api-reference/fluttersdk/messaging/viisread)?</span>&#160;onRead
+
+</div>
+
+Triggered when a participant in a conversation mark the event as read.
+
+<a className="sdk-reference-anchor" id="onRemoveConversation" />
+
+<div className="sdk-reference-member-title">
+
+### onRemoveConversation [#onremoveconversation]
+
+<a className="sdk-reference-permalink" href="#onremoveconversation" aria-label="Copy link to onRemoveConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIRemoveConversation](/api-reference/fluttersdk/messaging/viremoveconversation)?</span>&#160;onRemoveConversation
+
+</div>
+
+Triggered when a conversation
+the current user belongs to is removed.
+
+<a className="sdk-reference-anchor" id="onRemoveMessage" />
+
+<div className="sdk-reference-member-title">
+
+### onRemoveMessage [#onremovemessage]
+
+<a className="sdk-reference-permalink" href="#onremovemessage" aria-label="Copy link to onRemoveMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIRemoveMessage](/api-reference/fluttersdk/messaging/viremovemessage)?</span>&#160;onRemoveMessage
+
+</div>
+
+Triggered when a message has been removed from a conversation
+the current user belongs to.
+
+<a className="sdk-reference-anchor" id="onSendMessage" />
+
+<div className="sdk-reference-member-title">
+
+### onSendMessage [#onsendmessage]
+
+<a className="sdk-reference-permalink" href="#onsendmessage" aria-label="Copy link to onSendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VISendMessage](/api-reference/fluttersdk/messaging/visendmessage)?</span>&#160;onSendMessage
+
+</div>
+
+Triggered when a new message has been sent to a conversation
+the current user belongs to.
+
+<a className="sdk-reference-anchor" id="onSetStatus" />
+
+<div className="sdk-reference-member-title">
+
+### onSetStatus [#onsetstatus]
+
+<a className="sdk-reference-permalink" href="#onsetstatus" aria-label="Copy link to onSetStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VISetStatus](/api-reference/fluttersdk/messaging/visetstatus)?</span>&#160;onSetStatus
+
+</div>
+
+Triggered when an user status has been changed.
+
+<a className="sdk-reference-anchor" id="onSubscribe" />
+
+<div className="sdk-reference-member-title">
+
+### onSubscribe [#onsubscribe]
+
+<a className="sdk-reference-permalink" href="#onsubscribe" aria-label="Copy link to onSubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VISubscribe](/api-reference/fluttersdk/messaging/visubscribe)?</span>&#160;onSubscribe
+
+</div>
+
+Callback for getting notified about new subscriptions.
+
+<a className="sdk-reference-anchor" id="onTyping" />
+
+<div className="sdk-reference-member-title">
+
+### onTyping [#ontyping]
+
+<a className="sdk-reference-permalink" href="#ontyping" aria-label="Copy link to onTyping" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VITyping](/api-reference/fluttersdk/messaging/vityping)?</span>&#160;onTyping
+
+</div>
+
+Triggered when some user is typing text in a conversation.
+
+<a className="sdk-reference-anchor" id="onUnsubscribe" />
+
+<div className="sdk-reference-member-title">
+
+### onUnsubscribe [#onunsubscribe]
+
+<a className="sdk-reference-permalink" href="#onunsubscribe" aria-label="Copy link to onUnsubscribe" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIUnsubscribe](/api-reference/fluttersdk/messaging/viunsubscribe)?</span>&#160;onUnsubscribe
+
+</div>
+
+Callback for getting notified about changes in current subscriptions.

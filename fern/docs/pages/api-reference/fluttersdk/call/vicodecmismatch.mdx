@@ -1,0 +1,43 @@
+---
+title: "VICodecMismatch"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Represents a quality issue reporting that the local video is encoded by a
+codec different from specified one in [VICallSettings.preferredVideoCodec](/api-reference/fluttersdk/call/vicallsettings#preferredvideocodec).
+
+Issue level is [Critical](/api-reference/fluttersdk/call/viqualityissuelevel#critical) if video
+is not sent, [Major](/api-reference/fluttersdk/call/viqualityissuelevel#major) in case of
+codec mismatch or [None](/api-reference/fluttersdk/call/viqualityissuelevel#none) if the issue
+is not detected.
+
+Possible reasons:
+* The video is not sent for some reasons. In this case codec is null
+* Different codecs are specified in the call endpoints
+
+A subclass of [VIQualityIssue](/api-reference/fluttersdk/call/viqualityissue)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VICodecMismatch
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### codec [#codec]
+
+<a className="sdk-reference-permalink" href="#codec" aria-label="Copy link to codec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;codec
+
+</div>
+
+Codec that is currently used or null if the video is not sent

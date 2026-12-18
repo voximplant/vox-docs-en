@@ -1,0 +1,131 @@
+---
+title: "VIAudioManagerDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VIAudioManagerDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### audioDeviceChanged(\_:) [#audiodevicechanged]
+
+<a className="sdk-reference-permalink" href="#audiodevicechanged" aria-label="Copy link to audioDeviceChanged(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;audioDeviceChanged(_&#160;audioDevice:&#160;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>)
+
+</div>
+
+Triggered when the active audio device or the audio device to be used for the next call is changed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiodevicechanged-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Activated audio device.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### audioDevicesListChanged(\_:) [#audiodeviceslistchanged]
+
+<a className="sdk-reference-permalink" href="#audiodeviceslistchanged" aria-label="Copy link to audioDevicesListChanged(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;audioDevicesListChanged(_&#160;availableAudioDevices:&#160;<span className="sdk-reference-token-type">Set</span>&lt;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>&gt;)
+
+</div>
+
+Triggered when a new audio device connects or an old audio device disconnects. If an old audio device is selected before it has been disconnected, this delegate method may be not invoked.
+
+Please consider the list of known issues and limitations for [VIAudioManager.availableAudioDevices()](/api-reference/iossdk2/hardware/viaudiomanager#availableaudiodevices).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiodeviceslistchanged-parameter-availableaudiodevices">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**availableAudioDevices** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Set</span>&lt;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>&gt;</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of newly available audio devices
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### audioDeviceUnavailable(\_:) [#audiodeviceunavailable]
+
+<a className="sdk-reference-permalink" href="#audiodeviceunavailable" aria-label="Copy link to audioDeviceUnavailable(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;audioDeviceUnavailable(_&#160;audioDevice:&#160;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>)
+
+</div>
+
+Triggered when an audio device cannot be selected due to the unavailability at this moment.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="audiodeviceunavailable-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Failed audio device
+
+</div>
+
+</div>

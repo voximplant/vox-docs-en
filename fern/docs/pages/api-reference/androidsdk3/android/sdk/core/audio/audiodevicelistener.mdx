@@ -1,0 +1,100 @@
+---
+title: "AudioDeviceListener"
+subtitle: "Android SDK v3 API reference"
+---
+
+Interface that monitors audio device changes.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> AudioDeviceListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onAudioDeviceChanged [#onaudiodevicechanged]
+
+<a className="sdk-reference-permalink" href="#onaudiodevicechanged" aria-label="Copy link to onAudioDeviceChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onAudioDeviceChanged(audioDevice: [AudioDevice](/api-reference/androidsdk3/android/sdk/core/audio/audiodevice)): Unit
+
+</div>
+
+Triggered when the active audio device or audio device that is used for a further call is changed.
+
+If the event is triggered during the call, [AudioDeviceManager.selectedAudioDevice](/api-reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectedaudiodevice) is the audio device that is currently used.
+
+If the event is triggered when there is no call, [AudioDeviceManager.selectedAudioDevice](/api-reference/androidsdk3/android/sdk/core/audio/audiodevicemanager#selectedaudiodevice) is the audio device that is used for the next call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onaudiodevicechanged-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type">[AudioDevice](/api-reference/androidsdk3/android/sdk/core/audio/audiodevice)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio device to be used
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onAudioDeviceListChanged [#onaudiodevicelistchanged]
+
+<a className="sdk-reference-permalink" href="#onaudiodevicelistchanged" aria-label="Copy link to onAudioDeviceListChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onAudioDeviceListChanged(audioDevices: List&lt;[AudioDevice](/api-reference/androidsdk3/android/sdk/core/audio/audiodevice)&gt;): Unit
+
+</div>
+
+Triggered when a new audio device is connected or previously connected audio device is disconnected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onaudiodevicelistchanged-parameter-audiodevices">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevices** <span className="sdk-reference-field-type">List&lt;[AudioDevice](/api-reference/androidsdk3/android/sdk/core/audio/audiodevice)&gt;</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of currently available audio devices
+
+</div>
+
+</div>

@@ -1,0 +1,981 @@
+---
+title: "Changelog"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Voximplant iOS SDK changelog
+
+<a className="sdk-reference-anchor" id="release-2-60-0" />
+
+## 2.60.0
+
+- Breaking Change: Raised minimum supported deployment targets to iOS 13.0.
+- Improved the SDK logging security by removing sensitive authentication credentials from the log output.
+
+<a className="sdk-reference-anchor" id="release-2-59-0" />
+
+## 2.59.0
+
+- Remove the following deprecated API:
+  * VIMessengerPushNotificationProcessing
+  * [VIMessengerPushNotificationProcessing processPushNotification:]
+
+<a className="sdk-reference-anchor" id="release-2-58-0" />
+
+## 2.58.0
+
+- Introduce [VIConnectionNodeNode13](/api-reference/iossdk2/client/viconnectionnode#viconnectionnodenode13)
+- Compatibility improvements for Voximplant Android/iOS SDK 3.x and Web SDK 5.x.
+- Improvements for handling VoIP push notifications in the background application state
+
+<a className="sdk-reference-anchor" id="release-2-57-0" />
+
+## 2.57.0
+
+- Introduce [VIConnectionNodeNode12](/api-reference/iossdk2/client/viconnectionnode#viconnectionnodenode12)
+- Fix: the [VIClientSessionDelegate.clientSessionDidDisconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondidconnect) event is unexpectedly invoked while processing a VoIP push notification
+
+<a className="sdk-reference-anchor" id="release-2-56-1" />
+
+## 2.56.1
+
+- Improve stability for the connection to the Voximplant cloud
+- Fix: a call is not ended properly if the [VICall hangupWithHeaders:](/api-reference/iossdk2/call/vicall#hangupwithheaders) API is called just after the [VICall.answerWithSettings:](/api-reference/iossdk2/call/vicall#answerwithsettings) API
+
+<a className="sdk-reference-anchor" id="release-2-56-0" />
+
+## 2.56.0
+
+- Fix: crash on joining a video conference
+- Security enhancements
+
+<a className="sdk-reference-anchor" id="release-2-55-0" />
+
+## 2.55.0
+
+- Fix: Speaker button is not activated on the CallKit UI when speaker is enabled
+- Introduced support for Bluetooth A2DP devices for calls.
+
+<a className="sdk-reference-anchor" id="release-2-54-0" />
+
+## 2.54.0
+
+- Introduce [VIConnectionNodeNode11](/api-reference/iossdk2/client/viconnectionnode#viconnectionnodenode11)
+- Fix: crash on calling the SDK delegates methods
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-53-0" />
+
+## 2.53.0
+
+- Remove deprecated API:
+  * [VIClient connect]
+  * [VIClient connectWithConnectivityCheck:gateways:]
+- Fix: [VIClient call:settings:](/api-reference/iossdk2/client/viclient#callsettings) and [VIClient callConference:settings:](/api-reference/iossdk2/client/viclient#callconferencesettings) return null if the connection to the Voximplant Cloud has been closed while creating [VICall](/api-reference/iossdk2/call/vicall) instance
+- Fix: Disabling video for an incoming call via [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) API in the background application state is failed with [VICallErrorCodeAlreadyInThisState](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodealreadyinthisstate) error if the call is integrated to the system call management (CallKit) and has been answered via system controls on the lock screen.
+
+<a className="sdk-reference-anchor" id="release-2-52-0" />
+
+## 2.52.0
+
+- Update of the iOS SDK toolchain to 14.2
+- Dependency update: VoxImplantWebRTC is updated to 112.0.0
+- Minimum supported iOS version is changed to 12.0
+- Introduce [VIConnectionNode](/api-reference/iossdk2/client/viconnectionnode) enum. Find more information about it in the [getting started guide](https://voximplant.com/docs/getting-started/platform/ios).
+- Introduce new APIs to connect to the Voximplant Cloud:
+  * [VIClient connectTo:](/api-reference/iossdk2/client/viclient#connectto)
+  * [VIClient connectTo:connectivityCheck:gateways:](/api-reference/iossdk2/client/viclient#connecttoconnectivitycheckgateways)
+- The following APIs are marked as deprecated and will be removed soon:
+  * [VIClient connect]
+  * [VIClient connectWithConnectivityCheck:gateways:]
+- Fix: [VIClientSessionDelegate clientSessionDidDisconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondiddisconnect) is invoked instead of [VIClientSessionDelegate client:sessionDidFailConnectWithError:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondidfailconnectwitherror)
+  in some cases when the connection to the Voximplant Cloud could not be established
+- Fix: [VILocalVideoStream](/api-reference/iossdk2/call/vilocalvideostream) renderer renders the frames adapted to send instead of the frames captured from a video source
+
+<a className="sdk-reference-anchor" id="release-2-51-0" />
+
+## 2.51.0
+
+- Fix: rare crash on collecting and processing call statistics
+
+<a className="sdk-reference-anchor" id="release-2-50-0" />
+
+## 2.50.0
+
+- Dependency update: VoxImplantWebRTC is updated to 106.0.1
+- Fix: crash on [VIVideoStream.removeRenderer:](/api-reference/iossdk2/call/vivideostream#removerenderer) if the renderer is passed as nil argument
+- Code sign for XCFramework according to [the Apple requirements](https://developer.apple.com/documentation/xcode/verifying-the-origin-of-your-xcframeworks)
+- Privacy Manifest for XCFramework according to [the Apple requirements](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files)
+- Introduce new API to handle video receive stop on a remote video stream and its reason (see 2.50.0-beta changelog)
+
+<a className="sdk-reference-anchor" id="release-2-50-0-beta" />
+
+## 2.50.0-beta
+
+- This is a beta SDK version. Not recommended for production use.
+- Signature for [VIRemoteVideoStream.startReceiving](/api-reference/iossdk2/call/viremotevideostream#startreceiving) and [VIRemoteVideoStream.stopReceiving](/api-reference/iossdk2/call/viremotevideostream#stopreceiving) API is changed. The result of the API call is now provided via events:
+  * [VIEndpointDelegate endpoint:didStartReceivingVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidstartreceivingvideostream)
+  * [VIEndpointDelegate endpoint:didStopReceivingVideoStream:reason:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidstopreceivingvideostreamreason)
+- Introduce new API to handle video receive stop on a remote video stream:
+  * [VIEndpointDelegate endpoint:didStartReceivingVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidstartreceivingvideostream)
+  * [VIEndpointDelegate endpoint:didStopReceivingVideoStream:reason:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidstopreceivingvideostreamreason)
+- Introduce new API [VIVideoStreamReceiveStopReason](/api-reference/iossdk2/call/vivideostreamreceivestopreason) to handle the reason for video receive stop on a remote video stream.
+
+<a className="sdk-reference-anchor" id="release-2-48-2" />
+
+## 2.48.2
+
+- [VIClient.clientState](/api-reference/iossdk2/client/viclient#clientstate) sometimes returns an incorrect client state if [VIClient loginWithUser:password:success:failure:](/api-reference/iossdk2/client/viclient#loginwithuserpasswordsuccessfailure)
+  API call has failed with [VILoginErrorCodeTimeout](/api-reference/iossdk2/client/viloginerrorcode#viloginerrorcodetimeout) error.
+
+<a className="sdk-reference-anchor" id="release-2-48-1" />
+
+## 2.48.1
+
+- Fix: crash on [VIRemoteVideoStream requestVideoSizeWithWidth:height:](/api-reference/iossdk2/call/viremotevideostream#requestvideosizewithwidthheight) while a conference call is reconnecting
+- Behavior change: [VICallDelegate call:startRingingWithHeaders:](/api-reference/iossdk2/call/vicalldelegate#callstartringingwithheaders) event is invoked only if the callee received the incoming call.
+
+<a className="sdk-reference-anchor" id="release-2-48-0" />
+
+## 2.48.0
+
+- Update of the iOS SDK toolchain to 14.1
+- Dependency update: VoxImplantWebRTC is updated to 106.0.0
+- Minimum supported iOS version is changed to 11.0
+- 32-bit architectures are no more supported. Supported architectures:
+  * arm64 (device)
+  * x86_64 (simulator)
+  * arm64 (simulator)
+- Remove bitcode support, since bitcode is deprecated by Apple. If you have a build issue related to bitcode support, please contact us.
+- Resolve build issues for the projects where several instances of WebRTC framework are used (from different providers)
+
+<a className="sdk-reference-anchor" id="release-2-47-1" />
+
+## 2.47.1
+
+- Fix: incorrect remote video stream type for screensharing streams from other participants in a call / conference
+- Fix: screensharing from Broadcast Upload Extension is reported as [VIVideoStreamTypeVideo](/api-reference/iossdk2/call/vivideostreamtype) on other conference participants
+
+<a className="sdk-reference-anchor" id="release-2-47-0" />
+
+## 2.47.0
+
+- Dependency update: VoxImplantWebRTC is updated to 93.0.1.
+- XCFramework support for cocoapods (including Apple simulator arm64)
+
+<a className="sdk-reference-anchor" id="release-2-46-12" />
+
+## 2.46.12
+
+- Fix: increase the delay to keep the connection to the Voximplant Cloud in the background after a VoIP push notification is received
+- Fix: [VIClientSessionDelegate clientSessionDidDisconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondiddisconnect) is not invoked sometimes if a call was ended in the background
+
+<a className="sdk-reference-anchor" id="release-2-46-11" />
+
+## 2.46.11
+
+- Connect/login stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-46-10" />
+
+## 2.46.10
+
+- Reduce timeout for an attempt to connect or reconnect to the Voximplant Cloud
+- [VIVideoStream addRenderer](/api-reference/iossdk2/call/vivideostream#addrenderer) returns immediately, if a call or a conference call the video stream belongs to is ending or ended.
+- Fix: Xcode 14 warning regarding thread priority inversions on iOS 16.
+
+<a className="sdk-reference-anchor" id="release-2-46-9" />
+
+## 2.46.9
+
+- Fix: [VILoginSuccess](/api-reference/iossdk2/client/viloginsuccess) block is not invoked if multiple login attempts are performed simultaneously
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-46-8" />
+
+## 2.46.8
+
+- Fix: [VIClient clientVersion](/api-reference/iossdk2/client/viclient#clientversion) returns an application version if the SDK is linked statically
+- Fix: [VIEndpointDelegate endpoint:didRemoveRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream) is not invoked if an endpoint has stopped sending video while the client was reconnecting due to a network issue
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-46-7" />
+
+## 2.46.7
+
+- Update of iOS SDK toolchain to 13.2.1
+- Introduce [VIClient.enableForceRelayTraffic](/api-reference/iossdk2/client/viclient#enableforcerelaytraffic) API to force the media go through TURN servers.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-46-6" />
+
+## 2.46.6
+
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-46-5" />
+
+## 2.46.5
+
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-46-4" />
+
+## 2.46.4
+
+- Improve stability of media connectivity within a call
+
+<a className="sdk-reference-anchor" id="release-2-46-3" />
+
+## 2.46.3
+
+- Fix: [VIRemoteVideoStream startReceivingWithCompletion:](/api-reference/iossdk2/call/viremotevideostream#startreceiving) and [VIRemoteVideoStream stopReceivingWithCompletion:](/api-reference/iossdk2/call/viremotevideostream#stopreceiving) are failed with [VICallErrorCodeInternalError](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodeinternalerror)
+
+<a className="sdk-reference-anchor" id="release-2-46-2" />
+
+## 2.46.2
+
+- Fix: crash on [VIClient disconnect](/api-reference/iossdk2/client/viclient#disconnect), if VIClient instance is destroyed before [VIClientSessionDelegate clientSessionDidDisconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondiddisconnect) is invoked
+
+<a className="sdk-reference-anchor" id="release-2-46-1" />
+
+## 2.46.1
+
+- [VICall startInAppScreenSharing:](/api-reference/iossdk2/call/vicall#startinappscreensharing) API now sends the video of the application screen in 1280:720 format. If a device screen resolution does not match 16:9 aspect ratio, the SDK fits the screensharing frames into 720p frames by adding black borders
+- Fix: [VICallDelegate call:didReceiveStatistics:](/api-reference/iossdk2/call/vicalldelegate#calldidreceivestatistics) event is not invoked after a call is connected
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-46-0" />
+
+## 2.46.0
+
+- Introduce new APIs to restore the connection to the Voximplant Cloud if it was closed due to network issues during a call:
+  * [VIClientSessionDelegate clientSessionDidStartReconnecting:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondidstartreconnecting) - notifies that the connection to the Voximplant Cloud is lost and the client is reconnecting
+  * [VIClientSessionDelegate clientSessionDidReconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondidreconnect) - notifies that the connection to the Voximplant Cloud is restored
+  * [VIClientStateReconnecting](/api-reference/iossdk2/client/viclientstate#viclientstatereconnecting) - client state representing that the client is reconnecting to the Voximplant Cloud
+  * [VICallDelegate callDidStartReconnecting:](/api-reference/iossdk2/call/vicalldelegate#calldidstartreconnecting) - notifies that the SDK is reconnecting to the Voximplant Cloud and media streams may not be active
+  * [VICallDelegate callDidReconnect:](/api-reference/iossdk2/call/vicalldelegate#calldidreconnect) - notifies that the SDK is successfully reconnected to the Voximplant Cloud and media streams are restored
+  * [VICallErrorCodeReconnecting](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodereconnecting) - call error that informs that a call operation cannot be completed while a call is reconnecting
+- Introduce [VIVideoRendererViewDelegate videoView:didChangeVideoSize:](/api-reference/iossdk2/hardware/vivideorendererviewdelegate#videoviewdidchangevideosize) API to detect video frame size change on [VIVideoRendererView](/api-reference/iossdk2/hardware/vivideorendererview)
+
+<a className="sdk-reference-anchor" id="release-2-45-0" />
+
+## 2.45.0
+
+- Introduce [VIEndpointDelegate didDetectVoiceActivityStart:](/api-reference/iossdk2/call/viendpointdelegate#diddetectvoiceactivitystart) and [VIEndpointDelegate didDetectVoiceActivityStop:](/api-reference/iossdk2/call/viendpointdelegate#diddetectvoiceactivitystop) API to handle voice activity of an endpoint in a conference call.
+
+<a className="sdk-reference-anchor" id="release-2-44-1" />
+
+## 2.44.1
+
+- Fix: [VIAudioManagerDelegate audioDeviceChanged:](/api-reference/iossdk2/hardware/viaudiomanagerdelegate) methods are now always invoked reports VIAudioDeviceTypeNone instead of VIAudioDeviceTypeBluetooth if Air Pods are connected during a call (iOS 15 specific).
+- Fix: available audio devices list does not contain VIAudioDeviceTypeReceiver if a Bluetooth device is disconnected while the audio session is inactive.
+- Fix: local video from front camera captured by VICameraManager is not mirrored.
+
+<a className="sdk-reference-anchor" id="release-2-44-0" />
+
+## 2.44.0
+
+- Dependency update: VoxImplantWebRTC is updated to 93.0.0
+- Fix: keep the connection to the Voximplant Cloud for 5 seconds in the background after a VoIP push notification is received before the call is answered.
+
+<a className="sdk-reference-anchor" id="release-2-43-1" />
+
+## 2.43.1
+
+- Dependency update: VoxImplantWebRTC is updated to 89.2.1.
+- Improve available audio devices detection: [VIAudioDeviceManager availableAudioDevices](/api-reference/iossdk2/hardware/viaudiomanager#availableaudiodevices) and [VIAudioDeviceManagerDelegate audioDevicesListChanged:](/api-reference/iossdk2/hardware/viaudiomanagerdelegate#audiodevicechanged) API handle the cases when AirPods are put to or removed from the case during a call.
+- Fix: local video stream is removed if disabling video in a call via [VICall setSendVideo:completion](/api-reference/iossdk2/call/vicall#setsendvideocompletion) API is failed.
+- Fix: SwiftPM may fail to resolve Voximplant iOS SDK version with error "TSCBasic.StringError error 1."
+
+<a className="sdk-reference-anchor" id="release-2-43-0" />
+
+## 2.43.0
+
+- Introduce [VIInboundAudioStats.audioLevel](/api-reference/iossdk2/call/viinboundaudiostats#audiolevel) API that represents the audio audioLevel of a remote audio stream in a call.
+- Introduce [VICallSettings.statsCollectionInterval](/api-reference/iossdk2/call/vicallsettings#statscollectioninterval) API to configure the interval of [VICallDelegate call:didReceiveStatistics:](/api-reference/iossdk2/call/vicalldelegate#calldidreceivestatistics) event.
+- Fix: wrong calculation of [VICallStats.videoPacketsSent](/api-reference/iossdk2/call/vicallstats#videopacketssent)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-42-1" />
+
+## 2.42.1
+
+- Fix: [VIRemoteVideoStream startReceivingWithCompletion:](/api-reference/iossdk2/call/viremotevideostream#startreceiving) and
+  [VIRemoteVideoStream stopReceivingWithCompletion:](/api-reference/iossdk2/call/viremotevideostream#stopreceiving) API may fail during a conference call.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-42-0" />
+
+## 2.42.0
+
+- Introduce new API: [VIAudioManager.speakerIsDefault](/api-reference/iossdk2/hardware/viaudiomanager#speakerisdefault) and [VIAudioManager.mode](/api-reference/iossdk2/hardware/viaudiomanager#mode).
+
+<a className="sdk-reference-anchor" id="release-2-41-1" />
+
+## 2.41.1
+
+- Fix: resolve a retain cycle for VICall.
+
+<a className="sdk-reference-anchor" id="release-2-41-0" />
+
+## 2.41.0
+
+- Dependency update: VoxImplantWebRTC is updated to 89.2.0.
+- Introduce new API [VIVideoRendererViewDelegate](/api-reference/iossdk2/hardware/vivideorendererviewdelegate) to detect the first frame rendered event for a video view
+- Fix: H264 was used as a default codec if a call was started with only video receive enabled.
+- Fix: video call in p2p mode is failed between Web client and iOS application
+- Fix: False positive detection of [VIQualityIssueTypeLocalVideoDegradation](/api-reference/iossdk2/call/viqualityissuetype#viqualityissuetypeicedisconnected) when a participant joins audio or video conference
+- Fix: [VIQualityIssueDelegate call:didDetectIceDisconnected:](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetecticedisconnected) is not invoked if ICE connection is failed due to network reasons
+  <br />
+  Known issues:
+- Screensharing with H264 codec does not work properly on several iOS devices.
+- Simulcast feature is not available for incoming conference calls (received from [VIClientCallManagerDelegate client:didReceiveIncomingCall:withIncomingVideo:headers:](/api-reference/iossdk2/client/viclientcallmanagerdelegate#clientdidreceiveincomingcallwithincomingvideoheaders)). This functionality will be added in next releases.
+
+<a className="sdk-reference-anchor" id="release-2-40-0" />
+
+## 2.40.0
+
+- Dependency update: VoxImplantWebRTC is updated to 89.1.0.
+- Introduce [VIClient.enableVideoAdaptation](/api-reference/iossdk2/client/viclient#enablevideoadaptation) API to specify if outgoing video should be adapted for cpu and network conditions.
+- Bugfix and stability improvements.
+  <br />
+  Known issues:
+- Screensharing with H264 codec does not work properly on several iOS devices.
+- Simulcast feature is not available for incoming conference calls (received from [VIClientCallManagerDelegate client:didReceiveIncomingCall:withIncomingVideo:headers:](/api-reference/iossdk2/client/viclientcallmanagerdelegate#clientdidreceiveincomingcallwithincomingvideoheaders)). This functionality will be added in next releases.
+
+<a className="sdk-reference-anchor" id="release-2-39-0" />
+
+## 2.39.0
+
+- Dependency update: VoxImplantWebRTC is updated to 89.0.1.
+- Introduce [VIRemoteVideoStream.width](/api-reference/iossdk2/call/viremotevideostream#width) and [VIRemoteVideoStream.height](/api-reference/iossdk2/call/viremotevideostream#height) API to access the frame size of a remote video stream.
+- Introduce new API to detect issues with audio or video receive on remote streams:
+  * [VIQualityIssueDelegate call:didDetectNoAudioReceiveOnStream:fromEndpoint:issueLevel](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectnoaudioreceiveonstreamfromendpointissuelevel)
+  * [VIQualityIssueDelegate call:didDetectNoVideoReceiveOnStream:fromEndpoint:issueLevel](/api-reference/iossdk2/call/viqualityissuedelegate#calldiddetectnovideoreceiveonstreamfromendpointissuelevel)
+  * corresponding issue types [VIQualityIssueTypeNoAudioReceive](/api-reference/iossdk2/call/viqualityissuetype#viqualityissuetypenoaudioreceive) and [VIQualityIssueTypeNoVideoReceive](/api-reference/iossdk2/call/viqualityissuetype#viqualityissuetypenovideoreceive)
+- Make all [VIQualityIssueDelegate](/api-reference/iossdk2/call/viqualityissuedelegate) methods optional.
+- Improve H264 codec for in-app screen sharing.
+- Fix: H264 was used as a default codec if a call was started with only video receive enabled.
+- Bugfix and stability improvements.
+  <br />
+  Known issues:
+- Screensharing with H264 codec does not work properly on several iOS devices.
+- Simulcast feature is not available for incoming conference calls (received from [VIClientCallManagerDelegate client:didReceiveIncomingCall:withIncomingVideo:headers:](/api-reference/iossdk2/client/viclientcallmanagerdelegate#clientdidreceiveincomingcallwithincomingvideoheaders)). This functionality will be added in next releases.
+
+<a className="sdk-reference-anchor" id="release-2-38-0" />
+
+## 2.38.0
+
+- Dependency update: VoxImplantWebRTC is updated to 89.0.0.
+- Introduce simulcast feature support for video conferences.
+  Simulcast is currently disabled by default, but can be enabled via [VICallSetting.enableSimulcast](/api-reference/iossdk2/call/vicallsettings#enablesimulcast) property.
+- Introduce [VILocalVideoStream](/api-reference/iossdk2/call/vilocalvideostream) and [VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream) interfaces that extend [VIVideoStream](/api-reference/iossdk2/call/vivideostream) class and provide additional functionality.
+  Please consider the changes in [VICallDelegate](/api-reference/iossdk2/call/vicalldelegate) and [VIEndpointDelegate](/api-reference/iossdk2/call/viendpointdelegate) API related to the video stream parameter type:
+  * [VICallDelegate call:didAddLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidaddlocalvideostream)
+  * [VICallDelegate call:didRemoveLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidremovelocalvideostream)
+  * [VIEndpointDelegate endpoint:didAddRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidaddremotevideostream)
+  * [VIEndpointDelegate endpoint:didRemoveRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream)
+- Introduce new APIs to control remote video streams in a video conference call:
+  * [VIRemoteVideoStream requestVideoSizeWithWidth:height:](/api-reference/iossdk2/call/viremotevideostream#requestvideosizewithwidthheight)
+  * [VIRemoteVideoStream startReceivingWithCompletion:](/api-reference/iossdk2/call/viremotevideostream#startreceiving)
+  * [VIRemoteVideoStream stopReceivingWithCompletion:](/api-reference/iossdk2/call/viremotevideostream#stopreceiving)
+- Introduce [VIVideoStreamLayerStats](/api-reference/iossdk2/call/vivideostreamlayerstats) API to provide local video stream layers statistics.
+- Improve call statistics logs.
+- [VICall setHold:completion:](/api-reference/iossdk2/call/vicall#setholdcompletion) is no more available for conference calls. It will fail with [VICallErrorCodeIncorrectOperation](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodeincorrectoperation) error.
+- Bugfix and stability improvements.
+  <br />
+  Known issues:
+- Screensharing with H264 codec does not work properly on several iOS devices.
+- Simulcast feature is not available for incoming conference calls (received from [VIClientCallManagerDelegate client:didReceiveIncomingCall:withIncomingVideo:headers:](/api-reference/iossdk2/client/viclientcallmanagerdelegate#clientdidreceiveincomingcallwithincomingvideoheaders)). This functionality will be added in next releases.
+
+<a className="sdk-reference-anchor" id="release-2-37-0" />
+
+## 2.37.0
+
+- Dependency update: VoxImplantWebRTC is updated to 78.5.2.
+- Added missing nullability annotations for API.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-36-2" />
+
+## 2.36.2
+
+- Introduced [VICallFailErrorCodeRequestTimeout](/api-reference/iossdk2/call/vicallfailerrorcode#vicallfailerrorcoderequestterminated).
+- Update of iOS SDK toolchain to 12.2.
+
+<a className="sdk-reference-anchor" id="release-2-36-1" />
+
+## 2.36.1
+
+- Fix: [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion), [VICall startReceiveVideoWithCompletion:](/api-reference/iossdk2/call/vicall#startreceivevideowithcompletion), [VICall setHold:completion:](/api-reference/iossdk2/call/vicall#setholdcompletion) are failed with [VICallErrorCodeTimeout](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodetimeout) error if any of them were previously failed with [VICallErrorCodeRejected](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcoderejected) error.
+- Camera management improvements.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-36-0" />
+
+## 2.36.0
+
+- [VICall.videoSource](/api-reference/iossdk2/call/vicall#videosource) now returns the video source that is currently used in the call. Please note that the property returns nil for audio calls.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-35-1" />
+
+## 2.35.1
+
+- Improve stability of media connectivity within a call
+
+<a className="sdk-reference-anchor" id="release-2-35-0" />
+
+## 2.35.0
+
+- Dependency update: VoxImplantWebRTC is updated to 78.5.1.
+- Bugfix and stability improvements.
+- Change iOS SDK toolchain from 12.0 to 11.5 to keep the compatibility for projects that use Xcode 11.5. iOS SDK toolchain will be updated later with a corresponding message in the changelog.
+
+<a className="sdk-reference-anchor" id="release-2-34-3" />
+
+## 2.34.3
+
+- Fix: [VIEndpointDelegate endpoint:didRemoveRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream) is invoked just after [VIEndpointDelegate endpoint:didAddRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidaddremotevideostream) in a conference call in some cases.
+- [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) now behaves the same way for video conference and video call. The endpoints will receive [VIEndpointDelegate endpoint:didAddRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidaddremotevideostream) or [VIEndpointDelegate endpoint:didRemoveRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream) events if the method call is completed successfully.
+
+<a className="sdk-reference-anchor" id="release-2-34-2" />
+
+## 2.34.2
+
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-34-1" />
+
+## 2.34.1
+
+- Fix: [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) may fail with [VICallErrorCodeAlreadyInThisState](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodealreadyinthisstate) error.
+- Fix: audio is lost after taking a call off hold from CallKit UI on the locked screen.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-34-0" />
+
+## 2.34.0
+
+- Major update of AVAudioSession management and audio device detection:
+  * Restore AVAudioSessionCategory (used before a call) after the call ended.
+  * Audio device detection in AVAudioSessionCategory different from PlayAndRecord.
+  * Prevent audio route change event cycling.
+- Added [VILoginErrorCodeMAUAccessDenied](/api-reference/iossdk2/client/viloginerrorcode#viloginerrorcodemauaccessdenied) error code.
+- Bugfix and stability improvements.
+- Important notice.
+  If the application uses CallKit, it is important to check the correctness of [VIAudioManager](/api-reference/iossdk2/hardware/viaudiomanager) API usage for CallKit integration. Specially, it is required to pay attention on (see example in [AudioCallKit](https://github.com/voximplant/ios-sdk-swift-demo/tree/master/AudioCallKit) demo project):
+  * [VIAudioManager callKitConfigureAudioSession:](/api-reference/iossdk2/hardware/viaudiomanager#callkitconfigureaudiosession) should be called before the call is reported to CXProvider.
+  * [VIAudioManager callKitReleaseAudioSession](/api-reference/iossdk2/hardware/viaudiomanager#callkitreleaseaudiosession) should be called after the call has ended and CallKit has deactivated the audio session.
+- Known issues:
+  * It is not possible to select Receiver while a call is on hold and it is reported to CallKit.
+  * It is not possible to select Receiver before a call is connected, if a Bluetooth audio device is connected.
+
+<a className="sdk-reference-anchor" id="release-2-33-0" />
+
+## 2.33.0
+
+- Support to share screen outside the application using broadcast upload extension and ReplayKit. See [demo application](https://github.com/voximplant/ios-sdk-swift-demo/tree/master/ScreenSharing).
+- Improvements for in-app screen sharing: rotate video frame based on the device orientation, video frame is scaled to 720p.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-32-1" />
+
+## 2.32.1
+
+- Fixed the crash on audio route changing if [VIClient](/api-reference/iossdk2/client/viclient) is created not on the application start. Bug appeared in 2.31.0.
+
+<a className="sdk-reference-anchor" id="release-2-32-0" />
+
+## 2.32.0
+
+- In-App screen sharing [VICall startInAppScreenSharing:](/api-reference/iossdk2/call/vicall#startinappscreensharing) API.
+
+<a className="sdk-reference-anchor" id="release-2-31-1" />
+
+## 2.31.1
+
+- Improve compatibility with Voximplant Web SDK for [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) API.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-31-0" />
+
+## 2.31.0
+
+- Dependency update: VoxImplantWebRTC is updated to 78.2.1.
+- Change default camera resolution for video conference to 352x288.
+  It does not affect default camera resolution for video calls, it stays the same - 640x480.
+- Change API for push token (un)registration. It is now possible to get the result of push token (un)registration via completion handler.
+  <br />
+  Deprecation of [VIClient registerPushNotificationsToken:imToken:](/api-reference/iossdk2/client/viclient#registerpushnotificationstokenimtoken) in favor:
+  * [VIClient registerVoIPPushNotificationsToken:completion:](/api-reference/iossdk2/client/viclient#registervoippushnotificationstokencompletion)
+  * [VIClient registerIMPushNotificationsToken:completion:](/api-reference/iossdk2/client/viclient#registerimpushnotificationstokencompletion)
+  <br />
+  Deprecation of [VIClient unregisterPushNotificationsToken:imToken:](/api-reference/iossdk2/client/viclient#unregisterpushnotificationstokenimtoken) in favor:
+  * [VIClient unregisterVoIPPushNotificationsToken:completion:](/api-reference/iossdk2/client/viclient#unregistervoippushnotificationstokencompletion)
+  * [VIClient unregisterIMPushNotificationsToken:completion:](/api-reference/iossdk2/client/viclient#unregisterimpushnotificationstokencompletion)
+- Add [VIEndpoint.place](/api-reference/iossdk2/call/viendpoint#place) property to get the position of the endpoint video stream in a video conference.
+- Fix: [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) did not enabled video in a video conference if video send was disabled on video conference creation.
+- Improved Swift API generation.
+- Improve audio device management.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-30-0" />
+
+## 2.30.0
+
+- Added a new error code [VICallErrorCodeCallEnded](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodecallended) for the cases when mid-call operations could not be completed due to the call has ended.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-29-0" />
+
+## 2.29.0
+
+- Dependency update: VoxImplantWebRTC is updated to 78.2.0.
+- Fix: no audio after enabling the microphone via [VICall.sendAudio](/api-reference/iossdk2/call/vicall#sendaudio) API, if it had been disabled before the call connected.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-28-0" />
+
+## 2.28.0
+
+- Added [VIAudioFile initWithData:looped:](/api-reference/iossdk2/hardware/viaudiofile#initwithurllooped) API to play downloaded data.
+- [VIAudioFile.looped](/api-reference/iossdk2/hardware/viaudiofile#looped) can be changed dynamically.
+- [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion),
+  [VICall startReceiveVideoWithCompletion:](/api-reference/iossdk2/call/vicall#startreceivevideowithcompletion),
+  [VICall setHold:completion:](/api-reference/iossdk2/call/vicall#setholdcompletion) are now failed
+  with [VICallErrorCodeIncorrectOperation](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodeincorrectoperation) if called when the call is not connected.
+- Fix: [VIOutboundAudioStats.audioLevel](/api-reference/iossdk2/call/vioutboundaudiostats#audiolevel) was reported incorrectly.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-27-0" />
+
+## 2.27.0
+
+- Introduce [VIAudioFile](/api-reference/iossdk2/hardware/viaudiofile) API to play audio files.
+- Bugfix and stability improvements.
+- Dependency update: VoxImplantWebRTC is updated to 78.1.0.
+
+<a className="sdk-reference-anchor" id="release-2-26-1" />
+
+## 2.26.1
+
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-26-0" />
+
+## 2.26.0
+
+- Dependency update: VoxImplantWebRTC is updated to 78.0.0.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-25-2" />
+
+## 2.25.2
+
+- Fix: [VICall startReceiveVideoWithCompletion:](/api-reference/iossdk2/call/vicall#startreceivevideowithcompletion) may fail with [VICallErrorCodeTimeout](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodetimeout) error.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-25-1" />
+
+## 2.25.1
+
+- Fix for H264 codec selection for outgoing video calls.
+- Bugfix and stability improvements.
+
+<a className="sdk-reference-anchor" id="release-2-25-0" />
+
+## 2.25.0
+
+- Authentication parameters that may be used for login with access token are now provided via [VIAuthParams](/api-reference/iossdk2/client/viauthparams) class.
+  It affects the following methods:
+  * [VIClient loginWithUser:password:success:failure:](/api-reference/iossdk2/client/viclient#loginwithuserpasswordsuccessfailure)
+  * [VIClient loginWithUser:token:success:failure:](/api-reference/iossdk2/client/viclient#loginwithusertokensuccessfailure)
+  * [VIClient loginWithUser:oneTimeKey:success:failure:](/api-reference/iossdk2/client/viclient#loginwithuseronetimekeysuccessfailure)
+  * [VIClient refreshTokenWithUser:token:result:](/api-reference/iossdk2/client/viclient#refreshtokenwithusertokenresult)
+- New delegate method [VIClientCallManagerDelegate client:pushDidExpire:](/api-reference/iossdk2/client/viclientcallmanagerdelegate#clientpushdidexpire) may be used to detect the expiration of a push notification for an incoming call.
+- Fix: video is not received after the another endpoint has started to send video.
+
+<a className="sdk-reference-anchor" id="release-2-24-0" />
+
+## 2.24.0
+
+- Audio device management bugfix and stability improvements.
+- Min supported iOS version is changed to 9.0. iOS 8.0 is no more supported.
+- Dependency update: VoxImplantWebRTC is updated to 74.1.0
+- [VIClient registerPushNotificationsToken:imToken:](/api-reference/iossdk2/client/viclient#registerpushnotificationstokenimtoken) and [VIClient unregisterPushNotificationsToken:imToken:](/api-reference/iossdk2/client/viclient#unregisterpushnotificationstokenimtoken) now return the result as BOOL value.
+- [VIMessengerDelegate](/api-reference/iossdk2/messaging/vimessengerdelegate) methods are now optional.
+
+<a className="sdk-reference-anchor" id="release-2-23-0" />
+
+## 2.23.0
+
+- Legacy API removal
+
+<a className="sdk-reference-anchor" id="release-2-22-0" />
+
+## 2.22.0
+
+- API changes to improve CallKit integration:
+  * [VIClient handlePushNotification:](/api-reference/iossdk2/client/viclient#handlepushnotification) now returns UUID that can be used to report an incoming call to CallKit
+  * Introduced [VICall.callKitUUID](/api-reference/iossdk2/call/vicall#callkituuid) property to match VICall and CXCall instances.
+
+<a className="sdk-reference-anchor" id="release-2-21-4" />
+
+## 2.21.4
+
+- Improvements for establishing the connection to the Voximplant Cloud
+- Fix: the connection to the Voximplant Cloud is not closed if a call was ended in the background
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-21-3" />
+
+## 2.21.3
+
+- Dependency update: VoxImplantWebRTC is updated to 74.0.1
+- Improve [VIQualityIssueTypePacketLoss](/api-reference/iossdk2/call/viqualityissuetype#viqualityissuetypepacketloss) issue detection
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-21-2" />
+
+## 2.21.2
+
+- Fix a regression introduced in 2.21.0.
+  [VIQualityIssueDelegate](/api-reference/iossdk2/call/viqualityissuedelegate) methods were not invoked on [VICall qualityIssueDelegate](/api-reference/iossdk2/call/vicall#qualityissuedelegate)
+
+<a className="sdk-reference-anchor" id="release-2-21-1" />
+
+## 2.21.1
+
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-21-0" />
+
+## 2.21.0
+
+- Dependency update: VoxImplantWebRTC is updated to 74.0.0
+- Remove the following deprecated API:
+  * VIAudioManager.useLoudSpeaker
+  * VICall.preferredVideoCodec
+  * [VICall stopWithHeaders:]
+  * [VICall answerWithSendVideo:receiveVideo:customData:headers:]
+  * [VICall rejectWithHeaders:]
+  * [VIClient saveLogToFileEnable]
+  * [VIClient callToUser:withSendVideo:receiveVideo:customData:]
+- [VICall start](/api-reference/iossdk2/call/vicall#start) now ignored if the method is used to answer an incoming call
+- [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) API works properly in any combinations of the iOS SDK versions,
+  but it wouldn’t trigger the following events during calls between Voximplant iOS SDK 2.21.0 (and higher)
+  and Voximplant iOS SDK 2.20.7 (and below).
+  These events will be triggered only if the iOS SDK version used is 2.21.0 and higher.
+  * [VICallDelegate call:didAddLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidaddlocalvideostream)
+  * [VICallDelegate call:didRemoveLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidremovelocalvideostream)
+  * [VIEndpointDelegate endpoint:didAddRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidaddremotevideostream)
+  * [VIEndpointDelegate endpoint:didRemoveRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream)
+- Fix: [VIEndpointDelegate](/api-reference/iossdk2/call/viendpointdelegate) methods were not invoked on the delegate queue (specified on VIClient creation)
+  for Voximplant iOS SDK events
+- [VICallDelegate call:didDisconnectWithHeaders:answeredElsewhere:](/api-reference/iossdk2/call/vicalldelegate#calldiddisconnectwithheadersansweredelsewhere) is now invoked before
+  [VIClientSessionDelegate clientSessionDidDisconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondiddisconnect) if a call is terminated due to network issues
+  (connection lost)
+- VIConnectivityErrorCodeConnectionClosed is removed
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-7" />
+
+## 2.20.7
+
+- [VIClient call:settings:](/api-reference/iossdk2/client/viclient#callsettings) and [VIClient callConference:settings:](/api-reference/iossdk2/client/viclient#callconferencesettings) now returns nil if number parameter is nil
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-6" />
+
+## 2.20.6
+
+- Fix for one-way media from iOS device after answering a video call via CallKit
+
+<a className="sdk-reference-anchor" id="release-2-20-5" />
+
+## 2.20.5
+
+- Completion of the method [VIClient refreshTokenWithUser:token:result:](/api-reference/iossdk2/client/viclient#refreshtokenwithusertokenresult) is not invoked
+  if the connection to the Voximplant Cloud is not established
+- Fix for a rare crash that occurs while establishing the connection to the Voximplant Cloud
+
+<a className="sdk-reference-anchor" id="release-2-20-4" />
+
+## 2.20.4
+
+- Improvement of [VIAudioManager availableAudioDevices](/api-reference/iossdk2/hardware/viaudiomanager#availableaudiodevices) detection
+  while third-party application is playing background audio
+- [VIAudioManagerDelegate](/api-reference/iossdk2/hardware/viaudiomanagerdelegate) methods are now always invoked
+  on the [delegate queue](/api-reference/iossdk2/client/viclient#initwithdelegatequeue)
+
+<a className="sdk-reference-anchor" id="release-2-20-3" />
+
+## 2.20.3
+
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-2" />
+
+## 2.20.2
+
+- Improvement of multiple calls handling
+
+<a className="sdk-reference-anchor" id="release-2-20-1" />
+
+## 2.20.1
+
+- Fix: completion block for [VIClient requestOneTimeKeyWithUser:result:](/api-reference/iossdk2/client/viclient#requestonetimekeywithuserresult) is not invoked
+  if an invalid Voximplant user is provided
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-20-0" />
+
+## 2.20.0
+
+- Removal of [the third-party dependencies](https://voximplant.com/blog/ios-sdk-third-party-independence)
+- Introduce new call stats: [VICallStats localCandidateType](/api-reference/iossdk2/call/vicallstats#localcandidatetype) and [VICallStats remoteCandidateType](/api-reference/iossdk2/call/vicallstats#remotecandidatetype)
+- VILogType is renamed to [VILogSeverity](/api-reference/iossdk2/client/vilogseverity)
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-19-1" />
+
+## 2.19.1
+
+- Fix for [VIClient handlePushNotification:](/api-reference/iossdk2/client/viclient#handlepushnotification) API does not process a push notification in some cases
+
+<a className="sdk-reference-anchor" id="release-2-19-0" />
+
+## 2.19.0
+
+- New [Messaging API](/api-reference/iossdk2/messaging/vimessenger)
+
+<a className="sdk-reference-anchor" id="release-2-18-0" />
+
+## 2.18.0
+
+- Introduce [VIQualityIssueDelegate](/api-reference/iossdk2/call/viqualityissuedelegate) interface to monitor quality issues during a call
+- Introduce [VIOutboundVideoStats streamType](/api-reference/iossdk2/call/vioutboundvideostats#streamtype) property
+- Improve AVAudioSession interruption handling
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-17-0" />
+
+## 2.17.0
+
+- Introduce new statistics provided by [VICallDelegate call:didReceiveStatistics:](/api-reference/iossdk2/call/vicalldelegate#calldidreceivestatistics)
+- Object VICallStat, and stat properties of [VICall](/api-reference/iossdk2/call/vicall) and [VIEndpoint](/api-reference/iossdk2/call/viendpoint) are removed
+- Introduce timestamp property for [VIConversationEvent](/api-reference/iossdk2/messaging/viconversationevent) and [VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)
+- Faster connection establishment to the Voximplant Cloud
+
+<a className="sdk-reference-anchor" id="release-2-16-1" />
+
+## 2.16.1
+
+- Introduce [VIConnectivityErrorCode](/api-reference/iossdk2/client/viconnectivityerrorcode), [VICallErrorCode](/api-reference/iossdk2/call/vicallerrorcode)
+- Added human-readable reason for [VIClient loginWithUser:password:success:failure:](/api-reference/iossdk2/client/viclient#loginwithuserpasswordsuccessfailure), [VIClient loginWithUser:token:success:failure:](/api-reference/iossdk2/client/viclient#loginwithusertokensuccessfailure) and [VIClient loginWithUser:oneTimeKey:success:failure:](/api-reference/iossdk2/client/viclient#loginwithuseronetimekeysuccessfailure) completion block errors
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-16-0" />
+
+## 2.16.0
+
+- Added error parameter to [VIOneTimeKeyResult](/api-reference/iossdk2/client/viclient#requestonetimekeywithuserresult) completion block
+- Reordered parameters of [VIRefreshTokenResult](/api-reference/iossdk2/client/viclient#refreshtokenwithusertokenresult) completion block
+- [VICallDelegate call:didRemoveLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidremovelocalvideostream), [VIEndpointDelegate endpoint:didRemoveRemoteVideoStream:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremoveremotevideostream) and [VIEndpointDelegate endpointDidRemove:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremove) events are no more invoked on
+  video call/conference end. All resources related to video streams should be released upon [VICallDelegate call:didDisconnectWithHeaders:answeredElsewhere:](/api-reference/iossdk2/call/vicalldelegate#calldiddisconnectwithheadersansweredelsewhere) event
+- Support to receive multiple video streams from the same endpoint (including screen sharing video stream).
+  Introduce [VIVideoStreamType](/api-reference/iossdk2/call/vivideostreamtype) to determine if video stream is of type "screen sharing" or not.
+- Improve AVAudioSession interruption handling
+- Fix for [VIEndpoint user](/api-reference/iossdk2/call/viendpoint#user) is not available while processing incoming call event
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-15-0" />
+
+## 2.15.0
+
+- New API to start or answer a call: [VIClient call:settings:](/api-reference/iossdk2/client/viclient#callsettings), [VICall start](/api-reference/iossdk2/call/vicall#start) and [VICall answerWithSettings:](/api-reference/iossdk2/call/vicall#answerwithsettings)
+- Introduce [VIClient callConference:settings:](/api-reference/iossdk2/client/viclient#callconferencesettings) API that creates call to a dedicated conference without proxy session
+- Fixed interruption of third party application audio on SDK initialization
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-14-4" />
+
+## 2.14.4
+
+- Dependency update: VoxImplantWebRTC is updated to 66.0.0
+- Improve video call quality
+- Fixed call statistics to calculate correct packet loss
+- [VIEndpoint remoteVideoStreams](/api-reference/iossdk2/call/viendpoint#remotevideostreams) property now returns only active video streams
+- Fix for [VICallDelegate call:didAddLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidaddlocalvideostream) and [VICallDelegate call:didRemoveLocalVideoStream:](/api-reference/iossdk2/call/vicalldelegate#calldidremovelocalvideostream)
+  were invoked not on the main thread in case if VIClient is initialized with a custom delegateQueue
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-14-3" />
+
+## 2.14.3
+
+- Update of logging mechanism, allowing to separately capture Voximplant     iOS SDK logs via CocoaLumberjack loggers
+  <br />
+  ```objectivec
+  [DDLog addLogger:logger
+  withLevel:DDLogLevelInfo | VILogLevelWarning];
+  ```
+
+<a className="sdk-reference-anchor" id="release-2-14-2" />
+
+## 2.14.2
+
+- Introduce [VIClient initWithDelegateQueue:bundleId:](/api-reference/iossdk2/client/viclient#initwithdelegatequeuebundleid) constructor. You need to use this only if you are going
+  to send push notifications across several iOS apps using a single Voximplant application
+- Update of iOS SDK toolchain to 11.4
+
+<a className="sdk-reference-anchor" id="release-2-14-1" />
+
+## 2.14.1
+
+- Fix for a rare crash that occurs when connection unexpectedly dropped
+
+<a className="sdk-reference-anchor" id="release-2-14-0" />
+
+## 2.14.0
+
+- Video conferences support. Introduce [VICallDelegate call:didAddEndpoint:](/api-reference/iossdk2/call/vicalldelegate#calldidaddendpoint),
+  [VIEndpointDelegate endpointDidRemove:](/api-reference/iossdk2/call/viendpointdelegate#endpointdidremove) and [VIEndpointDelegate endpointInfoDidUpdate:](/api-reference/iossdk2/call/viendpointdelegate#endpointinfodidupdate) events
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-13-2" />
+
+## 2.13.2
+
+- Dependency update: CocoaLumberjack is updated to 3.4
+- Fix for AVAudioSession behavior handling on iOS 10.0
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-13-1" />
+
+## 2.13.1
+
+- Improvements in handling audio route changes made via CallKit
+- Fix for crash on VIClient connect API call when the app enters foreground
+- Stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-13-0" />
+
+## 2.13.0
+
+- Dependency update: VoxImplantWebRTC is updated to 63.0.0
+- [VICameraManager shouldMirrorFrontCamera](/api-reference/iossdk2/hardware/vicameramanager#shouldmirrorfrontcamera) added to local preview
+- Introduce [VICameraManager iPhoneOrientationMask](/api-reference/iossdk2/hardware/vicameramanager#iphoneorientationmask) api
+- Introduce [VIAudioManager selectAudioDevice:](/api-reference/iossdk2/hardware/viaudiomanager#selectaudiodevice) api
+- Fix for sendVideo fail in video call with Firefox
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-12-0" />
+
+## 2.12.0
+
+- Dependency update: VoxImplantWebRTC is updated to 62.1.0, pods now contain i386 arch support
+- Dependency to AFNetworking is removed
+- Introduce [VIRejectMode](/api-reference/iossdk2/call/virejectmode) to manage reject call behavior
+- Speaker can now be activated before a call
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-11-0" />
+
+## 2.11.0
+
+- Dependency update: VoxImplantWebRTC is updated to 62.0.0
+- Fix for camera pre-processing delegate not being called
+- Introduce AudioSession [VIAudioManager callKitConfigureAudioSession] to provide better CallKit support
+  ([GitHub](https://github.com/voximplant/iosVoxImplantDemoNewAPI/commit/ae7a00ff66accc0edfb86525afaf69b884e6c814))
+- Changes in VoIP push notification payload structure. If you checking payload format before passing it onto Voximplant
+  iOS SDK, you should check [GitHub](https://github.com/voximplant/iosVoxImplantDemoNewAPI/commit/5042359be18d7865c1ee866f994835575f49f65a)
+  for reference.
+
+<a className="sdk-reference-anchor" id="release-2-10-0" />
+
+## 2.10.0
+
+- Introduce [VIClient clientState](/api-reference/iossdk2/client/viclient#clientstate) property to check current VIClient state
+- Introduce new login error codes: 408 (timeout) and 491 (invalid state) reported via completion handlers of login API
+- VIClient connect and VIClient connectWithConnectivityCheck:gateways: API return false in case if attempt to
+  connect was performed in invalid state
+- [VIClient disconnect](/api-reference/iossdk2/client/viclient#disconnect) API will always invoke [VIClientSessionDelegate clientSessionDidDisconnect:](/api-reference/iossdk2/client/viclientsessiondelegate#clientsessiondiddisconnect)
+- Fix for crash on starting video call on ios simulator
+
+<a className="sdk-reference-anchor" id="release-2-9-0" />
+
+## 2.9.0
+
+- Fix for no audio issue when the video call is answered via CallKit in lock mode
+- Fixed background connection handling to improve stability of incoming call processing in background mode
+- Fix for camera being freezed during the call, improvements for camera stuff
+- Default capture resolution is 640x480 now
+- Bugfix and stability improvements
+
+<a className="sdk-reference-anchor" id="release-2-8-0" />
+
+## 2.8.0
+
+- Dependency update: VoxImplantWebRTC is updated to 60.0.0
+- Fix for ios 8.0 support
+- Fix for inability to set custom video source for a call (issue was introduced in 2.7.0)
+
+<a className="sdk-reference-anchor" id="release-2-7-0" />
+
+## 2.7.0
+
+- It is now possible to explicitly specify if video send/receive is required while initiating an outgoing call or
+  accepting incoiming call.
+  You can find related changes in the [[VIClient callToUser:withSendVideo:receiveVideo:customData:]] and
+  [[VICall answerWithSendVideo:receiveVideo:customData:headers:]]. [[VICall startWithVideo:headers:]] is changed to [[VICall startWithHeaders:]]
+- Introduce new API: [[VICall startReceiveVideoWithCompletion]] to start receive video, if video receive was not enabled before.
+- Dependency change: Cocoalumberjack/Swift 3.2.0 is changed to Cocoalumberjack 3.2.0 to simplify iOS SDK integration to
+  Objective-C projects
+
+<a className="sdk-reference-anchor" id="release-2-6-0" />
+
+## 2.6.0
+
+- Messaging API
+
+<a className="sdk-reference-anchor" id="release-2-5-0" />
+
+## 2.5.0
+
+- Introduce [VICallDelegate iceCompleteForCall:](/api-reference/iossdk2/call/vicalldelegate#icecompleteforcall) and [VICallDelegate iceTimeoutForCall:](/api-reference/iossdk2/call/vicalldelegate#icetimeoutforcall) call events.
+- Add ability to set custom data on call answer
+- If call is on hold, using [VICall setSendVideo:completion:](/api-reference/iossdk2/call/vicall#setsendvideocompletion) will result in the MediaIsOnHold error(#10007)
+  that is reported via the completion block.
+
+<a className="sdk-reference-anchor" id="release-2-4-1" />
+
+## 2.4.1
+
+- Add new dependency - Cocoalumberjack/Swift 3.2.0, that adds ability to save logs to file
+
+<a className="sdk-reference-anchor" id="release-2-4-0" />
+
+## 2.4.0
+
+- Introduce custom video source for alternative video frame source for a call
+
+<a className="sdk-reference-anchor" id="release-2-3-0" />
+
+## 2.3.0
+
+- Experimental h.264 support can be enabled via the new API
+
+<a className="sdk-reference-anchor" id="release-2-2-2" />
+
+## 2.2.2
+
+- Add ability to get call statistics
+
+<a className="sdk-reference-anchor" id="release-2-2-1" />
+
+## 2.2.1
+
+- Bugfix for double connect call on push notification

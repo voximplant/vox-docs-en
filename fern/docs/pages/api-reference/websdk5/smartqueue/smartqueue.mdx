@@ -1,0 +1,308 @@
+---
+title: "SmartQueue"
+subtitle: "Web SDK v5 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">SmartQueue</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addEventListener [#addeventlistener]
+
+<a className="sdk-reference-permalink" href="#addeventlistener" aria-label="Copy link to addEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SmartQueueEvent](/api-reference/websdk5/smartqueue/events/smartqueueevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnySmartQueueEvent](/api-reference/websdk5/smartqueue/events/anysmartqueueevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified event.
+
+One event can have more than one handler; handlers are executed in order of their registration.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[SmartQueueEvent](/api-reference/websdk5/smartqueue/events/smartqueueevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnySmartQueueEvent](/api-reference/websdk5/smartqueue/events/anysmartqueueevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function that is triggered when an event of the specified type occurs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addeventlistener-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ListenerOptions](/api-reference/websdk5/core/listeneroptions)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object that specifies characteristics about the event listener
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeEventListener [#removeeventlistener]
+
+<a className="sdk-reference-permalink" href="#removeeventlistener" aria-label="Copy link to removeEventListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeEventListener</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">eventName</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SmartQueueEvent](/api-reference/websdk5/smartqueue/events/smartqueueevent)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnySmartQueueEvent](/api-reference/websdk5/smartqueue/events/anysmartqueueevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-eventname">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventName** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[SmartQueueEvent](/api-reference/websdk5/smartqueue/events/smartqueueevent)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Event name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeeventlistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AnySmartQueueEvent](/api-reference/websdk5/smartqueue/events/anysmartqueueevent)</span><span className="sdk-reference-token-punctuation">)</span>&#160;<span className="sdk-reference-token-punctuation">=&gt;</span>&#160;<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function to remove from the event target
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCallStatus [#setcallstatus]
+
+<a className="sdk-reference-permalink" href="#setcallstatus" aria-label="Copy link to setCallStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setCallStatus</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">nextStatus</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SmartQueueAgentStatus](/api-reference/websdk5/smartqueue/smartqueueagentstatus)</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[SmartQueueCustomStatus](/api-reference/websdk5/smartqueue/smartqueuecustomstatus)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SetSmartQueueStatusOptions](/api-reference/websdk5/smartqueue/setsmartqueuestatusoptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sets the agent's status for SmartQueue contact center.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcallstatus-parameter-nextstatus">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**nextStatus** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[SmartQueueAgentStatus](/api-reference/websdk5/smartqueue/smartqueueagentstatus)</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[SmartQueueCustomStatus](/api-reference/websdk5/smartqueue/smartqueuecustomstatus)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+SmartQueue call status
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcallstatus-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[SetSmartQueueStatusOptions](/api-reference/websdk5/smartqueue/setsmartqueuestatusoptions)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Options for setting a status
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setMessagingStatus [#setmessagingstatus]
+
+<a className="sdk-reference-permalink" href="#setmessagingstatus" aria-label="Copy link to setMessagingStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setMessagingStatus</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">nextStatus</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SmartQueueAgentStatus](/api-reference/websdk5/smartqueue/smartqueueagentstatus)</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[SmartQueueCustomStatus](/api-reference/websdk5/smartqueue/smartqueuecustomstatus)</span><span className="sdk-reference-token-punctuation">,</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SetSmartQueueStatusOptions](/api-reference/websdk5/smartqueue/setsmartqueuestatusoptions)</span><br /><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sets the SmartQueue messaging status.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setmessagingstatus-parameter-nextstatus">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**nextStatus** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[SmartQueueAgentStatus](/api-reference/websdk5/smartqueue/smartqueueagentstatus)</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[SmartQueueCustomStatus](/api-reference/websdk5/smartqueue/smartqueuecustomstatus)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+SmartQueue messaging status
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setmessagingstatus-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[SetSmartQueueStatusOptions](/api-reference/websdk5/smartqueue/setsmartqueuestatusoptions)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Options for setting a status
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### callStatus [#callstatus]
+
+<a className="sdk-reference-permalink" href="#callstatus" aria-label="Copy link to callStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">callStatus</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[SmartQueueStatus](/api-reference/websdk5/smartqueue/smartqueuestatus)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the current SmartQueue call status and observing its changes.
+
+<div className="sdk-reference-member-title">
+
+### messagingStatus [#messagingstatus]
+
+<a className="sdk-reference-permalink" href="#messagingstatus" aria-label="Copy link to messagingStatus" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">messagingStatus</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[SmartQueueStatus](/api-reference/websdk5/smartqueue/smartqueuestatus)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the current SmartQueue messaging status and observing its changes.

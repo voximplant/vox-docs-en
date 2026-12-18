@@ -1,0 +1,54 @@
+source:
+  provider: xai-tts
+  updated: 2026-10-09
+  sourceUrl: https://docs.x.ai/developers/model-capabilities/audio/text-to-speech
+objectFieldPayloads:
+  XAI.RealtimeTTSPlayerParameters.connectionParameters:
+    docsUrl: https://docs.x.ai/developers/model-capabilities/audio/text-to-speech#connection
+    description: VoxEngine requires voice and language and forwards speed, optimize_streaming_latency, and text_normalization. Audio output is fixed to PCM at 16000 Hz. The partner API also documents codec, sample_rate, bit_rate, and with_timestamps for direct provider use; these are not supported adapter controls.
+    sourceChecks:
+      - optimize_streaming_latency
+      - with_timestamps
+      - sample_rate
+      - bit_rate
+    fields:
+      - name: voice
+        type: string
+        optional: false
+        description: Built-in xAI voice name or custom voice ID. VoxEngine requires this field when `connectionParameters` is supplied.
+      - name: language
+        type: string
+        optional: false
+        description: BCP-47 language code or `auto` for automatic language detection. VoxEngine requires this field when `connectionParameters` is supplied.
+      - name: speed
+        type: number
+        optional: true
+        description: Speech speed multiplier from `0.7` to `1.5`. Defaults to `1.0`.
+      - name: optimize_streaming_latency
+        type: 0 | 1 | 2
+        optional: true
+        description: Streaming latency optimization. `0` favors quality, `1` moderately reduces time to first audio, and `2` is the most aggressive. Defaults to `0`.
+      - name: text_normalization
+        type: boolean
+        optional: true
+        description: Normalize written text such as numbers and abbreviations into spoken form. Defaults to `false`.
+methodPayloads:
+  XAI.RealtimeTTSPlayer.send:
+    paramName: parameters
+    docsUrl: https://docs.x.ai/developers/model-capabilities/audio/text-to-speech#streaming-tts-websocket
+    description: Send `text.delta` to append text, `text.done` to finish the current utterance, or `text.clear` to cancel it for barge-in. The WebSocket remains open for subsequent utterances. Preserve spaces and punctuation across text.delta chunks. For VoxEngine barge-in, clearBuffer() cancels the provider utterance and clears queued playback audio.
+    sourceChecks:
+      - text.delta
+      - text.done
+      - text.clear
+    examples:
+      - title: text.delta
+        value:
+          type: text.delta
+          delta: Hello from Grok TTS.
+      - title: text.done
+        value:
+          type: text.done
+      - title: text.clear
+        value:
+          type: text.clear

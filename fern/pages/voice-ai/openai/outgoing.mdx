@@ -1,10 +1,7 @@
 ---
-title: "Example: Placing an outgoing call"
+title: "OpenAI Realtime: Placing an outgoing call"
 description: "This example starts a VoxEngine session, places an outgoing PSTN call, and bridges audio to OpenAI Realtime once the callee answers."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example starts a VoxEngine session, places an outgoing PSTN call, and bridges audio to OpenAI Realtime once the callee answers. Select a model version to keep the session configuration and complete scenario synchronized. `gpt-realtime-2.1` is the default for new applications.
@@ -37,7 +34,7 @@ For quick testing, you can start this outgoing scenario from the Voximplant Cont
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
-For production, start the routing rule with the Management API [`startScenarios`](/reference/management-api/reference/scenarios/start-scenarios) method. Pass `rule_id` and the same JSON string in `script_custom_data`.
+For production, start the routing rule with the Management API [`startScenarios`](/api-reference/management-api/reference/scenarios/start-scenarios) method. Pass `rule_id` and the same JSON string in `script_custom_data`.
 
 ## Alternate outgoing destinations
 
@@ -140,8 +137,8 @@ voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechSt
 ## More information
 
 - [OpenAI connector overview](/voice-ai/openai/overview)
-- [Answering an incoming call with OpenAI Realtime](/voice-ai/openai/inbound)
+- [Answering an incoming call with OpenAI Realtime](/voice-ai/openai/incoming-call)
 - [Function calling with OpenAI Realtime](/voice-ai/openai/function-calling)
-- [VoxEngine OpenAI module API reference](/reference/voxengine/openai)
+- [VoxEngine OpenAI module API reference](/api-reference/voxengine/openai)
 - [Current OpenAI models](https://developers.openai.com/api/docs/models)
-- [Start scenarios with the Management API](/reference/management-api/reference/scenarios/start-scenarios)
+- [Start scenarios with the Management API](/api-reference/management-api/reference/scenarios/start-scenarios)

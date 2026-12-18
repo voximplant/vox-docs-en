@@ -1,0 +1,306 @@
+---
+title: "EndpointEvent"
+subtitle: "React Native SDK v2 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">enum</span>&#160;<span className="sdk-reference-token-type">EndpointEvent</span>
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RemoteVideoStreamAdded [#remotevideostreamadded]
+
+<a className="sdk-reference-permalink" href="#remotevideostreamadded" aria-label="Copy link to RemoteVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">RemoteVideoStreamAdded</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"REMOTE_VIDEO_STREAM_ADDED\""}</span>
+
+</div>
+
+Triggered after an endpoint has added a remote video stream.
+
+Listener is called with [EndpointRemoteVideoStreamAdded](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointremotevideostreamadded) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamadded-parameter-endpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint id.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamadded-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[RemoteVideoStream](/api-reference/reactnative-v2/calls/video/remotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RemoteVideoStreamRemoved [#remotevideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#remotevideostreamremoved" aria-label="Copy link to RemoteVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">RemoteVideoStreamRemoved</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"REMOTE_VIDEO_STREAM_REMOVED\""}</span>
+
+</div>
+
+Triggered after an endpoint has removed a remote video stream.
+
+Listener is called with [EndpointRemoteVideoStreamRemoved](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointremotevideostreamremoved) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamremoved-parameter-endpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint id.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remotevideostreamremoved-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[RemoteVideoStream](/api-reference/reactnative-v2/calls/video/remotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StartReceivingVideoStream [#startreceivingvideostream]
+
+<a className="sdk-reference-permalink" href="#startreceivingvideostream" aria-label="Copy link to StartReceivingVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">StartReceivingVideoStream</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"START_RECEIVING_VIDEO_STREAM\""}</span>
+
+</div>
+
+Triggered when receiving video on a remote video stream is started after previously being stopped.
+
+The event is triggered if:
+- [Endpoint.startReceivingVideo](/api-reference/reactnative-v2/calls/conference/endpoint#startreceivingvideo) has been called and the request has been processed successfully.
+- A network issue that caused the Voximplant Cloud to stop receiving video of the remote video stream is gone.
+
+Listener is called with [EndpointStartReceivingVideoStream](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointstartreceivingvideostream) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivingvideostream-parameter-endpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint id.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivingvideostream-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StopReceivingVideoStream [#stopreceivingvideostream]
+
+<a className="sdk-reference-permalink" href="#stopreceivingvideostream" aria-label="Copy link to StopReceivingVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">StopReceivingVideoStream</span>&#160;<span className="sdk-reference-token-punctuation">=</span>&#160;<span className="sdk-reference-token-string">{"\"STOP_RECEIVING_VIDEO_STREAM\""}</span>
+
+</div>
+
+Triggered when receiving video on a remote video stream is stopped.
+
+Receiving video on a remote video stream can be stopped due to:
+- [Endpoint.stopReceivingVideo](/api-reference/reactnative-v2/calls/conference/endpoint#stopreceivingvideo) has been called and the request has been processed successfully.
+  In this case the value of the “reason” parameter is [VideoStreamReceiveStopReason.Manual](/api-reference/reactnative-v2/calls/conference/endpointevents/videostreamreceivestopreason#manual).
+- Voximplant Cloud has detected a network issue on the client and automatically stopped the video.
+  In this case the value of the “reason” parameter is [VideoStreamReceiveStopReason.Automatic](/api-reference/reactnative-v2/calls/conference/endpointevents/videostreamreceivestopreason#automatic).
+
+If receiving video is disabled automatically, it may be automatically enabled as soon as the network condition
+on the device is good and there is enough bandwidth to receive the video on this remote video stream.
+In this case [EndpointStartReceivingVideoStream](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointstartreceivingvideostream) event is triggered.
+
+Listener is called with [EndpointStopReceivingVideoStream](/api-reference/reactnative-v2/calls/conference/endpointevents/endpointstopreceivingvideostream) and payload:
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivingvideostream-parameter-endpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint id.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivingvideostream-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VideoStreamReceiveStopReason](/api-reference/reactnative-v2/calls/conference/endpointevents/videostreamreceivestopreason)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Reason why video receiving was stopped
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopreceivingvideostream-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream id
+
+</div>
+
+</div>
+
+</div>

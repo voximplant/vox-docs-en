@@ -2,9 +2,6 @@
 title: "Example: GPT Live"
 description: "Answer an incoming call with OpenAI GPT Live and delegate tool work to a backend model."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 GPT Live (`gpt-live-1`) is OpenAI's full-duplex voice model. It listens and speaks at the same time, so a caller can interrupt, add a detail, or acknowledge the assistant while it is still talking. GPT Live is the voice layer: it handles the call, the tone, and interruptions. Lookups, tool calls, and longer reasoning go to a separate backend model, so the audio keeps moving while that work runs. The result comes back into the same call.
@@ -31,11 +28,11 @@ On Voximplant, open GPT Live with `OpenAI.createLiveAPIClient`. It returns an `O
 ## Prerequisites
 
 - Set up an incoming entrypoint for the caller:
-  - [Phone number](/platform/getting-started/buy-a-phone-number)
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
-  - [App user](/platform/getting-started/create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
+  - [App user](/platform/getting-started#create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `OPENAI_API_KEY`.
 
 ## Create the client
@@ -138,7 +135,7 @@ Keep `payload.delegation_id` when you append instructions, thinking, or commenta
 
 AI Connector emits `OpenAI.LiveAPIEvents.AgentStartedSpeaking` and `OpenAI.LiveAPIEvents.AgentStoppedSpeaking` from the output PCM. Speech starts after 100 ms of continuous sound above a peak threshold of 20, and stops after 350 ms of silence, or after 3 seconds without a new audio chunk. The events mark when audio enters the media path, before the caller hears it. Mute or buffer playback in your scenario when you need to hold the audio.
 
-If you use [VoiceDSP](/reference/voxengine/agentic/voice-dsp), call [`signalAssistantTurnStarted()`](/reference/voxengine/agentic/voice-dsp#signalassistantturnstarted) and [`signalAssistantTurnEnded()`](/reference/voxengine/agentic/voice-dsp#signalassistantturnended) from these events. VoiceDSP does not receive them on its own.
+If you use [VoiceDSP](/api-reference/voxengine/agentic/voice-dsp), call [`signalAssistantTurnStarted()`](/api-reference/voxengine/agentic/voice-dsp#signalassistantturnstarted) and [`signalAssistantTurnEnded()`](/api-reference/voxengine/agentic/voice-dsp#signalassistantturnended) from these events. VoiceDSP does not receive them on its own.
 
 ```js title="Assistant speech edges"
 voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.AgentStartedSpeaking, () => {
@@ -171,8 +168,8 @@ voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionClosed, () => {
 ## More information
 
 - [OpenAI connector overview](/voice-ai/openai/overview)
-- [Answering an incoming call with the Realtime API](/voice-ai/openai/inbound)
-- [OpenAI module API reference](/reference/voxengine/openai)
+- [Answering an incoming call with the Realtime API](/voice-ai/openai/incoming-call)
+- [OpenAI module API reference](/api-reference/voxengine/openai)
 - [GPT-Live-1 model](https://developers.openai.com/api/docs/models/gpt-live-1)
 - [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live)
 - [Primary WebSocket events](https://developers.openai.com/api/reference/resources/live/primary-websocket)

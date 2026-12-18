@@ -1,0 +1,149 @@
+---
+title: "VICallSettings"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers etc.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VICallSettings
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;customData:&#160;<span className="sdk-reference-token-type">String</span>?
+
+</div>
+
+Custom string associated with a call session.
+
+It can be passed to the cloud to be obtained from the [CallAlerting](https://voximplant.com/docs/references/voxengine/appevents#callalerting)
+event or [Call History](https://voximplant.com/docs/references/httpapi/managing_history#getcallhistory) via HTTP API.
+
+Maximum size is 200 bytes. Use the [VICall.sendMessage(_:)](/api-reference/iossdk2/call/vicall#sendmessage) method to pass a string over the limit;
+in order to pass a large data use [media_session_access_url](https://voximplant.com/docs/references/httpapi/managing_scenarios#startscenarios)
+on your backend.
+
+<div className="sdk-reference-member-title">
+
+### enableSimulcast [#enablesimulcast]
+
+<a className="sdk-reference-permalink" href="#enablesimulcast" aria-label="Copy link to enableSimulcast" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;enableSimulcast:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether simulcast feature should be enabled in a conference call.
+
+The default value is NO.
+
+Valid only for conference calls.
+
+<div className="sdk-reference-member-title">
+
+### extraHeaders [#extraheaders]
+
+<a className="sdk-reference-permalink" href="#extraheaders" aria-label="Copy link to extraHeaders" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;extraHeaders:&#160;\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">String</span>\]?
+
+</div>
+
+Optional set of headers to be sent to the Voximplant cloud. Names must begin with "X-" to be processed by SDK.
+
+<div className="sdk-reference-member-title">
+
+### preferredVideoCodec [#preferredvideocodec]
+
+<a className="sdk-reference-permalink" href="#preferredvideocodec" aria-label="Copy link to preferredVideoCodec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;preferredVideoCodec:&#160;<span className="sdk-reference-token-type">[VIVideoCodec](/api-reference/iossdk2/call/vivideocodec)</span>
+
+</div>
+
+Preferred video codec for a particular call that this VICallSettings are applied to.
+The default codec is [VIVideoCodec.auto](/api-reference/iossdk2/call/vivideocodec#vivideocodecauto).
+
+<div className="sdk-reference-member-title">
+
+### receiveAudio [#receiveaudio]
+
+<a className="sdk-reference-permalink" href="#receiveaudio" aria-label="Copy link to receiveAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;receiveAudio:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether audio can be received within a call. Default value is YES.
+
+<div className="sdk-reference-member-title">
+
+### statsCollectionInterval [#statscollectioninterval]
+
+<a className="sdk-reference-permalink" href="#statscollectioninterval" aria-label="Copy link to statsCollectionInterval" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;statsCollectionInterval:&#160;<span className="sdk-reference-token-type">UInt</span>
+
+</div>
+
+Call statistics collection interval in milliseconds.
+
+Default value is 5000.
+
+Interval value should be multiple of 500, otherwise the provided value is rounded to a less value that is multiple of 500.
+
+<div className="sdk-reference-member-title">
+
+### videoFlags [#videoflags]
+
+<a className="sdk-reference-permalink" href="#videoflags" aria-label="Copy link to videoFlags" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;videoFlags:&#160;<span className="sdk-reference-token-type">[VIVideoFlags](/api-reference/iossdk2/call/vivideoflags)</span>
+
+</div>
+
+Specifies video settings (send and receive) for a new call. Video is enabled by default.

@@ -1,0 +1,910 @@
+---
+title: "QualityEventTypes"
+subtitle: "React Native SDK v1 API reference"
+---
+
+The events that are triggered by Call instance.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">events</span> QualityEventTypes
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CodecMismatch [#codecmismatch]
+
+<a className="sdk-reference-permalink" href="#codecmismatch" aria-label="Copy link to CodecMismatch" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if the local video is encoded by a codec different from specified in [CallSettings.preferredVideoCodec](/api-reference/reactnative/voximplant/callsettings#preferredvideocodec).
+Issue level is [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical) if video is not sent, [QualityIssueLevel.MAJOR](/api-reference/reactnative/voximplant/qualityissuelevel#major) in case of codec mismatch
+or [QualityIssueLevel.NONE](/api-reference/reactnative/voximplant/qualityissuelevel#none) if the issue is not detected.
+
+Possible reasons:
+
+* The video is not sent for some reasons. In this case codec is null
+* Different codecs are specified in the call endpoints
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="codecmismatch-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="codecmismatch-parameter-codec">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**codec** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Codec that is currently used or null if the video is not sent.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="codecmismatch-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="codecmismatch-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### HighMediaLatency [#highmedialatency]
+
+<a className="sdk-reference-permalink" href="#highmedialatency" aria-label="Copy link to HighMediaLatency" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if a network-based media latency is detected in a call.
+Network-based media latency is calculated based on rtt (round trip time) and jitter buffer.
+Latency refers to the time it takes a voice/video packet to reach its destination.
+Sufficient latency causes call participants to speak over the top of each other.
+Issue level may vary during the call.
+
+Possible reasons:
+
+* Network congestion/delays
+* Lack of bandwidth
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="highmedialatency-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="highmedialatency-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="highmedialatency-parameter-latency">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**latency** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Network-based latency measured in milliseconds at the moment the issue triggered.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="highmedialatency-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### IceDisconnected [#icedisconnected]
+
+<a className="sdk-reference-permalink" href="#icedisconnected" aria-label="Copy link to IceDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if the ICE connection is switched to the "disconnected" state during a call.
+Issue level is always [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical), because there is no media in the call until the issue is resolved.
+
+Event may be triggered intermittently and be resolved just as spontaneously on less reliable networks, or during temporary disconnections.
+
+Possible reasons:
+
+* Network issues
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icedisconnected-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icedisconnected-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icedisconnected-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### LocalVideoDegradation [#localvideodegradation]
+
+<a className="sdk-reference-permalink" href="#localvideodegradation" aria-label="Copy link to LocalVideoDegradation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if the video resolution sent to an endpoint is lower than a captured video resolution.
+As a result it affects remote video quality on the remote participant side,
+but do not affect the quality of local video preview on the android application.
+The issue level may vary during the call.
+
+Possible reasons:
+
+* High CPU load during the video call
+* Network issues such as poor internet connection or low bandwidth
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideodegradation-parameter-actualsize">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**actualSize** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[FrameSize](/api-reference/reactnative/voximplant/framesize)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Sent frame size.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideodegradation-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideodegradation-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideodegradation-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="localvideodegradation-parameter-targetsize">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**targetSize** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[FrameSize](/api-reference/reactnative/voximplant/framesize)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Captured frame size.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### NoAudioReceive [#noaudioreceive]
+
+<a className="sdk-reference-permalink" href="#noaudioreceive" aria-label="Copy link to NoAudioReceive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if no audio is received on the remote audio stream.
+Issue level can be only [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical) if the issue is detected or
+[QualityIssueLevel.NONE](/api-reference/reactnative/voximplant/qualityissuelevel#none) if the issue is not detected or resolved.
+If no audio receive is detected on several remote audio streams, the event is triggered for each of the remote audio streams with the issue.
+
+If the issue level is [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical), the event is not triggered with the level [QualityIssueLevel.NONE](/api-reference/reactnative/voximplant/qualityissuelevel#none) in cases:
+
+* The (conference) call has ended
+* The endpoint has left the conference call - [EndpointEventTypes.Removed](/api-reference/reactnative/voximplant/endpointeventtypes#removed) is triggered
+
+The issue is not detected for the following cases:
+
+* The endpoint put the call on hold via [Call.hold](/api-reference/reactnative/voximplant/call#hold)
+* The endpoint stopped sending audio during a call via [Call.sendAudio](/api-reference/reactnative/voximplant/call#sendaudio)
+
+Possible reasons:
+
+* Poor internet connection on the client or the endpoint
+* Connection lost on the endpoint
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudioreceive-parameter-audiostreamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioStreamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote audio stream the issue is belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudioreceive-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudioreceive-parameter-endpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint the issue belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudioreceive-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudioreceive-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### NoAudioSignal [#noaudiosignal]
+
+<a className="sdk-reference-permalink" href="#noaudiosignal" aria-label="Copy link to NoAudioSignal" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if no audio is captured by the microphone.
+Issue level can be only [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical) if the issue is detected or
+[QualityIssueLevel.NONE](/api-reference/reactnative/voximplant/qualityissuelevel#none) if the issue is not detected or resolved.
+Possible reasons:
+
+* Access to microphone is denied
+* Category of AVAudioSession is not AVAudioSessionCategoryPlayAndRecord
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudiosignal-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudiosignal-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="noaudiosignal-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### NoVideoReceive [#novideoreceive]
+
+<a className="sdk-reference-permalink" href="#novideoreceive" aria-label="Copy link to NoVideoReceive" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered if no video is received on the remote video stream.
+Issue level can be only [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical) if the issue is detected or
+[QualityIssueLevel.NONE](/api-reference/reactnative/voximplant/qualityissuelevel#none) if the issue is not detected or resolved.
+
+If no video receive is detected on several remote video streams, the event is triggered for each of the remote video streams with the issue.
+
+If the issue level is [QualityIssueLevel.CRITICAL](/api-reference/reactnative/voximplant/qualityissuelevel#critical), the event is not triggered with the level [QualityIssueLevel.NONE](/api-reference/reactnative/voximplant/qualityissuelevel#none) in cases:
+
+* The (conference) call has ended
+* The remote video stream has been removed - [EndpointEventTypes.RemoteVideoStreamRemoved](/api-reference/reactnative/voximplant/endpointeventtypes#remotevideostreamremoved) is triggered
+* The endpoint has left the conference call - [EndpointEventTypes.Removed](/api-reference/reactnative/voximplant/endpointeventtypes#removed) is triggered
+
+The issue is not detected for the following cases:
+
+* The endpoint put the call on hold via [Call.hold](/api-reference/reactnative/voximplant/call#hold)
+* The endpoint stopped sending video during a call via [Call.sendVideo](/api-reference/reactnative/voximplant/call#sendvideo)
+* Video receiving has been stopped on the remote video stream via [Endpoint.stopReceiving](/api-reference/reactnative/voximplant/endpoint#stopreceiving)
+
+Possible reasons:
+
+* Poor internet connection on the client or the endpoint
+* Connection lost on the endpoint
+* The endpoint's application has been moved to the background state on an iOS device (camera usage is prohibited while in the background on iOS)
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="novideoreceive-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="novideoreceive-parameter-endpointid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpointId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint the issue belongs to.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="novideoreceive-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="novideoreceive-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="novideoreceive-parameter-videostreamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStreamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream the issue is belongs to.
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### PacketLoss [#packetloss]
+
+<a className="sdk-reference-permalink" href="#packetloss" aria-label="Copy link to PacketLoss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered on packet loss detection.
+Packet loss can lead to missing of entire sentences, award pauses in the middle of a conversation or robotic voice during the call.
+Issue level may vary during the call.
+
+Possible reasons:
+
+* Network congestion
+* Bad hardware (parts of the network infrastructure)
+
+Handler function receives the event with the following parameters as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="packetloss-parameter-callid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call id that trigered the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="packetloss-parameter-issuelevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**issueLevel** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[QualityIssueLevel](/api-reference/reactnative/voximplant/qualityissuelevel)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Issue level.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="packetloss-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Name of the event.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="packetloss-parameter-packetloss">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**packetLoss** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Average packet loss for 2.5 seconds.
+
+</div>
+
+</div>
+
+</div>

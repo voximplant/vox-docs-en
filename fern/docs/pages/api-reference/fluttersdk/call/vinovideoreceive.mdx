@@ -1,0 +1,85 @@
+---
+title: "VINoVideoReceive"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Represents a quality issue reporting that no video is received on the
+remote video stream.
+
+Issue level can be only [Critical](/api-reference/fluttersdk/call/viqualityissuelevel#critical)
+if the issue is detected or [None](/api-reference/fluttersdk/call/viqualityissuelevel#none)
+if the issue is not detected or resolved.
+
+If no video receive is detected on several remote video streams,the
+event is triggered for each of the remote video streams with the issue.
+
+If the issue level is [Critical](/api-reference/fluttersdk/call/viqualityissuelevel#critical)
+the event is not triggered with the level [None](/api-reference/fluttersdk/call/viqualityissuelevel#none) in cases:
+
+* The (conference) call ended
+* The remote video stream has been removed -
+[VIEndpoint.onRemoteVideoStreamRemoved](/api-reference/fluttersdk/call/viendpoint#onremotevideostreamremoved) is invoked
+* The endpoint left the conference call -
+[VIEndpoint.onEndpointRemoved](/api-reference/fluttersdk/call/viendpoint#onendpointremoved) is invoked
+
+The issue is not detected for the following cases:
+
+* The endpoint put the call on hold via [VICall.hold](/api-reference/fluttersdk/call/vicall#hold)
+* The endpoint stopped sending audio during a call via [VICall.sendVideo](/api-reference/fluttersdk/call/vicall#sendvideo)
+* Video receiving has stopped on the remote video stream via
+[VIEndpoint.stopReceiving](/api-reference/fluttersdk/call/viendpoint#stopreceiving)
+
+Possible reasons:
+
+* Poor internet connection on the client or the endpoint
+* Connection lost on the endpoint
+* The endpoint's application has been moved to the background state on an
+iOS device (camera usage is prohibited while in the background on iOS)
+
+A subclass of [VIQualityIssue](/api-reference/fluttersdk/call/viqualityissue)
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VINoVideoReceive
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="endpointId" />
+
+<div className="sdk-reference-member-title">
+
+### endpointId [#endpointid]
+
+<a className="sdk-reference-permalink" href="#endpointid" aria-label="Copy link to endpointId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;endpointId
+
+</div>
+
+Id endpoint the issue belongs to.
+
+<a className="sdk-reference-anchor" id="videostreamId" />
+
+<div className="sdk-reference-member-title">
+
+### videostreamId [#videostreamid]
+
+<a className="sdk-reference-permalink" href="#videostreamid" aria-label="Copy link to videostreamId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;videostreamId
+
+</div>
+
+Id remote video stream the issue occured on.

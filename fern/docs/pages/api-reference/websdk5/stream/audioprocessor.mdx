@@ -1,0 +1,240 @@
+---
+title: "AudioProcessor"
+subtitle: "Web SDK v5 API reference"
+---
+
+Interface that represents an audio processor.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">AudioProcessor</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### setProcessor [#setprocessor]
+
+<a className="sdk-reference-permalink" href="#setprocessor" aria-label="Copy link to setProcessor" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setProcessor</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">processor</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[WasmProcessor](/api-reference/websdk5/stream/wasmprocessor)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Sets a WASM processor.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setprocessor-parameter-processor">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**processor** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[WasmProcessor](/api-reference/websdk5/stream/wasmprocessor)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+WASM processor
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startProcessing [#startprocessing]
+
+<a className="sdk-reference-permalink" href="#startprocessing" aria-label="Copy link to startProcessing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">startProcessing</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">streamToProcess</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts processing audio in the provided local audio stream.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startprocessing-parameter-streamtoprocess">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamToProcess** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local audio stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stop [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stop</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops the audio processor.
+
+<div className="sdk-reference-member-title">
+
+### updateSourceStream [#updatesourcestream]
+
+<a className="sdk-reference-permalink" href="#updatesourcestream" aria-label="Copy link to updateSourceStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateSourceStream</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">streamToProcess</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Updates the local audio stream.
+
+**Throws**
+
+[AudioProcessorNotInitialized](/api-reference/websdk5/stream/errors/audioprocessornotinitialized)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatesourcestream-parameter-streamtoprocess">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamToProcess** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local audio stream
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### bypass [#bypass]
+
+<a className="sdk-reference-permalink" href="#bypass" aria-label="Copy link to bypass" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">bypass</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the audio processor should pass [AudioProcessor.originalStream](/api-reference/websdk5/stream/audioprocessor#originalstream) directy to
+[AudioProcessor.processedStream](/api-reference/websdk5/stream/audioprocessor#processedstream) without any processing.
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Audio processor id.
+
+<div className="sdk-reference-member-title">
+
+### originalStream [#originalstream]
+
+<a className="sdk-reference-permalink" href="#originalstream" aria-label="Copy link to originalStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">originalStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span>
+
+</div>
+
+Local audio stream with unprocessed audio.
+
+<div className="sdk-reference-member-title">
+
+### processedStream [#processedstream]
+
+<a className="sdk-reference-permalink" href="#processedstream" aria-label="Copy link to processedStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">processedStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[LocalStream](/api-reference/websdk5/stream/localstream)</span>
+
+</div>
+
+Local audio stream with processed audio.
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">state</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioProcessorState](/api-reference/websdk5/stream/audioprocessorstate)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the audio processor state.

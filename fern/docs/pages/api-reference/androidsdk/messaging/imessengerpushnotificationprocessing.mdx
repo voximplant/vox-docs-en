@@ -1,0 +1,62 @@
+---
+title: "IMessengerPushNotificationProcessing"
+subtitle: "Android SDK v2 API reference"
+---
+
+Helper to process incoming Voximplant messenger push notifications.
+
+Note that this interface does not serve VoIP push notifications.
+
+The interface serves notifications of the [MessengerNotification](/api-reference/androidsdk/messaging/messengernotification) types;
+use the [IMessenger.managePushNotifications(List, IMessengerCompletionHandler)](/api-reference/androidsdk/messaging/imessenger#managepushnotifications) method
+to subscribe to notifications.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IMessengerPushNotificationProcessing
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### processPushNotification [#processpushnotification]
+
+<a className="sdk-reference-permalink" href="#processpushnotification" aria-label="Copy link to processPushNotification" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[IMessengerEvent](/api-reference/androidsdk/messaging/imessengerevent)&#160;<span className="sdk-reference-token-member">processPushNotification</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">notification</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Processes an incoming Voximplant messenger push notification and return the appropriate messenger
+event object ([IMessageEvent](/api-reference/androidsdk/messaging/imessageevent)) extended from [IMessengerEvent](/api-reference/androidsdk/messaging/imessengerevent).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="processpushnotification-parameter-notification">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notification** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Payload data of an incoming push notification that comes
+                    from [FirebaseMessagingService.onMessageReceived(RemoteMessage remoteMessage)](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/FirebaseMessagingService.html#onMessageReceived(com.google.firebase.messaging.RemoteMessage))
+                    in case of editing or sending messages.
+
+</div>
+
+</div>

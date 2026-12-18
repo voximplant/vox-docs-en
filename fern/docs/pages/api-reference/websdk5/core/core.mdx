@@ -1,0 +1,241 @@
+---
+title: "Core"
+subtitle: "Web SDK v5 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Core</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### getModule [#getmodule]
+
+<a className="sdk-reference-permalink" href="#getmodule" aria-label="Copy link to getModule" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getModule</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Token</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">Module</span>
+
+</div>
+
+Returns a registered module by its token synchronously.
+
+If no module is registered with the specified token, returns undefined.
+
+
+**See:** [ConferenceManager](/api-reference/websdk5/conference/conferencemanager), [CallManager](/api-reference/websdk5/call/callmanager), [SmartQueue](/api-reference/websdk5/smartqueue/smartqueue),
+[StreamModule](/api-reference/websdk5/stream/streammodule), [NoiseSuppressionBalanced](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+**See also**
+
+[ConferenceManager](/api-reference/websdk5/conference/conferencemanager), [CallManager](/api-reference/websdk5/call/callmanager), [SmartQueue](/api-reference/websdk5/smartqueue/smartqueue),
+[StreamModule](/api-reference/websdk5/stream/streammodule), [NoiseSuppressionBalanced](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getmodule-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Token</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Module token
+
+
+**See:** [Conference.conferenceToken](/api-reference/websdk5/conference/conferencetoken), [Call.callToken](/api-reference/websdk5/call/calltoken), [SmartQueue.smartQueueToken](/api-reference/websdk5/smartqueue/smartqueuetoken),
+[Stream.streamToken](/api-reference/websdk5/stream/streamtoken), [NoiseSuppressionBalanced.noiseSuppressionBalancedToken](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedtoken), [NoiseSuppressionAggressive.noiseSuppressionAggressiveToken](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressivetoken)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getModuleAsync [#getmoduleasync]
+
+<a className="sdk-reference-permalink" href="#getmoduleasync" aria-label="Copy link to getModuleAsync" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">getModuleAsync</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">token</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Token</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">Module</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Returns a registered module by its token.
+
+If a module with the specified token is registered, returns it immediately.
+
+If a module with the specified token is not registered, returns a promise that is resolved/rejected only after
+the module registration is complete.
+
+
+**See:** [ConferenceManager](/api-reference/websdk5/conference/conferencemanager), [CallManager](/api-reference/websdk5/call/callmanager), [SmartQueue](/api-reference/websdk5/smartqueue/smartqueue), [StreamModule](/api-reference/websdk5/stream/streammodule),
+[NoiseSuppressionBalanced](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+**Throws**
+
+[CoreInternalError](/api-reference/websdk5/core/errors/coreinternalerror) if a module registration has failed after this method call
+
+**See also**
+
+[ConferenceManager](/api-reference/websdk5/conference/conferencemanager), [CallManager](/api-reference/websdk5/call/callmanager), [SmartQueue](/api-reference/websdk5/smartqueue/smartqueue), [StreamModule](/api-reference/websdk5/stream/streammodule),
+[NoiseSuppressionBalanced](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalanced), [NoiseSuppressionAggressive](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressive)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getmoduleasync-parameter-token">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**token** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Token</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Module token
+
+
+**See:** [Conference.conferenceToken](/api-reference/websdk5/conference/conferencetoken), [Call.callToken](/api-reference/websdk5/call/calltoken), [SmartQueue.smartQueueToken](/api-reference/websdk5/smartqueue/smartqueuetoken),
+[Stream.streamToken](/api-reference/websdk5/stream/streamtoken), [NoiseSuppressionBalanced.noiseSuppressionBalancedToken](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedtoken), [NoiseSuppressionAggressive.noiseSuppressionAggressiveToken](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressivetoken)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### init [#init]
+
+<a className="sdk-reference-permalink" href="#init" aria-label="Copy link to init" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-member">init</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[CoreInitOptions](/api-reference/websdk5/core/coreinitoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Core](/api-reference/websdk5/core/core)</span>
+
+</div>
+
+Initializes the SDK and returns an instance.
+
+If the SDK is already initialized, returns the previously created instance without applying the new options.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="init-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CoreInitOptions](/api-reference/websdk5/core/coreinitoptions)</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Initialization options
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerModules [#registermodules]
+
+<a className="sdk-reference-permalink" href="#registermodules" aria-label="Copy link to registerModules" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">registerModules</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">modules</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">ModuleLoader</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers the SDK modules in the WebSDK container.
+
+It is allowed to call this method multiple times and register the modules as needed.
+
+Modules cannot be obtained and used until they are successfully registered.
+
+After calling this method, all specified modules are initialized and available via [Core.getModule](/api-reference/websdk5/core/core#getmodule) or [Core.getModuleAsync](/api-reference/websdk5/core/core#getmoduleasync).
+
+
+**See:** [ConferenceLoader](/api-reference/websdk5/conference/conferenceloader), [CallLoader](/api-reference/websdk5/call/callloader), [SmartQueueLoader](/api-reference/websdk5/smartqueue/smartqueueloader),
+[StreamLoader](/api-reference/websdk5/stream/streamloader), [NoiseSuppressionBalancedLoader](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedloader), [NoiseSuppressionAggressiveLoader](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressiveloader)
+
+**Throws**
+
+[DependencyMissingError](/api-reference/websdk5/core/sharederrors/dependencymissingerror)
+
+**See also**
+
+[ConferenceLoader](/api-reference/websdk5/conference/conferenceloader), [CallLoader](/api-reference/websdk5/call/callloader), [SmartQueueLoader](/api-reference/websdk5/smartqueue/smartqueueloader),
+[StreamLoader](/api-reference/websdk5/stream/streamloader), [NoiseSuppressionBalancedLoader](/api-reference/websdk5/noisesuppressionbalanced/noisesuppressionbalancedloader), [NoiseSuppressionAggressiveLoader](/api-reference/websdk5/noisesuppressionaggressive/noisesuppressionaggressiveloader)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registermodules-parameter-modules">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**modules** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">ModuleLoader</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### client [#client]
+
+<a className="sdk-reference-permalink" href="#client" aria-label="Copy link to client" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">client</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Client](/api-reference/websdk5/core/client)</span>
+
+</div>
+
+Client instance.

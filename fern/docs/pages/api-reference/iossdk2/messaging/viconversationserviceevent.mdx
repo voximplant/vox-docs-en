@@ -1,0 +1,52 @@
+---
+title: "VIConversationServiceEvent"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that represents messenger events such as typing, markAsRead.
+
+Extends [VIMessengerEvent](/api-reference/iossdk2/messaging/vimessengerevent) which provides service information
+(IM user id, action, event type).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIConversationServiceEvent
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### conversationUUID [#conversationuuid]
+
+<a className="sdk-reference-permalink" href="#conversationuuid" aria-label="Copy link to conversationUUID" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;conversationUUID:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Conversation's UUID associated with this event.
+
+<div className="sdk-reference-member-title">
+
+### sequence [#sequence]
+
+<a className="sdk-reference-permalink" href="#sequence" aria-label="Copy link to sequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;sequence:&#160;<span className="sdk-reference-token-type">Int64</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Sequence number of the event that is marked as read by the user initiated this event.
+Only available for [VIMessengerEventType.isRead](/api-reference/iossdk2/messaging/vimessengereventtype#vimessengereventtypeisread).

@@ -1,17 +1,14 @@
 ---
-title: Overview
+title: xAI Grok Voice Agent overview
 subtitle: Grok Voice Agent in VoxEngine
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 xAI's Grok Voice Agent API is available in Voximplant as a native **VoxEngine** connector,
 so you can build real-time voice agents with telephony-grade audio streaming and call control.
 
 <Note>
-Use [xAI realtime TTS](/voice-ai/speech/grok-tts) for standalone speech output, or [Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/grok-full-cascade) to combine separate STT, Grok reasoning, and TTS.
+Use [xAI realtime TTS](/voice-ai/speech-guides/x-ai-realtime-tts) for standalone speech output, or [Microsoft-Grok-Grok TTS](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts) to combine separate STT, Grok reasoning, and TTS.
 </Note>
 
 ## Benefits
@@ -69,21 +66,21 @@ Tool calls detected by Grok are signaling in events where you can implement cust
 - Load the module with `require(Modules.XAI)` and create a `VoiceAgentAPIClient` inside VoxEngine.
   https://voximplant.com/blog/grok-voice-agent-api-now-available-in-voximplant
 - Use `VoxEngine.sendMediaBetween(call, client)` to bridge call audio to Grok.
-  [Grok Voice Agent API client guide](/voice-ai/xai/overview)
+  [Grok Voice Agent API client guide](/voice-ai/x-ai-grok-voice-agent/overview)
 - For barge-in, clear the media buffer on `InputAudioBufferSpeechStarted`.
   https://voximplant.com/blog/grok-voice-agent-api-now-available-in-voximplant
 - Store your xAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `XAI_API_KEY`.
-  [Grok Voice Agent API client guide](/voice-ai/xai/overview)
+  [Grok Voice Agent API client guide](/voice-ai/x-ai-grok-voice-agent/overview)
 - Choose the Grok voice model with the optional `model` parameter in `XAI.createVoiceAgentAPIClient(...)`. The examples explicitly use `grok-voice-latest`; change `GROK_MODEL` if your xAI account should use another Voice Agent model.
   https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech
 
 ## Links
 
-- [xAI realtime TTS](/voice-ai/speech/grok-tts) — stream text into a call with a standalone TTS player.
-- [Microsoft-Grok-Grok TTS pipeline](/voice-ai/bring-your-own-llm/grok-full-cascade)
+- [xAI realtime TTS](/voice-ai/speech-guides/x-ai-realtime-tts) — stream text into a call with a standalone TTS player.
+- [Microsoft-Grok-Grok TTS pipeline](/voice-ai/bring-your-own-llm/responses-microsoft-grok-grok-tts)
 - Blog post: https://voximplant.com/blog/grok-voice-agent-api-now-available-in-voximplant
-- [Grok Voice Agent API client guide](/voice-ai/xai/overview)
-- [Grok VoxEngine module reference](/reference/voxengine/xai)
+- [Grok Voice Agent API client guide](/voice-ai/x-ai-grok-voice-agent/overview)
+- [Grok VoxEngine module reference](/api-reference/voxengine/xai)
 - xAI Grok Voice Agent API announcement: https://x.ai/blog/grok-voice-agent
 - xAI Voice Agent API docs: https://docs.x.ai/docs/guides/voice/agent
 - Example repository: https://github.com/voximplant/grok-voice-agent-example

@@ -1,0 +1,380 @@
+---
+title: "AudioFile"
+subtitle: "React Native SDK v1 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">AudioFile</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### initWithLocalFile [#initwithlocalfile]
+
+<a className="sdk-reference-permalink" href="#initwithlocalfile" aria-label="Copy link to initWithLocalFile" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">initWithLocalFile</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">name</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">type</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">usage</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioFileUsage](/api-reference/reactnative/voximplant/hardware/audiofileusage)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Initializes an AudioFile instance to play local audio file.On android, the audio file should be located in resources "raw" folder.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithlocalfile-parameter-name">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**name** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local audio file name
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithlocalfile-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local audio file type/format, for example ".mp3"
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="initwithlocalfile-parameter-usage">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**usage** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioFileUsage](/api-reference/reactnative/voximplant/hardware/audiofileusage)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file usage mode. ANDROID ONLY.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loadFile [#loadfile]
+
+<a className="sdk-reference-permalink" href="#loadfile" aria-label="Copy link to loadFile" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">loadFile</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">url</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">usage</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioFileUsage](/api-reference/reactnative/voximplant/hardware/audiofileusage)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Initializes an AudioFile to play a stream from a network.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loadfile-parameter-url">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**url** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+HTTP URL of the stream to play
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loadfile-parameter-usage">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**usage** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioFileUsage](/api-reference/reactnative/voximplant/hardware/audiofileusage)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio file usage mode. ANDROID ONLY.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### off [#off]
+
+<a className="sdk-reference-permalink" href="#off" aria-label="Copy link to off" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">off</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioFileEventTypes](/api-reference/reactnative/voximplant/hardware/audiofileeventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a handler for the specified AudioFile event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioFileEventTypes](/api-reference/reactnative/voximplant/hardware/audiofileeventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="off-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Handler function. If not specified, all handlers for the event are removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### on [#on]
+
+<a className="sdk-reference-permalink" href="#on" aria-label="Copy link to on" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">on</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventType</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioFileEventTypes](/api-reference/reactnative/voximplant/hardware/audiofileeventtypes)</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">event</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Function</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Registers a handler for the specified AudioFile event.
+One event can have more than one handler.
+Use the [AudioFile#off] method to delete a handler.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-eventtype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[AudioFileEventTypes](/api-reference/reactnative/voximplant/hardware/audiofileeventtypes)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="on-parameter-event">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**event** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Function</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### play [#play]
+
+<a className="sdk-reference-permalink" href="#play" aria-label="Copy link to play" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">play</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">looped</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioFileEventTypes.Started](/api-reference/reactnative/voximplant/hardware/audiofileeventtypes#started)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Starts playing the audio file repeatedly or once.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="play-parameter-looped">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**looped** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the audio file should be played repeatedly or once
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### releaseResources [#releaseresources]
+
+<a className="sdk-reference-permalink" href="#releaseresources" aria-label="Copy link to releaseResources" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">releaseResources</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Releases all resources allocated to play the audio file.Should be called even if the audio file has not been played.
+
+<div className="sdk-reference-member-title">
+
+### stop [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">stop</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[AudioFileEventTypes.Stopped](/api-reference/reactnative/voximplant/hardware/audiofileeventtypes#stopped)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Stops playing of the audio file.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### looped [#looped]
+
+<a className="sdk-reference-permalink" href="#looped" aria-label="Copy link to looped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">looped</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Whether the audio file should be played repeatedly or once.
+
+<div className="sdk-reference-member-title">
+
+### name [#name]
+
+<a className="sdk-reference-permalink" href="#name" aria-label="Copy link to name" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">name</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+Local audio file name.
+
+<div className="sdk-reference-member-title">
+
+### url [#url]
+
+<a className="sdk-reference-permalink" href="#url" aria-label="Copy link to url" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">url</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">null</span>
+
+</div>
+
+HTTP URL of the stream to play.

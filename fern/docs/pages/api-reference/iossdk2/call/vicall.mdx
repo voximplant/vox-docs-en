@@ -1,0 +1,839 @@
+---
+title: "VICall"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that may be used for call operations like answer, reject, hang up and mid-call operations like hold, start/stop video and others.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VICall
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### add(\_:) [#adddelegate]
+
+<a className="sdk-reference-permalink" href="#adddelegate" aria-label="Copy link to add(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;add(_&#160;delegate:&#160;<span className="sdk-reference-token-type">[VICallDelegate](/api-reference/iossdk2/call/vicalldelegate)</span>)
+
+</div>
+
+Adds a call delegate to handle the call events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="adddelegate-parameter-delegate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**delegate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICallDelegate](/api-reference/iossdk2/call/vicalldelegate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object registering as a delegate
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### answer(with:) [#answerwithsettings]
+
+<a className="sdk-reference-permalink" href="#answerwithsettings" aria-label="Copy link to answer(with:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;answer(with&#160;settings:&#160;<span className="sdk-reference-token-type">[VICallSettings](/api-reference/iossdk2/call/vicallsettings)</span>)
+
+</div>
+
+Answers an incoming call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="answerwithsettings-parameter-settings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**settings** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICallSettings](/api-reference/iossdk2/call/vicallsettings)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as the preferred video codec, custom data, extra headers etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### duration() [#duration]
+
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;duration()&#160;->&#160;<span className="sdk-reference-token-type">TimeInterval</span>
+
+</div>
+
+Gets a call's duration.
+
+<div className="sdk-reference-member-title">
+
+### hangup(withHeaders:) [#hangupwithheaders]
+
+<a className="sdk-reference-permalink" href="#hangupwithheaders" aria-label="Copy link to hangup(withHeaders:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;hangup(withHeaders&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Terminates a call. Call should be either established or dialing.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangupwithheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with the message. Names must begin with "X-" to be processed by the SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### issueLevel(forType:) [#issuelevelfortype]
+
+<a className="sdk-reference-permalink" href="#issuelevelfortype" aria-label="Copy link to issueLevel(forType:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;issueLevel(forType&#160;type:&#160;<span className="sdk-reference-token-type">[VIQualityIssueType](/api-reference/iossdk2/call/viqualityissuetype)</span>)&#160;->&#160;<span className="sdk-reference-token-type">[VIQualityIssueLevel](/api-reference/iossdk2/call/viqualityissuelevel)</span>
+
+</div>
+
+Gets the current level of the specific quality issue.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="issuelevelfortype-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIQualityIssueType](/api-reference/iossdk2/call/viqualityissuetype)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Quality issue type
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### qualityIssues() [#qualityissues]
+
+<a className="sdk-reference-permalink" href="#qualityissues" aria-label="Copy link to qualityIssues()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;qualityIssues()&#160;->&#160;\[<span className="sdk-reference-token-type">[VIQualityIssueType](/api-reference/iossdk2/call/viqualityissuetype)</span>\]
+
+</div>
+
+Gets all quality issues types.
+
+<div className="sdk-reference-member-title">
+
+### reject(with:headers:) [#rejectwithmodeheaders]
+
+<a className="sdk-reference-permalink" href="#rejectwithmodeheaders" aria-label="Copy link to reject(with:headers:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;reject(with&#160;mode:&#160;<span className="sdk-reference-token-type">[VIRejectMode](/api-reference/iossdk2/call/virejectmode)</span>,&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Rejects an incoming call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="rejectwithmodeheaders-parameter-mode">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mode** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRejectMode](/api-reference/iossdk2/call/virejectmode)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call rejection mode
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="rejectwithmodeheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with the message. Names must begin with "X-" to be processed by the SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### remove(\_:) [#removedelegate]
+
+<a className="sdk-reference-permalink" href="#removedelegate" aria-label="Copy link to remove(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;remove(_&#160;delegate:&#160;<span className="sdk-reference-token-type">[VICallDelegate](/api-reference/iossdk2/call/vicalldelegate)</span>)
+
+</div>
+
+Removes the previously added delegate.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removedelegate-parameter-delegate">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**delegate** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICallDelegate](/api-reference/iossdk2/call/vicalldelegate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Previously added delegate
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendDTMF(\_:) [#senddtmf]
+
+<a className="sdk-reference-permalink" href="#senddtmf" aria-label="Copy link to sendDTMF(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;sendDTMF(_&#160;dtmf:&#160;<span className="sdk-reference-token-type">String</span>)&#160;->&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Sends a DTMF within a call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="senddtmf-parameter-dtmf">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**dtmf** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+DTMFs
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo(\_:mimeType:headers:) [#sendinfomimetypeheaders]
+
+<a className="sdk-reference-permalink" href="#sendinfomimetypeheaders" aria-label="Copy link to sendInfo(_:mimeType:headers:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;sendInfo(_&#160;body:&#160;<span className="sdk-reference-token-type">String</span>,&#160;mimeType:&#160;<span className="sdk-reference-token-type">String</span>,&#160;headers:&#160;\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?)
+
+</div>
+
+Sends an INFO message within a call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfomimetypeheaders-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom string data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfomimetypeheaders-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfomimetypeheaders-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">\[<span className="sdk-reference-token-type">AnyHashable</span>&#160;:&#160;<span className="sdk-reference-token-type">Any</span>\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with the message. Names must begin with "X-" to be processed by the SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage(\_:) [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;sendMessage(_&#160;message:&#160;<span className="sdk-reference-token-type">String</span>)
+
+</div>
+
+Sends a message within a call.
+
+Implemented atop of SIP INFO for communication between the call endpoint and the Voximplant Cloud.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-message">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**message** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setHold(\_:completion:) [#setholdcompletion]
+
+<a className="sdk-reference-permalink" href="#setholdcompletion" aria-label="Copy link to setHold(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;setHold(_&#160;hold:&#160;<span className="sdk-reference-token-type">Bool</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Holds or unholds a call.
+
+Hold functionality is not supported in conference calls. In case of a conference call it returns [VICallError.Code.incorrectOperation](/api-reference/iossdk2/call/vicallerrorcode#vicallerrorcodeincorrectoperation) via the completion block.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setholdcompletion-parameter-hold">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**hold** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Bool</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to hold or unhold the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setholdcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setSendVideo(\_:completion:) [#setsendvideocompletion]
+
+<a className="sdk-reference-permalink" href="#setsendvideocompletion" aria-label="Copy link to setSendVideo(_:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;setSendVideo(_&#160;video:&#160;<span className="sdk-reference-token-type">Bool</span>,&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Starts or stops sending video to the call.
+
+Starting the version 2.34.3 the API behaves the same way for conference and video calls.
+
+For the version 2.34.2 and below for the conference video call mutes or un-mutes sending video (video stream
+in the 'muted' state still consumes a small bandwidth).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setsendvideocompletion-parameter-video">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**video** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Bool</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to send the video to the call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setsendvideocompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### start() [#start]
+
+<a className="sdk-reference-permalink" href="#start" aria-label="Copy link to start()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;start()
+
+</div>
+
+Starts an outgoing call.
+
+<div className="sdk-reference-member-title">
+
+### startInAppScreenSharing(\_:) [#startinappscreensharing]
+
+<a className="sdk-reference-permalink" href="#startinappscreensharing" aria-label="Copy link to startInAppScreenSharing(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;startInAppScreenSharing(_&#160;completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Starts in-app screen sharing.
+
+Note that before recording actually starts, the user may be prompted with UI to confirm recording.
+Captures screen only inside the application. Simulator is not supported.
+
+Use [VICall.setSendVideo(_:completion:)](/api-reference/iossdk2/call/vicall#setsendvideocompletion) method with "sendVideo" parameter "YES" value to return to the default capture mode (camera or custom camera mode).
+Use [VICall.setSendVideo(_:completion:)](/api-reference/iossdk2/call/vicall#setsendvideocompletion) method with "sendVideo" parameter "NO" value to stop screen capturing.
+
+Video of the screen is sent in HD quality (720p).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startinappscreensharing-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of the operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startReceiveVideo(completion:) [#startreceivevideowithcompletion]
+
+<a className="sdk-reference-permalink" href="#startreceivevideowithcompletion" aria-label="Copy link to startReceiveVideo(completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;startReceiveVideo(completion:&#160;<span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?)
+
+</div>
+
+Starts receiving video if receiving video has not been enabled before. Stopping receiving video during the call is not supported.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startreceivevideowithcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VICompletionBlock](/api-reference/iossdk2/client/vicompletionblock)</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion block to handle the result of operation
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### callId [#callid]
+
+<a className="sdk-reference-permalink" href="#callid" aria-label="Copy link to callId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;callId:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Call's ID.
+
+<div className="sdk-reference-member-title">
+
+### callKitUUID [#callkituuid]
+
+<a className="sdk-reference-permalink" href="#callkituuid" aria-label="Copy link to callKitUUID" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;callKitUUID:&#160;<span className="sdk-reference-token-type">UUID</span>?
+
+</div>
+
+CallKit UUID that may be used to match an incoming call with a push notification received before.
+
+Always nil for outgoing calls on VICall instance creation.
+
+For outgoing calls it is recommended to set [CXStartCallAction.callUUID](https://developer.apple.com/documentation/callkit/cxstartcallaction) value to this property on handling CXStartCallAction
+
+<div className="sdk-reference-member-title">
+
+### endpoints [#endpoints]
+
+<a className="sdk-reference-permalink" href="#endpoints" aria-label="Copy link to endpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;endpoints:&#160;\[<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Array of the endpoints associated with a call.
+
+<div className="sdk-reference-member-title">
+
+### localVideoStreams [#localvideostreams]
+
+<a className="sdk-reference-permalink" href="#localvideostreams" aria-label="Copy link to localVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;localVideoStreams:&#160;\[<span className="sdk-reference-token-type">[VIVideoStream](/api-reference/iossdk2/call/vivideostream)</span>\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Local video streams associated with the call.
+
+<div className="sdk-reference-member-title">
+
+### qualityIssueDelegate [#qualityissuedelegate]
+
+<a className="sdk-reference-permalink" href="#qualityissuedelegate" aria-label="Copy link to qualityIssueDelegate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">weak</span>&#160;<span className="sdk-reference-token-keyword">var</span>&#160;qualityIssueDelegate:&#160;<span className="sdk-reference-token-type">[VIQualityIssueDelegate](/api-reference/iossdk2/call/viqualityissuedelegate)</span>?
+
+</div>
+
+Sets [VIQualityIssueDelegate](/api-reference/iossdk2/call/viqualityissuedelegate) to monitor issues that affect the call quality.
+
+<div className="sdk-reference-member-title">
+
+### sendAudio [#sendaudio]
+
+<a className="sdk-reference-permalink" href="#sendaudio" aria-label="Copy link to sendAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;sendAudio:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether to transfer audio from the microphone into a call.
+
+Setting this property enables or disables audio transfer.
+
+<div className="sdk-reference-member-title">
+
+### isVideoEnabled [#videoenabled]
+
+<a className="sdk-reference-permalink" href="#videoenabled" aria-label="Copy link to isVideoEnabled" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;isVideoEnabled:&#160;<span className="sdk-reference-token-type">Bool</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Whether video is enabled in a call.
+
+<div className="sdk-reference-member-title">
+
+### videoSource [#videosource]
+
+<a className="sdk-reference-permalink" href="#videosource" aria-label="Copy link to videoSource" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;videoSource:&#160;<span className="sdk-reference-token-type">[VIVideoSource](/api-reference/iossdk2/hardware/vivideosource)</span>?
+
+</div>
+
+Video source currently used in the call.
+
+Default value:
+- nil for audio calls,
+- [VICameraManager.shared()](/api-reference/iossdk2/hardware/vicameramanager#sharedcameramanager) is used for video calls.
+
+Must be set before using [VICall.start()](/api-reference/iossdk2/call/vicall#start) and [VICall.answer(with:)](/api-reference/iossdk2/call/vicall#answerwithsettings) if needed.

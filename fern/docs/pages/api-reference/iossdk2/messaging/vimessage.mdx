@@ -1,0 +1,258 @@
+---
+title: "VIMessage"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that represents a message within a conversation.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIMessage
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### remove(completion:) [#remove]
+
+<a className="sdk-reference-permalink" href="#remove" aria-label="Copy link to remove(completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;remove(completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>&gt;?)
+
+</div>
+
+Removes the message from the conversation.
+
+The participant that calls this method should have:
+- the [VIConversationParticipant.canRemoveMessages](/api-reference/iossdk2/messaging/viconversationparticipant#canremovemessages) permission
+to remove its own messages
+- the [VIConversationParticipant.canRemoveAllMessages](/api-reference/iossdk2/messaging/viconversationparticipant#canremoveallmessages) permission
+to remove other participants' messages
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent)
+in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didRemoveMessage:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidremovemessage)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about the message removing via
+the [VIMessengerDelegate.messenger(_:didRemoveMessage:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidremovemessage) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="remove-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### update(\_:payload:completion:) [#updatepayloadcompletion]
+
+<a className="sdk-reference-permalink" href="#updatepayloadcompletion" aria-label="Copy link to update(_:payload:completion:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;update(_&#160;text:&#160;<span className="sdk-reference-token-type">String</span>?,&#160;payload:&#160;\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]?,&#160;completion:&#160;<span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>&gt;?)
+
+</div>
+
+Sends text and payload changes to the cloud.
+
+The participant that calls this method should have:
+- the [VIConversationParticipant.canEditMessages](/api-reference/iossdk2/messaging/viconversationparticipant#caneditmessages) permission
+to update its own messages
+- the [VIConversationParticipant.canEditAllMessages](/api-reference/iossdk2/messaging/viconversationparticipant#caneditallmessages) permission
+to update other participants' messages
+
+To get the method call result use one of the following options:
+1. Specify the completion parameter to consume the results with
+[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent) or [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent) in case of success/error accordingly.
+2. Implement the [VIMessengerDelegate.messenger(_:didEditMessage:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditmessage)
+and [VIMessengerDelegate.messenger(_:didReceiveError:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdidreceiveerror) events.
+
+Other parties of the conversation (online participants and logged in clients)
+can be informed about the message updating via
+the [VIMessengerDelegate.messenger(_:didEditMessage:)](/api-reference/iossdk2/messaging/vimessengerdelegate#messengerdideditmessage) event.
+
+To be informed about the message updating while being offline, participants can
+subscribe to the [VIMessengerNotification.editMessage](/api-reference/iossdk2/messaging/vimessengernotification#vimessengernotificationeditmessage) messenger push notification.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatepayloadcompletion-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span>?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New text of this message, maximum 5000 characters.
+If nil, message text is not updated
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatepayloadcompletion-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type">\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+New payload of this message. If nil, message payload is not updated
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatepayloadcompletion-parameter-completion">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completion** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion)</span>&lt;<span className="sdk-reference-token-type">[VIMessageEvent](/api-reference/iossdk2/messaging/vimessageevent)</span>&gt;?</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Completion handler to get the result or nil
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### conversation [#conversation]
+
+<a className="sdk-reference-permalink" href="#conversation" aria-label="Copy link to conversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;conversation:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+UUID of the conversation this message belongs to.
+
+The message can belong to the one conversation only.
+
+<div className="sdk-reference-member-title">
+
+### payload [#payload]
+
+<a className="sdk-reference-permalink" href="#payload" aria-label="Copy link to payload" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;payload:&#160;\[\[<span className="sdk-reference-token-type">String</span>&#160;:&#160;<span className="sdk-reference-token-type">NSObject</span>\]\]&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Array of payload objects associated with the message.
+
+<div className="sdk-reference-member-title">
+
+### sequence [#sequence]
+
+<a className="sdk-reference-permalink" href="#sequence" aria-label="Copy link to sequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;sequence:&#160;<span className="sdk-reference-token-type">Int64</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Message sequence number in the conversation.
+
+<div className="sdk-reference-member-title">
+
+### text [#text]
+
+<a className="sdk-reference-permalink" href="#text" aria-label="Copy link to text" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;text:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Text of the message.
+
+<div className="sdk-reference-member-title">
+
+### uuid [#uuid]
+
+<a className="sdk-reference-permalink" href="#uuid" aria-label="Copy link to uuid" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;uuid:&#160;<span className="sdk-reference-token-type">String</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Universally unique identifier (UUID) of the message.

@@ -1,0 +1,194 @@
+---
+title: "VIUser"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Interface that represents user information.
+Voximplant users are created via the Voximplant control panel or HTTP API.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIUser
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="conversationList" />
+
+<div className="sdk-reference-member-title">
+
+### conversationList [#conversationlist]
+
+<a className="sdk-reference-permalink" href="#conversationlist" aria-label="Copy link to conversationList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;String&gt;?</span>&#160;conversationList
+
+</div>
+
+List of UUIDs of the conversations that the user currently belongs to.
+
+Note that if the method is called not for the current user, the result is null.
+
+<a className="sdk-reference-anchor" id="customData" />
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Map&lt;String, dynamic&gt;</span>&#160;customData
+
+</div>
+
+Specified user's public custom data available to all users.
+
+A custom data can be set via the [VIMessenger.editUser](/api-reference/fluttersdk/messaging/vimessenger#edituser) method.
+
+<a className="sdk-reference-anchor" id="displayName" />
+
+<div className="sdk-reference-member-title">
+
+### displayName [#displayname]
+
+<a className="sdk-reference-permalink" href="#displayname" aria-label="Copy link to displayName" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;displayName
+
+</div>
+
+User's display name which is specified during user creation via the Voximplant control panel or HTTP API.
+
+Display name is available to all users.
+
+<a className="sdk-reference-anchor" id="imId" />
+
+<div className="sdk-reference-member-title">
+
+### imId [#imid]
+
+<a className="sdk-reference-permalink" href="#imid" aria-label="Copy link to imId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">int</span>&#160;imId
+
+</div>
+
+IM unique id that is used to identify users in events and specify in user-related methods.
+
+<a className="sdk-reference-anchor" id="isDeleted" />
+
+<div className="sdk-reference-member-title">
+
+### isDeleted [#isdeleted]
+
+<a className="sdk-reference-permalink" href="#isdeleted" aria-label="Copy link to isDeleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;isDeleted
+
+</div>
+
+Whether the user is deleted or not.
+
+<a className="sdk-reference-anchor" id="leaveConversationList" />
+
+<div className="sdk-reference-member-title">
+
+### leaveConversationList [#leaveconversationlist]
+
+<a className="sdk-reference-permalink" href="#leaveconversationlist" aria-label="Copy link to leaveConversationList" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;String&gt;?</span>&#160;leaveConversationList
+
+</div>
+
+List of UUIDs for the conversations that:
+
+- the user belonged to, but currently is not participating in
+- are not removed
+- Note that if the method is called not for the current user, the result is null.
+
+<div className="sdk-reference-member-title">
+
+### name [#name]
+
+<a className="sdk-reference-permalink" href="#name" aria-label="Copy link to name" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;name
+
+</div>
+
+Voximplant user identifier, for example 'username@appname.accname'.
+
+<div className="sdk-reference-member-title">
+
+### notifications [#notifications]
+
+<a className="sdk-reference-permalink" href="#notifications" aria-label="Copy link to notifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">List&lt;[VIMessengerNotification](/api-reference/fluttersdk/messaging/vimessengernotification)&gt;?</span>&#160;notifications
+
+</div>
+
+List of messenger notifications that the current user is subscribed to.
+
+Note that if the method is called not for the current user, the result is null
+
+<a className="sdk-reference-anchor" id="privateCustomData" />
+
+<div className="sdk-reference-member-title">
+
+### privateCustomData [#privatecustomdata]
+
+<a className="sdk-reference-permalink" href="#privatecustomdata" aria-label="Copy link to privateCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">Map&lt;String, dynamic&gt;?</span>&#160;privateCustomData
+
+</div>
+
+Private custom data available only to the current user.

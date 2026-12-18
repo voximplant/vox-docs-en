@@ -1,0 +1,172 @@
+---
+title: "Message"
+subtitle: "Web SDK v4 API reference"
+---
+
+Describes single message. Received via the [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) or [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) events and used to serialize or edit the message.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Message</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### remove [#remove]
+
+<a className="sdk-reference-permalink" href="#remove" aria-label="Copy link to remove" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">remove</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[RemoveMessageEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/removemessageevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Remove the message from the conversation.
+Triggers the [MessengerEvents.RemoveMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#removemessage) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.RemoveMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#removemessage) event and provide a handler consuming an object with the [EventHandlers.RemoveMessageEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/removemessageevent) interface as a parameter.
+Remember that [MessengerEvents.RemoveMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#removemessage) may be triggered by another user, so check the 'initiator' field.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.RemoveMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#removemessage) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if
+- the current user cannot remove own messages (see [ConversationParticipant.canRemove](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canremove) and [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)),
+- the current user cannot remove other partisipants' messages (see [ConversationParticipant.canRemoveAll](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canremoveall) and [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)).
+
+<div className="sdk-reference-member-title">
+
+### toCache [#tocache]
+
+<a className="sdk-reference-permalink" href="#tocache" aria-label="Copy link to toCache" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">toCache</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SerializedMessage](/api-reference/websdk4/voximplant/messaging/serializedmessage)</span>
+
+</div>
+
+Serialize the message so it can be stored (e.g. in IndexedDB) and later restored via the [Messenger2.createMessageFromCache] method
+
+<div className="sdk-reference-member-title">
+
+### update [#update]
+
+<a className="sdk-reference-permalink" href="#update" aria-label="Copy link to update" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">update</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditMessageEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editmessageevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Send text and payload changes to the cloud.
+Triggers the [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) event and provide a handler consuming an object with the [EventHandlers.EditMessageEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editmessageevent) interface as a parameter.
+Remember that [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) may be triggered by another user, so check the 'initiator' field.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if
+- the current user cannot edit own messages (see [ConversationParticipant.canEdit](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canedit) and [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)),
+- the current user cannot edit other partisipants' messages (see [ConversationParticipant.canEditAll](/api-reference/websdk4/voximplant/messaging/conversationparticipant#caneditall) and [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)).
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### conversation [#conversation]
+
+<a className="sdk-reference-permalink" href="#conversation" aria-label="Copy link to conversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">conversation</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The UUID of the conversation this message belongs to.
+
+<div className="sdk-reference-member-title">
+
+### payload [#payload]
+
+<a className="sdk-reference-permalink" href="#payload" aria-label="Copy link to payload" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">payload</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Object</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>
+
+</div>
+
+Array of payload objects associated with the message.
+Setting this property does not send changes to the cloud.
+Use the [Message.update](/api-reference/websdk4/voximplant/messaging/message#update) method to send all the changes at once.
+
+<div className="sdk-reference-member-title">
+
+### sender [#sender]
+
+<a className="sdk-reference-permalink" href="#sender" aria-label="Copy link to sender" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">sender</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+The id of the user who sent this message (see [ConversationParticipant.userId](/api-reference/websdk4/voximplant/messaging/conversationparticipant#userid)).
+
+<div className="sdk-reference-member-title">
+
+### text [#text]
+
+<a className="sdk-reference-permalink" href="#text" aria-label="Copy link to text" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">text</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Message text.
+Setting this property does not send changes to the cloud.
+Use the [Message.update](/api-reference/websdk4/voximplant/messaging/message#update) method to send all the changes at once.
+
+<div className="sdk-reference-member-title">
+
+### uuid [#uuid]
+
+<a className="sdk-reference-permalink" href="#uuid" aria-label="Copy link to uuid" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">uuid</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The universally unique identifier (UUID) of the message. Can be used on client side for housekeeping.

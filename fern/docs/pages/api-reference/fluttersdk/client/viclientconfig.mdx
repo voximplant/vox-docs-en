@@ -1,0 +1,256 @@
+---
+title: "VIClientConfig"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Configuration information for a [VIClient](/api-reference/fluttersdk/client/viclient) instance.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIClientConfig
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<a className="sdk-reference-anchor" id="VIClientConfig" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#constructor]
+
+<a className="sdk-reference-permalink" href="#constructor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+VIClientConfig(&#123;<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">String?</span>&#160;bundleId,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;enableDebugLogging&#160;=&#160;false,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;enableLogcatLogging&#160;=&#160;true,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VIRequestAudioFocusMode](/api-reference/fluttersdk/client/virequestaudiofocusmode)</span>&#160;audioFocusMode&#160;=&#160;VIRequestAudioFocusMode.onCallStart,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">[VILogLevel](/api-reference/fluttersdk/client/viloglevel)</span>&#160;logLevel&#160;=&#160;VILogLevel.info,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">bool</span>&#160;forceRelayTraffic&#160;=&#160;false<br />&#125;)
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-bundleid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**bundleId** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-enabledebuglogging">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enableDebugLogging** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-enablelogcatlogging">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**enableLogcatLogging** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-audiofocusmode">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioFocusMode** <span className="sdk-reference-field-type">[VIRequestAudioFocusMode](/api-reference/fluttersdk/client/virequestaudiofocusmode)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-loglevel">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**logLevel** <span className="sdk-reference-field-type">[VILogLevel](/api-reference/fluttersdk/client/viloglevel)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="constructor-parameter-forcerelaytraffic">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**forceRelayTraffic** <span className="sdk-reference-field-type">bool</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="audioFocusMode" />
+
+<div className="sdk-reference-member-title">
+
+### audioFocusMode [#audiofocusmode]
+
+<a className="sdk-reference-permalink" href="#audiofocusmode" aria-label="Copy link to audioFocusMode" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIRequestAudioFocusMode](/api-reference/fluttersdk/client/virequestaudiofocusmode)</span>&#160;audioFocusMode
+
+</div>
+
+Specifies when the audio focus request is performed: when a call is started
+or established.
+
+The default value is [onCallStart](/api-reference/fluttersdk/client/virequestaudiofocusmode#oncallstart).
+
+If the application plays some audio, it may result in audio interruptions.
+To avoid this behavior, this option should be set to
+[onCallConnected](/api-reference/fluttersdk/client/virequestaudiofocusmode#oncallconnected) and application's audio should
+be stopped/paused on [VICallAudioStarted](/api-reference/fluttersdk/call/vicallaudiostarted) callback.
+
+<a className="sdk-reference-anchor" id="bundleId" />
+
+<div className="sdk-reference-member-title">
+
+### bundleId [#bundleid]
+
+<a className="sdk-reference-permalink" href="#bundleid" aria-label="Copy link to bundleId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String?</span>&#160;bundleId
+
+</div>
+
+Application bundle id.
+
+Set this only if you are going to send push notification across
+several Android or several iOS apps within a single Voximplant application.
+
+<a className="sdk-reference-anchor" id="enableDebugLogging" />
+
+<div className="sdk-reference-member-title">
+
+### enableDebugLogging [#enabledebuglogging]
+
+<a className="sdk-reference-permalink" href="#enabledebuglogging" aria-label="Copy link to enableDebugLogging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;enableDebugLogging
+
+</div>
+
+Whether to enable debug logging on Android. The default value is false.
+
+<a className="sdk-reference-anchor" id="enableLogcatLogging" />
+
+<div className="sdk-reference-member-title">
+
+### enableLogcatLogging [#enablelogcatlogging]
+
+<a className="sdk-reference-permalink" href="#enablelogcatlogging" aria-label="Copy link to enableLogcatLogging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;enableLogcatLogging
+
+</div>
+
+Whether to enables log output to logcat on Android. The default value is true.
+
+<a className="sdk-reference-anchor" id="forceRelayTraffic" />
+
+<div className="sdk-reference-member-title">
+
+### forceRelayTraffic [#forcerelaytraffic]
+
+<a className="sdk-reference-permalink" href="#forcerelaytraffic" aria-label="Copy link to forceRelayTraffic" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">bool</span>&#160;forceRelayTraffic
+
+</div>
+
+Whether to force traffic to go through TURN servers. The default value is false.
+
+<a className="sdk-reference-anchor" id="logLevel" />
+
+<div className="sdk-reference-member-title">
+
+### logLevel [#loglevel]
+
+<a className="sdk-reference-permalink" href="#loglevel" aria-label="Copy link to logLevel" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VILogLevel](/api-reference/fluttersdk/client/viloglevel)</span>&#160;logLevel
+
+</div>
+
+Specifies the log level on iOS.

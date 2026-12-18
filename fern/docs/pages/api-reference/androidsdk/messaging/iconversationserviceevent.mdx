@@ -1,0 +1,52 @@
+---
+title: "IConversationServiceEvent"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents messenger events such as typing, isRead.
+
+Extends [IMessengerEvent](/api-reference/androidsdk/messaging/imessengerevent) which provides service information
+(IM user's ID, action, event type).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IConversationServiceEvent
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### getConversationUUID [#getconversationuuid]
+
+<a className="sdk-reference-permalink" href="#getconversationuuid" aria-label="Copy link to getConversationUUID" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getConversationUUID</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the conversation UUID associated with this event.
+
+<div className="sdk-reference-member-title">
+
+### getSequence [#getsequence]
+
+<a className="sdk-reference-permalink" href="#getsequence" aria-label="Copy link to getSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">getSequence</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the sequence number of the event that has been marked as read by the user initiated this event.
+Only available for [MessengerEventType.IS_READ](/api-reference/androidsdk/messaging/messengereventtype#is_read).

@@ -1,0 +1,816 @@
+---
+title: "Conversation"
+subtitle: "Web SDK v4 API reference"
+---
+
+Class that represents a conversation. A Conversation instance is returned by the [Messenger.createConversation](/api-reference/websdk4/voximplant/messaging/messenger#createconversation) and [Messenger.createConversationFromCache](/api-reference/websdk4/voximplant/messaging/messenger#createconversationfromcache) methods.
+Provides methods to send messages, manage participants, receive conversation events history etc.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">Conversation</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addParticipants [#addparticipants]
+
+<a className="sdk-reference-permalink" href="#addparticipants" aria-label="Copy link to addParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">addParticipants</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">participants</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Add new participants to the conversation. Duplicated users are ignored.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if
+- at least one user does not exist or already belongs to the conversation,
+- at least one participant is not a user of the main Voximplant developer account or its child accounts,
+- the current user cannot manage other participants (see [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants) and [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)),
+- the conversation is direct (see [Conversation.direct](/api-reference/websdk4/voximplant/messaging/conversation#direct)).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### editParticipants [#editparticipants]
+
+<a className="sdk-reference-permalink" href="#editparticipants" aria-label="Copy link to editParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">editParticipants</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">participants</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Change permissions for conversation participants. Duplicated users are ignored.
+This method does not add or remove participants. Use the [Conversation.addParticipants](/api-reference/websdk4/voximplant/messaging/conversation#addparticipants) and [Conversation.removeParticipants](/api-reference/websdk4/voximplant/messaging/conversation#removeparticipants) methods instead.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the current user cannot manage other participants (see [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants)).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="editparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### markAsRead [#markasread]
+
+<a className="sdk-reference-permalink" href="#markasread" aria-label="Copy link to markAsRead" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">markAsRead</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">seq</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[ReadEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/readevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Mark the event which has the specified sequence as read.
+This affects the current participant's [ConversationParticipant.lastRead](/api-reference/websdk4/voximplant/messaging/conversationparticipant#lastread) property and can be used to display unread messages.
+Triggers the [MessengerEvents.Read](/api-reference/websdk4/voximplant/messaging/messengerevents#read) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.Read](/api-reference/websdk4/voximplant/messaging/messengerevents#read) event and provide a handler consuming an object with the [EventHandlers.ReadEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/readevent) interface as a parameter.
+Remember that [MessengerEvents.Read](/api-reference/websdk4/voximplant/messaging/messengerevents#read) may be triggered by another user, so check the 'initiator' field.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.Read](/api-reference/websdk4/voximplant/messaging/messengerevents#read) event to handle events from other parties.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="markasread-parameter-seq">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**seq** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeParticipants [#removeparticipants]
+
+<a className="sdk-reference-permalink" href="#removeparticipants" aria-label="Copy link to removeParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeParticipants</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">participants</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Remove participants from the conversation. Duplicated users are ignored.
+Will fail if any user does not exist.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if:
+- the current user cannot manage other participants (see [ConversationParticipant.canManageParticipants](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canmanageparticipants)),
+- the conversation is direct (see [Conversation.direct](/api-reference/websdk4/voximplant/messaging/conversation#direct)),
+- at least one user does not exist or already removed to the conversation,
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removeparticipants-parameter-participants">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**participants** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### retransmitEvents [#retransmitevents]
+
+<a className="sdk-reference-permalink" href="#retransmitevents" aria-label="Copy link to retransmitEvents" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">retransmitEvents</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventsFrom</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">eventsTo</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Request events in the specified sequence range to be sent from the cloud to this client.
+Only [MessengerEvents.CreateConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#createconversation), [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation), [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) and [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) events can be retransmitted; any other events cannot.
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the last conversation event sequence received from the cloud and last event sequence saved locally (if any).
+If the current user quits an uber conversation (see [Conversation.uberConversation](/api-reference/websdk4/voximplant/messaging/conversation#uberconversation)), messages that has been posted during the user's absence are not retransmitted later.
+The maximum number for requested events per method call is 100.
+Triggers multiple [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) events (for each retransmitted event).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) event and provide a handler consuming an object with the [EventHandlers.RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent) interface as a parameter.
+- Handle the returned promise (recommended).
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if  more than 100 events are requested.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmitevents-parameter-eventsfrom">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventsFrom** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+First event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmitevents-parameter-eventsto">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventsTo** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Last event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### retransmitEventsFrom [#retransmiteventsfrom]
+
+<a className="sdk-reference-permalink" href="#retransmiteventsfrom" aria-label="Copy link to retransmitEventsFrom" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">retransmitEventsFrom</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventsFrom</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">count</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Request a number of events starting with the specified sequence to be sent from the cloud to this client.
+Only [MessengerEvents.CreateConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#createconversation), [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation), [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) and [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) events can be retransmitted; any other events cannot.
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the last conversation event sequence received from the cloud and last event sequence saved locally (if any).
+If the current user quits an uber conversation (see [Conversation.uberConversation](/api-reference/websdk4/voximplant/messaging/conversation#uberconversation)), messages that has been posted during the user's absence are not retransmitted later.
+The maximum number for requested events per method call is 100.
+Triggers multiple [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) events (for each retransmitted event).
+The result contains maximum available events for the current user even if it is less than the specified count value. To get the method call result use one of the following options:
+- Subscribe to the [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) event and provide a handler consuming an object with the [EventHandlers.RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent) interface as a parameter.
+- Handle the returned promise (recommended).
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if  more than 100 events are requested.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfrom-parameter-eventsfrom">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventsFrom** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+First event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsfrom-parameter-count">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**count** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number of events
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### retransmitEventsTo [#retransmiteventsto]
+
+<a className="sdk-reference-permalink" href="#retransmiteventsto" aria-label="Copy link to retransmitEventsTo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">retransmitEventsTo</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">eventsTo</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">count</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Requests a number of events up to the specified sequence to be sent from the cloud to this client.
+Only [MessengerEvents.CreateConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#createconversation), [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation), [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) and [MessengerEvents.EditMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#editmessage) events can be retransmitted; any other events cannot.
+The method is used to get history or missed events in case of network disconnect.
+Client should use this method to request all events based on the last conversation event sequence received from the cloud and last event sequence saved locally (if any).
+If the current user quits an uber conversation (see [Conversation.uberConversation](/api-reference/websdk4/voximplant/messaging/conversation#uberconversation)), messages that has been posted during the user's absence are not retransmitted later.
+The maximum number for requested events per method call is 100.
+Triggers multiple [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) events (for each retransmitted event).
+The result contains maximum available events for the current user even if it is less than the specified count value. To get the method call result use one of the following options:
+- Subscribe to the [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) event and provide a handler consuming an object with the [EventHandlers.RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent) interface as a parameter.
+- Handle the returned promise (recommended).
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if  more than 100 events are requested.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsto-parameter-eventsto">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**eventsTo** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Last event in sequence range, inclusive
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="retransmiteventsto-parameter-count">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**count** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Number of events
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">sendMessage</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">text</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">payload</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Object</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[SendMessageEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/sendmessageevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Send a message to the conversation.
+Triggers the [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) event and provide a handler consuming an object with the [EventHandlers.SendMessageEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/sendmessageevent) interface as a parameter.
+Remember that [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) may be triggered by another user, so check the 'initiator' field.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.SendMessage](/api-reference/websdk4/voximplant/messaging/messengerevents#sendmessage) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the current user does not have write permissions see [ConversationParticipant.canWrite](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canwrite) and [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-payload">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**payload** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Object</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom payload; can be an array of any objects, but not primitive types
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setCustomData [#setcustomdata]
+
+<a className="sdk-reference-permalink" href="#setcustomdata" aria-label="Copy link to setCustomData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setCustomData</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">customData</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">any</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Set new custom data for the conversation.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event.
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the current user is not an owner of the conversation (see [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner))
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setcustomdata-parameter-customdata">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**customData** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">any</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setPublicJoin [#setpublicjoin]
+
+<a className="sdk-reference-permalink" href="#setpublicjoin" aria-label="Copy link to setPublicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setPublicJoin</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">publicJoin</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Set the public join flag and send changes to the server.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event.
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the current user is not an owner of the conversation (see [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner))
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setpublicjoin-parameter-publicjoin">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**publicJoin** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setTitle [#settitle]
+
+<a className="sdk-reference-permalink" href="#settitle" aria-label="Copy link to setTitle" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">setTitle</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">title</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Set a new title for the current conversation.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event.
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the current user is not an owner of the conversation (see [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner))
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="settitle-parameter-title">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**title** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### toCache [#tocache]
+
+<a className="sdk-reference-permalink" href="#tocache" aria-label="Copy link to toCache" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">toCache</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[SerializedConversation](/api-reference/websdk4/voximplant/messaging/serializedconversation)</span>
+
+</div>
+
+Serialize the conversation so it can be stored (e.g. in IndexedDB) and restored later via the [Messenger.createConversationFromCache](/api-reference/websdk4/voximplant/messaging/messenger#createconversationfromcache) method.
+
+<div className="sdk-reference-member-title">
+
+### typing [#typing]
+
+<a className="sdk-reference-permalink" href="#typing" aria-label="Copy link to typing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">typing</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[TypingEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/typingevent)</span><span className="sdk-reference-token-punctuation">,</span><span className="sdk-reference-token-keyword">false</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Inform the cloud that the user is typing some text.
+The minimum interval between the two method calls should be 10 seconds.
+Triggers the [MessengerEvents.Typing](/api-reference/websdk4/voximplant/messaging/messengerevents#typing) event for all parties of the conversation (online participants and logged in clients).
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.Typing](/api-reference/websdk4/voximplant/messaging/messengerevents#typing) event and provide a handler consuming an object with the [EventHandlers.TypingEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/typingevent) interface as a parameter.
+Remember that [MessengerEvents.Typing](/api-reference/websdk4/voximplant/messaging/messengerevents#typing) may be triggered by another user, so check the 'initiator' field.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.Typing](/api-reference/websdk4/voximplant/messaging/messengerevents#typing) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the method is called within 10s since the last call.
+Calls within 10s interval from the last call are discarded.
+
+<div className="sdk-reference-member-title">
+
+### update [#update]
+
+<a className="sdk-reference-permalink" href="#update" aria-label="Copy link to update" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">update</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Send changes made via modifying conversation properties ([Conversation.title](/api-reference/websdk4/voximplant/messaging/conversation#title), [Conversation.publicJoin](/api-reference/websdk4/voximplant/messaging/conversation#publicjoin) and [Conversation.customData](/api-reference/websdk4/voximplant/messaging/conversation#customdata)) to the cloud.
+Triggers the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event.
+To get the result, use one of these options:
+- Subscribe to the [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event and provide a handler consuming an object with the [EventHandlers.EditConversationEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/editconversationevent) interface as a parameter.
+Remember that [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) may be triggered by another user and as a result of a number of other methods. So check 'messengerAction' and 'initiator' fields.
+- Handle the returned promise. Though you still need to listen to [MessengerEvents.EditConversation](/api-reference/websdk4/voximplant/messaging/messengerevents#editconversation) event to handle events from other parties.
+Rejects to a [Messaging.MessengerError](/api-reference/websdk4/voximplant/messaging/messengererror) if the current user is not an owner of the conversation (see [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner))
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### createdAt [#createdat]
+
+<a className="sdk-reference-permalink" href="#createdat" aria-label="Copy link to createdAt" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">createdAt</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+UNIX timestamp (seconds) that specifies the time the conversation has been created.
+
+<div className="sdk-reference-member-title">
+
+### customData [#customdata]
+
+<a className="sdk-reference-permalink" href="#customdata" aria-label="Copy link to customData" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">customData</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">any</span>
+
+</div>
+
+Any JavaScript structure with custom data, up to 5Kb.
+Note that setting this property does not send changes to the cloud.
+Use the [Conversation.update](/api-reference/websdk4/voximplant/messaging/conversation#update) method to send all changes at once or [Conversation.setCustomData](/api-reference/websdk4/voximplant/messaging/conversation#setcustomdata) to update just the custom data.
+
+<div className="sdk-reference-member-title">
+
+### direct [#direct]
+
+<a className="sdk-reference-permalink" href="#direct" aria-label="Copy link to direct" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">direct</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+A direct conversation includes only 2 participants. There cannot be more than 1 direct conversation between the same 2 users.
+If one of these users tries to create a new direct conversation with the same participant via [Messenger.createConversation](/api-reference/websdk4/voximplant/messaging/messenger#createconversation), the method returns the existing direct conversation.
+A direct conversation cannot be uber and/or public.
+
+<div className="sdk-reference-member-title">
+
+### lastSeq [#lastseq]
+
+<a className="sdk-reference-permalink" href="#lastseq" aria-label="Copy link to lastSeq" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">lastSeq</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">any</span>
+
+</div>
+
+The sequence of the last event in the conversation.
+
+<div className="sdk-reference-member-title">
+
+### lastUpdate [#lastupdate]
+
+<a className="sdk-reference-permalink" href="#lastupdate" aria-label="Copy link to lastUpdate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">lastUpdate</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">any</span>
+
+</div>
+
+UNIX timestamp (seconds) that specifies the time of the last event in the conversation.
+
+<div className="sdk-reference-member-title">
+
+### participants [#participants]
+
+<a className="sdk-reference-permalink" href="#participants" aria-label="Copy link to participants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">participants</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ConversationParticipant](/api-reference/websdk4/voximplant/messaging/conversationparticipant)</span><span className="sdk-reference-token-punctuation">\[</span><span className="sdk-reference-token-punctuation">\]</span>
+
+</div>
+
+The list of conversation participants alongside with their rights.
+The default permissions for all participants are: write / edit / remove their own messages (see [ConversationParticipant.canWrite](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canwrite), [ConversationParticipant.canEdit](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canedit) and [ConversationParticipant.canRemove](/api-reference/websdk4/voximplant/messaging/conversationparticipant#canremove)).
+The creator of the conversation is an owner by default.
+An owner of the conversation (see [ConversationParticipant.isOwner](/api-reference/websdk4/voximplant/messaging/conversationparticipant#isowner)):
+- can write messages
+- can edit and remove own and other participants' messages
+- can manage conversation participants
+
+<div className="sdk-reference-member-title">
+
+### publicJoin [#publicjoin]
+
+<a className="sdk-reference-permalink" href="#publicjoin" aria-label="Copy link to publicJoin" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">publicJoin</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+If true, anyone can join the conversation by UUID.
+A public conversation cannot be direct.
+Note that setting this property does not send changes to the cloud. Use the [Conversation.update](/api-reference/websdk4/voximplant/messaging/conversation#update) method to send all changes at once or [Conversation.setPublicJoin](/api-reference/websdk4/voximplant/messaging/conversation#setpublicjoin) to update only the public join property.
+
+<div className="sdk-reference-member-title">
+
+### title [#title]
+
+<a className="sdk-reference-permalink" href="#title" aria-label="Copy link to title" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">title</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The conversation title.
+Note that setting this property does not send changes to the server. Use the [Conversation.update](/api-reference/websdk4/voximplant/messaging/conversation#update) method to send all the changes at once or [Conversation.setTitle](/api-reference/websdk4/voximplant/messaging/conversation#settitle) to update only the title.
+
+<div className="sdk-reference-member-title">
+
+### uberConversation [#uberconversation]
+
+<a className="sdk-reference-permalink" href="#uberconversation" aria-label="Copy link to uberConversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">uberConversation</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">boolean</span>
+
+</div>
+
+Users in a uber conversation are not able to retrieve messages that have been posted to the conversation after they quit or before they joined.
+A uber conversation cannot be direct.
+
+<div className="sdk-reference-member-title">
+
+### uuid [#uuid]
+
+<a className="sdk-reference-permalink" href="#uuid" aria-label="Copy link to uuid" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">uuid</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+The universally unique identifier (UUID) of the conversation.

@@ -1,0 +1,256 @@
+---
+title: "IVideoStream"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that represents a local or remote video stream.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IVideoStream
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addVideoRenderer [#addvideorenderer]
+
+<a className="sdk-reference-permalink" href="#addvideorenderer" aria-label="Copy link to addVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">addVideoRenderer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">VideoSink</span>&#160;<span className="sdk-reference-token-param">videoRenderer</span>, [RenderScaleType](/api-reference/androidsdk/call/renderscaletype)&#160;<span className="sdk-reference-token-param">scaleType</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Adds a new video renderer to the video stream.
+
+It is recommended to use SurfaceViewRenderer for the most of cases.
+
+The render view can be associated with only one video stream in a call. If it is assigned to multiple streams, it is associated with the last one.
+
+In case of a custom implementation of com.voximplant.webrtc.VideoSink interface:
+
+- Implementations should call frame.retain() if they need to hold a reference to the frame after
+   VideoSink.onFrame(VideoFrame) returns. Each call to retain() should be followed by a call to frame.release()
+   when the reference is no longer needed.
+- See [ClientConfig](/api-reference/androidsdk/client/clientconfig) parameters to set up video frame format
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-videorenderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoRenderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">VideoSink</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+com.voximplant.webrtc.SurfaceViewRenderer or a custom implementation of com.voximplant.webrtc.VideoSink
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer-parameter-scaletype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**scaleType** <span className="sdk-reference-field-type">[RenderScaleType](/api-reference/androidsdk/call/renderscaletype)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+scaling type for a new video renderer
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### addVideoRenderer [#addvideorenderer_2]
+
+<a className="sdk-reference-permalink" href="#addvideorenderer_2" aria-label="Copy link to addVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">addVideoRenderer</span><span className="sdk-reference-token-punctuation">(</span><br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">VideoSink</span>&#160;<span className="sdk-reference-token-param">videoRenderer</span>,<br />&#160;&#160;&#160;&#160;[RenderScaleType](/api-reference/androidsdk/call/renderscaletype)&#160;<span className="sdk-reference-token-param">scaleType</span>,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">RendererCommon.RendererEvents</span>&#160;<span className="sdk-reference-token-param">rendererEventsListener</span><br /><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Adds a new video renderer to the video stream.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer_2-parameter-videorenderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoRenderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">VideoSink</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+com.voximplant.webrtc.SurfaceViewRenderer or a custom implementation of com.voximplant.webrtc.VideoSink
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer_2-parameter-scaletype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**scaleType** <span className="sdk-reference-field-type">[RenderScaleType](/api-reference/androidsdk/call/renderscaletype)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+scaling type for a new video renderer
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideorenderer_2-parameter-renderereventslistener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**rendererEventsListener** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">RendererCommon.RendererEvents</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Listener to handle the first frame rendered and frame resolution changed events.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### getVideoRenderers [#getvideorenderers]
+
+<a className="sdk-reference-permalink" href="#getvideorenderers" aria-label="Copy link to getVideoRenderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">List&lt;VideoSink&gt;</span>&#160;<span className="sdk-reference-token-member">getVideoRenderers</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Returns the video renderers currently attached to this stream.
+
+The returned list is unmodifiable. The renderers appear in the order they have been added.
+The list is empty if this stream is closed.
+
+<div className="sdk-reference-member-title">
+
+### getVideoStreamId [#getvideostreamid]
+
+<a className="sdk-reference-permalink" href="#getvideostreamid" aria-label="Copy link to getVideoStreamId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">getVideoStreamId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the video stream ID.
+
+<div className="sdk-reference-member-title">
+
+### getVideoStreamType [#getvideostreamtype]
+
+<a className="sdk-reference-permalink" href="#getvideostreamtype" aria-label="Copy link to getVideoStreamType" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[VideoStreamType](/api-reference/androidsdk/call/videostreamtype)&#160;<span className="sdk-reference-token-member">getVideoStreamType</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the video stream type.
+
+<div className="sdk-reference-member-title">
+
+### removeVideoRenderer [#removevideorenderer]
+
+<a className="sdk-reference-permalink" href="#removevideorenderer" aria-label="Copy link to removeVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">removeVideoRenderer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">VideoSink</span>&#160;<span className="sdk-reference-token-param">videoRenderer</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Removes a previously added video renderer.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removevideorenderer-parameter-videorenderer">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoRenderer** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">VideoSink</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+com.voximplant.webrtc.SurfaceViewRenderer or a custom implementation of com.voximplant.webrtc.VideoSink
+
+</div>
+
+</div>

@@ -1,10 +1,7 @@
 ---
-title: Overview
+title: Cartesia Line Agents overview
 subtitle: Cartesia Line Agents in VoxEngine
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 ## Benefits
@@ -39,7 +36,9 @@ Video link: [Cartesia Line Agents demo](https://www.youtube.com/watch?v=5tg83Xl2
 
 ## Architecture
 
-![Cartesia Line Agents architecture](../../../assets/diagrams/cartesia-line-agent-architecture.jpg)
+<div className="themed-figure">
+  <img src="../../../assets/diagrams/cartesia-line-agent-architecture.jpg" alt="Cartesia Line Agents architecture" />
+</div>
 
 ## Prerequisites
 - Create a Cartesia Line Agent in the [Cartesia Voice Agents portal](https://play.cartesia.ai/agents).
@@ -54,20 +53,20 @@ Video link: [Cartesia Line Agents demo](https://www.youtube.com/watch?v=5tg83Xl2
 - **Barge-in and turn-taking**: interruption behavior between caller/callee and the agent is managed by the Line Agent runtime; no additional VAD or turn-taking configuration is required in VoxEngine.
 - **Telephony tools for Voximplant-controlled routing**: Line built-ins like `end_call` and `transfer_call` are designed for Line-native calling flows. For Voximplant-owned flows (warm transfer, SIP handoff, post-call survey), define passthrough tools in Line that signal VoxEngine out-of-band, then execute the telephony action in VoxEngine.
 
-The [Function calling example](/voice-ai/cartesia/function-calling) demonstrates how to use the HTTP callback pattern for Line → VoxEngine control.
-See the [Cartesia module API reference](/reference/voxengine/cartesia) for all methods and events.
+The [Function calling example](/voice-ai/cartesia-line-agents/function-calling) demonstrates how to use the HTTP callback pattern for Line → VoxEngine control.
+See the [Cartesia module API reference](/api-reference/voxengine/cartesia) for all methods and events.
 
 ## Examples
 
-- [Example: Answering an incoming call](/voice-ai/cartesia/inbound)
-- [Example: Placing an outgoing call](/voice-ai/cartesia/outbound)
-- [Example: Function calling](/voice-ai/cartesia/function-calling)
+- [Example: Answering an incoming call](/voice-ai/cartesia-line-agents/incoming-call)
+- [Example: Placing an outgoing call](/voice-ai/cartesia-line-agents/outgoing-call)
+- [Example: Function calling](/voice-ai/cartesia-line-agents/function-calling)
 
 ## Links
 
 ### Voximplant
 - Cartesia Line Agents client product page: https://voximplant.com/products/cartesia-agents-client
-- [Cartesia module API reference](/reference/voxengine/cartesia)
+- [Cartesia module API reference](/api-reference/voxengine/cartesia)
 - Voice AI product overview: https://voximplant.ai/
 
 ### Cartesia

@@ -1,0 +1,485 @@
+---
+title: "VIEndpointDelegate"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Delegate that may be used to handle the endpoint events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">protocol</span>&#160;VIEndpointDelegate
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### didDetectVoiceActivityStart(\_:) [#diddetectvoiceactivitystart]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#diddetectvoiceactivitystart" aria-label="Copy link to didDetectVoiceActivityStart(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;didDetectVoiceActivityStart(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>)
+
+</div>
+
+Triggered when a voice activity of the endpoint is detected in a conference call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="diddetectvoiceactivitystart-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### didDetectVoiceActivityStop(\_:) [#diddetectvoiceactivitystop]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#diddetectvoiceactivitystop" aria-label="Copy link to didDetectVoiceActivityStop(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;didDetectVoiceActivityStop(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>)
+
+</div>
+
+Triggered when a voice activity of the endpoint is stopped in a conference call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="diddetectvoiceactivitystop-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### endpoint(\_:didAddRemoteVideoStream:) [#endpointdidaddremotevideostream]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#endpointdidaddremotevideostream" aria-label="Copy link to endpoint(_:didAddRemoteVideoStream:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;endpoint(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>,&#160;didAddRemoteVideoStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span>)
+
+</div>
+
+Triggered after an endpoint has added a video stream to a call.
+
+Triggered always on the main thread, even if delegateQueue (set in [VIClient(delegateQueue:)](/api-reference/iossdk2/client/viclient#initwithdelegatequeue)) is not the main thread.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidaddremotevideostream-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidaddremotevideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream added to a call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### endpointDidRemove(\_:) [#endpointdidremove]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#endpointdidremove" aria-label="Copy link to endpointDidRemove(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;endpointDidRemove(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>)
+
+</div>
+
+Triggered after the endpoint is removed from a call. Event is not triggered on the call end.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidremove-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that has been removed from a call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### endpoint(\_:didRemoveRemoteVideoStream:) [#endpointdidremoveremotevideostream]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#endpointdidremoveremotevideostream" aria-label="Copy link to endpoint(_:didRemoveRemoteVideoStream:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;endpoint(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>,&#160;didRemoveRemoteVideoStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span>)
+
+</div>
+
+Triggered after endpoint removed video stream from a call.
+
+Triggered always on the main thread, even if delegateQueue (set in [VIClient(delegateQueue:)](/api-reference/iossdk2/client/viclient#initwithdelegatequeue)) is not the main thread.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidremoveremotevideostream-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidremoveremotevideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream removed from a call
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### endpoint(\_:didStartReceivingVideoStream:) [#endpointdidstartreceivingvideostream]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#endpointdidstartreceivingvideostream" aria-label="Copy link to endpoint(_:didStartReceivingVideoStream:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;endpoint(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>,&#160;didStartReceivingVideoStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span>)
+
+</div>
+
+Triggered when receiving video on a remote video stream is started after previously being stopped. Available only for the conference calls.
+
+The event is triggered if:
+1. [VIRemoteVideoStream.startReceiving(completion:)](/api-reference/iossdk2/call/viremotevideostream#startreceiving) has been called and the request has been processed successfully.
+2. A network issue that caused the Voximplant Cloud to stop receiving video of the remote video stream is gone.
+
+The event is not triggered if the endpoint client has started sending video via the [VICall.setSendVideo(_:completion:)](/api-reference/iossdk2/call/vicall#setsendvideocompletion) API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidstartreceivingvideostream-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidstartreceivingvideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream where receiving video is started
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### endpoint(\_:didStopReceivingVideoStream:reason:) [#endpointdidstopreceivingvideostreamreason]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#endpointdidstopreceivingvideostreamreason" aria-label="Copy link to endpoint(_:didStopReceivingVideoStream:reason:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;endpoint(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>,&#160;didStopReceivingVideoStream&#160;videoStream:&#160;<span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span>,&#160;reason:&#160;<span className="sdk-reference-token-type">[VIVideoStreamReceiveStopReason](/api-reference/iossdk2/call/vivideostreamreceivestopreason)</span>)
+
+</div>
+
+Triggered when receiving video on a remote video stream is stopped. Available only for the conference calls.
+
+Receiving video on a remote video stream can be stopped due to:
+1. [VIRemoteVideoStream.stopReceiving(completion:)](/api-reference/iossdk2/call/viremotevideostream#stopreceiving) has been called and the request has been processed successfully. In this case the value of the "reason" parameter is [VIVideoStreamReceiveStopReason.manual](/api-reference/iossdk2/call/vivideostreamreceivestopreason#vivideostreamreceivestopreasonmanual)
+2. Voximplant Cloud has detected a network issue on the client and automatically stopped the video. In this case the value of the "reason" parameter is [VIVideoStreamReceiveStopReason.automatic](/api-reference/iossdk2/call/vivideostreamreceivestopreason#vivideostreamreceivestopreasonautomatic)
+
+If the receiving video is disabled automatically, it may be automatically enabled as soon as the network condition on the device is good and there is enough bandwidth to receive the video on this remote video stream.
+In this case [VIEndpointDelegate.endpoint(_:didStartReceivingVideoStream:)](/api-reference/iossdk2/call/viendpointdelegate#endpointdidstartreceivingvideostream) event is invoked.
+
+The event is not triggered if the endpoint client has stopped sending video via the [VICall.setSendVideo(_:completion:)](/api-reference/iossdk2/call/vicall#setsendvideocompletion) API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidstopreceivingvideostreamreason-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint that triggered this event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidstopreceivingvideostreamreason-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIRemoteVideoStream](/api-reference/iossdk2/call/viremotevideostream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Remote video stream where receiving video is stopped
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointdidstopreceivingvideostreamreason-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIVideoStreamReceiveStopReason](/api-reference/iossdk2/call/vivideostreamreceivestopreason)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Reason for the event, such as receiving video is disabled by the client or automatically
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### endpointInfoDidUpdate(\_:) [#endpointinfodidupdate]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#endpointinfodidupdate" aria-label="Copy link to endpointInfoDidUpdate(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;endpointInfoDidUpdate(_&#160;endpoint:&#160;<span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span>)
+
+</div>
+
+Triggered when endpoint information such as display name, user name and sip uri is updated.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointinfodidupdate-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIEndpoint](/api-reference/iossdk2/call/viendpoint)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Endpoint which information is updated
+
+</div>
+
+</div>

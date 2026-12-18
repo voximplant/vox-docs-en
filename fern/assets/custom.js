@@ -179,6 +179,34 @@
     });
   }
 
+  // Preserve inherited fragments on retired author-page redirects.
+  var legacySections = {
+    "/platform/getting-started": ["buy-a-phone-number", "create-a-routing-rule", "create-a-scenario", "create-an-application", "create-users"],
+    "/voice-ai/overview": ["direct-agent-and-real-time-connectors"],
+    "/voice-ai/getting-started": ["pipeline-architectures"]
+  };
+
+  function openLegacySection() {
+    if (window.location.hash) return;
+    var allowed = legacySections[window.location.pathname.replace(/\/$/, "")];
+    if (!allowed) return;
+    var url = new URL(window.location.href);
+    var values = url.searchParams.getAll("legacy-section");
+    if (values.length !== 1 || allowed.indexOf(values[0]) === -1) return;
+    var target = document.getElementById(values[0]);
+    if (!target) return;
+    url.hash = values[0];
+    window.history.replaceState(window.history.state, "", url.href);
+    target.scrollIntoView({ block: "start" });
+    scheduleOpenAccordionForHash();
+  }
+
+  function scheduleLegacySection() {
+    [0, 100, 300, 700, 1500, 2500].forEach(function (delay) {
+      window.setTimeout(openLegacySection, delay);
+    });
+  }
+
   function installVoxEngineTocHandler() {
     document.addEventListener("click", function (event) {
       var anchor = event.target.closest("a[href*='#']");
@@ -190,6 +218,9 @@
 
   function initHashHandlers() {
     window.addEventListener("hashchange", scheduleOpenAccordionForHash);
+    document.addEventListener("astro:page-load", scheduleLegacySection);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scheduleLegacySection);
+    else scheduleLegacySection();
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", scheduleOpenAccordionForHash);

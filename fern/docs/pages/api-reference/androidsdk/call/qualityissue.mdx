@@ -1,0 +1,156 @@
+---
+title: "QualityIssue"
+subtitle: "Android SDK v2 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">enum</span> QualityIssue
+
+</div>
+
+## Values
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CODEC_MISMATCH [#codec_mismatch]
+
+<a className="sdk-reference-permalink" href="#codec_mismatch" aria-label="Copy link to CODEC_MISMATCH" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that local video is encoded by a codec different from the specified one.
+See [IQualityIssueListener.onCodecMismatch(ICall, QualityIssueLevel, String)](/api-reference/androidsdk/call/iqualityissuelistener#oncodecmismatch) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### HIGH_MEDIA_LATENCY [#high_media_latency]
+
+<a className="sdk-reference-permalink" href="#high_media_latency" aria-label="Copy link to HIGH_MEDIA_LATENCY" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that a network-based media latency is detected in the call.
+See [IQualityIssueListener.onHighMediaLatency(ICall, QualityIssueLevel, double)](/api-reference/androidsdk/call/iqualityissuelistener#onhighmedialatency) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ICE_DISCONNECTED [#ice_disconnected]
+
+<a className="sdk-reference-permalink" href="#ice_disconnected" aria-label="Copy link to ICE_DISCONNECTED" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that ICE connection is switched to the "disconnected" state during the call.
+See [IQualityIssueListener.onIceDisconnected(ICall, QualityIssueLevel)](/api-reference/androidsdk/call/iqualityissuelistener#onicedisconnected) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### LOCAL_VIDEO_DEGRADATION [#local_video_degradation]
+
+<a className="sdk-reference-permalink" href="#local_video_degradation" aria-label="Copy link to LOCAL_VIDEO_DEGRADATION" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that the video resolution sent to the endpoint is lower than a captured video resolution.
+See [IQualityIssueListener.onLocalVideoDegradation(ICall, QualityIssueLevel, int, int, int, int)](/api-reference/androidsdk/call/iqualityissuelistener#onlocalvideodegradation)
+for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### NO_AUDIO_RECEIVE [#no_audio_receive]
+
+<a className="sdk-reference-permalink" href="#no_audio_receive" aria-label="Copy link to NO_AUDIO_RECEIVE" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that no audio received on one or more [IRemoteAudioStream](/api-reference/androidsdk/call/iremoteaudiostream).
+
+The issue level obtained from [ICall.getCurrentQualityIssues()](/api-reference/androidsdk/call/icall#getcurrentqualityissues) may be:
+1. [QualityIssueLevel.NONE](/api-reference/androidsdk/call/qualityissuelevel#none) that indicates that audio is receiving on all remote audio streams.
+2. [QualityIssueLevel.CRITICAL](/api-reference/androidsdk/call/qualityissuelevel#critical) that indicates a problem with audio receive
+on at least one remote audio stream.
+
+See [IQualityIssueListener.onNoAudioReceive(ICall, QualityIssueLevel, IRemoteAudioStream, IEndpoint)](/api-reference/androidsdk/call/iqualityissuelistener#onnoaudioreceive)
+for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### NO_AUDIO_SIGNAL [#no_audio_signal]
+
+<a className="sdk-reference-permalink" href="#no_audio_signal" aria-label="Copy link to NO_AUDIO_SIGNAL" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that no audio is captured by the microphone.
+See [IQualityIssueListener.onNoAudioSignal(ICall, QualityIssueLevel)](/api-reference/androidsdk/call/iqualityissuelistener#onnoaudiosignal) for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### NO_VIDEO_RECEIVE [#no_video_receive]
+
+<a className="sdk-reference-permalink" href="#no_video_receive" aria-label="Copy link to NO_VIDEO_RECEIVE" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates that no video received on one or more [IRemoteVideoStream](/api-reference/androidsdk/call/iremotevideostream).
+
+The issue level obtained from [ICall.getCurrentQualityIssues()](/api-reference/androidsdk/call/icall#getcurrentqualityissues) may be:
+1. [QualityIssueLevel.NONE](/api-reference/androidsdk/call/qualityissuelevel#none) that indicates that video is receiving on all remote video
+streams according to their configuration.
+2. [QualityIssueLevel.CRITICAL](/api-reference/androidsdk/call/qualityissuelevel#critical) that indicates a problem with video receive
+on at least one remote video stream.
+
+See [IQualityIssueListener.onNoVideoReceive(ICall, QualityIssueLevel, IRemoteVideoStream, IEndpoint)](/api-reference/androidsdk/call/iqualityissuelistener#onnovideoreceive)
+for details.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### PACKET_LOSS [#packet_loss]
+
+<a className="sdk-reference-permalink" href="#packet_loss" aria-label="Copy link to PACKET_LOSS" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Indicates packet loss for last 2.5 seconds.
+See [IQualityIssueListener.onPacketLoss(ICall, QualityIssueLevel, double)](/api-reference/androidsdk/call/iqualityissuelistener#onpacketloss) for details.
+
+</div>

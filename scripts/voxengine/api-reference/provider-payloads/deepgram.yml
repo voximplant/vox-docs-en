@@ -1,0 +1,229 @@
+source:
+  provider: deepgram
+  updated: 2026-05-07
+  sourceUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+providerPayloads:
+  Deepgram.VoiceAgent.PromptUpdated:
+    partnerEvent: PromptUpdated
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1PromptUpdated
+    description: Receive prompt update from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1PromptUpdated
+    fields:
+      - name: type
+        type: '"PromptUpdated"'
+        optional: false
+        description: Message type identifier for prompt update confirmation
+    example:
+      type: PromptUpdated
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.SpeakUpdated:
+    partnerEvent: SpeakUpdated
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1SpeakUpdated
+    description: Receive speak update from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1SpeakUpdated
+    fields:
+      - name: type
+        type: '"SpeakUpdated"'
+        optional: false
+        description: Message type identifier for speak update confirmation
+    example:
+      type: SpeakUpdated
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.Welcome:
+    partnerEvent: Welcome
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1Welcome
+    description: Receive welcome message from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1Welcome
+      - request_id
+    fields:
+      - name: type
+        type: '"Welcome"'
+        optional: false
+        description: Message type identifier for welcome message
+      - name: request_id
+        type: string
+        optional: false
+        description: Unique identifier for the request
+    example:
+      type: Welcome
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.SettingsApplied:
+    partnerEvent: SettingsApplied
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1SettingsApplied
+    description: Receive settings applied message from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1SettingsApplied
+    fields:
+      - name: type
+        type: '"SettingsApplied"'
+        optional: false
+        description: Message type identifier for settings applied confirmation
+    example:
+      type: SettingsApplied
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.ConversationText:
+    partnerEvent: ConversationText
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1ConversationText
+    description: Receive conversation text from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1ConversationText
+      - role
+      - content
+      - languages_hinted
+    fields:
+      - name: type
+        type: '"ConversationText"'
+        optional: false
+        description: Message type identifier for conversation text
+      - name: role
+        type: unknown
+        optional: false
+        description: Identifies who spoke the statement
+      - name: content
+        type: string
+        optional: false
+        description: The actual statement that was spoken
+      - name: languages_hinted
+        type: string[]
+        optional: true
+        description: The language hints that were active at the time of the turn. Only present on user-role messages when the
+          listen model is flux-general-multi. Optional.
+      - name: languages
+        type: string[]
+        optional: true
+        description: Languages detected in the user's speech, sorted by word count (descending). Only present on user-role
+          messages when the listen model is flux-general-multi. Optional.
+    example:
+      type: ConversationText
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.UserStartedSpeaking:
+    partnerEvent: UserStartedSpeaking
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1UserStartedSpeaking
+    description: Receive user started speaking message from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1UserStartedSpeaking
+    fields:
+      - name: type
+        type: '"UserStartedSpeaking"'
+        optional: false
+        description: Message type identifier indicating that the user has begun speaking
+    example:
+      type: UserStartedSpeaking
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.AgentThinking:
+    partnerEvent: AgentThinking
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1AgentThinking
+    description: Receive agent thinking message from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1AgentThinking
+      - content
+    fields:
+      - name: type
+        type: '"AgentThinking"'
+        optional: false
+        description: Message type identifier for agent thinking
+      - name: content
+        type: string
+        optional: false
+        description: The text of the agent's thought process
+    example:
+      type: AgentThinking
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.FunctionCallRequest:
+    partnerEvent: FunctionCallRequest
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1FunctionCallRequest
+    description: Receive function call request from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1FunctionCallRequest
+      - functions
+    fields:
+      - name: type
+        type: '"FunctionCallRequest"'
+        optional: false
+        description: Message type identifier for function call requests
+      - name: functions
+        type: unknown[]
+        optional: false
+        description: Array of functions to be called
+    example:
+      type: FunctionCallRequest
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.AgentAudioDone:
+    partnerEvent: AgentAudioDone
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1AgentAudioDone
+    description: Receive agent audio done message from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1AgentAudioDone
+    fields:
+      - name: type
+        type: '"AgentAudioDone"'
+        optional: false
+        description: Message type identifier indicating the agent has finished sending audio
+    example:
+      type: AgentAudioDone
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.Error:
+    partnerEvent: Error
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1Error
+    description: Receive error response from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1Error
+      - description
+      - code
+    fields:
+      - name: type
+        type: unknown
+        optional: false
+        description: Message type identifier for error responses
+      - name: description
+        type: string
+        optional: false
+        description: A description of what went wrong
+      - name: code
+        type: string
+        optional: false
+        description: Error code identifying the type of error
+    example:
+      type: Error
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.Warning:
+    partnerEvent: Warning
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1Warning
+    description: Receive warning messages from Deepgram's Voice Agent API
+    sourceChecks:
+      - AgentV1Warning
+      - description
+      - code
+    fields:
+      - name: type
+        type: unknown
+        optional: false
+        description: Message type identifier for warnings
+      - name: description
+        type: string
+        optional: false
+        description: Description of the warning
+      - name: code
+        type: string
+        optional: false
+        description: Warning code identifier
+    example:
+      type: Warning
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml
+  Deepgram.VoiceAgent.History:
+    partnerEvent: History
+    docsUrl: https://developers.deepgram.com/reference/voice-agent/voice-agent#receive.AgentV1History
+    description: Receive a conversation history message from Deepgram's Voice Agent API. Each message is either a
+      conversation text (with role and content) or a function call record (with function_calls array).
+    sourceChecks:
+      - AgentV1History
+    fields:
+      - name: type
+        type: string
+        description: Event type identifier.
+    example:
+      type: History
+    sourceCheckUrl: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/main/asyncapi.yml

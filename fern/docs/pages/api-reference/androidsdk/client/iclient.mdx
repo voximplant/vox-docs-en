@@ -1,0 +1,880 @@
+---
+title: "IClient"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to connect and login to the Voximplant cloud, and make and receive audio and video calls.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IClient
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### call [#call]
+
+<a className="sdk-reference-permalink" href="#call" aria-label="Copy link to call" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-member">call</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">number</span>, [CallSettings](/api-reference/androidsdk/call/callsettings)&#160;<span className="sdk-reference-token-param">callSettings</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Creates a new call instance. Call should be then started.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="call-parameter-number">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**number** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+SIP URI, username or phone number to make call to. Actual routing is then performed by VoxEngine scenario
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="call-parameter-callsettings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callSettings** <span className="sdk-reference-field-type">[CallSettings](/api-reference/androidsdk/call/callsettings)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### callConference [#callconference]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-since">Since 2.6.0</span></span>
+<a className="sdk-reference-permalink" href="#callconference" aria-label="Copy link to callConference" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ICall](/api-reference/androidsdk/call/icall)&#160;<span className="sdk-reference-token-member">callConference</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">number</span>, [CallSettings](/api-reference/androidsdk/call/callsettings)&#160;<span className="sdk-reference-token-param">callSettings</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Creates a call to a dedicated conference without proxy session.
+For details see [the video conferencing guide](https://voximplant.com/docs/guides/conferences/howto)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callconference-parameter-number">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**number** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+The number to call. For SIP compatibility reasons it should be a non-empty string even if the number itself is not used by a Voximplant cloud scenario.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callconference-parameter-callsettings">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callSettings** <span className="sdk-reference-field-type">[CallSettings](/api-reference/androidsdk/call/callsettings)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call settings with additional call parameters, such as preferred video codec, custom data, extra headers etc.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### connect [#connect]
+
+<a className="sdk-reference-permalink" href="#connect" aria-label="Copy link to connect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">connect</span><span className="sdk-reference-token-punctuation">(</span>[Node](/api-reference/androidsdk/client/node)&#160;<span className="sdk-reference-token-param">node</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Connects to the Voximplant cloud.
+Connectivity check is disabled.
+
+**Throws**
+
+IllegalArgumentException If node is null.
+
+IllegalStateException If the connection is currently establishing or already established. Use [IClient.getClientState()](/api-reference/androidsdk/client/iclient#getclientstate) to check the current state (since 2.3.2).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connect-parameter-node">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**node** <span className="sdk-reference-field-type">[Node](/api-reference/androidsdk/client/node)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Node the Voximplant account belongs to (since 2.39.0). Find more information about [Node](/api-reference/androidsdk/client/node) in the [getting started guide](/sdk/android/getting-started#connect-and-log-in).
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### connect [#connect_2]
+
+<a className="sdk-reference-permalink" href="#connect_2" aria-label="Copy link to connect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">connect</span><span className="sdk-reference-token-punctuation">(</span>[Node](/api-reference/androidsdk/client/node)&#160;<span className="sdk-reference-token-param">node</span>, <span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">connectivityCheck</span>, <span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;<span className="sdk-reference-token-param">gateways</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Connects to the Voximplant cloud with additional configuration.
+
+**Throws**
+
+IllegalArgumentException If node is null.
+
+IllegalStateException If the connection is currently establishing or already established. Use [IClient.getClientState()](/api-reference/androidsdk/client/iclient#getclientstate) to check the current state (since 2.3.2).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connect_2-parameter-node">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**node** <span className="sdk-reference-field-type">[Node](/api-reference/androidsdk/client/node)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Node the Voximplant account belongs to (since 2.39.0). Find more information about [Node](/api-reference/androidsdk/client/node) in the [getting started guide](/sdk/android/getting-started#connect-and-log-in).
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connect_2-parameter-connectivitycheck">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**connectivityCheck** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Checks whether UDP traffic flows correctly between device and the Voximplant cloud. This check reduces connection speed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connect_2-parameter-gateways">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**gateways** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">List&lt;String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+List of server names of particular media gateways for connection
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### disconnect [#disconnect]
+
+<a className="sdk-reference-permalink" href="#disconnect" aria-label="Copy link to disconnect" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">disconnect</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Closes connection to the Voximplant cloud.
+
+<div className="sdk-reference-member-title">
+
+### getClientState [#getclientstate]
+
+<a className="sdk-reference-permalink" href="#getclientstate" aria-label="Copy link to getClientState" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+[ClientState](/api-reference/androidsdk/client/clientstate)&#160;<span className="sdk-reference-token-member">getClientState</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets the current client state.
+
+<div className="sdk-reference-member-title">
+
+### getSupportedVideoCodecs [#getsupportedvideocodecs]
+
+<a className="sdk-reference-permalink" href="#getsupportedvideocodecs" aria-label="Copy link to getSupportedVideoCodecs" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">List&lt;String&gt;</span>&#160;<span className="sdk-reference-token-member">getSupportedVideoCodecs</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Gets all video codecs supported on this device.
+
+<div className="sdk-reference-member-title">
+
+### handlePushNotification [#handlepushnotification]
+
+<a className="sdk-reference-permalink" href="#handlepushnotification" aria-label="Copy link to handlePushNotification" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">handlePushNotification</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span>&#160;<span className="sdk-reference-token-param">notification</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Handles an incoming push notification.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="handlepushnotification-parameter-notification">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**notification** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Map&lt;String, String&gt;</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Incoming push notification that comes from FirebaseMessagingService.onMessageReceived(RemoteMessage remoteMessage)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### login [#login]
+
+<a className="sdk-reference-permalink" href="#login" aria-label="Copy link to login" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">login</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">user</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">password</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Logs in to the specified Voximplant application with a password.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="login-parameter-password">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**password** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+User password
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginWithAccessToken [#loginwithaccesstoken]
+
+<a className="sdk-reference-permalink" href="#loginwithaccesstoken" aria-label="Copy link to loginWithAccessToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">loginWithAccessToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">user</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">accessToken</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Performs a login via the specified username and the access token that has been obtained in the [IClientLoginListener.onLoginSuccessful(String, AuthParams)](/api-reference/androidsdk/client/iclientloginlistener#onloginsuccessful) callback before.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithaccesstoken-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithaccesstoken-parameter-accesstoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**accessToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Access token that has been obtained in onLoginSuccessful callback
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### loginWithOneTimeKey [#loginwithonetimekey]
+
+<a className="sdk-reference-permalink" href="#loginwithonetimekey" aria-label="Copy link to loginWithOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">loginWithOneTimeKey</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">user</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">hash</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Performs a login via one-time key that has been generated before.
+
+Check [this article](https://voximplant.com/docs/guides/sdk/authorization-onetimekey) for details.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithonetimekey-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="loginwithonetimekey-parameter-hash">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**hash** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Hash that has been generated via the following formula: `MD5(oneTimeKey+"|"+MD5(user+":voximplant.com:"+password))`
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### refreshToken [#refreshtoken]
+
+<a className="sdk-reference-permalink" href="#refreshtoken" aria-label="Copy link to refreshToken" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">refreshToken</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">user</span>, <span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">refreshToken</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Performs a login tokens refresh required for login via access token.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtoken-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="refreshtoken-parameter-refreshtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**refreshToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Refresh token that has been obtained in onLoginSuccessful callback
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### registerForPushNotifications [#registerforpushnotifications]
+
+<a className="sdk-reference-permalink" href="#registerforpushnotifications" aria-label="Copy link to registerForPushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">registerForPushNotifications</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">pushRegistrationToken</span>, [IPushTokenCompletionHandler](/api-reference/androidsdk/client/ipushtokencompletionhandler)&#160;<span className="sdk-reference-token-param">completionHandler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Registers for push notifications. Application can receive push notifications from the Voximplant cloud after the first login.
+
+The API can be called in any IClient state, but the push token is registered only after a successful login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerforpushnotifications-parameter-pushregistrationtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**pushRegistrationToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+FCM registration token that can be retrieved by calling FirebaseInstanceID.getToken()
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="registerforpushnotifications-parameter-completionhandler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completionHandler** <span className="sdk-reference-field-type">[IPushTokenCompletionHandler](/api-reference/androidsdk/client/ipushtokencompletionhandler)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### requestOneTimeKey [#requestonetimekey]
+
+<a className="sdk-reference-permalink" href="#requestonetimekey" aria-label="Copy link to requestOneTimeKey" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">requestOneTimeKey</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">user</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Generates one time login key to be used for automated login process.
+
+Check [this article](https://voximplant.com/docs/guides/sdk/authorization-onetimekey) for details.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestonetimekey-parameter-user">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**user** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Full user name, including app and account name, like someuser@someapp.youraccount.voximplant.com
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setClientIncomingCallListener [#setclientincomingcalllistener]
+
+<a className="sdk-reference-permalink" href="#setclientincomingcalllistener" aria-label="Copy link to setClientIncomingCallListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setClientIncomingCallListener</span><span className="sdk-reference-token-punctuation">(</span>[IClientIncomingCallListener](/api-reference/androidsdk/client/iclientincomingcalllistener)&#160;<span className="sdk-reference-token-param">incomingCallListener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an IClientIncomingCallListener to handle incoming calls.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setclientincomingcalllistener-parameter-incomingcalllistener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**incomingCallListener** <span className="sdk-reference-field-type">[IClientIncomingCallListener](/api-reference/androidsdk/client/iclientincomingcalllistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IClientIncomingCallListener listener or null.
+                            If null, previously set listener is to be removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setClientLoginListener [#setclientloginlistener]
+
+<a className="sdk-reference-permalink" href="#setclientloginlistener" aria-label="Copy link to setClientLoginListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setClientLoginListener</span><span className="sdk-reference-token-punctuation">(</span>[IClientLoginListener](/api-reference/androidsdk/client/iclientloginlistener)&#160;<span className="sdk-reference-token-param">loginListener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an IClientLoginListener listener to handle login events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setclientloginlistener-parameter-loginlistener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**loginListener** <span className="sdk-reference-field-type">[IClientLoginListener](/api-reference/androidsdk/client/iclientloginlistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IClientLoginListener listener or null.
+                     If null, previously set listener is to be removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setClientSessionListener [#setclientsessionlistener]
+
+<a className="sdk-reference-permalink" href="#setclientsessionlistener" aria-label="Copy link to setClientSessionListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setClientSessionListener</span><span className="sdk-reference-token-punctuation">(</span>[IClientSessionListener](/api-reference/androidsdk/client/iclientsessionlistener)&#160;<span className="sdk-reference-token-param">sessionListener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Sets an IClientSessionListener listener to handle connection to the Voximplant cloud's events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setclientsessionlistener-parameter-sessionlistener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**sessionListener** <span className="sdk-reference-field-type">[IClientSessionListener](/api-reference/androidsdk/client/iclientsessionlistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IClientSessionListener listener or null.
+                       If null, previously set listener is to be removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### unregisterFromPushNotifications [#unregisterfrompushnotifications]
+
+<a className="sdk-reference-permalink" href="#unregisterfrompushnotifications" aria-label="Copy link to unregisterFromPushNotifications" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">unregisterFromPushNotifications</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-param">pushRegistrationToken</span>, [IPushTokenCompletionHandler](/api-reference/androidsdk/client/ipushtokencompletionhandler)&#160;<span className="sdk-reference-token-param">completionHandler</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Unregisters from push notifications. Application no longer receives push notifications from the Voximplant cloud.
+
+The API may be called in any IClient state, but the push token is unregistered only after a successful login.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterfrompushnotifications-parameter-pushregistrationtoken">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**pushRegistrationToken** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">String</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+FCM registration token that has been used to register for push notifications
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="unregisterfrompushnotifications-parameter-completionhandler">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**completionHandler** <span className="sdk-reference-field-type">[IPushTokenCompletionHandler](/api-reference/androidsdk/client/ipushtokencompletionhandler)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation.
+
+</div>
+
+</div>

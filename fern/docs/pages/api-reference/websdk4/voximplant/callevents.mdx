@@ -1,0 +1,1058 @@
+---
+title: "CallEvents"
+subtitle: "Web SDK v4 API reference"
+---
+
+The events that are triggered by [Call](/api-reference/websdk4/voximplant/call) instance.
+Use [Call.on](/api-reference/websdk4/voximplant/call#on) to subscribe on
+any of these events.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">const</span>&#160;<span className="sdk-reference-token-member">CallEvents</span>
+
+</div>
+
+## Events
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ActiveUpdated [#activeupdated]
+
+<a className="sdk-reference-permalink" href="#activeupdated" aria-label="Copy link to ActiveUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="activeupdated-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="activeupdated-parameter-new">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**new** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Current call's activity status
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="activeupdated-parameter-old">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**old** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Old call's activity status
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### CallStatsReceived [#callstatsreceived]
+
+<a className="sdk-reference-permalink" href="#callstatsreceived" aria-label="Copy link to CallStatsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the call statistics are received. The collection interval is specified in [Config.rtcStatsCollectionInterval](/api-reference/websdk4/voximplant/config#rtcstatscollectioninterval) (defaults to 10 seconds).
+
+**See:** [Config.rtcStatsCollectionInterval](/api-reference/websdk4/voximplant/config#rtcstatscollectioninterval)
+
+**See also**
+
+[Config.rtcStatsCollectionInterval](/api-reference/websdk4/voximplant/config#rtcstatscollectioninterval)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callstatsreceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callstatsreceived-parameter-stats">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stats** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[StatsReport](/api-reference/websdk4/voximplant/statsreport)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Connected [#connected]
+
+<a className="sdk-reference-permalink" href="#connected" aria-label="Copy link to Connected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Trigerred after the call is connected from the signaling perspective. Depending on network conditions there can be a 2-3 seconds delay between first audio data and this event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="connected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. SIP headers are received with the message
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Disconnected [#disconnected]
+
+<a className="sdk-reference-permalink" href="#disconnected" aria-label="Copy link to Disconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a call has been disconnected
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="disconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. SIP headers are received with the message
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### EndpointAdded [#endpointadded]
+
+<a className="sdk-reference-permalink" href="#endpointadded" aria-label="Copy link to EndpointAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a new Endpoint is created. [Endpoint](/api-reference/websdk4/voximplant/endpoint) represents another participant in the call or conference.
+This event is not triggered if a user connects via [joinAsViewer](/api-reference/websdk4/voximplant/client#joinasviewer).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointadded-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/websdk4/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### EndpointRemoved [#endpointremoved]
+
+<a className="sdk-reference-permalink" href="#endpointremoved" aria-label="Copy link to EndpointRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when an [Endpoint](/api-reference/websdk4/voximplant/endpoint) is removed. E.g. when a participant leaves the conference or [player](https://voximplant.com/docs/references/voxengine/player) is removed.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointremoved-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="endpointremoved-parameter-endpoint">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**endpoint** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Endpoint](/api-reference/websdk4/voximplant/endpoint)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Failed [#failed]
+
+<a className="sdk-reference-permalink" href="#failed" aria-label="Copy link to Failed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered due to a call failure
+ Most frequent status codes:
+
+|Code|Description                      |
+|----|---------------------------------|
+|486 |Destination number is busy       |
+|487 |Request terminated               |
+|603 |Call has been rejected           |
+|404 |Invalid number                   |
+|480 |Destination number is unavailable|
+|402 |Insufficient funds               |
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">number</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call status code (i.e. 486)
+Most frequent status codes:
+
+|Code|Description                       |
+|----|----------------------------------|
+|486 |Destination number is busy        |
+|487 |Request terminated                |
+|603 |Call has been rejected            |
+|404 |Invalid number                    |
+|480 |Destination number is unavailable |
+|402 |Insufficient funds                |
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. SIP headers are received with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="failed-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status message of a call failure (i.e. Busy Here)
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ICECompleted [#icecompleted]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-deprecated">Deprecated</span></span>
+<a className="sdk-reference-permalink" href="#icecompleted" aria-label="Copy link to ICECompleted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+Triggered when an ICE connection is complete
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icecompleted-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ICETimeout [#icetimeout]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-deprecated">Deprecated</span></span>
+<a className="sdk-reference-permalink" href="#icetimeout" aria-label="Copy link to ICETimeout" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+Triggered when connection has not been established due to a network connection problem between 2 peers
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="icetimeout-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### InfoReceived [#inforeceived]
+
+<a className="sdk-reference-permalink" href="#inforeceived" aria-label="Copy link to InfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the INFO message is received
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-body">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**body** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">Object</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. SIP headers are received with the message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="inforeceived-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of INFO message
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### MessageReceived [#messagereceived]
+
+<a className="sdk-reference-permalink" href="#messagereceived" aria-label="Copy link to MessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a text message is received.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="messagereceived-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Content of the message
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ProgressToneStart [#progresstonestart]
+
+<a className="sdk-reference-permalink" href="#progresstonestart" aria-label="Copy link to ProgressToneStart" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the [Call.ring](https://voximplant.com/docs/references/voxengine/call#ring) method is called on the scenario side.
+Usually, this event is triggered when the call is arrived to its destination. After receiving this event, the application should start playing progress tones.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestart-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### ProgressToneStop [#progresstonestop]
+
+<a className="sdk-reference-permalink" href="#progresstonestop" aria-label="Copy link to ProgressToneStop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when the [Call.answer](https://voximplant.com/docs/references/voxengine/call#answer) or [Call.startEarlyMedia](https://voximplant.com/docs/references/voxengine/call#startearlymedia) method is called on the scenario side.
+After receiving this event, the application should stop playing progress tones if they have been playing after the [ProgressToneStart](/api-reference/websdk4/voximplant/callevents#progresstonestart) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="progresstonestop-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### RTCStatsReceived [#rtcstatsreceived]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-deprecated">Deprecated</span></span>
+<a className="sdk-reference-permalink" href="#rtcstatsreceived" aria-label="Copy link to RTCStatsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+Triggered every 10 seconds when the call is CONNECTED.
+ Handler function receives RTCStatsReport dictionary as it is returned by a browser RTCPeerConnection.getStats() method as an argument.
+ RTCStatsReport provides statistics about the specified [Call](/api-reference/websdk4/voximplant/call) and may differ from one vendor to another.
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### SharingStopped [#sharingstopped]
+
+<a className="sdk-reference-permalink" href="#sharingstopped" aria-label="Copy link to SharingStopped" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when screen sharing is stopped
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### StateUpdated [#stateupdated]
+
+<a className="sdk-reference-permalink" href="#stateupdated" aria-label="Copy link to StateUpdated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stateupdated-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stateupdated-parameter-new">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**new** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallState](/api-reference/websdk4/voximplant/callstate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Current call's state
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stateupdated-parameter-old">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**old** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[CallState](/api-reference/websdk4/voximplant/callstate)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Old call's state
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### TransferComplete [#transfercomplete]
+
+<a className="sdk-reference-permalink" href="#transfercomplete" aria-label="Copy link to TransferComplete" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a call has been transferred successfully.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="transfercomplete-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### TransferFailed [#transferfailed]
+
+<a className="sdk-reference-permalink" href="#transferfailed" aria-label="Copy link to TransferFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a call transfer failed
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="transferfailed-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-enum-case sdk-reference-typed">
+
+<div className="sdk-reference-member-title">
+
+### Updated [#updated]
+
+<a className="sdk-reference-permalink" href="#updated" aria-label="Copy link to Updated" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+Triggered when a call has been updated. For example, video has been added/removed.
+Handler function receives the [EventHandlers.Updated](/api-reference/websdk4/voximplant/eventhandlers/updated) object as an argument.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updated-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Call](/api-reference/websdk4/voximplant/call)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call that triggered the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updated-parameter-reason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**reason** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional. Reason of unsuccessful updating.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updated-parameter-result">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**result** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the update is successful.
+
+</div>
+
+</div>
+
+</div>

@@ -2,9 +2,6 @@
 title: Web & mobile
 subtitle: Use Voximplant users and SDKs for browser and mobile app calling
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 ## <Icon icon="fa-duotone fa-user" /> Overview
@@ -26,11 +23,11 @@ This is the standard path for in-app calls, authenticated customer sessions, and
 Voximplant currently supports these SDKs for web and mobile app development. Each SDK has a quickstart guide:
 
 <CardGroup cols={3}>
-  <Card title="Web SDK guide" href="/reference/web-sdk/overview" icon="fa-duotone fa-globe"/>
-  <Card title="iOS SDK guide" href="/reference/i-os-and-mac-os-sdk/overview" icon="fa-brands fa-apple"/>
-  <Card title="Android SDK guide" href="/reference/android-sdk/overview" icon="fa-brands fa-android"/>
-  <Card title="React Native SDK guide" href="/reference/react-native-sdk/overview" icon="fa-brands fa-react"/>
-  <Card title="Flutter SDK guide" href="/reference/flutter-sdk/overview" icon="../../../assets/getting-started/icon-flutter.svg"/>
+  <Card title="Web SDK guide" href="/api-reference/websdk5/overview" icon="fa-duotone fa-globe"/>
+  <Card title="iOS SDK guide" href="/api-reference/iossdk/overview" icon="fa-brands fa-apple"/>
+  <Card title="Android SDK guide" href="/api-reference/androidsdk3/overview" icon="fa-brands fa-android"/>
+  <Card title="React Native SDK guide" href="/api-reference/reactnative-v2/overview" icon="fa-brands fa-react"/>
+  <Card title="Flutter SDK guide" href="/api-reference/fluttersdk/overview" icon="../../../assets/getting-started/icon-flutter.svg"/>
 </CardGroup>
 
 ## <Icon icon="fa-duotone fa-user-plus" /> Create app users
@@ -46,16 +43,22 @@ Users are scoped at the Application level, so you can have different users with 
 <Steps>
   <Step title="Open application users">
     In Control Panel, open **Applications**, select your app, then open **Users**.
-    ![Create a user](../../../assets/getting-started/users-create.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/users-create.png" alt="Create a user" />
+    </div>
   </Step>
   <Step title="Configure user profile">
     Set username, password, and display name, then create the user.
-    ![User editor](../../../assets/getting-started/users-editor.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/users-editor.png" alt="User editor" />
+    </div>
   </Step>
   <Step title="Use user alias in routing">
     Route incoming app-user calls by alias to the target Voice AI scenario.
     See [Getting started](/voice-ai/getting-started) for rule pattern and scenario assignment details.
-    ![Users routing rule editor](../../../assets/getting-started/users-routing-rule.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/users-routing-rule.png" alt="Users routing rule editor" />
+    </div>
   </Step>
 </Steps>
 
@@ -139,7 +142,7 @@ Voximplant users and client SDKs support a wide range of use cases, but here are
   </table>
 
 - **User-to-user routing patterns**<br />
-  Use `VoxEngine.callUser()` for direct app-user calls, with fallback to SIP/PSTN/WhatsApp when needed. More info: [VoxEngine.callUser](/reference/voxengine/voxengine#calluser), [Outgoing calling options](/voice-ai/inbound-vs-outbound/outbound-calls)
+  Use `VoxEngine.callUser()` for direct app-user calls, with fallback to SIP/PSTN/WhatsApp when needed. More info: [VoxEngine.callUser](/api-reference/voxengine/voxengine#calluser), [Outgoing calling options](/voice-ai/incoming-vs-outgoing-calls/outgoing-calls)
 
 - **Multi-device behavior**<br />
   Expect one user identity to be active on multiple clients and design first-answer/fallback behavior accordingly.
@@ -148,14 +151,14 @@ Voximplant users and client SDKs support a wide range of use cases, but here are
     <tbody>
       <tr>
         <td style={{ border: 0, padding: "4px 10px", textAlign: "center" }}>
-          <button type="button" aria-label="iOS push guide" title="iOS push guide" onClick={() => window.open("/platform/sdks/push-notifications-ios", "_blank", "noopener,noreferrer")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0, lineHeight: 1 }}>
+          <a href="/sdk/i-os-and-mac-os/push-notifications" aria-label="iOS push guide" title="iOS push guide">
             <span style={{ fontSize: "1.5rem", display: "inline-flex" }}><Icon icon="fa-brands fa-apple" /></span>
-          </button>
+          </a>
         </td>
         <td style={{ border: 0, padding: "4px 10px", textAlign: "center" }}>
-          <button type="button" aria-label="Android push guide" title="Android push guide" onClick={() => window.open("/platform/sdks/push-notifications-android", "_blank", "noopener,noreferrer")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0, lineHeight: 1 }}>
+          <a href="/sdk/android/push-notifications" aria-label="Android push guide" title="Android push guide">
             <span style={{ fontSize: "1.5rem", display: "inline-flex" }}><Icon icon="fa-brands fa-android" /></span>
-          </button>
+          </a>
         </td>
         <td style={{ border: 0, padding: "4px 10px", textAlign: "center" }}>
           <button type="button" aria-label="React Native client reference" title="React Native client reference" onClick={() => window.open("/reference/react-native-sdk/overview", "_blank", "noopener,noreferrer")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0, lineHeight: 1 }}>
@@ -178,14 +181,14 @@ Voximplant users and client SDKs support a wide range of use cases, but here are
     <tbody>
       <tr>
         <td style={{ border: 0, padding: "4px 10px", textAlign: "center" }}>
-          <button type="button" aria-label="iOS push notifications" title="iOS push notifications" onClick={() => window.open("/platform/sdks/push-notifications-ios", "_blank", "noopener,noreferrer")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0, lineHeight: 1 }}>
+          <a href="/sdk/i-os-and-mac-os/push-notifications" aria-label="iOS push notifications" title="iOS push notifications">
             <span style={{ fontSize: "1.5rem", display: "inline-flex" }}><Icon icon="fa-brands fa-apple" /></span>
-          </button>
+          </a>
         </td>
         <td style={{ border: 0, padding: "4px 10px", textAlign: "center" }}>
-          <button type="button" aria-label="Android push notifications" title="Android push notifications" onClick={() => window.open("/platform/sdks/push-notifications-android", "_blank", "noopener,noreferrer")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0, lineHeight: 1 }}>
+          <a href="/sdk/android/push-notifications" aria-label="Android push notifications" title="Android push notifications">
             <span style={{ fontSize: "1.5rem", display: "inline-flex" }}><Icon icon="fa-brands fa-android" /></span>
-          </button>
+          </a>
         </td>
         <td style={{ border: 0, padding: "4px 10px", textAlign: "center" }}>
           <button type="button" aria-label="iOS push token APIs" title="iOS push token APIs" onClick={() => window.open("/reference/i-os-and-mac-os-sdk/overview", "_blank", "noopener,noreferrer")} style={{ border: "none", background: "transparent", cursor: "pointer", padding: 0, lineHeight: 1 }}>
@@ -246,4 +249,4 @@ Voximplant users and client SDKs support a wide range of use cases, but here are
     </tbody>
   </table>
 - **Security and abuse controls**<br />
-  Restrict operational permissions with service-account roles, protect Management API access, and validate outgoing destinations in app logic. More info: [Management API authorization](/reference/management-api/authorization), [Role system API](/reference/management-api/reference/role-system), [Getting started](/voice-ai/getting-started)
+  Restrict operational permissions with service-account roles, protect Management API access, and validate outgoing destinations in app logic. More info: [Management API authorization](/api-reference/management-api/authorization), [Role system API](/api-reference/management-api/reference/role-system/create-key), [Getting started](/voice-ai/getting-started)

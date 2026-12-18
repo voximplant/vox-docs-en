@@ -1,0 +1,243 @@
+---
+title: "Voximplant"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Entry point of the Voximplant Flutter SDK.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;Voximplant
+
+</div>
+
+<a id="constructors" className="sdk-reference-anchor" />
+
+<a className="sdk-reference-anchor" id="Voximplant" />
+
+<div className="sdk-reference-member-title">
+
+## Constructors [#constructor]
+
+<a className="sdk-reference-permalink" href="#constructor" aria-label="Copy link to Constructors" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+Voximplant()
+
+</div>
+
+## Methods
+
+<a className="sdk-reference-anchor" id="configureFileLogger" />
+
+<div className="sdk-reference-member-title">
+
+### configureFileLogger [#configurefilelogger]
+
+<a className="sdk-reference-permalink" href="#configurefilelogger" aria-label="Copy link to configureFileLogger" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;configureFileLogger(&#123;<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">String</span>&#160;path,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-keyword">required</span>&#160;<span className="sdk-reference-token-type">String</span>&#160;fileName,<br />&#160;&#160;&#160;&#160;<span className="sdk-reference-token-type">int</span>&#160;fileSizeLimit&#160;=&#160;2097152<br />&#125;)
+
+</div>
+
+Configures the logger to write log messages to a file.
+
+Throws [VIException](/api-reference/fluttersdk/viexception), if an error occurred on the Android platform,
+or [UnimplementedError] on the iOS platform.
+
+Errors:
+* [ERROR_FILE_OPEN](/api-reference/fluttersdk/viloggererror#error_file_open) - If the file cannot be created or opened in the specified path.
+* [ERROR_SYSTEM_SECURITY](/api-reference/fluttersdk/viloggererror#error_system_security) - If SecurityException is thrown on Android platform.
+* [ERROR_INVALID_ARGUMENTS](/api-reference/fluttersdk/viloggererror#error_invalid_arguments) - If [path] or [fileName]
+  is an empty string or [fileSizeLimit] is less than or equal to 0.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="configurefilelogger-parameter-path">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**path** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+File path.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="configurefilelogger-parameter-filename">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**fileName** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+File name.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="configurefilelogger-parameter-filesizelimit">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**fileSizeLimit** <span className="sdk-reference-field-type">int</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+File size limit in bytes. When the limit is reached, the file is overwritten.
+
+</div>
+
+</div>
+
+<a className="sdk-reference-anchor" id="getClient" />
+
+<div className="sdk-reference-member-title">
+
+### getClient [#getclient]
+
+<a className="sdk-reference-permalink" href="#getclient" aria-label="Copy link to getClient" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">[VIClient](/api-reference/fluttersdk/client/viclient)</span>&#160;getClient(&#91;<span className="sdk-reference-token-type">[VIClientConfig](/api-reference/fluttersdk/client/viclientconfig)?</span>&#160;clientConfig&#93;)
+
+</div>
+
+Gets a [VIClient](/api-reference/fluttersdk/client/viclient) instance to connect and login to the Voximplant cloud,
+make and receive calls.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="getclient-parameter-clientconfig">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**clientConfig** <span className="sdk-reference-field-type">[VIClientConfig](/api-reference/fluttersdk/client/viclientconfig)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Configuration for VIClient instance
+
+</div>
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="audioDeviceManager" />
+
+<div className="sdk-reference-member-title">
+
+### audioDeviceManager [#audiodevicemanager]
+
+<a className="sdk-reference-permalink" href="#audiodevicemanager" aria-label="Copy link to audioDeviceManager" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIAudioDeviceManager](/api-reference/fluttersdk/hardware/viaudiodevicemanager)</span>&#160;audioDeviceManager
+
+</div>
+
+Gets a [VIAudioDeviceManager](/api-reference/fluttersdk/hardware/viaudiodevicemanager) instance to control audio hardware settings.
+
+<a className="sdk-reference-anchor" id="cameraManager" />
+
+<div className="sdk-reference-member-title">
+
+### cameraManager [#cameramanager]
+
+<a className="sdk-reference-permalink" href="#cameramanager" aria-label="Copy link to cameraManager" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VICameraManager](/api-reference/fluttersdk/hardware/vicameramanager)</span>&#160;cameraManager
+
+</div>
+
+Gets a [VICameraManager](/api-reference/fluttersdk/hardware/vicameramanager) instance to control camera hardware settings.
+
+<a className="sdk-reference-anchor" id="logListener" />
+
+<div className="sdk-reference-member-title">
+
+### logListener [#loglistener]
+
+<a className="sdk-reference-permalink" href="#loglistener" aria-label="Copy link to logListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VILogListener](/api-reference/fluttersdk/viloglistener)?</span>&#160;logListener
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### messenger [#messenger]
+
+<a className="sdk-reference-permalink" href="#messenger" aria-label="Copy link to messenger" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIMessenger](/api-reference/fluttersdk/messaging/vimessenger)</span>&#160;messenger
+
+</div>
+
+Gets a [VIMessenger](/api-reference/fluttersdk/messaging/vimessenger) instance of messaging subsystem.

@@ -1,0 +1,156 @@
+---
+title: "RetransmittedEvent"
+subtitle: "Web SDK v4 API reference"
+---
+
+Interface that represents a single event in the array of retransmitted events passed in [EventHandlers.RetransmitEventsEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmiteventsevent)
+- by the [Conversation.retransmitEvents](/api-reference/websdk4/voximplant/messaging/conversation#retransmitevents) method
+- to a callback function registered for the [MessengerEvents.RetransmitEvents](/api-reference/websdk4/voximplant/messaging/messengerevents#retransmitevents) event
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">RetransmittedEvent</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### conversation [#conversation]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#conversation" aria-label="Copy link to conversation" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">conversation</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Conversation](/api-reference/websdk4/voximplant/messaging/conversation)</span>
+
+</div>
+
+Optional. Conversation object. Only in Conversation events.
+
+<div className="sdk-reference-member-title">
+
+### initiator [#initiator]
+
+<a className="sdk-reference-permalink" href="#initiator" aria-label="Copy link to initiator" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">initiator</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Messaging user id of the user that initiated the event.
+
+<div className="sdk-reference-member-title">
+
+### message [#message]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#message" aria-label="Copy link to message" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">message</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Message](/api-reference/websdk4/voximplant/messaging/message)</span>
+
+</div>
+
+Optional. Message object. Only in Message events.
+
+<div className="sdk-reference-member-title">
+
+### messengerAction [#messengeraction]
+
+<a className="sdk-reference-permalink" href="#messengeraction" aria-label="Copy link to messengerAction" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">messengerAction</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[MessengerAction](/api-reference/websdk4/voximplant/messaging/messengeraction)</span>
+
+</div>
+
+[MessengerAction](/api-reference/websdk4/voximplant/messaging/messengeraction) which is the reason the event has been triggered.
+
+<div className="sdk-reference-member-title">
+
+### requestUuid [#requestuuid]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#requestuuid" aria-label="Copy link to requestUuid" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">requestUuid</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span>
+
+</div>
+
+Optional. Messenger request UUID.
+There's no requestUuid only in [EventHandlers.RetransmittedEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/retransmittedevent) and in [EventHandlers.ErrorEvent](/api-reference/websdk4/voximplant/messaging/eventhandlers/errorevent) when the actual request has not been made due to an invalid payload.
+
+<div className="sdk-reference-member-title">
+
+### seq [#seq]
+
+<a className="sdk-reference-permalink" href="#seq" aria-label="Copy link to seq" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">seq</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Sequence of this event.
+
+<div className="sdk-reference-member-title">
+
+### timestamp [#timestamp]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#timestamp" aria-label="Copy link to timestamp" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">timestamp</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Optional. UNIX timestamp (seconds) that specifies the time the event has been dispatched by the cloud.

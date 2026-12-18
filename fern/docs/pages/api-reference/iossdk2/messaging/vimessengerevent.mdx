@@ -1,0 +1,68 @@
+---
+title: "VIMessengerEvent"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Base interface that represents all messenger events provided via [VIMessengerDelegate](/api-reference/iossdk2/messaging/vimessengerdelegate)
+or [VIMessengerCompletion](/api-reference/iossdk2/messaging/vimessengercompletion).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIMessengerEvent
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### action [#action]
+
+<a className="sdk-reference-permalink" href="#action" aria-label="Copy link to action" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;action:&#160;<span className="sdk-reference-token-type">[VIMessengerAction](/api-reference/iossdk2/messaging/vimessengeraction)</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Action that triggered this event.
+
+<div className="sdk-reference-member-title">
+
+### eventType [#eventtype]
+
+<a className="sdk-reference-permalink" href="#eventtype" aria-label="Copy link to eventType" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;eventType:&#160;<span className="sdk-reference-token-type">[VIMessengerEventType](/api-reference/iossdk2/messaging/vimessengereventtype)</span>&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Messenger event type.
+
+<div className="sdk-reference-member-title">
+
+### imUserId [#imuserid]
+
+<a className="sdk-reference-permalink" href="#imuserid" aria-label="Copy link to imUserId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;imUserId:&#160;<span className="sdk-reference-token-type">NSNumber</span>?&#160;&#123;&#160;<span className="sdk-reference-token-keyword">get</span>&#160;&#125;
+
+</div>
+
+Voximplant IM ID for the user that initiated the event.
+
+Note that IM user ID is always nil for the [VIErrorEvent](/api-reference/iossdk2/messaging/vierrorevent) events.

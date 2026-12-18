@@ -2,9 +2,6 @@
 title: SIP
 subtitle: Connect SIP PBX and SIP trunking flows to Voximplant Voice AI scenarios
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 # <Icon icon="fa-duotone fa-phone-volume" /> SIP and SIP trunking overview
@@ -34,7 +31,9 @@ For firewall configuration, use the official Voximplant SIP/media IP sources bel
 <a id="sip-trunking-number-based"></a>
 ## <Icon icon="fa-sharp fa-solid fa-circle-1" /> SIP trunking with number-based routing
 
-![SIP trunking gateway model](../../../assets/getting-started/sip-trunking-gateway.png)
+<div className="themed-figure">
+  <img src="../../../assets/getting-started/sip-trunking-gateway.png" alt="SIP trunking gateway model" />
+</div>
 
 Use this when your PBX/trunk forwards calls by dialed number.
 
@@ -56,7 +55,9 @@ Use this when your PBX/trunk forwards calls by dialed number.
   <Step title="Allow-list source IPs if needed">
     If your PBX has fixed public IPs, allow-list them in
     `Settings -> Security -> SIP White List` in `manage.voximplant.com`.
-    ![SIP White List in Security settings](../../../assets/getting-started/sip-white-list-security.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/sip-white-list-security.png" alt="SIP White List in Security settings" />
+    </div>
   </Step>
 </Steps>
 
@@ -70,12 +71,16 @@ Create one Voximplant user per SIP endpoint (agent seat, extension, or softphone
 <Steps>
   <Step title="Open users in your application">
     In `manage.voximplant.com`, go to **Applications**, open your app, then open **Users**.
-    ![Create a Voximplant user](../../../assets/getting-started/users-create.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/users-create.png" alt="Create a Voximplant user" />
+    </div>
   </Step>
   <Step title="Create user credentials for each SIP endpoint">
     Create one user per endpoint (for example: `support01`, `support02`) and set a strong password.
     Keep this username/password pair. SIP clients use it for registration.
-    ![User editor with username and password](../../../assets/getting-started/users-editor.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/users-editor.png" alt="User editor with username and password" />
+    </div>
   </Step>
   <Step title="Create routing rule by username">
     Create routing rules that match the target username or alias and attach the relevant scenario.
@@ -85,7 +90,9 @@ Create one Voximplant user per SIP endpoint (agent seat, extension, or softphone
     Log in to this account on your SIP software as
     `user@application.account.voximplant.com`
     and the Voximplant user password.
-    ![SIP software authorization example](../../../assets/getting-started/sip-authorize.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/sip-authorize.png" alt="SIP software authorization example" />
+    </div>
       You can specify UDP/TCP transport, or specify TLS transport to secure your connection.
       Some SIP infrastructure may require that you specify the password and options in the address: `sip:username:password@domain:5061;transport=tls`
   </Step>
@@ -94,7 +101,7 @@ Create one Voximplant user per SIP endpoint (agent seat, extension, or softphone
   </Step>
 </Steps>
 
-If you automate provisioning, you can also create users via the Management API: [AddUser](/reference/management-api/reference/users/add-user).
+If you automate provisioning, you can also create users via the Management API: [AddUser](/api-reference/management-api/reference/users/add-user).
 
 <a id="sip-registration-extension"></a>
 ## <Icon icon="fa-sharp fa-solid fa-circle-3" /> SIP registration (Voximplant as registered extension)
@@ -107,7 +114,9 @@ Use this when Voximplant should register to external SIP infrastructure (such as
   </Step>
   <Step title="Create SIP registration in Voximplant">
     In Voximplant settings, create a SIP registration with that extension's domain, username, and password.
-    ![Add SIP registration in manage.voximplant.com](../../../assets/getting-started/manage-add-registration.png)
+    <div className="themed-figure">
+      <img src="../../../assets/getting-started/manage-add-registration.png" alt="Add SIP registration in manage.voximplant.com" />
+    </div>
   </Step>
   <Step title="Attach SIP registration to application">
     Attach the SIP registration to your application. This is available from the `SIP Registrations` tab in the left pane.
@@ -118,7 +127,7 @@ Use this when Voximplant should register to external SIP infrastructure (such as
     Open `SIP Registrations` in Control Panel and verify the registration shows as connected/active before testing calls.
       You should see a status of `Success` if the registration is active.
     You can also verify status via Management API:
-    [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations).
+    [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations).
   </Step>
     <Step title="Place calls to this registration">
         Now you can place calls to and from this registration the same way you place calls with any other phone or device on your SIP infrastructure.
@@ -131,7 +140,7 @@ Use this when Voximplant should register to external SIP infrastructure (such as
 
 <Note>
     When a SIP registration status changes from Successful to Failed and vice versa, you get an email notification to the contact email addresses and the HTTP callback invokes.
-    Learn more in [HTTP callbacks](/reference/management-api/callbacks).
+    Learn more in [HTTP callbacks](/platform/management-api/callbacks).
 </Note>
 
 
@@ -142,13 +151,13 @@ Use `VoxEngine.callSIP()` for outgoing SIP dialing.
 <Steps>
   <Step title="Check registration status">
     Before placing outgoing calls through a SIP registration, confirm the registration is active in Control Panel (`SIP Registrations`) or via
-    [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations).
+    [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations).
   </Step>
   <Step title="How to make calls with SIP registration">
     To place an outgoing SIP call through a registration, pass `regId` in the third argument of `VoxEngine.callSIP(...)`.
     You can find `regId` in the SIP registration list in Control Panel, or in
-    [GetSipRegistrations](/reference/management-api/reference/sip-registration/get-sip-registrations) and
-    [CreateSipRegistration](/reference/management-api/reference/sip-registration/create-sip-registration) responses.
+    [GetSipRegistrations](/api-reference/management-api/reference/sip-registration/get-sip-registrations) and
+    [CreateSipRegistration](/api-reference/management-api/reference/sip-registration/create-sip-registration) responses.
     Usually you only need to specify the destination username/number of the called party.
   </Step>
 </Steps>
@@ -170,10 +179,10 @@ For programmable outgoing launching, start the routing rule from the GUI or call
 ```
 
 SIP Voice AI connector example:
-- [Ultravox SIP trunking guide](/voice-ai/ultravox/inbound)
+- [Ultravox SIP trunking guide](/voice-ai/ultravox-realtime/incoming-call)
 
 # <Icon icon="fa-duotone fa-solid fa-link" /> More information:
-- [VoxEngine Call class](/reference/voxengine/call)
+- [VoxEngine Call class](/api-reference/voxengine/call)
 - [SIP calls and registrations guide](/voice-ai/network-options/sip)
 - [Voximplant SIP server IP allow-list FAQ](https://voximplant.com/help/faq/where-can-i-get-ip-information-about-voximplant-servers)
-- [VoxEngine.callSIP](/reference/voxengine/voxengine#callsip)
+- [VoxEngine.callSIP](/api-reference/voxengine/voxengine#callsip)

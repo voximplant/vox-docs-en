@@ -1,0 +1,155 @@
+---
+title: "InboundAudioStats"
+subtitle: "Android SDK v2 API reference"
+---
+
+Class that represents statistics for an incoming [IRemoteAudioStream](/api-reference/androidsdk/call/iremoteaudiostream). Available in [EndpointStats](/api-reference/androidsdk/call/endpointstats).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> InboundAudioStats
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### audioLevel [#audiolevel]
+
+<a className="sdk-reference-permalink" href="#audiolevel" aria-label="Copy link to audioLevel" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">audioLevel</span>
+
+</div>
+
+Audio level value is between 0..1 (linear), where 1.0 represents 0 dBov,
+0 represents silence, and 0.5 represents approximately 6 dBSPL change in the sound pressure
+level from 0 dBov.
+
+<div className="sdk-reference-member-title">
+
+### bytesReceived [#bytesreceived]
+
+<a className="sdk-reference-permalink" href="#bytesreceived" aria-label="Copy link to bytesReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">bytesReceived</span>
+
+</div>
+
+Total number of bytes received within the audio stream.
+
+<div className="sdk-reference-member-title">
+
+### codec [#codec]
+
+<a className="sdk-reference-permalink" href="#codec" aria-label="Copy link to codec" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">String</span>&#160;<span className="sdk-reference-token-member">codec</span>
+
+</div>
+
+Audio codec name for the audio stream, e.g. "opus".
+
+<div className="sdk-reference-member-title">
+
+### jitterBufferMs [#jitterbufferms]
+
+<a className="sdk-reference-permalink" href="#jitterbufferms" aria-label="Copy link to jitterBufferMs" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">jitterBufferMs</span>
+
+</div>
+
+Temporary storage buffer used to capture incoming data packets.
+ Use it to ensure the continuity of streams by smoothing out packet arrival times during
+ periods of network congestion.
+ Measured in milliseconds.
+
+<div className="sdk-reference-member-title">
+
+### loss [#loss]
+
+<a className="sdk-reference-permalink" href="#loss" aria-label="Copy link to loss" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">loss</span>
+
+</div>
+
+Packet loss in the audio stream. Values are in the range 0..1, where 0 means no loss and 1 means full loss.
+
+<div className="sdk-reference-member-title">
+
+### packetsLost [#packetslost]
+
+<a className="sdk-reference-permalink" href="#packetslost" aria-label="Copy link to packetsLost" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">int</span>&#160;<span className="sdk-reference-token-member">packetsLost</span>
+
+</div>
+
+Total number of audio packets lost for the audio stream.
+
+<div className="sdk-reference-member-title">
+
+### packetsReceived [#packetsreceived]
+
+<a className="sdk-reference-permalink" href="#packetsreceived" aria-label="Copy link to packetsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">long</span>&#160;<span className="sdk-reference-token-member">packetsReceived</span>
+
+</div>
+
+Total number of packets received within the audio stream.
+
+<div className="sdk-reference-member-title">
+
+### timestamp [#timestamp]
+
+<a className="sdk-reference-permalink" href="#timestamp" aria-label="Copy link to timestamp" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">double</span>&#160;<span className="sdk-reference-token-member">timestamp</span>
+
+</div>
+
+Time at which the call statistics are collected (in UNIX timestamp format).

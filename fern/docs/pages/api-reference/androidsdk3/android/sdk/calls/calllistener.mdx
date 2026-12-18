@@ -1,0 +1,1071 @@
+---
+title: "CallListener"
+subtitle: "Android SDK v3 API reference"
+---
+
+Interface that handles call events.
+
+Use the [Call.setCallListener](/api-reference/androidsdk3/android/sdk/calls/call#setcalllistener) API to subscribe to the following events.
+
+Events are invoked on the executor specified via [VICore.callbackExecutor](/api-reference/androidsdk3/android/sdk/core/vicore#callbackexecutor).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> CallListener
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### onCallConnected [#oncallconnected]
+
+<a className="sdk-reference-permalink" href="#oncallconnected" aria-label="Copy link to onCallConnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallConnected(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), withVideo: Boolean, headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Triggered when the call is connected.
+
+After this event, [Call.remoteDisplayName](/api-reference/androidsdk3/android/sdk/calls/call#remotedisplayname) and [Call.remoteSipUri](/api-reference/androidsdk3/android/sdk/calls/call#remotesipuri) are available for outgoing calls.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallconnected-parameter-withvideo">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**withVideo** <span className="sdk-reference-field-type">Boolean</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether the local video is sending. See [Call.localVideoStream](/api-reference/androidsdk3/android/sdk/calls/call#localvideostream).
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallDisconnected [#oncalldisconnected]
+
+<a className="sdk-reference-permalink" href="#oncalldisconnected" aria-label="Copy link to onCallDisconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallDisconnected(<br />&#160;&#160;&#160;&#160;call: [Call](/api-reference/androidsdk3/android/sdk/calls/call),<br />&#160;&#160;&#160;&#160;headers: Map&lt;String, String&gt;?,<br />&#160;&#160;&#160;&#160;disconnectReason: [CallDisconnectReason](/api-reference/androidsdk3/android/sdk/calls/calldisconnectreason)<br />): Unit
+
+</div>
+
+Triggered when the call ends.
+
+After this event, [Call.state](/api-reference/androidsdk3/android/sdk/calls/call#state) is [CallState.Disconnected](/api-reference/androidsdk3/android/sdk/calls/callstate#disconnected) and the current call's features are no longer available.
+
+For outgoing calls, the event is triggered after [Call.hangup](/api-reference/androidsdk3/android/sdk/calls/call#hangup), or when the remote participant ends the call.
+
+For incoming calls, the event is triggered after [Call.hangup](/api-reference/androidsdk3/android/sdk/calls/call#hangup), when the caller cancels the call, or when the call is answered on another device.
+
+After [Call.reject](/api-reference/androidsdk3/android/sdk/calls/call#reject), this event is triggered on the callee side. The caller receives [CallListener.onCallFailed](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallfailed) instead.
+
+If a network issue occurs after the call has connected and reconnect does not succeed, this event is reported as well.
+
+If the call fails to connect, [CallListener.onCallFailed](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallfailed) is triggered instead.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncalldisconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncalldisconnected-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncalldisconnected-parameter-disconnectreason">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**disconnectReason** <span className="sdk-reference-field-type">[CallDisconnectReason](/api-reference/androidsdk3/android/sdk/calls/calldisconnectreason)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Reason the call has ended
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallFailed [#oncallfailed]
+
+<a className="sdk-reference-permalink" href="#oncallfailed" aria-label="Copy link to onCallFailed" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallFailed(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), code: Int, description: String?, headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Triggered when the call fails to connect.
+
+After this event, [Call.state](/api-reference/androidsdk3/android/sdk/calls/call#state) is [CallState.Failed](/api-reference/androidsdk3/android/sdk/calls/callstate#failed) and the current call's features are no longer available.
+
+The event is triggered if setup after [Call.start](/api-reference/androidsdk3/android/sdk/calls/call#start) or [Call.answer](/api-reference/androidsdk3/android/sdk/calls/call#answer) fails, or when the Voximplant Cloud does not establish the connection.
+
+After [Call.reject](/api-reference/androidsdk3/android/sdk/calls/call#reject), this event is triggered on the caller side. The callee receives [CallListener.onCallDisconnected](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected) instead.
+
+If a network issue occurs while the call is connecting and reconnect does not succeed, this event is reported as well.
+
+After the call has connected, later termination is reported via [CallListener.onCallDisconnected](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncalldisconnected).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-code">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**code** <span className="sdk-reference-field-type">Int</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status code of the call failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-description">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**description** <span className="sdk-reference-field-type">String?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Status message of the call failure
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallfailed-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallReconnected [#oncallreconnected]
+
+<a className="sdk-reference-permalink" href="#oncallreconnected" aria-label="Copy link to onCallReconnected" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallReconnected(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call)): Unit
+
+</div>
+
+Triggered when the connection to the Voximplant Cloud is restored and media streams become active in the call.
+
+The event follows [CallListener.onCallReconnecting](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallreconnecting).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallreconnected-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallReconnecting [#oncallreconnecting]
+
+<a className="sdk-reference-permalink" href="#oncallreconnecting" aria-label="Copy link to onCallReconnecting" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallReconnecting(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call)): Unit
+
+</div>
+
+Triggered when the connection to the Voximplant Cloud is lost due to a network issues and media streams may be interrupted in the call.
+
+Once the connection to the Voximplant Cloud is restored and media streams are active, [CallListener.onCallReconnected](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallreconnected) event is triggered.
+
+Until [CallListener.onCallReconnected](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallreconnected) event is invoked, the following API calls fail with [CallError.InvalidCallState](/api-reference/androidsdk3/android/sdk/calls/callerror#invalidcallstate) error:
+
+1. [Call.startSendingVideo](/api-reference/androidsdk3/android/sdk/calls/call#startsendingvideo)
+1. [Call.stopSendingVideo](/api-reference/androidsdk3/android/sdk/calls/call#stopsendingvideo)
+1. [Call.hold](/api-reference/androidsdk3/android/sdk/calls/call#hold)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallreconnecting-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallStatsReceived [#oncallstatsreceived]
+
+<a className="sdk-reference-permalink" href="#oncallstatsreceived" aria-label="Copy link to onCallStatsReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallStatsReceived(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), callStats: [CallStats](/api-reference/androidsdk3/android/sdk/calls/stats/callstats)): Unit
+
+</div>
+
+Triggered periodically with the interval configured via [CallSettings.statsCollectionInterval](/api-reference/androidsdk3/android/sdk/calls/callsettings#statscollectioninterval) passed to [Call.start](/api-reference/androidsdk3/android/sdk/calls/call#start) or [Call.answer](/api-reference/androidsdk3/android/sdk/calls/call#answer).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallstatsreceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallstatsreceived-parameter-callstats">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callStats** <span className="sdk-reference-field-type">[CallStats](/api-reference/androidsdk3/android/sdk/calls/stats/callstats)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[CallStats](/api-reference/androidsdk3/android/sdk/calls/stats/callstats) with call statistics
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallUpgradeRequested [#oncallupgraderequested]
+
+<a className="sdk-reference-permalink" href="#oncallupgraderequested" aria-label="Copy link to onCallUpgradeRequested" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallUpgradeRequested(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), decision: [CallUpgradeDecision](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision)): Unit
+
+</div>
+
+Triggered when the remote participant enables video during an audio call.
+
+The provided [decision](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallupgraderequested) object should be used exactly once to respond to the request by invoking one of the following terminal methods:
+
+- [CallUpgradeDecision.acceptReceiveAndSend](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveandsend) — enables receiving and start sending the provided local video stream.
+- [CallUpgradeDecision.acceptReceiveOnly](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveonly) — enables receiving the remote video.
+- [CallUpgradeDecision.reject](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision#reject) — keeps the call audio-only and declines the remote video.
+
+Making a second call on the same decision instance fails with [CallUpgradeDecision.Error.AlreadyDecided](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision/error#alreadydecided).
+
+If the application does not make a decision before the system timeout occurs, [CallListener.onCallUpgradeRequestTimeout](/api-reference/androidsdk3/android/sdk/calls/calllistener#oncallupgraderequesttimeout) is triggered. The request is then automatically rejected.
+
+The default implementation automatically calls [CallUpgradeDecision.acceptReceiveOnly](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision#acceptreceiveonly).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallupgraderequested-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallupgraderequested-parameter-decision">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**decision** <span className="sdk-reference-field-type">[CallUpgradeDecision](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[CallUpgradeDecision](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision) object that should be used exactly once to respond to the request
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onCallUpgradeRequestTimeout [#oncallupgraderequesttimeout]
+
+<a className="sdk-reference-permalink" href="#oncallupgraderequesttimeout" aria-label="Copy link to onCallUpgradeRequestTimeout" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onCallUpgradeRequestTimeout(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call)): Unit
+
+</div>
+
+Triggered when a call upgrade request has timed out because no decision has been made via [CallUpgradeDecision](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision).
+
+The upgrade request is automatically rejected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oncallupgraderequesttimeout-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onInfoReceived [#oninforeceived]
+
+<a className="sdk-reference-permalink" href="#oninforeceived" aria-label="Copy link to onInfoReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onInfoReceived(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), type: String, content: String, headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Triggered when an INFO message is received within the call.
+
+Use [Call.sendInfo](/api-reference/androidsdk3/android/sdk/calls/call#sendinfo) to send an INFO message to the remote participant.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-type">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**type** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of the INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-content">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**content** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Body of the INFO message
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="oninforeceived-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onMessageReceived [#onmessagereceived]
+
+<a className="sdk-reference-permalink" href="#onmessagereceived" aria-label="Copy link to onMessageReceived" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onMessageReceived(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), text: String): Unit
+
+</div>
+
+Triggered when a message is received within the call.
+
+Implemented atop SIP INFO for communication between call endpoint and Voximplant cloud.
+
+Use [Call.sendMessage](/api-reference/androidsdk3/android/sdk/calls/call#sendmessage) to send a message to the remote participant.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onmessagereceived-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamAdded [#onremotevideostreamadded]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamadded" aria-label="Copy link to onRemoteVideoStreamAdded" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onRemoteVideoStreamAdded(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), videoStream: [RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)): Unit
+
+</div>
+
+Triggered when a remote participant starts sending video in the call.
+
+The event is triggered if the remote participant has started sending video via [Call.startSendingVideo](/api-reference/androidsdk3/android/sdk/calls/call#startsendingvideo) or after a successful call upgrade via [CallUpgradeDecision](/api-reference/androidsdk3/android/sdk/calls/callupgradedecision).
+
+Use [RemoteVideoStream.addVideoRenderer](/api-reference/androidsdk3/android/sdk/calls/remotevideostream#addvideorenderer) to display the video.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamadded-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamadded-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream) of the remote participant
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamRemoved [#onremotevideostreamremoved]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamremoved" aria-label="Copy link to onRemoteVideoStreamRemoved" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onRemoteVideoStreamRemoved(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), videoStream: [RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)): Unit
+
+</div>
+
+Triggered when a remote participant stops sending video in the call.
+
+The event is triggered if the remote participant has stopped sending video via [Call.stopSendingVideo](/api-reference/androidsdk3/android/sdk/calls/call#stopsendingvideo).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamremoved-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamremoved-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream) of the remote participant
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onRemoteVideoStreamTypeChanged [#onremotevideostreamtypechanged]
+
+<a className="sdk-reference-permalink" href="#onremotevideostreamtypechanged" aria-label="Copy link to onRemoteVideoStreamTypeChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onRemoteVideoStreamTypeChanged(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), videoStream: [RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)): Unit
+
+</div>
+
+Triggered when a remote participant video type has changed in the call.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamtypechanged-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Call object that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onremotevideostreamtypechanged-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[RemoteVideoStream](/api-reference/androidsdk3/android/sdk/calls/remotevideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video stream of a remote participant
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onStartRinging [#onstartringing]
+
+<a className="sdk-reference-permalink" href="#onstartringing" aria-label="Copy link to onStartRinging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onStartRinging(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call), headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Triggered for outgoing calls after [Call.start](/api-reference/androidsdk3/android/sdk/calls/call#start) when the remote participant's device is ringing.
+
+Start playing a call progress tone in this event; stop it in [CallListener.onStopRinging](/api-reference/androidsdk3/android/sdk/calls/calllistener#onstopringing).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onstartringing-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onstartringing-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional SIP headers received with the event
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### onStopRinging [#onstopringing]
+
+<a className="sdk-reference-permalink" href="#onstopringing" aria-label="Copy link to onStopRinging" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> onStopRinging(call: [Call](/api-reference/androidsdk3/android/sdk/calls/call)): Unit
+
+</div>
+
+Triggered when call media starts.
+
+If you are playing progress tones in [CallListener.onStartRinging](/api-reference/androidsdk3/android/sdk/calls/calllistener#onstartringing), stop them in this event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="onstopringing-parameter-call">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**call** <span className="sdk-reference-field-type">[Call](/api-reference/androidsdk3/android/sdk/calls/call)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[Call](/api-reference/androidsdk3/android/sdk/calls/call) instance that invoked the event
+
+</div>
+
+</div>

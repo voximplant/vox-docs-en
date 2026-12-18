@@ -1,0 +1,439 @@
+{
+  "fqdn": "references.ios_v3.changelog",
+  "kind": "changelog",
+  "lang": "en",
+  "tags": [],
+  "title": "Changelog",
+  "content": [
+    {
+      "kind": "content_top",
+      "text": "Voximplant iOS SDK v3 changelog",
+      "references": [],
+      "marketplaceLink": ""
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.5.0 (Nov 13, 2026)"
+        },
+        {
+          "kind": "content_text",
+          "text": "### Core (3.5.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Improved the SDK logging security by removing sensitive authentication credentials from the log output"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Calls (3.5.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Fixed an issue where rotating the device while rendering a local camera video stream caused the application UI to freeze",
+            "Improved the call reconnection process for peer-to-peer calls",
+            "Fixed an issue where returning the application to the foreground after a background call reconnection did not restore outgoing video to the remote participant"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### VideoEffects (3.5.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Introduced the VoximplantVideoEffects module, which provides real-time video processing for local video streams, including background blur and custom virtual background replacement during calls. Requires iOS 18.0+ and macOS 12.0+."
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Framework binary size (before App Thinning)"
+        },
+        {
+          "kind": "content_table",
+          "rows": [
+            [
+              "**Framework**",
+              "**iOS<br>arm64**",
+              "**iOS Simulator<br>arm64, x86_64**",
+              "**macOS<br>arm64, x86_64**"
+            ],
+            [
+              "VoximplantCalls",
+              "1.80 MB",
+              "3.55 MB",
+              "3.41 MB"
+            ],
+            [
+              "VoximplantCore",
+              "1.03 MB",
+              "2.02 MB",
+              "1.50 MB"
+            ],
+            [
+              "VoximplantVideoEffects",
+              "147.2 KB",
+              "276.4 KB",
+              "315.9 KB"
+            ],
+            [
+              "VoximplantWebRTC",
+              "9.22 MB",
+              "21.78 MB",
+              "23.23 MB"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.4.0 (Oct 7, 2026)"
+        },
+        {
+          "kind": "content_text",
+          "text": "### Core (3.4.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Breaking Change: Raised minimum supported deployment targets to iOS 13.0 and macOS 11.5",
+            "Introduce file logging APIs to write SDK logs to a file on iOS and macOS:\n* [VICore.configureFileLogger(_:)](/docs/references/ios_v3/core/documentation/voximplantcore/vicore/configurefilelogger(_:))\n* [VICore.tryConfigureFileLogger(_:)](/docs/references/ios_v3/core/documentation/voximplantcore/vicore/tryconfigurefilelogger(_:))\n* [VIFileLoggerConfiguration](/docs/references/ios_v3/core/documentation/voximplantcore/vifileloggerconfiguration)\n* [VIFileLoggerError](/docs/references/ios_v3/core/documentation/voximplantcore/vifileloggererror)",
+            "Introduced [VIAudioFile](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofile) to play local audio files on iOS (such as ringtones, hold music, or sound effects). Audio playback is supported both independently and during active calls\n* Create an audio player from a file URL or in-memory data, and manage playback using [play()](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofile/play()), [playLooped()](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofile/playlooped()), [pause()](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofile/pause()), and [stop()](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofile/stop())\n* Monitor playback state and audio session interruptions via [VIAudioFileDelegate](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofiledelegate). Errors are reported through [VIAudioFileError](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiofileerror)",
+            "Fixed an issue where the wrong audio device was selected during a call, causing the remote participant to receive no audio",
+            "Fixed an issue where audio played at an incorrect pitch during a CallKit call when connected to a Bluetooth headset"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Calls (3.4.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Breaking Change: Raised minimum supported deployment targets to iOS 13.0 and macOS 11.5",
+            "Introduced [VIVideoStreamLayerStats.qualityLimitationReason](/docs/references/ios_v3/calls/documentation/voximplantcalls/vivideostreamlayerstats/qualitylimitationreason) and the [VIQualityLimitationReason](/docs/references/ios_v3/calls/documentation/voximplantcalls/viqualitylimitationreason) enum to indicate whether the quality of an outgoing video stream layer is currently limited and, if so, the reason",
+            "API Change: The [VIQualityPreset.low](/docs/references/ios_v3/calls/documentation/voximplantcalls/viqualitypreset/low) camera preset (352x288) is now available on iOS only. On macOS, use [VIQualityPreset.medium](/docs/references/ios_v3/calls/documentation/voximplantcalls/viqualitypreset/medium) or [VIQualityPreset.high](/docs/references/ios_v3/calls/documentation/voximplantcalls/viqualitypreset/high)",
+            "Fixed an issue where [VICameraDevice.changeResolution(to:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicameradevice/changeresolution(to:)) failed to apply the high camera preset on macOS",
+            "Fixed an issue where conference screen sharing could fail to start silently and prevent media transmission. The SDK now properly handles failure during screen sharing initiation and reports the error",
+            "Fixed an issue where in-app screen sharing sent a cropped, reduced image instead of the adapted resolution. [VIInAppSharingVideoSource](/docs/references/ios_v3/calls/documentation/voximplantcalls/viinappsharingvideosource) now transmits at the correct adapted size, including after device orientation changes",
+            "Fixed a compilation error (\"Generic parameter 'Content' could not be inferred\") when creating [VIVideoRendererView](/docs/references/ios_v3/calls/documentation/voximplantcalls/vivideorendererview) without a custom content view. A renderer can now be instantiated using only a video stream and a resize mode",
+            "Fixed an issue where the remote participant did not receive video after [VICall.startSendingVideo(with:completion:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicall/startsendingvideo(with:completion:)) was called",
+            "Fixed an issue where video failed to send after resuming a peer-to-peer call from hold",
+            "Fixed an issue where calls connected via the Voximplant Cloud failed to reconnect upon network changes"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Messaging (3.4.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "The Messaging module is no longer part of the public SDK API. It remains in the package but is not documented or supported for application development"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Framework binary size (before App Thinning)"
+        },
+        {
+          "kind": "content_table",
+          "rows": [
+            [
+              "**Framework**",
+              "**iOS<br>arm64**",
+              "**iOS Simulator<br>arm64, x86_64**",
+              "**macOS<br>arm64, x86_64**"
+            ],
+            [
+              "VoximplantCalls",
+              "1.78 MB",
+              "3.51 MB",
+              "3.37 MB"
+            ],
+            [
+              "VoximplantCore",
+              "1.03 MB",
+              "2.02 MB",
+              "1.50 MB"
+            ],
+            [
+              "VoximplantWebRTC",
+              "9.22 MB",
+              "21.78 MB",
+              "23.23 MB"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.3.0 (Jul 22, 2026)"
+        },
+        {
+          "kind": "content_text",
+          "text": "### Core (3.3.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Fixed a crash that occurred when invoking delegate methods",
+            "Fixed a no-audio issue upon taking a call off hold, occurring specifically when using CallKit integration",
+            "Fixed an issue where rapidly answering a call with a connected Bluetooth headset resulted in distorted audio",
+            "Logs improvements"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Calls (3.3.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Introduced the [VIInAppSharingVideoSourceDelegate.inAppSharingVideoSourceDidPause(_:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/viinappsharingvideosourcedelegate/inappsharingvideosourcedidpause(_:)) delegate method to notify the application when in-app screen sharing is interrupted",
+            "Fixed an issue where the [VICallDelegate.call(_:didDisconnectWithReason:headers:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicalldelegate/call(_:diddisconnectwithreason:headers:)) and [VIConferenceDelegate.conference(_:didDisconnectWithReason:headers:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/viconferencedelegate/conference(_:diddisconnectwithreason:headers:)) delegate methods are not invoked if the call or conference instance is no longer retained by the application",
+            "Fixed an issue where the local video stream is not rendered when a call or a conference starts",
+            "Fixed an issue where audio is not muted in a call if the [VICall.muteAudio(_:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicall/muteaudio(_:)) API is called before the call has started"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Framework binary size (before App Thinning)"
+        },
+        {
+          "kind": "content_table",
+          "rows": [
+            [
+              "**Framework**",
+              "**iOS<br>arm64**",
+              "**iOS Simulator<br>arm64, x86_64**",
+              "**macOS<br>arm64, x86_64**"
+            ],
+            [
+              "VoximplantCalls",
+              "1.69 MB",
+              "3.35 MB",
+              "3.20 MB"
+            ],
+            [
+              "VoximplantCore",
+              "955.1 KB",
+              "1.87 MB",
+              "1.42 MB"
+            ],
+            [
+              "VoximplantMessaging",
+              "703.8 KB",
+              "1.37 MB",
+              "1.39 MB"
+            ],
+            [
+              "VoximplantWebRTC",
+              "9.22 MB",
+              "21.78 MB",
+              "23.23 MB"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.2.0 (Jul 3, 2026)"
+        },
+        {
+          "kind": "content_text",
+          "text": "### Core (3.2.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Introduce [VINode.node13](/docs/references/ios_v3/core/documentation/voximplantcore/vinode/node13)",
+            "Bluetooth A2DP devices support",
+            "API change: rename the optional group parameter to bundleId in the following APIs:\n* [VIClient.registerVoIPPushNotificationsToken(_:bundleId:completion:)](/docs/references/ios_v3/core/documentation/voximplantcore/viclient/registervoippushnotificationstoken(_:bundleid:completion:))\n* [VIClient.unregisterVoIPPushNotificationsToken(_:bundleId:completion:)](/docs/references/ios_v3/core/documentation/voximplantcore/viclient/unregistervoippushnotificationstoken(_:bundleid:completion:))\n* [VIClient.registerIMPushNotificationsToken(_:bundleId:completion:)](/docs/references/ios_v3/core/documentation/voximplantcore/viclient/registerimpushnotificationstoken(_:bundleid:completion:))\n* [VIClient.unregisterIMPushNotificationsToken(_:bundleId:completion:)](/docs/references/ios_v3/core/documentation/voximplantcore/viclient/unregisterimpushnotificationstoken(_:bundleid:completion:))",
+            "Fix: audio routes incorrectly to a device even if the [VIAudioManager.currentDevice](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiomanager/currentdevice) API indicates a different audio output selected.",
+            "Fix: [VIAudioManager.currentDevice](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiomanager/currentdevice) fails to update and match the active audio device selected via CallKit UI",
+            "Fix: distorted or incorrect audio pitch during a call with a connected Bluetooth device",
+            "Fix: [VIAudioManager.deviceList](/docs/references/ios_v3/core/documentation/voximplantcore/viaudiomanager/devicelist) still contains a Bluetooth device after it disconnects"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Calls (3.2.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "New APIs to handle upgrading an audio-only call to a video call. These APIs provide full control to accept incoming video, accept and send a local video stream, or decline the upgrade and keep the call audio-only:\n* [VICall.callUpgradeHandler](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicall/callupgradehandler)\n* [VICall.callUpgradeTimeoutHandler](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicall/callupgradetimeouthandler)\n* [VICallUpgradeDecision](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicallupgradedecision)",
+            "API change: the [VICallDelegate.call(_:didConnectWithVideo:headers:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicalldelegate/call(_:didconnectwithvideo:headers:)) delegate method is updated to include the call's video negotiation status.",
+            "Fix: [VIVideoRendererUIView](/docs/references/ios_v3/calls/documentation/voximplantcalls/vivideorendereruiview) fails to apply the [VIVideoResizeMode.fill](/docs/references/ios_v3/calls/documentation/voximplantcalls/vivideoresizemode/fill) mode specified at initialization.",
+            "Fix: the [VIEndpointDelegate.endpoint(_:didChangeMuteStatus:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/viendpointdelegate/endpoint(_:didchangemutestatus:)) delegate method is not triggered when a new participant joins a conference with their audio muted",
+            "Fix: compatibility improvements for video calls with the Voximplant Web SDK v4 and Android/iOS SDK v2",
+            "Improvements for calls and conferences reconnection functionality"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Framework binary size (before App Thinning)"
+        },
+        {
+          "kind": "content_table",
+          "rows": [
+            [
+              "**Framework**",
+              "**iOS<br>arm64**",
+              "**iOS Simulator<br>arm64, x86_64**",
+              "**macOS<br>arm64, x86_64**"
+            ],
+            [
+              "VoximplantCalls",
+              "1.69 MB",
+              "3.33 MB",
+              "3.20 MB"
+            ],
+            [
+              "VoximplantCore",
+              "937.8 KB",
+              "1.85 MB",
+              "1.41 MB"
+            ],
+            [
+              "VoximplantMessaging",
+              "703.8 KB",
+              "1.37 MB",
+              "1.39 MB"
+            ],
+            [
+              "VoximplantWebRTC",
+              "9.22 MB",
+              "21.78 MB",
+              "23.23 MB"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.1.0 (Feb 20, 2026)"
+        },
+        {
+          "kind": "content_text",
+          "text": "### Core (3.1.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Introduce [VINode.node12](/docs/references/ios_v3/core/documentation/voximplantcore/vinode/node12)",
+            "Stability improvements for the connection establishment process"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Calls (3.1.0)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Dependency update: VoximplantWebRTC is updated to 144.0.0",
+            "Introduce the [VILocalVideoStream.size](/docs/references/ios_v3/calls/documentation/voximplantcalls/vilocalvideostream/size), [VIRemoteVideoStream.size](/docs/references/ios_v3/calls/documentation/voximplantcalls/viremotevideostream/size), and [VIVideoStream.size](/docs/references/ios_v3/calls/documentation/voximplantcalls/vivideostream/size) APIs to obtain the local/remote video frame resolution",
+            "Fix: compatibility improvements for video calls with the Voximplant Web SDK v4",
+            "Fix: video is not sent when the application is moved to the foreground if a video call has been answered via the CallKit UI on the lock screen",
+            "Fix: incorrect value of the \"disconnectReason\" parameter in the [VICallDelegate.call(_:didDisconnectWithReason:headers:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicalldelegate/call(_:diddisconnectwithreason:headers:)) event in some cases",
+            "Fix: [VICallSettings.customData](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicallsettings/customdata) is not correctly sent to a VoxEngine scenario",
+            "Fix: audio is not sent to a conference if only one participant has joined the conference",
+            "Fix: [VICallDelegate.call(_:didAddRemoteVideoStream:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicalldelegate/call(_:didaddremotevideostream:)) and [VICallDelegate.call(_:didRemoveRemoteVideoStream:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicalldelegate/call(_:didremoveremotevideostream:)) events are incorrectly triggered in several cases",
+            "Improvements for calls and conferences reconnection functionality"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.0.1 (Nov 18, 2025)"
+        },
+        {
+          "kind": "content_text",
+          "text": "### Core (3.0.1)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Stability improvements"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Calls (3.0.1)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Fix: ending a conference with screen sharing does not release all screen sharing resources. This results in the system screen capture indicator remaining on the device.",
+            "Fix: incorrect value of the \"reason\" parameter in the [call(_:didDisconnectWithReason:headers:)](/docs/references/ios_v3/calls/documentation/voximplantcalls/vicalldelegate/call(_:diddisconnectwithreason:headers:)) event in some cases",
+            "Fix: call does not end if the connection to the Voximplant cloud is lost while the call is in the disconnecting state",
+            "Stability improvements"
+          ]
+        },
+        {
+          "kind": "content_text",
+          "text": "### Messaging (3.0.1)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Fix: the VIMessengerDelegate delegate does not trigger any event until any VIMessenger API is called"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content_block",
+      "content": [
+        {
+          "kind": "content_header",
+          "text": "3.0.0 (Oct 6, 2025)"
+        },
+        {
+          "kind": "content_list",
+          "text": [
+            "Separate frameworks for core, calls, and messaging",
+            "Swift API with Objective-C compatibility",
+            "macOS support",
+            "VoximplantWebRTC is updated to 134.0.0",
+            "Separate VICall and VIConference interfaces",
+            "SwiftUI video renderer",
+            "Local video stream can be created and rendered before a call or a conference is started"
+          ]
+        }
+      ]
+    }
+  ],
+  "root_fqdn": "references.ios_v3",
+  "attributes": [],
+  "description": "",
+  "rank": null,
+  "status": "publish"
+}

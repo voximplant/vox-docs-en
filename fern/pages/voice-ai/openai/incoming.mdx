@@ -1,10 +1,7 @@
 ---
-title: "Example: Answering an incoming call"
+title: "OpenAI Realtime: Answering an incoming call"
 description: "This example answers an incoming Voximplant call and bridges audio to OpenAI Realtime for speech‑to‑speech conversations."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 This example answers an incoming Voximplant call and bridges audio to OpenAI Realtime for speech-to-speech conversations. Select a model version to keep the session configuration and complete scenario synchronized. `gpt-realtime-2.1` is the default for new applications.
@@ -14,11 +11,11 @@ This example answers an incoming Voximplant call and bridges audio to OpenAI Rea
 ## Prerequisites
 
 - Set up an incoming entrypoint for the caller:
-  - [Phone number](/platform/getting-started/buy-a-phone-number)
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
   - [WhatsApp](/voice-ai/network-options/whatsapp)
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
-  - [App user](/platform/getting-started/create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
-- Create a [routing rule](/platform/getting-started/create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
+  - [App user](/platform/getting-started#create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
+- Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `OPENAI_API_KEY`.
 
 ## Session setup
@@ -116,8 +113,8 @@ voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechSt
 ## More information
 
 - [OpenAI connector overview](/voice-ai/openai/overview)
-- [Placing an outgoing call with OpenAI Realtime](/voice-ai/openai/outbound)
+- [Placing an outgoing call with OpenAI Realtime](/voice-ai/openai/outgoing-call)
 - [Function calling with OpenAI Realtime](/voice-ai/openai/function-calling)
-- [VoxEngine OpenAI module API reference](/reference/voxengine/openai)
+- [VoxEngine OpenAI module API reference](/api-reference/voxengine/openai)
 - [Current OpenAI models](https://developers.openai.com/api/docs/models)
 - [OpenAI Realtime API reference](https://developers.openai.com/api/docs/api-reference/realtime)

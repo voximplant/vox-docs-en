@@ -2,21 +2,18 @@
 title: "Example: Chat completions with Together AI"
 subtitle: "Use the VoxEngine OpenAI Chat Completions client with Together AI's OpenAI-compatible API."
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 ## Overview
 
-This full-cascade example answers an incoming call, transcribes caller speech with Voximplant ASR, sends the final transcript to Together AI through the OpenAI-compatible Chat Completions interface, and speaks the completed response back into the call.
+This full-cascade example answers an incoming call, transcribes caller speech with Voximplant `ASR`, sends the final transcript to Together AI through the OpenAI-compatible Chat Completions interface, and speaks the completed response back into the call.
 
-Use this pattern when you want to keep Voximplant call control, ASR, and TTS in VoxEngine and call a third-party LLM provider that exposes an OpenAI-compatible Chat Completions API.
+Use this pattern when you want to keep Voximplant call control, `ASR`, and TTS in VoxEngine and call a third-party LLM provider that exposes an OpenAI-compatible Chat Completions API.
 
 **⬇️ Jump to the [Full VoxEngine scenario](#full-voxengine-scenario).**
 
 This example:
 1. answers an incoming call
-2. transcribes caller speech via Voximplant's built-in [ASR module](/reference/voxengine/asr)
+2. transcribes caller speech via Voximplant's built-in [`ASR` module](/api-reference/voxengine/asr)
 3. sends each final transcript to Together AI through `OpenAI.createChatCompletionsAPIClient()`
 4. logs streamed text deltas
 5. speaks the completed response back to the caller via Voximplant's default TTS provider
@@ -45,13 +42,13 @@ graph LR
 - The scenario reads `TOGETHER_API_KEY` from Voximplant Secrets.
 - `baseUrl` points the OpenAI Chat Completions client at Together AI's OpenAI-compatible API root.
 - `model` uses a Together AI serverless model name.
-- VoxEngine ASR turns caller speech into text for the Chat Completions request.
+- VoxEngine `ASR` turns caller speech into text for the Chat Completions request.
 - Streamed content deltas are logged as `===LLM_DELTA===`.
 - The final response is logged as `===LLM_DONE===` and played back into the call with `call.say()`.
 
 <Warning>
     Modern Voice AI flows utilize turn detection and more sophisticated speech engines.
-    See the [Responses API example](/voice-ai/bring-your-own-llm/full-cascade-groq) for a more advanced flow that utilizes Voximplant's turn detection and external speech integrations for improved speech quality and interactivity.
+    See the [Responses API example](/voice-ai/bring-your-own-llm/responses-deepgram-groq-inworld) for a more advanced flow that utilizes Voximplant's turn detection and external speech integrations for improved speech quality and interactivity.
 </Warning>
 
 ## Usage highlights
@@ -73,7 +70,7 @@ graph LR
 
 ## More info
 
-- OpenAI module API: https://voximplant.com/docs/references/voxengine/openai
-- ASR module API: https://voximplant.com/docs/references/voxengine/asr
+- OpenAI module API: https://voximplant.com/docs/api-reference/overviews/voxengine/openai
+- `ASR` module API: https://voximplant.com/docs/api-reference/overviews/voxengine/asr
 - Voximplant Secrets: [Secret storage](/platform/storage/secret-storage)
 - Together AI documentation: https://docs.together.ai/

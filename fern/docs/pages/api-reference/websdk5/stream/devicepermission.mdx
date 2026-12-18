@@ -1,0 +1,173 @@
+---
+title: "DevicePermission"
+subtitle: "Web SDK v5 API reference"
+---
+
+Class that represents permission states for the microphone, speaker, camera, and screen sharing.
+
+Firefox-specific behavior:
+  - Dismissing the permission popup is treated as a temporary denial
+
+Safari-specific behavior:
+  - Dismissing the permission popup is treated as a temporary denial
+  - Permission changes in the browser settings may not update the SDK watchable properties
+  - When a denied permission is changed in the browser settings, the SDK watchable property remains denied, but the permission can be requested
+  - Temporary denial sets the SDK watchable property to denied, but allows requesting the permission again
+  - Denying temporarily or dismissing the permission popup 3 times blocks permission requests (even after the page refresh). Open the page in a new tab to request the permission again
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">DevicePermission</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### requestAudioPermission [#requestaudiopermission]
+
+<a className="sdk-reference-permalink" href="#requestaudiopermission" aria-label="Copy link to requestAudioPermission" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestAudioPermission</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Requests the audio permission.
+
+Returns a promise that resolves to a [PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state).
+
+<div className="sdk-reference-member-title">
+
+### requestCameraPermission [#requestcamerapermission]
+
+<a className="sdk-reference-permalink" href="#requestcamerapermission" aria-label="Copy link to requestCameraPermission" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestCameraPermission</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Requests the camera permission.
+
+Calling this method can affect [StreamManager.createVideoStream](/api-reference/websdk5/stream/streammanager#createvideostream) or [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
+
+Note: Repeated calls of this method may briefly activate the camera indicator, even when the permission is already granted.
+
+Returns a promise that resolves to a [PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state).
+
+<div className="sdk-reference-member-title">
+
+### requestPermissions [#requestpermissions]
+
+<a className="sdk-reference-permalink" href="#requestpermissions" aria-label="Copy link to requestPermissions" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">requestPermissions</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">options</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[RequestPermissionsOptions](/api-reference/websdk5/stream/requestpermissionsoptions)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[DevicesPermissionState](/api-reference/websdk5/stream/devicespermissionstate)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Requests permissions for camera and audio devices.
+
+Returns a promise that resolves to a [DevicesPermissionState](/api-reference/websdk5/stream/devicespermissionstate) containing the permission states for camera, microphone, and speaker.
+
+If the initial request fails, automatically retries each requested permission separately
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="requestpermissions-parameter-options">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**options** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[RequestPermissionsOptions](/api-reference/websdk5/stream/requestpermissionsoptions)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### camera [#camera]
+
+<a className="sdk-reference-permalink" href="#camera" aria-label="Copy link to camera" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">camera</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the camera permission state.
+
+<div className="sdk-reference-member-title">
+
+### microphone [#microphone]
+
+<a className="sdk-reference-permalink" href="#microphone" aria-label="Copy link to microphone" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">microphone</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the microphone permission state.
+
+<div className="sdk-reference-member-title">
+
+### screenSharing [#screensharing]
+
+<a className="sdk-reference-permalink" href="#screensharing" aria-label="Copy link to screenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">screenSharing</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the permission state for screen sharing.
+
+<div className="sdk-reference-member-title">
+
+### speaker [#speaker]
+
+<a className="sdk-reference-permalink" href="#speaker" aria-label="Copy link to speaker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">speaker</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">[PermissionState](https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus/state)</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting the speaker permission state.

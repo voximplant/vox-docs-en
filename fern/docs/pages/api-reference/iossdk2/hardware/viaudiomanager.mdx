@@ -1,0 +1,316 @@
+---
+title: "VIAudioManager"
+subtitle: "iOS SDK v2 API reference"
+---
+
+Interface that may be used to manage audio devices on iOS device.
+
+Limitations:
+- It is not possible to select an VIAudioDeviceTypeReceiver while wired headset is connected.
+- It is not possible to select an VIAudioDeviceTypeReceiver while a Bluetooth A2DP device is connected.
+- Wired headsets without a microphone may be recognized and selected as VIAudioDeviceTypeReceiver.
+- iOS 12 and AirPods: during an active call, VIAudioDeviceTypeReceiver or VIAudioDeviceTypeSpeaker selection may fail if AirPods are used as current active device.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIAudioManager
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### availableAudioDevices() [#availableaudiodevices]
+
+<a className="sdk-reference-permalink" href="#availableaudiodevices" aria-label="Copy link to availableAudioDevices()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;availableAudioDevices()&#160;->&#160;<span className="sdk-reference-token-type">Set</span>&lt;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>&gt;
+
+</div>
+
+Returns the list of available audio devices.
+
+For Bluetooth devices with Automatic Ear Detection feature (AirPods) please consider the following list of known issues and limitations:
+
+- Before a call: if AirPods are connected to the phone, but you are not wearing them, audio device list is updated and include AirPods on a call start.
+- Before a call: Bluetooth device may not be detected if AVAudioSession category is different from PlayAndRecord.
+- During a call: if Bluetooth device is AirPods and they have been put to the case after another device is selected by [VIAudioManager.select(_:)](/api-reference/iossdk2/hardware/viaudiomanager#selectaudiodevice), available audio devices list is not updated.
+- During a call: if the active audio device is switched from Bluetooth to another audio device by the [VIAudioManager.select(_:)](/api-reference/iossdk2/hardware/viaudiomanager#selectaudiodevice) API, the Bluetooth device is not removed from the available audio devices list after Bluetooth is turned off on the phone.
+
+<div className="sdk-reference-member-title">
+
+### callKitConfigureAudioSession(\_:) [#callkitconfigureaudiosession]
+
+<a className="sdk-reference-permalink" href="#callkitconfigureaudiosession" aria-label="Copy link to callKitConfigureAudioSession(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callKitConfigureAudioSession(_&#160;error:&#160;<span className="sdk-reference-token-type">NSErrorPointer</span>)
+
+</div>
+
+Initializes [AVAudioSession](https://developer.apple.com/documentation/avfaudio/avaudiosession?language=objc) to use with CallKit integration.
+
+Required for the correct CallKit integration only. Otherwise do not use this method.
+
+Should be called before [CXProviderDelegate provider:performStartCallAction:](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648260-provider?language=objc)
+and before [CXProviderDelegate provider:performAnswerCallAction:](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1648270-provider?language=objc).
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="callkitconfigureaudiosession-parameter-error">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**error** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">NSErrorPointer</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Error during configuration steps
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### callKitReleaseAudioSession() [#callkitreleaseaudiosession]
+
+<a className="sdk-reference-permalink" href="#callkitreleaseaudiosession" aria-label="Copy link to callKitReleaseAudioSession()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callKitReleaseAudioSession()
+
+</div>
+
+Restores the default [AVAudioSession](https://developer.apple.com/documentation/avfaudio/avaudiosession?language=objc) initialization routines, MUST be called after a call has ended, i.e. [CXProvider reportCallWithUUID:endedAtDate:reason:](https://developer.apple.com/documentation/callkit/cxprovider/1930701-reportcallwithuuid?language=objc) has been called.
+
+Required for the correct CallKit integration only. Otherwise do not use this method.
+
+<div className="sdk-reference-member-title">
+
+### callKitStartAudio() [#callkitstartaudio]
+
+<a className="sdk-reference-permalink" href="#callkitstartaudio" aria-label="Copy link to callKitStartAudio()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callKitStartAudio()
+
+</div>
+
+Starts [AVAudioSession](https://developer.apple.com/documentation/avfaudio/avaudiosession?language=objc).
+
+Required for the correct CallKit integration only. Otherwise do not use this method.
+
+Should be called in [CXProviderDelegate provider:didActivateAudioSession:](https://developer.apple.com/documentation/callkit/cxproviderdelegate/provider(_:didactivate:)?language=objc).
+
+<div className="sdk-reference-member-title">
+
+### callKitStopAudio() [#callkitstopaudio]
+
+<a className="sdk-reference-permalink" href="#callkitstopaudio" aria-label="Copy link to callKitStopAudio()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;callKitStopAudio()
+
+</div>
+
+Stops [AVAudioSession](https://developer.apple.com/documentation/avfaudio/avaudiosession?language=objc).
+
+Required for the correct CallKit integration only. Otherwise do not use this method.
+
+Should be called in [CXProviderDelegate provider:didDeactivateAudioSession:](https://developer.apple.com/documentation/callkit/cxproviderdelegate/provider(_:diddeactivate:)?language=objc).
+
+<div className="sdk-reference-member-title">
+
+### currentAudioDevice() [#currentaudiodevice]
+
+<a className="sdk-reference-permalink" href="#currentaudiodevice" aria-label="Copy link to currentAudioDevice()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;currentAudioDevice()&#160;->&#160;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>
+
+</div>
+
+Returns the active audio device during a call or the audio device to be used for a call if there are no calls at this moment.
+
+Please note that the active audio device can be later changed if a new device is connected.
+In this case [VIAudioManagerDelegate.audioDeviceChanged(_:)](/api-reference/iossdk2/hardware/viaudiomanagerdelegate#audiodevicechanged) is triggered to notify about the new active device.
+
+<div className="sdk-reference-member-title">
+
+### select(\_:) [#selectaudiodevice]
+
+<a className="sdk-reference-permalink" href="#selectaudiodevice" aria-label="Copy link to select(_:)" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">func</span>&#160;select(_&#160;audioDevice:&#160;<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span>)
+
+</div>
+
+Selects the currently active audio device.
+
+There are two cases:
+
+1. Before a call. The method does not activate an audio device, it just selects (i.e. points to) the audio device to be activated.
+
+2. During a call. If the selected audio device is available, the method activates this audio device.
+
+Please note that the active audio device can be later changed if a new device is connected.
+In this case [VIAudioManagerDelegate.audioDeviceChanged(_:)](/api-reference/iossdk2/hardware/viaudiomanagerdelegate#audiodevicechanged) is triggered to notify about the new active device.
+
+If the application uses CallKit, you should take into consideration:
+
+- If a Bluetooth headset is connected, audio routing depends on where a call is answered (from a Bluetooth headset or the phone screen).
+Bluetooth headset is activated only if a call is answered via the Bluetooth headset controls. In other case the audio is played via the Receiver.
+
+- Audio is always routed to a Bluetooth headset only if a user selects "Bluetooth headset" as Call Audio Routing in the phone preferences.
+
+- If audio device is selected before CallKit activates the audio session, it is required to reselect this audio device after [CXProviderDelegate provider:didActivateAudioSession:](https://developer.apple.com/documentation/callkit/cxproviderdelegate/1833281-provider?language=objc) is called. Otherwise audio routing may be reset to default.
+
+Known issues:
+- It is not possible to select Receiver while a call is on hold and it is reported to CallKit.
+- It is not possible to select Receiver before a call is connected, if a Bluetooth audio device is connected.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="selectaudiodevice-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/iossdk2/hardware/viaudiodevice)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Preferred audio device to use
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### shared() [#sharedaudiomanager]
+
+<a className="sdk-reference-permalink" href="#sharedaudiomanager" aria-label="Copy link to shared()" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">static</span>&#160;<span className="sdk-reference-token-keyword">func</span>&#160;shared()&#160;->&#160;<span className="sdk-reference-token-type">Self</span>
+
+</div>
+
+Obtains audio manager instance.
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### delegate [#delegate]
+
+<a className="sdk-reference-permalink" href="#delegate" aria-label="Copy link to delegate" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;delegate:&#160;<span className="sdk-reference-token-type">[VIAudioManagerDelegate](/api-reference/iossdk2/hardware/viaudiomanagerdelegate)</span>
+
+</div>
+
+Delegate to monitor audio session route changes.
+
+<div className="sdk-reference-member-title">
+
+### mode [#mode]
+
+<a className="sdk-reference-permalink" href="#mode" aria-label="Copy link to mode" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;mode:&#160;<span className="sdk-reference-token-type">AVAudioSessionMode</span>
+
+</div>
+
+Selects AVAudioSessionMode to be used for a call.
+
+AVAudioSessionModeVoiceChat is the default value.
+
+AVAudioSessionModeVideoChat may be selected for video calls.
+
+Other AVAudioSessionMode values may be incompatible with other AVAudioSession options used for calls and may cause audio issues during a call.
+
+<div className="sdk-reference-member-title">
+
+### speakerIsDefault [#speakerisdefault]
+
+<a className="sdk-reference-permalink" href="#speakerisdefault" aria-label="Copy link to speakerIsDefault" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span>&#160;speakerIsDefault:&#160;<span className="sdk-reference-token-type">Bool</span>
+
+</div>
+
+Whether to use Speaker or Receiver as the default audio service.
+
+If set to NO, Receiver is the default audio device. If set to YES, Speaker becomes the default audio device.
+
+The default value is NO.
+
+Setting this property does not actually change the selected audio device, but changes the preference of the default audio device.
+
+If an audio device has not been selected via [VIAudioManager.select(_:)](/api-reference/iossdk2/hardware/viaudiomanager#selectaudiodevice) method and there is no priority audio devices such as Bluetooth or wired headset connected to the mobile phone, this property sets the priority between Receiver and Speaker (built-in audio devices).
+
+The option is recommended to be used for video calls.

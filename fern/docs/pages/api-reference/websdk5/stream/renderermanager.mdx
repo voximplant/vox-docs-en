@@ -1,0 +1,265 @@
+---
+title: "RendererManager"
+subtitle: "Web SDK v5 API reference"
+---
+
+Class that provides API for creating and managing audio and video renderers.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;<span className="sdk-reference-token-type">RendererManager</span>
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### createAudioRenderer [#createaudiorenderer]
+
+<a className="sdk-reference-permalink" href="#createaudiorenderer" aria-label="Copy link to createAudioRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">createAudioRenderer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[AudioRenderer](/api-reference/websdk5/stream/audiorenderer)</span>
+
+</div>
+
+Create an audio renderer for a stream.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createaudiorenderer-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio stream
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### createVideoRenderer [#createvideorenderer]
+
+<a className="sdk-reference-permalink" href="#createvideorenderer" aria-label="Copy link to createVideoRenderer" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">createVideoRenderer</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">stream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[VideoRenderer](/api-reference/websdk5/stream/videorenderer)</span>
+
+</div>
+
+Creates a video renderer for a stream.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="createvideorenderer-parameter-stream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**stream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeByStreamId [#removebystreamid]
+
+<a className="sdk-reference-permalink" href="#removebystreamid" aria-label="Copy link to removeByStreamId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">removeByStreamId</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">id</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Removes a renderer by the id of the stream that the renderer currently renders.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removebystreamid-parameter-id">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**id** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Stream id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateSpeaker [#updatespeaker]
+
+<a className="sdk-reference-permalink" href="#updatespeaker" aria-label="Copy link to updateSpeaker" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateSpeaker</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">streamId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">speakerId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">Promise</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">void</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Changes the audio renderer output to the specified device id.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatespeaker-parameter-streamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**streamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Id of the stream which renderer should change the output
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatespeaker-parameter-speakerid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**speakerId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Output device id
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### updateStream [#updatestream]
+
+<a className="sdk-reference-permalink" href="#updatestream" aria-label="Copy link to updateStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-member">updateStream</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-param">oldStreamId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-param">newStream</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span><span className="sdk-reference-token-punctuation">)</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">void</span>
+
+</div>
+
+Replaces a stream for a renderer.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatestream-parameter-oldstreamid">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**oldStreamId** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">string</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Stream that is currently rendered
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="updatestream-parameter-newstream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**newStream** <span className="sdk-reference-field-type"><span className="sdk-reference-token-type">[Stream](/api-reference/websdk5/stream/stream)</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Stream that should be rendered in the renderer that renders a stream with
+`oldStreamId`
+
+</div>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### renderers [#renderers]
+
+<a className="sdk-reference-permalink" href="#renderers" aria-label="Copy link to renderers" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">renderers</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-type">[ReadonlyWatchable](/api-reference/websdk5/core/watchable/readonlywatchable)</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-type">Map</span><span className="sdk-reference-token-punctuation">&lt;</span><span className="sdk-reference-token-keyword">string</span><span className="sdk-reference-token-punctuation">,</span>&#160;<span className="sdk-reference-token-keyword">null</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-type">[Renderer](/api-reference/websdk5/stream/renderer)</span><span className="sdk-reference-token-punctuation">&gt;</span><span className="sdk-reference-token-punctuation">&gt;</span>
+
+</div>
+
+Watchable property that allows getting audio and video renderers.
+
+Audio and video renderers are stored in a map which keys are stream ids associated with a renderer.

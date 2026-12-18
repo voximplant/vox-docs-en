@@ -1,0 +1,275 @@
+---
+title: "VIAudioDeviceManager"
+subtitle: "Flutter SDK 3.17.0 API reference"
+---
+
+Manages audio devices.
+
+Limitations:
+* It is not possible to select an [Earpiece](/api-reference/fluttersdk/hardware/viaudiodevice#earpiece) while
+  wired headset is connected.
+
+Limitations for iOS:
+* Wired headsets without a microphone may be recognized and selected as
+  [Earpiece](/api-reference/fluttersdk/hardware/viaudiodevice#earpiece).
+* iOS 12 and AirPods: during an active call, [Earpiece](/api-reference/fluttersdk/hardware/viaudiodevice#earpiece) or
+  [Speaker](/api-reference/fluttersdk/hardware/viaudiodevice#speaker) selection may fail if AirPods are used as current
+  active device.
+
+Limitations for Android:
+* The plug in/out of a wired headset and bluetooth devices is monitored only
+  if a connection to the Voximplant cloud is active.
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span>&#160;VIAudioDeviceManager
+
+</div>
+
+## Methods
+
+<a className="sdk-reference-anchor" id="callKitConfigureAudioSession" />
+
+<div className="sdk-reference-member-title">
+
+### callKitConfigureAudioSession [#callkitconfigureaudiosession]
+
+<a className="sdk-reference-permalink" href="#callkitconfigureaudiosession" aria-label="Copy link to callKitConfigureAudioSession" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;callKitConfigureAudioSession()
+
+</div>
+
+Initializes AVAudioSession for use with CallKit integration. iOS only.
+
+Required for the correct CallKIt integration only.
+Otherwise do not use this method.
+
+Should be called in CXProviderDelegate.performStartCallAction and
+CXProviderDelegate.performAnswerCallAction.
+
+<a className="sdk-reference-anchor" id="callKitReleaseAudioSession" />
+
+<div className="sdk-reference-member-title">
+
+### callKitReleaseAudioSession [#callkitreleaseaudiosession]
+
+<a className="sdk-reference-permalink" href="#callkitreleaseaudiosession" aria-label="Copy link to callKitReleaseAudioSession" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;callKitReleaseAudioSession()
+
+</div>
+
+Restores default AVAudioSession initialization routines. iOS only.
+
+Required for the correct CallKIt integration only.
+Otherwise do not use this method.
+
+Should be called if CallKit becomes disabled.
+
+<a className="sdk-reference-anchor" id="callKitStartAudio" />
+
+<div className="sdk-reference-member-title">
+
+### callKitStartAudio [#callkitstartaudio]
+
+<a className="sdk-reference-permalink" href="#callkitstartaudio" aria-label="Copy link to callKitStartAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;callKitStartAudio()
+
+</div>
+
+Starts AVAudioSession. iOS only.
+
+Required for the correct CallKIt integration only.
+Otherwise do not use this method.
+
+Should be called in CXProviderDelegate.didActivateAudioSession.
+
+<a className="sdk-reference-anchor" id="callKitStopAudio" />
+
+<div className="sdk-reference-member-title">
+
+### callKitStopAudio [#callkitstopaudio]
+
+<a className="sdk-reference-permalink" href="#callkitstopaudio" aria-label="Copy link to callKitStopAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;callKitStopAudio()
+
+</div>
+
+Stops AVAudioSession. iOS only.
+
+Required for the correct CallKIt integration only.
+Otherwise do not use this method.
+
+Should be called in CXProviderDelegate.didDeactivateAudioSession.
+
+<a className="sdk-reference-anchor" id="getActiveDevice" />
+
+<div className="sdk-reference-member-title">
+
+### getActiveDevice [#getactivedevice]
+
+<a className="sdk-reference-permalink" href="#getactivedevice" aria-label="Copy link to getActiveDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;[VIAudioDevice](/api-reference/fluttersdk/hardware/viaudiodevice)&gt;</span>&#160;getActiveDevice()
+
+</div>
+
+Returns active audio device during the call or audio device that is
+used for a call if there is no call at this moment.
+
+Active audio device can be later changed if a new device is connected.
+In this case [VIAudioDeviceManager.onAudioDeviceChanged](/api-reference/fluttersdk/hardware/viaudiodevicemanager#onaudiodevicechanged)
+is triggered.
+
+<a className="sdk-reference-anchor" id="getAudioDevices" />
+
+<div className="sdk-reference-member-title">
+
+### getAudioDevices [#getaudiodevices]
+
+<a className="sdk-reference-permalink" href="#getaudiodevices" aria-label="Copy link to getAudioDevices" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;List&lt;[VIAudioDevice](/api-reference/fluttersdk/hardware/viaudiodevice)&gt;&gt;</span>&#160;getAudioDevices()
+
+</div>
+
+Returns the list of available audio devices.
+
+<a className="sdk-reference-anchor" id="selectAudioDevice" />
+
+<div className="sdk-reference-member-title">
+
+### selectAudioDevice [#selectaudiodevice]
+
+<a className="sdk-reference-permalink" href="#selectaudiodevice" aria-label="Copy link to selectAudioDevice" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-type">Future&lt;void&gt;</span>&#160;selectAudioDevice(<span className="sdk-reference-token-type">[VIAudioDevice](/api-reference/fluttersdk/hardware/viaudiodevice)</span>&#160;audioDevice)
+
+</div>
+
+Changes selection of the current active audio device.
+
+Before a call. This API does not activate [audioDevice], it just selects
+the audio device that is to be activated.
+
+During a call. If the [audioDevice] is available, the API activates
+[audioDevice].
+
+Active audio device can be later changed if a new device is connected.
+In this case [VIAudioDeviceManager.onAudioDeviceChanged](/api-reference/fluttersdk/hardware/viaudiodevicemanager#onaudiodevicechanged)
+is triggered.
+
+For iOS.
+If the application uses CallKit, you should take into consideration:
+* In case if Bluetooth headset is connected, audio routing depends on
+  where a call is answered (from the Bluetooth headset or from the phone
+  screen). Bluetooth hedset is activated only in case if a call
+  is answered via Bluetooth hedset controls. In other cases the audio is
+  played via Earpiece.
+* Audio is always routed to Bluetooth headset only if the user selects
+  "Bluetooth headset" as Call Audio Routing in the phone preferences.
+* If audio device is selected before CallKit activates the audio session,
+  it is required to reselect this audio device after
+  CXProviderDelegate.didActivateAudioSession is called. Otherwise audio
+  routing may be reset to default.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="selectaudiodevice-parameter-audiodevice">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**audioDevice** <span className="sdk-reference-field-type">[VIAudioDevice](/api-reference/fluttersdk/hardware/viaudiodevice)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Audio device to be set active
+
+</div>
+
+</div>
+
+## Properties
+
+<a className="sdk-reference-anchor" id="onAudioDeviceChanged" />
+
+<div className="sdk-reference-member-title">
+
+### onAudioDeviceChanged [#onaudiodevicechanged]
+
+<a className="sdk-reference-permalink" href="#onaudiodevicechanged" aria-label="Copy link to onAudioDeviceChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIAudioDeviceChanged](/api-reference/fluttersdk/hardware/viaudiodevicechanged)?</span>&#160;onAudioDeviceChanged
+
+</div>
+
+Callback for getting notified about active audio device changes.
+
+<a className="sdk-reference-anchor" id="onAudioDeviceListChanged" />
+
+<div className="sdk-reference-member-title">
+
+### onAudioDeviceListChanged [#onaudiodevicelistchanged]
+
+<a className="sdk-reference-permalink" href="#onaudiodevicelistchanged" aria-label="Copy link to onAudioDeviceListChanged" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-type">[VIAudioDeviceListChanged](/api-reference/fluttersdk/hardware/viaudiodevicelistchanged)?</span>&#160;onAudioDeviceListChanged
+
+</div>
+
+Callback for getting notified about new connected or disconnected audio
+devices.

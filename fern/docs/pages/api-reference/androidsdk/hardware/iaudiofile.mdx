@@ -1,0 +1,155 @@
+---
+title: "IAudioFile"
+subtitle: "Android SDK v2 API reference"
+---
+
+Interface that provides API to play audio files.
+
+Supported audio file formats are listed in [the table](https://developer.android.com/guide/topics/media/media-formats).
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span> IAudioFile
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### play [#play]
+
+<a className="sdk-reference-permalink" href="#play" aria-label="Copy link to play" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">play</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">loop</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Starts playing the audio file.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="play-parameter-loop">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**loop** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+whether to loop or not
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### release [#release]
+
+<a className="sdk-reference-permalink" href="#release" aria-label="Copy link to release" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">release</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Releases all resources allocated for playing the audio file.
+
+Must be called even if the file has not been played.
+
+<div className="sdk-reference-member-title">
+
+### setAudioFileListener [#setaudiofilelistener]
+
+<a className="sdk-reference-permalink" href="#setaudiofilelistener" aria-label="Copy link to setAudioFileListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">setAudioFileListener</span><span className="sdk-reference-token-punctuation">(</span>[IAudioFileListener](/api-reference/androidsdk/hardware/iaudiofilelistener)&#160;<span className="sdk-reference-token-param">listener</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Registers a listener to be notified about events regarding audio file playing status.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setaudiofilelistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[IAudioFileListener](/api-reference/androidsdk/hardware/iaudiofilelistener)</span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+IAudioFileListener or null. If null, previous listener is removed
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stop [#stop]
+
+<a className="sdk-reference-permalink" href="#stop" aria-label="Copy link to stop" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">void</span>&#160;<span className="sdk-reference-token-member">stop</span><span className="sdk-reference-token-punctuation">(</span><span className="sdk-reference-token-keyword">boolean</span>&#160;<span className="sdk-reference-token-param">pause</span><span className="sdk-reference-token-punctuation">)</span>
+
+</div>
+
+Stops or pauses the audio file playback.
+
+If the file is paused, it is possible to continue to play it by calling IAudioFile.play
+from the position it has been stopped.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stop-parameter-pause">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**pause** <span className="sdk-reference-field-type"><span className="sdk-reference-token-keyword">boolean</span></span>
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+whether to pause or stop
+
+</div>
+
+</div>

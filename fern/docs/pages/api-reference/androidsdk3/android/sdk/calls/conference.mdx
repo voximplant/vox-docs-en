@@ -1,0 +1,744 @@
+---
+title: "Conference"
+subtitle: "Android SDK v3 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">class</span> Conference
+
+</div>
+
+## Methods
+
+<div className="sdk-reference-member-title">
+
+### addVideoStream [#addvideostream]
+
+<a className="sdk-reference-permalink" href="#addvideostream" aria-label="Copy link to addVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> addVideoStream(videoStream: [LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream), callback: [CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?): Unit
+
+</div>
+
+Starts sending video associated with the provided local video stream.
+
+If the operation is completed successfully, other conference participants receive [EndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamadded) event.
+
+To start sharing a device screen, use [Conference.startScreenSharing](/api-reference/androidsdk3/android/sdk/calls/conference#startscreensharing) API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Video stream to be sent within the conference
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="addvideostream-parameter-callback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callback** <span className="sdk-reference-field-type">[CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### hangup [#hangup]
+
+<a className="sdk-reference-permalink" href="#hangup" aria-label="Copy link to hangup" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> hangup(headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Hangs up the conference.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="hangup-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent to Voximplant Cloud. Names should begin with "X-" to be processed by SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### join [#join]
+
+<a className="sdk-reference-permalink" href="#join" aria-label="Copy link to join" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-attribute">@Throws(CallException::class)</span><br /><span className="sdk-reference-token-keyword">fun</span> join(): Unit
+
+</div>
+
+Joins the conference.
+
+**Throws**
+
+[CallException](/api-reference/androidsdk3/android/sdk/calls/callexception) if the conference is already started or RECORD_AUDIO permission is not granted.
+
+<div className="sdk-reference-member-title">
+
+### muteAudio [#muteaudio]
+
+<a className="sdk-reference-permalink" href="#muteaudio" aria-label="Copy link to muteAudio" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> muteAudio(muted: Boolean): Unit
+
+</div>
+
+Enables or disables audio transfer from microphone to the call. Other participants receive the [EndpointListener.onEndpointMuteStateChanged](/api-reference/androidsdk3/android/sdk/calls/endpointlistener#onendpointmutestatechanged) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="muteaudio-parameter-muted">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**muted** <span className="sdk-reference-field-type">Boolean</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Whether to mute the microphone
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### removeVideoStream [#removevideostream]
+
+<a className="sdk-reference-permalink" href="#removevideostream" aria-label="Copy link to removeVideoStream" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> removeVideoStream(videoStream: [LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream), callback: [CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?): Unit
+
+</div>
+
+Stops sending video associated with the provided local video stream.
+
+[LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream) should be additionally closed if the operation is completed successfully, i.e. [CallCallback.onSuccess](/api-reference/androidsdk3/android/sdk/calls/callcallback#onsuccess) is called. Otherwise the video resources are not released.
+
+If the operation is completed successfully, other conference participants receive [EndpointListener.onRemoteVideoStreamRemoved](/api-reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamremoved) event.
+
+To stop sharing a device screen, use [Conference.stopScreenSharing](/api-reference/androidsdk3/android/sdk/calls/conference#stopscreensharing) API.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removevideostream-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream that should be stopped sending video
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="removevideostream-parameter-callback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callback** <span className="sdk-reference-field-type">[CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendInfo [#sendinfo]
+
+<a className="sdk-reference-permalink" href="#sendinfo" aria-label="Copy link to sendInfo" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> sendInfo(mimeType: String, content: String, headers: Map&lt;String, String&gt;?): Unit
+
+</div>
+
+Sends an INFO message within the conference.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-mimetype">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**mimeType** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+MIME type of info
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-content">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**content** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Custom string data
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendinfo-parameter-headers">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**headers** <span className="sdk-reference-field-type">Map&lt;String, String&gt;?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Optional set of headers to be sent with message. Names should begin with "X-" to be processed by SDK
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### sendMessage [#sendmessage]
+
+<a className="sdk-reference-permalink" href="#sendmessage" aria-label="Copy link to sendMessage" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> sendMessage(text: String): Unit
+
+</div>
+
+Sends a message within the conference.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="sendmessage-parameter-text">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**text** <span className="sdk-reference-field-type">String</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Message text
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setConferenceListener [#setconferencelistener]
+
+<a className="sdk-reference-permalink" href="#setconferencelistener" aria-label="Copy link to setConferenceListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setConferenceListener(listener: [ConferenceListener](/api-reference/androidsdk3/android/sdk/calls/conferencelistener)?): Unit
+
+</div>
+
+Sets the listener to be notified of the conference events.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setconferencelistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[ConferenceListener](/api-reference/androidsdk3/android/sdk/calls/conferencelistener)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Listener to be notified of the conference events. If null, a previously set listener is removed.
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### setQualityIssueListener [#setqualityissuelistener]
+
+<a className="sdk-reference-permalink" href="#setqualityissuelistener" aria-label="Copy link to setQualityIssueListener" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> setQualityIssueListener(listener: [QualityIssueListener](/api-reference/androidsdk3/android/sdk/calls/qualityissuelistener)?): Unit
+
+</div>
+
+Sets [QualityIssueListener](/api-reference/androidsdk3/android/sdk/calls/qualityissuelistener) to monitor issues that affect call quality.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="setqualityissuelistener-parameter-listener">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**listener** <span className="sdk-reference-field-type">[QualityIssueListener](/api-reference/androidsdk3/android/sdk/calls/qualityissuelistener)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+[QualityIssueListener](/api-reference/androidsdk3/android/sdk/calls/qualityissuelistener) instance or null
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### startScreenSharing [#startscreensharing]
+
+<a className="sdk-reference-permalink" href="#startscreensharing" aria-label="Copy link to startScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> startScreenSharing(videoStream: [LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream), callback: [CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?): Unit
+
+</div>
+
+Starts sharing a device screen in the conference call.
+
+If the operation is completed successfully, other conference participants receive the following events:
+
+1. [ConferenceListener.onEndpointAdded](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointadded)
+1. [EndpointListener.onRemoteVideoStreamAdded](/api-reference/androidsdk3/android/sdk/calls/endpointlistener#onremotevideostreamadded)
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-videostream">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**videoStream** <span className="sdk-reference-field-type">[LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream)</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Local video stream created with [ScreenCaptureVideoSource](/api-reference/androidsdk3/android/sdk/calls/video/screencapturevideosource)
+
+</div>
+
+</div>
+
+<div className="sdk-reference-field sdk-reference-field-row" id="startscreensharing-parameter-callback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callback** <span className="sdk-reference-field-type">[CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### stopScreenSharing [#stopscreensharing]
+
+<a className="sdk-reference-permalink" href="#stopscreensharing" aria-label="Copy link to stopScreenSharing" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> stopScreenSharing(callback: [CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?): Unit
+
+</div>
+
+Stops sharing a device screen in the conference call.
+
+[LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream) with a [ScreenCaptureVideoSource](/api-reference/androidsdk3/android/sdk/calls/video/screencapturevideosource) should be additionally closed if the operation is completed successfully.
+
+If the operation is completed successfully, other conference participants receive [ConferenceListener.onEndpointRemoved](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onendpointremoved) event.
+
+**Parameters**
+
+<div className="sdk-reference-field sdk-reference-field-row" id="stopscreensharing-parameter-callback">
+
+<div className="sdk-reference-field-header">
+
+<div className="sdk-reference-field-main">
+
+**callback** <span className="sdk-reference-field-type">[CallCallback](/api-reference/androidsdk3/android/sdk/calls/callcallback)?</span>
+
+</div>
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-required">Required</span></span>
+
+</div>
+
+<div className="sdk-reference-field-description">
+
+Object to receive the result of this operation
+
+</div>
+
+</div>
+
+<div className="sdk-reference-member-title">
+
+### toString [#tostring]
+
+<a className="sdk-reference-permalink" href="#tostring" aria-label="Copy link to toString" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">fun</span> toString(): String
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### currentQualityIssues [#currentqualityissues]
+
+<a className="sdk-reference-permalink" href="#currentqualityissues" aria-label="Copy link to currentQualityIssues" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> currentQualityIssues: Map&lt;[QualityIssue](/api-reference/androidsdk3/android/sdk/calls/qualityissue), [QualityIssueLevel](/api-reference/androidsdk3/android/sdk/calls/qualityissuelevel)&gt;
+
+</div>
+
+Gets the current status for all quality issues.
+
+<div className="sdk-reference-member-title">
+
+### duration [#duration]
+
+<a className="sdk-reference-permalink" href="#duration" aria-label="Copy link to duration" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> duration: Long
+
+</div>
+
+Conference duration in milliseconds.
+
+<div className="sdk-reference-member-title">
+
+### endpointId [#endpointid]
+
+<a className="sdk-reference-permalink" href="#endpointid" aria-label="Copy link to endpointId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">var</span> endpointId: String?
+
+</div>
+
+Conference endpoint id of this client.
+
+Available after [ConferenceListener.onConferenceConnected](/api-reference/androidsdk3/android/sdk/calls/conferencelistener#onconferenceconnected)
+
+<div className="sdk-reference-member-title">
+
+### endpoints [#endpoints]
+
+<a className="sdk-reference-permalink" href="#endpoints" aria-label="Copy link to endpoints" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> endpoints: List&lt;[Endpoint](/api-reference/androidsdk3/android/sdk/calls/endpoint)&gt;
+
+</div>
+
+List of the endpoints associated with the conference.
+
+<div className="sdk-reference-member-title">
+
+### id [#id]
+
+<a className="sdk-reference-permalink" href="#id" aria-label="Copy link to id" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> id: String
+
+</div>
+
+Conference id.
+
+<div className="sdk-reference-member-title">
+
+### isMuted [#ismuted]
+
+<a className="sdk-reference-permalink" href="#ismuted" aria-label="Copy link to isMuted" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> isMuted: Boolean
+
+</div>
+
+Whether the current conference participant's microphone is muted. You can change this state via [Conference.muteAudio](/api-reference/androidsdk3/android/sdk/calls/conference#muteaudio).
+
+<div className="sdk-reference-member-title">
+
+### localVideoStreams [#localvideostreams]
+
+<a className="sdk-reference-permalink" href="#localvideostreams" aria-label="Copy link to localVideoStreams" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> localVideoStreams: List&lt;[LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream)&gt;?
+
+</div>
+
+Local video streams which are currently streaming in the conference.
+
+<div className="sdk-reference-member-title">
+
+### number [#number]
+
+<a className="sdk-reference-permalink" href="#number" aria-label="Copy link to number" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> number: String
+
+</div>
+
+Number used to make the conference call.
+
+<div className="sdk-reference-member-title">
+
+### state [#state]
+
+<a className="sdk-reference-permalink" href="#state" aria-label="Copy link to state" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-keyword">val</span> state: [CallState](/api-reference/androidsdk3/android/sdk/calls/callstate)
+
+</div>
+
+Conference state.

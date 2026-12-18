@@ -2,9 +2,6 @@
 title: Turn detection
 subtitle: Pipecat smart turn in VoxEngine for end-of-turn prediction
 ---
-<blockquote className="agent-directive">
-  For the complete documentation index, see <a href="/llms.txt">llms.txt</a>.
-</blockquote>
 
 
 ## Benefits
@@ -14,7 +11,7 @@ VAD tells you when speech is present. Turn detection tells you whether the calle
 
 Capability highlights:
 
-- Powered by Voximplant's native [Pipecat module](/reference/voxengine/pipecat).
+- Powered by Voximplant's native [Pipecat module](/api-reference/voxengine/pipecat).
 - Exposes a simple end-of-turn signal directly in VoxEngine.
 - Designed to sit after VAD and before LLM submission in full-cascade flows. Clean the audio first with [Hush noise suppression](/voice-ai/speech-flow-control/noise-suppression) when background noise causes false turn boundaries.
 - Gives you an explicit `endOfTurn` boolean and a confidence score so you can combine model output with local policy across OpenAI and OpenAI-compatible cascade pipelines.
@@ -112,9 +109,9 @@ turnDetector.addEventListener(Pipecat.TurnEvents.Result, (event) => {
 
 - [VAD and turn detection product page](https://voximplant.com/products/turn-detection)
 - [VAD and turn detection guide](/voice-ai/speech-flow-control/turn-detection)
-- [Pipecat module API reference](/reference/voxengine/pipecat)
+- [Pipecat module API reference](/api-reference/voxengine/pipecat)
 - [Noise suppression](/voice-ai/speech-flow-control/noise-suppression)
-- [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voicedsp)
+- [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voice-dsp)
 
 ### Upstream technology
 

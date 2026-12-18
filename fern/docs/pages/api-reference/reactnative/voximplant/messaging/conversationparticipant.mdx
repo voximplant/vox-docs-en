@@ -1,0 +1,225 @@
+---
+title: "ConversationParticipant"
+subtitle: "React Native SDK v1 API reference"
+---
+
+<div className="sdk-reference-signature sdk-reference-typed">
+
+<span className="sdk-reference-token-keyword">interface</span>&#160;<span className="sdk-reference-token-type">ConversationParticipant</span>
+
+</div>
+
+## Properties
+
+<div className="sdk-reference-member-title">
+
+### canEditAllMessages [#caneditallmessages]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#caneditallmessages" aria-label="Copy link to canEditAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canEditAllMessages</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the participant can edit messages other than its own.
+It could be set only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) permission.
+If the user that calls this method has both canManageParticipants and isOwner permissions, it can edit other owners.
+
+<div className="sdk-reference-member-title">
+
+### canEditMessages [#caneditmessages]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#caneditmessages" aria-label="Copy link to canEditMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canEditMessages</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the participant can edit its own messages in the conversation.
+This is a default permission.
+It could be changed only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) permission.
+If the user that calls this method has both canManageParticipants and owner permissions, it can edit other owners.
+
+<div className="sdk-reference-member-title">
+
+### canManageParticipants [#canmanageparticipants]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canmanageparticipants" aria-label="Copy link to canManageParticipants" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canManageParticipants</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the conversation participant can manage other participants in the conversation:
+- add, remove and edit permissions
+- add and remove participants
+It could be set only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) permission.
+If the user that calls this method has both canManageParticipants and isOwner permissions, it can edit other owners.
+
+<div className="sdk-reference-member-title">
+
+### canRemoveAllMessages [#canremoveallmessages]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canremoveallmessages" aria-label="Copy link to canRemoveAllMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canRemoveAllMessages</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the participant can remove messages other than its own.
+It could be changed only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) permission.
+If the user that calls this method has both canManageParticipants and isOwner permissions, it can edit other owners.
+
+<div className="sdk-reference-member-title">
+
+### canRemoveMessages [#canremovemessages]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canremovemessages" aria-label="Copy link to canRemoveMessages" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canRemoveMessages</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the participant can remove its own messages in the conversation.
+This is a default permission.
+It could be changed only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) permission.
+If the user that calls this method has both canManageParticipants and isOwner permissions, it can edit other owners.
+
+<div className="sdk-reference-member-title">
+
+### canWrite [#canwrite]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#canwrite" aria-label="Copy link to canWrite" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">canWrite</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the participant can write in the conversation.
+This is a default permission.
+It could be changed only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) permission.
+
+<div className="sdk-reference-member-title">
+
+### imUserId [#imuserid]
+
+<a className="sdk-reference-permalink" href="#imuserid" aria-label="Copy link to imUserId" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">imUserId</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+IM User id.
+
+<div className="sdk-reference-member-title">
+
+### lastReadEventSequence [#lastreadeventsequence]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#lastreadeventsequence" aria-label="Copy link to lastReadEventSequence" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">lastReadEventSequence</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">number</span>
+
+</div>
+
+Sequence of the event that has been last marked as read or 0, if the participant has not marked events as read.
+Participants mark events as read via [Conversation.markAsRead](/api-reference/reactnative/voximplant/messaging/conversation#markasread).
+
+<div className="sdk-reference-member-title">
+
+### owner [#owner]
+
+<div className="sdk-reference-member-actions">
+
+<span className="sdk-reference-tags"><span className="sdk-reference-tag sdk-reference-tag-optional">Optional</span></span>
+<a className="sdk-reference-permalink" href="#owner" aria-label="Copy link to owner" title="Copy link" />
+<span className="sr-only" role="status" />
+
+</div>
+
+</div>
+
+<div className="sdk-reference-signature sdk-reference-typed sdk-reference-signature-compact">
+
+<span className="sdk-reference-token-member">owner</span><span className="sdk-reference-token-punctuation">?</span><span className="sdk-reference-token-punctuation">:</span>&#160;<span className="sdk-reference-token-keyword">undefined</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">false</span>&#160;<span className="sdk-reference-token-punctuation">|</span>&#160;<span className="sdk-reference-token-keyword">true</span>
+
+</div>
+
+Whether the conversation participant is the owner.
+It could be set only if the user that calls this method has the [ConversationParticipant.canManageParticipants](/api-reference/reactnative/voximplant/messaging/conversationparticipant#canmanageparticipants) and [ConversationParticipant.owner](/api-reference/reactnative/voximplant/messaging/conversationparticipant#owner) permissions.
+There could be more than one owner in the conversation.
+If true, the participant can edit the conversation. If true and canManageParticipants is true, the participant can manage other owners.
