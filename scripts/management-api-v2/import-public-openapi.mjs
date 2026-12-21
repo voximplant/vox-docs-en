@@ -47,6 +47,23 @@ export function preparePublicSpec(source, server) {
     (components.securitySchemes ??= {})[name] = scheme;
   }
 
+  // Fern otherwise renders these required-only branches as "any" and rejects
+  // valid examples. Repeat the shared object constraints inside each branch
+  // so Fern can render the fields without changing the accepted JSON.
+  const record = components.schemas?.DeleteRecordRequest;
+  if (record?.type === 'object' && record.properties && record.anyOf?.length
+    && record.anyOf.every(branch => Object.keys(branch).length === 1 && Array.isArray(branch.required))) {
+    components.schemas.DeleteRecordRequest = {
+      ...record,
+      anyOf: record.anyOf.map(branch => ({
+        type: record.type,
+        properties: record.properties,
+        additionalProperties: record.additionalProperties,
+        required: branch.required,
+      })),
+    };
+  }
+
   return {
     openapi: source.openapi,
     info: {

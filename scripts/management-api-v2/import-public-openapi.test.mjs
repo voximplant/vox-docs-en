@@ -52,6 +52,28 @@ test('rejects a full document and broken references', () => {
   assert.throws(() => preparePublicSpec(invalid, server), /Missing OpenAPI reference/);
 });
 
+test('makes the alternative recording fields visible to Fern without making either one mandatory on its own', () => {
+  const source = structuredClone(publicSpec);
+  source.paths['/v2/recordings'] = {
+    delete: {
+      operationId: 'deleteRecordingFiles',
+      requestBody: {
+        content: { 'application/json': { schema: { $ref: '#/components/schemas/DeleteRecordRequest' } } },
+      },
+    },
+  };
+  const properties = { recordId: { type: 'integer' }, recordUrl: { type: 'string' } };
+  source.components.schemas.DeleteRecordRequest = {
+    type: 'object', additionalProperties: false, properties,
+    anyOf: [{ required: ['recordId'] }, { required: ['recordUrl'] }],
+  };
+  const { schemas } = preparePublicSpec(source, server).components;
+  assert.deepEqual(schemas.DeleteRecordRequest.anyOf, [
+    { type: 'object', additionalProperties: false, properties, required: ['recordId'] },
+    { type: 'object', additionalProperties: false, properties, required: ['recordUrl'] },
+  ]);
+});
+
 test('keeps the checked-in snapshot free of legacy proxy and unreachable components', () => {
   const snapshot = JSON.parse(readFileSync(new URL('../../fern/apis/management-api-v2/openapi.json', import.meta.url), 'utf8'));
   const reconstructed = preparePublicSpec({

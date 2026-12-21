@@ -12227,11 +12227,37 @@
         "additionalProperties": false,
         "anyOf": [
           {
+            "type": "object",
+            "properties": {
+              "recordId": {
+                "type": "integer",
+                "format": "int64",
+                "description": "At least one of `recordId` or `recordUrl` is required; omitting both is rejected."
+              },
+              "recordUrl": {
+                "type": "string",
+                "description": "At least one of `recordId` or `recordUrl` is required; omitting both is rejected."
+              }
+            },
+            "additionalProperties": false,
             "required": [
               "recordId"
             ]
           },
           {
+            "type": "object",
+            "properties": {
+              "recordId": {
+                "type": "integer",
+                "format": "int64",
+                "description": "At least one of `recordId` or `recordUrl` is required; omitting both is rejected."
+              },
+              "recordUrl": {
+                "type": "string",
+                "description": "At least one of `recordId` or `recordUrl` is required; omitting both is rejected."
+              }
+            },
+            "additionalProperties": false,
             "required": [
               "recordUrl"
             ]
