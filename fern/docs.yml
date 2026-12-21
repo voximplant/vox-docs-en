@@ -10,12 +10,34 @@ check:
     broken-links: error
 
 logo:
-  dark: assets/logo.svg
-  light: assets/logo-dark.svg
-  height: 20
+  dark: assets/logo-dark-mode.svg
+  light: assets/logo-light-mode.svg
+  height: 24
   href: /overview/introduction
 
 favicon: assets/favicon.svg
+
+typography:
+  headingsFont:
+    name: Geist
+    paths:
+      - path: ./fonts/Geist-Medium.woff2
+        weight: 500
+        style: normal
+  bodyFont:
+    name: Geist
+    paths:
+      - path: ./fonts/Geist-Regular.woff2
+        weight: 400
+        style: normal
+      - path: ./fonts/Geist-Medium.woff2
+        weight: 500
+        style: normal
+  codeFont:
+    name: GeistMono
+    path: ./fonts/GeistMono-Regular.woff2
+    weight: 400
+    style: normal
 
 navbar-links:
   - type: minimal
@@ -149,6 +171,9 @@ footer-links:
 theme:
   page-actions: toolbar
   footer-nav: minimal
+  code-blocks:
+    light: min-light
+    dark: min-dark
 
 layout:
   tabs-placement: header
@@ -185,58 +210,11 @@ tabs:
 navigation:
   - tab: overview
     layout:
-      - page: Introduction
+      - page: Welcome
         path: ./pages/overview/introduction.mdx
 
         slug: introduction
         icon: fa-duotone fa-book-open-reader
-      - page: What you get with Voximplant
-        path: ./pages/overview/features.mdx
-
-        slug: what-you-get-with-voximplant
-        icon: fa-duotone fa-wand-magic-sparkles
-      - page: Supported platforms
-        path: ./pages/overview/platforms.mdx
-
-        slug: supported-platforms
-        icon: fa-duotone fa-layer-group
-      - page: How billing works
-        path: ./pages/overview/billing.mdx
-
-        slug: how-billing-works
-        icon: fa-duotone fa-credit-card
-      - section: How Voximplant works
-        contents:
-          - page: Control panel
-            path: ./pages/overview/how-it-works/control-panel.mdx
-
-            slug: control-panel
-            icon: fa-duotone fa-window-maximize
-          - page: Management API
-            path: ./pages/overview/how-it-works/management-api.mdx
-
-            slug: management-api
-            icon: fa-duotone fa-network-wired
-          - page: Basic concepts
-            path: ./pages/overview/how-it-works/concepts.mdx
-
-            slug: basic-concepts
-            icon: fa-duotone fa-lightbulb-on
-          - page: Cloud IDE
-            path: ./pages/overview/how-it-works/ide.mdx
-
-            slug: cloud-ide
-            icon: fa-duotone fa-square-code
-          - page: Type declarations
-            path: ./pages/overview/how-it-works/type-declarations.mdx
-
-            slug: type-declarations
-            icon: fa-duotone fa-file-code
-          - page: VoxEngine CI
-            path: ./pages/overview/how-it-works/ci.mdx
-
-            slug: voxengine-ci
-            icon: fa-duotone fa-gears
 
   - tab: voice-ai
     layout:
@@ -658,11 +636,26 @@ navigation:
 
         slug: overview
         icon: fa-duotone fa-list-check
+      - page: What you get with Voximplant
+        path: ./pages/platform/features.mdx
+
+        slug: what-you-get-with-voximplant
+        icon: fa-duotone fa-wand-magic-sparkles
       - page: Getting started
         path: ./pages/platform/getting-started.mdx
 
         slug: getting-started
         icon: fa-duotone fa-rocket
+      - page: Control panel
+        path: ./pages/platform/control-panel.mdx
+
+        slug: control-panel
+        icon: fa-duotone fa-window-maximize
+      - page: How billing works
+        path: ./pages/platform/billing.mdx
+
+        slug: how-billing-works
+        icon: fa-duotone fa-credit-card
       - section: Telephony
         contents:
           - page: Calls
@@ -842,6 +835,10 @@ navigation:
       - section: Management API
         slug: management-api
         contents:
+          - page: Management API guide
+            path: ./pages/platform/management-api/overview.mdx
+            slug: overview
+            icon: fa-duotone fa-network-wired
           - page: HTTP callbacks
             slug: callbacks
             path: ./pages/platform/management-api/callbacks.mdx
@@ -860,6 +857,22 @@ navigation:
       - section: VoxEngine
         slug: voxengine
         contents:
+          - page: Basic concepts
+            path: ./pages/platform/voxengine/concepts.mdx
+            slug: basic-concepts
+            icon: fa-duotone fa-lightbulb-on
+          - page: Cloud IDE
+            path: ./pages/platform/voxengine/ide.mdx
+            slug: cloud-ide
+            icon: fa-duotone fa-square-code
+          - page: Type declarations
+            path: ./pages/platform/voxengine/type-declarations.mdx
+            slug: type-declarations
+            icon: fa-duotone fa-file-code
+          - page: VoxEngine CI
+            path: ./pages/platform/voxengine/ci.mdx
+            slug: voxengine-ci
+            icon: fa-duotone fa-gears
           - page: HTTP requests
             slug: api-requests
             path: ./pages/platform/voxengine/api-requests.mdx
@@ -902,6 +915,11 @@ navigation:
 
         slug: overview
         icon: fa-duotone fa-list-check
+      - page: Supported platforms
+        path: ./pages/sdk/supported-platforms.mdx
+
+        slug: supported-platforms
+        icon: fa-duotone fa-layer-group
       - section: Web
         contents:
           - page: Getting started
@@ -7001,11 +7019,11 @@ redirects:
   - source: /platform/voxengine/applications
     destination: "/platform/getting-started"
   - source: /platform/voxengine/ci
-    destination: "/overview/how-voximplant-works/voxengine-ci"
+    destination: "/platform/voxengine/voxengine-ci"
   - source: /platform/voxengine/custom-data
     destination: "/platform/storage/custom-data"
   - source: /platform/voxengine/ide
-    destination: "/overview/how-voximplant-works/cloud-ide"
+    destination: "/platform/voxengine/cloud-ide"
   - source: /platform/voxengine/media-over-websockets
     destination: "/platform/media-streams/media-over-web-sockets"
   - source: /platform/voxengine/phone-numbers
@@ -7016,8 +7034,6 @@ redirects:
     destination: "/platform/storage/secret-storage"
   - source: /platform/voxengine/troubleshooting
     destination: "/help/troubleshooting/voxengine-scenarios"
-  - source: /platform/voxengine/type-declarations
-    destination: "/overview/how-voximplant-works/type-declarations"
   - source: /platform/voxengine/users
     destination: "/platform/getting-started"
   - source: /platform/voxengine/video-calls
@@ -7250,7 +7266,7 @@ redirects:
   - source: /api-reference/voxengine/api-requests
     destination: "/platform/voxengine/api-requests"
   - source: /capabilities/features
-    destination: "/overview/what-you-get-with-voximplant"
+    destination: "/platform/what-you-get-with-voximplant"
   - source: /feature-guides/features/call-lists/automated-dial-lists
     destination: "/platform/solutions/automated-call-lists"
   - source: /feature-guides/features/call-lists/editable-dial-lists
@@ -7281,8 +7297,6 @@ redirects:
     destination: "/sdk/i-os-and-mac-os/getting-started"
   - source: /getting-started/platform/web
     destination: "/sdk/web/getting-started"
-  - source: /platform/management-api/overview
-    destination: "/overview/how-voximplant-works/management-api"
   - source: /platform/management-api/authorization
     destination: "/api-reference/management-api/authorization"
   - source: /platform/sdks/authorization/authorization-onetimekey
@@ -7294,17 +7308,17 @@ redirects:
   - source: /platform/voxengine/calls-and-sessions
     destination: "/platform/telephony/calls"
   - source: /platform/voxengine/concepts
-    destination: "/overview/how-voximplant-works/basic-concepts"
+    destination: "/platform/voxengine/basic-concepts"
   - source: /platform/voxengine/how-billing-works
-    destination: "/overview/how-billing-works"
+    destination: "/platform/how-billing-works"
   - source: /platform/voxengine/key-value-storage
     destination: "/platform/storage/key-value-storage"
   - source: /platform/voxengine/limits
     destination: "/help/troubleshooting/limits-and-restrictions"
   - source: /platform/voxengine/management-api-usage
-    destination: "/overview/how-voximplant-works/management-api"
+    destination: "/platform/management-api/overview"
   - source: /platform/voxengine/remote-sessions
-    destination: "/overview/how-voximplant-works/basic-concepts"
+    destination: "/platform/voxengine/basic-concepts"
   - source: /platform/voxengine/scenarios
     destination: "/platform/getting-started"
   - source: /reference/android-sdk/overview
@@ -9517,11 +9531,31 @@ redirects:
   - source: /api-reference/voxengine/grok/
     destination: /api-reference/voxengine/xai/overview
   - source: /overview/billing
-    destination: /overview/how-billing-works
+    destination: /platform/how-billing-works
   - source: /help/troubleshooting/vox-engine-scenarios
     destination: /help/troubleshooting/voxengine-scenarios
   - source: /overview/how-voximplant-works/vox-engine-ci
-    destination: /overview/how-voximplant-works/voxengine-ci
+    destination: /platform/voxengine/voxengine-ci
+  - source: /overview/what-you-get-with-voximplant
+    destination: /platform/what-you-get-with-voximplant
+  - source: /overview/supported-platforms
+    destination: /sdk/supported-platforms
+  - source: /overview/how-billing-works
+    destination: /platform/how-billing-works
+  - source: /overview/how-voximplant-works
+    destination: /platform/control-panel
+  - source: /overview/how-voximplant-works/control-panel
+    destination: /platform/control-panel
+  - source: /overview/how-voximplant-works/management-api
+    destination: /platform/management-api/overview
+  - source: /overview/how-voximplant-works/basic-concepts
+    destination: /platform/voxengine/basic-concepts
+  - source: /overview/how-voximplant-works/cloud-ide
+    destination: /platform/voxengine/cloud-ide
+  - source: /overview/how-voximplant-works/type-declarations
+    destination: /platform/voxengine/type-declarations
+  - source: /overview/how-voximplant-works/voxengine-ci
+    destination: /platform/voxengine/voxengine-ci
   - source: /platform/getting-started/buy-a-phone-number
     destination: "/platform/getting-started?legacy-section=buy-a-phone-number"
   - source: /platform/getting-started/create-a-routing-rule
@@ -9835,19 +9869,28 @@ redirects:
 
 colors:
   accent-primary:
-    light: "#024539"
+    light: "#036F5B"
     dark: "#05B493"
   background:
-    light: "#ffffff"
-    dark: "#0D0C12"
-  sidebar-background:
-    light: "#f9fafb"
+    light: "#FFFFFF"
     dark: "#0D0C12"
   header-background:
-    light: "#ffffff"
+    light: "#FFFFFF"
     dark: "#0D0C12"
+  sidebar-background:
+    light: "#FFFFFF"
+    dark: "#0D0C12"
+  card-background:
+    light: "#F5F4F5"
+    dark: "#15131C"
+  border:
+    light: "#EBEAEB"
+    dark: "#29272F"
 
-css: assets/custom.css
+css:
+  - assets/custom.css
+  - assets/branding.css
+  - assets/welcome.css
 js: assets/custom.js
 
 agents:

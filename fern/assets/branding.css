@@ -1,0 +1,38 @@
+/* VXDSGN-1893: ordinary guide prose and inline code.
+   Scoped to .fern-layout-guide so API Reference and SDK layouts stay intact.
+   Tokens come from docs.yml colors; do not duplicate custom.css. */
+
+.fern-layout-guide h1.fern-page-heading,
+.fern-layout-guide .fern-prose h1 {
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.fern-layout-guide .fern-prose h2,
+.fern-layout-guide .fern-prose h3,
+.fern-layout-guide .fern-prose h4 {
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.fern-layout-guide .fern-prose p,
+.fern-layout-guide .fern-prose li {
+  line-height: 1.5;
+}
+
+.fern-layout-guide .fern-prose :not(pre) > code {
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.fern-layout-guide .fern-code-block {
+  border-radius: 12px;
+  border-color: var(--border);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}

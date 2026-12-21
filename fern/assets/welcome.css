@@ -1,0 +1,275 @@
+/* VXDSGN-1893 Welcome visual. Scoped to the introduction page via .welcome-page / :has(). */
+
+html:has(.welcome-page) {
+  --welcome-bg: #ffffff;
+  --welcome-title: #0d0c12;
+  --welcome-body: #3d3c43;
+  --welcome-card-bg: #f5f4f5;
+  --welcome-card-border: #ebeaeb;
+  --welcome-card-text: #636167;
+  --welcome-accent: #036f5b;
+  --welcome-h1-size: 48px;
+  --welcome-article-max: 1296px;
+}
+
+html.dark:has(.welcome-page) {
+  --welcome-bg: #0d0c12;
+  --welcome-title: #ffffff;
+  --welcome-body: #c5c5c7;
+  --welcome-card-bg: #15131c;
+  --welcome-card-border: #29272f;
+  --welcome-card-text: #c5c5c7;
+  --welcome-accent: #05b493;
+  --welcome-h1-size: 64px;
+}
+
+html:has(.welcome-page),
+html:has(.welcome-page) body,
+html:has(.welcome-page) #fern-docs,
+html:has(.welcome-page) .fern-main {
+  background: var(--welcome-bg);
+}
+
+/* Native layout: page already hides sidebar/TOC. Keep a scoped fallback if the
+   live renderer still emits the guide chrome on this page only. */
+html:has(.welcome-page) #fern-sidebar,
+html:has(.welcome-page) #fern-sidebar-spacer,
+html:has(.welcome-page) #fern-sidebar-overlay,
+html:has(.welcome-page) #fern-toc,
+html:has(.welcome-page) .toc-mobile-bar,
+html:has(.welcome-page) .fern-page-actions,
+html:has(.welcome-page) .fern-footer-nav,
+html:has(.welcome-page) .fern-breadcrumb,
+html:has(.welcome-page) .fern-breadcrumbs-row {
+  display: none !important;
+}
+
+html:has(.welcome-page) .fern-layout-content-wrapper,
+html:has(.welcome-page) .fern-layout-guide,
+html:has(.welcome-page) .fern-layout-page,
+html:has(.welcome-page) .fern-layout-overview,
+html:has(.welcome-page) .fern-layout-custom {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+html:has(.welcome-page) .fern-main {
+  overflow-x: hidden;
+}
+
+.welcome-page {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  color: var(--welcome-body);
+}
+
+html:has(.welcome-page) .fern-layout-guide,
+html:has(.welcome-page) .fern-layout-page,
+html:has(.welcome-page) .fern-layout-overview,
+html:has(.welcome-page) .fern-layout-custom,
+html:has(.welcome-page) article,
+html:has(.welcome-page) .fern-prose,
+html:has(.welcome-page) .prose {
+  position: relative;
+  z-index: 1;
+}
+
+html:has(.welcome-page) .fern-layout-guide,
+html:has(.welcome-page) .fern-layout-page,
+html:has(.welcome-page) .fern-layout-overview,
+html:has(.welcome-page) .fern-layout-custom {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--welcome-article-max) + 96px + 48px);
+  padding: 48px 48px 24px 96px;
+}
+
+html:has(.welcome-page) h1,
+html:has(.welcome-page) .fern-page-heading {
+  margin: 0 0 24px;
+  max-width: 100%;
+  color: var(--welcome-title);
+  font-family: Geist, "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(32px, 4.4vw, var(--welcome-h1-size));
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+html:has(.welcome-page) .fern-layout-page p,
+html:has(.welcome-page) .fern-layout-guide p,
+html:has(.welcome-page) article p,
+html:has(.welcome-page) .prose p {
+  margin: 0 0 24px;
+  max-width: 830px;
+  color: var(--welcome-body);
+  font-family: Geist, "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.welcome-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: var(--welcome-article-max);
+  margin: 0;
+}
+
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--welcome-card-border);
+  border-radius: 12px;
+  background: var(--welcome-card-bg);
+  color: inherit;
+  text-decoration: none;
+}
+
+.welcome-card:hover,
+.welcome-card:focus-visible {
+  border-color: var(--welcome-accent);
+}
+
+.welcome-card:focus-visible {
+  outline: 2px solid var(--welcome-accent);
+  outline-offset: 2px;
+}
+
+.welcome-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.welcome-card-title {
+  color: var(--welcome-accent);
+  font-family: Geist, "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.welcome-card-arrow {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.welcome-card-text {
+  color: var(--welcome-card-text);
+  font-family: Geist, "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+.welcome-dots {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 570px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.welcome-dots-rotator {
+  flex: none;
+  transform: rotate(180deg);
+}
+
+.welcome-dots-clip {
+  position: relative;
+  width: 1440px;
+  height: 570px;
+  overflow: hidden;
+}
+
+.welcome-dots-clip img {
+  position: absolute;
+  left: 16px;
+  top: -178px;
+  display: block;
+  max-width: none;
+}
+
+html:has(.welcome-page) .fern-layout-footer {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--welcome-article-max) + 96px + 48px);
+  margin: 0;
+  padding: 24px 48px 96px 96px;
+  background: transparent;
+}
+
+html:has(.welcome-page) .fern-layout-footer-toolbar {
+  background: transparent;
+}
+
+@media (max-width: 1439px) {
+  html:has(.welcome-page) .fern-layout-guide,
+  html:has(.welcome-page) .fern-layout-page,
+  html:has(.welcome-page) .fern-layout-overview,
+  html:has(.welcome-page) .fern-layout-custom,
+  html:has(.welcome-page) .fern-layout-footer {
+    max-width: none;
+    padding-left: clamp(24px, 6.67vw, 96px);
+    padding-right: clamp(24px, 3.33vw, 48px);
+  }
+
+  .welcome-dots-clip {
+    width: min(1440px, 100vw);
+  }
+}
+
+@media (max-width: 1023px) {
+  .welcome-cards {
+    grid-template-columns: 1fr;
+  }
+
+  html:has(.welcome-page) .fern-layout-guide,
+  html:has(.welcome-page) .fern-layout-page,
+  html:has(.welcome-page) .fern-layout-overview,
+  html:has(.welcome-page) .fern-layout-custom {
+    padding-top: 32px;
+  }
+
+  html:has(.welcome-page) .fern-layout-page p,
+  html:has(.welcome-page) .fern-layout-guide p,
+  html:has(.welcome-page) article p,
+  html:has(.welcome-page) .prose p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  html:has(.welcome-page) .fern-layout-guide,
+  html:has(.welcome-page) .fern-layout-page,
+  html:has(.welcome-page) .fern-layout-overview,
+  html:has(.welcome-page) .fern-layout-custom,
+  html:has(.welcome-page) .fern-layout-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .welcome-dots {
+    height: min(570px, 48vh);
+  }
+}
