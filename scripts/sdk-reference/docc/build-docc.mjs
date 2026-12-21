@@ -19,6 +19,43 @@ const sectionIcons = {
   videoeffects: 'fa-duotone fa-wand-magic-sparkles',
 };
 const appleViewURL = 'https://developer.apple.com/documentation/swiftui/view';
+const IOS_KIND_ICONS = {
+  class: './docs/assets/sdk-icons/class.svg',
+  protocol: './docs/assets/sdk-icons/interface.svg',
+  enum: './docs/assets/sdk-icons/enum.svg',
+  struct: './docs/assets/sdk-icons/class.svg',
+};
+const IOS_FOLDER_ICONS = {
+  Classes: 'fa-duotone fa-cube',
+  Protocols: 'fa-duotone fa-brackets-curly',
+  Enumerations: 'fa-duotone fa-list-ol',
+  Structures: 'fa-duotone fa-cube',
+  'Global declarations': 'fa-duotone fa-folder',
+};
+function applyIosNavigationIcons(navigation) {
+  const kindByPath = new Map();
+  for (const group of groups.values()) {
+    const kind = docs.get(group.groupID)?.variants.swift.metadata.symbolKind;
+    if (kind) kindByPath.set(`docs/pages/api-reference/iossdk/${group.relative}.mdx`, kind);
+  }
+  function visit(node, nested) {
+    if (node.section) {
+      if (nested && !node.icon) node.icon = IOS_FOLDER_ICONS[node.section] || 'fa-duotone fa-folder';
+      node.contents = (node.contents || []).map(child => visit(child, true));
+      return node;
+    }
+    if (!node.page || node.icon) return node;
+    if (node.page === 'Overview' && node.slug === 'overview') {
+      node.icon = nested ? 'fa-duotone fa-book-open' : 'fa-duotone fa-list-check';
+      return node;
+    }
+    const kind = kindByPath.get(node.path) || (node.page === 'VIDeviceType' ? 'enum' : undefined);
+    node.icon = IOS_KIND_ICONS[kind] ?? 'fa-duotone fa-file-lines';
+    return node;
+  }
+  visit(navigation, false);
+  return navigation;
+}
 const docs = new Map(dataset.documents.map(document => [document.id, document]));
 const groups = new Map();
 const symbols = [];
@@ -414,6 +451,7 @@ for (const [module, folder] of Object.entries(modules)) {
   moduleSection.contents = entries;
   navigation.contents.push(moduleSection);
 }
+applyIosNavigationIcons(navigation);
 const report = {
   schemaVersion: 1,
   platform: 'ios',

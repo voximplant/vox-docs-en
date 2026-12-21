@@ -18,7 +18,7 @@ import {
 } from './jsdoc-to-mdx.mjs';
 import { rewriteLegacyVoximplantDocLinks } from '../../../shared/legacy-doc-links.mjs';
 import { getInterfaceFieldsFlat } from './voxengine-ast.mjs';
-import { SYMBOL_MEMBER_REFERENCE_DENYLIST, isDeniedReferenceSymbol, isDeniedReferenceName } from './reference-model.mjs';
+import { SYMBOL_MEMBER_REFERENCE_DENYLIST, decorateVoxEngineNavigation, isDeniedReferenceSymbol, isDeniedReferenceName } from './reference-model.mjs';
 import { shouldHideVendorMember, sanitizeVendorText, sanitizeVendorType } from '../../../shared/int-vendor-filter.mjs';
 import { toKebab, toMemberAnchor, SCENARIO_GLOBALS_SLUG } from './slug-utils.mjs';
 
@@ -766,7 +766,8 @@ export function renderVoxEngineMdx(ir, referenceModel = null) {
   if (globalsPage) pages.push(globalsPage);
 
   // Build navigation fragment for docs.yml
-  const navigation = referenceModel?.navigation || buildNavigation(ir);
+  const navigation = referenceModel?.navigation
+    || decorateVoxEngineNavigation(buildNavigation(ir), referenceModel?.symbols);
 
   return { pages, navigation };
 }
