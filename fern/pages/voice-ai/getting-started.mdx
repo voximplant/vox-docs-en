@@ -274,10 +274,7 @@ The caller's audio is processed by a realtime multimodal LLM for speech understa
 Separates speech-to-text (STT), reasoning (LLM), and text-to-speech (TTS) into independent, interchangeable stages.
 
 <div className="themed-figure">
-
-<img className="theme-light-asset" src="../../assets/connectors/cascaded-light.png" alt="Full-cascade architecture" />
-<img className="theme-dark-asset" src="../../assets/connectors/cascaded-dark.png" alt="Full-cascade architecture" />
-
+  <img src="../../assets/diagrams/cascaded-voice-ai-pipeline.png" alt="Voximplant orchestrates a full-cascade pipeline with separate speech-to-text, LLM, and text-to-speech stages" />
 </div>
 
 * **How it works**: VoxEngine transcribes caller audio with an STT provider (e.g., Deepgram), sends text to an LLM or custom OpenAI-compatible endpoint, and pipes generated responses to a TTS provider. Voice activity detection and barge-in are managed explicitly using [Agentic VoiceDSP](/voice-ai/speech-flow-control/agentic-voice-dsp).
