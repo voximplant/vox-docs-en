@@ -77,6 +77,16 @@ html:has(.welcome-page) .prose {
   z-index: 1;
 }
 
+/* The welcome canvas is left-aligned and can be narrower than the window.
+   Pin the attribution cluster to the viewport midpoint, not the canvas. */
+html:has(.welcome-page) body footer.fern-layout-footer > a#builtwithfern {
+  left: 50vw !important;
+}
+
+html:has(.welcome-page) footer.fern-layout-footer > a#builtwithfern + div {
+  left: 50vw;
+}
+
 html:has(.welcome-page) .fern-layout-guide,
 html:has(.welcome-page) .fern-layout-page,
 html:has(.welcome-page) .fern-layout-overview,
@@ -213,11 +223,12 @@ html:has(.welcome-page) .prose p {
 }
 
 html:has(.welcome-page) .fern-layout-footer {
-  position: relative;
+  position: static;
   z-index: 1;
-  max-width: var(--welcome-article-max);
+  width: 100%;
+  max-width: 100%;
   margin: 0;
-  padding: 48px 0 96px;
+  padding: 48px 0 8rem;
   background: transparent;
 }
 

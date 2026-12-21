@@ -895,3 +895,42 @@ html.dark:has(main:is(
 .fern-layout-footer-toolbar a[href*="/edit-page?"][href*="slug=api-reference%2Fiossdk2%2F"] {
   display: none;
 }
+
+/* Center the native attribution, divider, and social links on the viewport.
+   Fern locks #builtwithfern to position:relative and inset:unset, so the
+   attribution needs a stronger override. The pager and feedback toolbar stay
+   in the article column. */
+html body footer.fern-layout-footer > a#builtwithfern {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  width: max-content !important;
+  max-width: calc(100vw - 2rem);
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  transform: translateX(-50%);
+}
+
+footer.fern-layout-footer > a#builtwithfern + div {
+  position: absolute;
+  left: 50%;
+  width: min(40rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+  margin-top: 6rem;
+  transform: translateX(-50%);
+}
+
+/* Desktop sidebar is 18rem from 1024px. A 40rem divider centered on the
+   viewport would otherwise cross into that sidebar. */
+@media (min-width: 1024px) {
+  html:not(:has(.welcome-page)) footer.fern-layout-footer > a#builtwithfern + div {
+    width: min(40rem, calc(100vw - 36rem - 2rem));
+  }
+}
+
+footer.fern-layout-footer {
+  padding-bottom: 8rem;
+}

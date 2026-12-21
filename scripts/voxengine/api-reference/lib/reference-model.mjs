@@ -386,15 +386,62 @@ function buildConfiguredNavigation(ir, config, symbols, consolidatedSymbols, con
   }
 
   return {
-    navigation: {
+    navigation: decorateVoxEngineNavigation({
       section: 'VoxEngine',
       slug: 'voxengine',
       collapsed: true,
       contents,
-    },
+    }, symbols),
     uncategorized,
     leafOverviewRedirects,
   };
+}
+
+const VOXENGINE_KIND_ICONS = {
+  class: 'fa-duotone fa-cube',
+  enum: 'fa-duotone fa-list-ol',
+  interface: 'fa-duotone fa-brackets-curly',
+  namespace: 'fa-duotone fa-folder',
+  function: 'fa-duotone fa-code',
+  type: 'fa-duotone fa-brackets-curly',
+};
+
+function voxengineFolderIcon(title) {
+  const name = String(title ?? '');
+  if (name === 'Events' || name.endsWith('Events')) return 'fa-duotone fa-bolt';
+  if (name === 'Errors' || name.endsWith('Errors')) return 'fa-duotone fa-circle-exclamation';
+  return 'fa-duotone fa-folder';
+}
+
+function voxenginePageIcon(node, kindByPath) {
+  if (node.icon) return node.icon;
+  if (node.page === 'Overview') return 'fa-duotone fa-book-open';
+  if (node.page === 'Scenario globals') return 'fa-duotone fa-code';
+  if (node.page === 'Modules') return 'fa-duotone fa-layer-group';
+  const kind = kindByPath.get(node.path);
+  return VOXENGINE_KIND_ICONS[kind] ?? 'fa-duotone fa-file-lines';
+}
+
+/** Fill missing VoxEngine sidebar icons and collapse nested sections after generation. */
+export function decorateVoxEngineNavigation(navigation, symbols) {
+  if (!navigation) return navigation;
+  const kindByPath = new Map();
+  for (const symbol of symbols?.values?.() || []) {
+    if (!symbol?.pagePath) continue;
+    kindByPath.set(`docs/pages/api-reference/${symbol.pagePath}`, symbol.kind);
+  }
+  function visit(node, nested) {
+    if (!node || typeof node !== 'object') return node;
+    if (node.section) {
+      if (node.collapsed == null) node.collapsed = true;
+      if (nested && !node.icon) node.icon = voxengineFolderIcon(node.section);
+      node.contents = (node.contents || []).map((child) => visit(child, true));
+      return node;
+    }
+    if (node.page) node.icon = voxenginePageIcon(node, kindByPath);
+    return node;
+  }
+  return visit(navigation, false);
 }
 
 function buildUncategorized(
