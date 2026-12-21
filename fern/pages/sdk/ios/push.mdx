@@ -36,6 +36,8 @@ Before implementing push notifications for voice and video calls, you must integ
 
 ---
 
+<a id="add-certificates-to-the-voximplant-cloud" />
+
 ## Add credentials to the Voximplant Cloud
 
 The Voximplant platform supports two Apple credential types for VoIP push notifications:
@@ -119,6 +121,8 @@ When your scenario calls a user using [VoxEngine.callUser](/api-reference/voxeng
 
 ---
 
+<a id="provide-a-token-to-the-voximplant-cloud" />
+
 ## Register the VoIP push token with Voximplant
 
 To receive push notifications, your application must obtain a VoIP device token from PushKit framework and register it with Voximplant.
@@ -166,6 +170,8 @@ Re-register the token whenever:
 * A different Voximplant user logs in on the device.
 
 ---
+
+<a id="handle-push-notifications" />
 
 ## Handle incoming push notifications
 
@@ -240,6 +246,8 @@ Calling the completion handler prematurely signals to iOS that processing is com
 You can call VIClient.handlePushNotification(pushPayload:) in any VIClientState. Connect and log in to the Voximplant Cloud; once authenticated, VICallManagerDelegate.callManager(_:didReceiveIncomingCall:withVideo:headers:) emits the incoming VICall object.
 
 ---
+
+<a id="use-tokens-or-keys-for-better-security" />
 
 ## Authentication security
 

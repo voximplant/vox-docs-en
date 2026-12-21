@@ -18,6 +18,8 @@ Before troubleshooting delivery failures, verify that your configuration meets t
 
 ---
 
+<a id="check-the-fcmapns-status-of-a-push-sent-calls-only" />
+
 ## Inspecting push delivery in session logs
 
 When a scenario places a call to an application user, VoxEngine dispatches push notifications to all active tokens registered for that user and records the result in the session debug log under the `Call.PushSent` event:
@@ -61,6 +63,8 @@ Sent event to JS onPhoneEvent with params [{
 
 ---
 
+<a id="possible-errors-and-how-to-fix-them" />
+
 ## Common errors and solutions
 
 | Error | Root Cause | Resolution |
@@ -75,14 +79,20 @@ Sent event to JS onPhoneEvent with params [{
 
 ---
 
+<a id="status-is-success-but-a-push-notification-is-not-received" />
+
 ## Delivery issues when push status is successful
 
 If `Call.PushSent` reports `"result": true`, the provider accepted the notification, but device-level operating system policies may still block or delay delivery:
+
+<a id="android" />
 
 ### Android device restrictions
 
 * **Battery optimization (Doze mode)**: Aggressive battery-saving policies or custom OEM power managers (e.g., Xiaomi, Huawei, Samsung) can throttle background network execution. Consult Google recommendations for Doze and App Standby.
 * **Message priority**: Call notifications are sent with high priority. Messaging notifications are sent with normal priority and may be deferred when the device enters standby.
+
+<a id="ios" />
 
 ### iOS CallKit requirements
 

@@ -1,0 +1,56 @@
+name: Notify Slack on Workflow Failure
+
+on:
+  workflow_run:
+    workflows:
+      - Documentation checks
+      - Preview Docs
+      - Publish Staging Docs
+      - Publish Production Docs
+      - Update VoxEngine Typings
+      - Update Management API
+      - Import Reference Snapshot
+      - Validate SDK reference snapshots
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      ${{ vars.DOCS_SLACK_NOTIFICATIONS_ENABLED == 'true' &&
+          github.event.workflow_run.conclusion == 'failure' &&
+          github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack notification
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_MENTION: ${{ vars.DOCS_SLACK_MENTION }}
+          REPOSITORY: ${{ github.repository }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EVENT_NAME: ${{ github.event.workflow_run.event }}
+          ACTOR_LOGIN: ${{ github.event.workflow_run.actor.login }}
+        run: |
+          set -euo pipefail
+          : "${SLACK_WEBHOOK_URL:?Configure SLACK_WEBHOOK_URL before enabling alerts}"
+          mention=""
+          case "$WORKFLOW_NAME" in
+            "Update VoxEngine Typings"|"Update Management API"|"Import Reference Snapshot")
+              if [[ "$SLACK_MENTION" =~ ^[UW][A-Z0-9]+$ ]]; then
+                mention="<@$SLACK_MENTION> "
+              fi
+              ;;
+          esac
+
+          jq -nc --arg mention "$mention" --arg workflow "$WORKFLOW_NAME" \
+            --arg repo "$REPOSITORY" --arg branch "$HEAD_BRANCH" --arg event "$EVENT_NAME" \
+            --arg actor "$ACTOR_LOGIN" --arg url "$RUN_URL" '
+              def escape: gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;");
+              {text: (":x: " + $mention + "*" + ($workflow | escape) + "* failed in `" +
+              ($repo | escape) + "` on `" + ($branch | escape) + "` (" + ($event | escape) +
+              ") by " + ($actor | escape) + "\n" + $url)}
+            ' | curl --fail-with-body --silent --show-error --max-time 15 \
+              -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL"

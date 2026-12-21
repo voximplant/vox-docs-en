@@ -16,7 +16,7 @@ Capability highlights:
 
 - One WebSocket connector for VAD, turn detection, and optional noise suppression.
 - Start and stop strategies that emit `TurnStarted`, `TurnInferenceTriggered`, and `TurnStopped`.
-- Optional `ASR` gating so you can start LLM inference before the final transcript arrives.
+- Optional speech-to-text gating so you can start LLM inference before the final transcript arrives.
 - Idle and watchdog timers that follow the Pipecat user-turn model.
 
 ## How it works
@@ -34,7 +34,7 @@ The turn lifecycle follows [Pipecat UserTurnProcessor](https://github.com/pipeca
 ### Smart turn flow
 
 1. VAD detects a pause, and the turn detector runs (`Predict`).
-2. If the model returns **end of turn**, VoiceDSP emits [`TurnInferenceTriggered`](/api-reference/voxengine/agentic/voice-dsp-events#turninferencetriggered), then [`TurnStopped`](/api-reference/voxengine/agentic/voice-dsp-events#turnstopped) after transcript gating when `ASR` is configured.
+2. If the model returns **end of turn**, VoiceDSP emits [`TurnInferenceTriggered`](/api-reference/voxengine/agentic/voice-dsp-events#turninferencetriggered), then [`TurnStopped`](/api-reference/voxengine/agentic/voice-dsp-events#turnstopped) after transcript gating when speech-to-text is configured.
 3. If the model returns **incomplete**, silence has to continue for [`stopSecs`](/api-reference/voxengine/agentic#turndetectorparameters-stopsecs) seconds. VoiceDSP then emits [`TurnStopTimeout`](/api-reference/voxengine/agentic/voice-dsp-events#turnstoptimeout) with `reason: stop_secs`, then `TurnStopped`.
 
 <div className="themed-figure">
@@ -61,7 +61,9 @@ A `speech_timeout` fallback does not pre-empt or relabel the model `turn_detecto
 - Connector `Turn.Result` is ignored.
 - Events never report `strategy: 'turn_detector'`. The watchdog still force-stops with `TurnStopTimeout` `reason: controller_timeout`, labeled with the configured fallback (`speech_timeout`).
 
-### `ASR` transcript gating
+<a id="asr-transcript-gating" />
+
+### Speech-to-text transcript gating
 
 Pass an [`ASR`](/api-reference/voxengine/asr) instance to [`Agentic.createVoiceDSP`](/api-reference/voxengine/agentic#createvoicedsp) when you want transcript-aware turns:
 

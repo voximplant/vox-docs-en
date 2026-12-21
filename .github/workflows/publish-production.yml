@@ -1,0 +1,74 @@
+name: Publish Production Docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Full SHA of the reviewed main commit
+        required: true
+        type: string
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [docs-reference-updated]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: >-
+      ${{ github.ref == 'refs/heads/main' && vars.DOCS_PRODUCTION_ENABLED == 'true' &&
+          (github.event_name == 'workflow_dispatch' || vars.DOCS_PRODUCTION_AUTO_PUBLISH == 'true') }}
+    concurrency:
+      group: publish-production-docs
+      cancel-in-progress: false
+    environment: docs-production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          # Resolve main when queued runs start so an outdated run cannot replace a newer release.
+          ref: main
+          persist-credentials: false
+
+      - name: Verify release revision and credentials
+        env:
+          REQUESTED_SHA: ${{ inputs.release_sha }}
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+        run: |
+          set -euo pipefail
+          : "${FERN_TOKEN:?Configure FERN_TOKEN in the docs-production environment}"
+          : "${POSTHOG_API_KEY:?Configure POSTHOG_API_KEY in the docs-production environment}"
+          actual_sha="$(git rev-parse HEAD)"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$REQUESTED_SHA" != "$actual_sha" ]]; then
+            echo "::error::Requested release is not the current main SHA: $actual_sha"
+            exit 1
+          fi
+          printf 'Publishing commit `%s`.\n' "$actual_sha" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run reference checks
+        run: |
+          npm run api-ref:voxengine:test-payloads
+          npm run check:reference
+
+      - name: Run documentation checks
+        env:
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+        run: npm run check:author
+
+      - name: Publish to the existing Fern production instance
+        env:
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+        run: node node_modules/fern-api/cli.cjs generate --docs --instance voximplant.docs.buildwithfern.com --no-prompt

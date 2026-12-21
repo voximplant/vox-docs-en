@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run api-ref:voxengine:test-payloads
       - run: npm run check:reference
       - run: npm run check:author
         env:

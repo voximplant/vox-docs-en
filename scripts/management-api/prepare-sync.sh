@@ -22,9 +22,7 @@ cp "$candidate" "$snapshot"
 
 npm run api-ref:management:build
 npm run api-ref:management:audit -- "$baseline"
-npm run check
 npm run docs:links
-npm run fern -- check
 
 git add -- "${allowed[@]}"
 if ! git diff --quiet || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then

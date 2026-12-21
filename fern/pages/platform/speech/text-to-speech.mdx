@@ -589,7 +589,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {
   e.call.addEventListener(CallEvents.Connected, function (callEvent) {
     const request = {
       create: {
-        modelId: 'inworld-tts-1.5-max',
+        modelId: 'inworld-tts-2',
         voiceId: 'Dennis',
       },
       contextId: 'ctx-1',
@@ -643,7 +643,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
   call.addEventListener(CallEvents.Connected, () => {
     const request = {
       create: {
-        modelId: 'inworld-tts-1',
+        modelId: 'inworld-tts-2',
         voiceId: 'Dennis'
       }
     };
@@ -726,6 +726,12 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
 
 ```
 
+<a id="setup" />
+<a id="optional-bring-your-own-sarvam-api-key" />
+<a id="play-speech-on-a-call" />
+<a id="platform-constraints" />
+<a id="see-also" />
+
 ### Sarvam
 
 Voximplant supports realtime text-to-speech with the Sarvam provider.
@@ -735,7 +741,7 @@ For reference, see the Sarvam's documentation:
 - [Streaming guide](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/streaming-api/web-socket)
 - [API reference](https://docs.sarvam.ai/api-reference/text-to-speech/stream)
 
-To use Sarvam's realtime speech syntesis:
+To use Sarvam's realtime text-to-speech:
 
 - Require `Modules.Sarvam` in your scenario
 - Create a `Sarvam.RealtimeTTSPlayer` with `Sarvam.createRealtimeTTSPlayer`

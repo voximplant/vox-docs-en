@@ -31,36 +31,38 @@ fails if the generated files are not committed.
 On protected `main`, the `reference-import` environment supplies
 `REFERENCE_INBOX_READ_KEY`, a read-only deploy key for the inbox. The workflow
 checks the manifest and snapshot before running the existing generators.
-Manual imports default to dry-run. The inbox relay also uses dry-run until its
-`fern-import` environment variable `LIVE_SOURCES` includes the source ID.
+Manual imports default to dry-run. They can write to `main` once the repository
+variable `DOCS_REFERENCE_WRITES_ENABLED` is set to `true`. Keep `LIVE_SOURCES`
+empty in the inbox's `fern-import` environment until the dry-run succeeds.
 
-GitLab exporters use a token scoped exclusively to the inbox. The inbox
-environment stores `FERN_DISPATCH_TOKEN` with Actions write access to
-`fern-docs`. If a push succeeds but the production dispatch fails, run
-`Publish Production Docs` on `main` to publish the committed changes.
+For the repository cutover, update the inbox relay to dispatch to
+`voximplant/vox-docs-en` and grant its `FERN_DISPATCH_TOKEN` Actions write access
+to the new repository. GitLab exporters continue to write only to the inbox.
+Restrict the `reference-import` environment to `main`. Configure a ruleset that
+prevents deleting or force-pushing `main` and allows fast-forward Actions writes.
+
+The updater requests a production build only when both `DOCS_PRODUCTION_ENABLED`
+and `DOCS_PRODUCTION_AUTO_PUBLISH` are `true`. If dispatch fails after the
+snapshot is pushed, run `Publish Production Docs` on `main` with the reviewed
+full `main` SHA.
 
 ### Legacy direct SSH update
 
 `Update Management API` reads the root `input.json` from GitLab
-`sites/http-api-doc` on `master`. Preview and production builds continue to
-use the committed snapshot. The sync runs from protected `main` and uses the
-`management-api-sync` GitHub Environment. Limit deployment branches for this
-environment to `main` and configure:
+`sites/http-api-doc` on `master`. The sync runs from protected `main` and uses the
+`management-api-sync` GitHub environment. Limit deployment branches to `main`
+and configure the following settings.
 
 | GitHub Actions setting | Value |
 | --- | --- |
 | Secret `MANAGEMENT_API_GITLAB_DEPLOY_KEY` | Private half of a read-only deploy key enabled only on the source project |
 | Variable `MANAGEMENT_API_GITLAB_KNOWN_HOSTS` | Independently verified SSH known_hosts line for git.zingaya.com |
 
-Allow fast-forward pushes by Actions under the main-branch rules. On the first
-manual run, leave `dry_run` checked to verify GitLab SSH access and validate the
-snapshot without publishing. Uncheck it to push a validated change to `main`
-and explicitly dispatch `Publish Production Docs` with the built-in Actions
-token. VoxEngine uses the same dispatch after its push. If dispatch fails after
-the push, run `Publish Production Docs` on `main` from the Actions tab.
-
-After a successful publication and an unchanged run, add the schedule at
-07:00 UTC. Failures use the existing Slack notifier.
+Use the inbox workflow for routine updates. Direct SSH requires a runner with
+access to the GitLab host. Start with `dry_run` checked to verify connectivity
+and validate the snapshot. Clear it to update `main` after enabling reference
+writes. Configure `DOCS_SLACK_NOTIFICATIONS_ENABLED` and the `SLACK_WEBHOOK_URL`
+secret when the Slack destination is ready.
 
 Run the migration gate tests with
 `node --test scripts/management-api/test-migration.mjs`. If an update requires a

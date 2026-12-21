@@ -1,0 +1,93 @@
+name: Update VoxEngine Typings
+
+on:
+  schedule:
+    - cron: '0 6 * * *'  # daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# The update workflows share a queue because all three can write docs.yml.
+concurrency:
+  group: update-docs-reference
+  queue: max
+
+jobs:
+  update-typings:
+    if: github.ref == 'refs/heads/main' && vars.DOCS_VOXENGINE_UPDATES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Download latest voxengine.d.ts
+        run: curl -fsSL -o typings/voxengine.d.ts "https://cdn.voximplant.com/voxengine_typings/voxengine.d.ts"
+
+      - name: Regenerate VoxEngine API reference
+        run: npm run api-ref:voxengine
+
+      - name: Validate VoxEngine provider payload metadata
+        run: npm run api-ref:voxengine:test-payloads
+
+      - name: Validate generated VoxEngine reference output
+        run: npm run api-ref:voxengine:validate
+
+      - name: Stage and verify generated VoxEngine files
+        id: diff
+        run: |
+          git add -- typings/voxengine.d.ts fern/docs.yml fern/docs/pages/api-reference/voxengine
+          if ! git diff --quiet || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+            echo '::error::VoxEngine generation changed files outside the allowlist.'
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'VoxEngine typings and API reference are current.'
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            git diff --cached --stat
+          fi
+
+      - name: Validate Fern configuration
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+        run: npm run docs:fern
+
+      - name: Validate documentation fragments
+        if: steps.diff.outputs.changed == 'true'
+        run: npm run docs:fragments
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update VoxEngine typings and API reference"
+          git push origin HEAD:refs/heads/main
+
+      - name: Start production publication
+        if: >-
+          steps.diff.outputs.changed == 'true' && vars.DOCS_PRODUCTION_ENABLED == 'true' &&
+          vars.DOCS_PRODUCTION_AUTO_PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=docs-reference-updated
+
+      # Runs after the typings commit/push so a breaking change on OpenAI's
+      # side never blocks a legitimate VoxEngine typings update - it only
+      # marks this job (and the Slack notification tied to it) as failed so
+      # someone re-runs the importer and reviews provider-payloads/openai.yml.
+      - name: Check OpenAI Realtime SDK for breaking changes
+        run: npm run api-ref:voxengine:check-openai-realtime

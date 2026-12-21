@@ -1749,6 +1749,8 @@ Event tabs mirror the same API families: media bridge events apply to realtime W
 <span data-voxengine-tab-anchor="chatcompletionsapierror" data-voxengine-tab="voxengine-events-chat-completions" data-voxengine-tab-label="Chat Completions" />
 <span data-voxengine-tab-anchor="chatcompletionsapievents-connectorinformation" data-voxengine-tab="voxengine-events-chat-completions" data-voxengine-tab-label="Chat Completions" />
 <span data-voxengine-tab-anchor="-connectorinformation" data-voxengine-tab="voxengine-events-chat-completions" data-voxengine-tab-label="Chat Completions" />
+<span data-voxengine-tab-anchor="chatcompletionsapievents-earlyconnectorinformation" data-voxengine-tab="voxengine-events-chat-completions" data-voxengine-tab-label="Chat Completions" />
+<span data-voxengine-tab-anchor="-earlyconnectorinformation" data-voxengine-tab="voxengine-events-chat-completions" data-voxengine-tab-label="Chat Completions" />
 <span data-voxengine-tab-anchor="responsesapievents" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
 <span data-voxengine-tab-anchor="responsesapievents-unknown" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
 <span data-voxengine-tab-anchor="responsesapievents-responsecodeinterpretercallcodedelta" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
@@ -1890,6 +1892,7 @@ Event tabs mirror the same API families: media bridge events apply to realtime W
 <span data-voxengine-tab-anchor="-responsesapierror" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
 <span data-voxengine-tab-anchor="responsesapierror" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
 <span data-voxengine-tab-anchor="responsesapievents-connectorinformation" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
+<span data-voxengine-tab-anchor="responsesapievents-earlyconnectorinformation" data-voxengine-tab="voxengine-events-responses" data-voxengine-tab-label="Responses" />
 <span data-voxengine-tab-anchor="realtimeapievents" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
 <span data-voxengine-tab-anchor="realtimeapievents-unknown" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
 <span data-voxengine-tab-anchor="realtimeapievents-httpresponse" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
@@ -1994,6 +1997,7 @@ Event tabs mirror the same API families: media bridge events apply to realtime W
 <span data-voxengine-tab-anchor="realtimeapievents-websocketerror" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
 <span data-voxengine-tab-anchor="-websocketerror" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
 <span data-voxengine-tab-anchor="realtimeapievents-connectorinformation" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
+<span data-voxengine-tab-anchor="realtimeapievents-earlyconnectorinformation" data-voxengine-tab="voxengine-events-realtime" data-voxengine-tab-label="Realtime" />
 <span data-voxengine-tab-anchor="liveapievents" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
 <span data-voxengine-tab-anchor="liveapievents-unknown" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
 <span data-voxengine-tab-anchor="liveapievents-httpresponse" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
@@ -2064,6 +2068,7 @@ Event tabs mirror the same API families: media bridge events apply to realtime W
 <span data-voxengine-tab-anchor="infoevent" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
 <span data-voxengine-tab-anchor="liveapievents-websocketerror" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
 <span data-voxengine-tab-anchor="liveapievents-connectorinformation" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
+<span data-voxengine-tab-anchor="liveapievents-earlyconnectorinformation" data-voxengine-tab="voxengine-events-gpt-live" data-voxengine-tab-label="GPT Live" />
 </div>
 
 <Tabs>
@@ -2314,6 +2319,18 @@ Event constant: `ChatCompletionsAPIEvents.ChatCompletionsAPIError`
 Contains Voice AI integration session information.
 
 Event constant: `ChatCompletionsAPIEvents.ConnectorInformation`
+
+**Payload**
+
+*No event-specific payload columns are listed here; this callback still receives the common `client` and `data` fields. For `data`, see the partner documentation for the exact JSON shape.*
+</Accordion>
+<a id="chatcompletionsapievents-earlyconnectorinformation" />
+<a id="-earlyconnectorinformation" />
+<Accordion title="EarlyConnectorInformation">
+
+Early Voice AI integration session information (sent right after WebSocket upgrade).
+
+Event constant: `ChatCompletionsAPIEvents.EarlyConnectorInformation`
 
 **Payload**
 
@@ -2994,6 +3011,17 @@ Event constant: `ResponsesAPIEvents.ResponsesAPIError`
 Contains Voice AI integration session information.
 
 Event constant: `ResponsesAPIEvents.ConnectorInformation`
+
+**Payload**
+
+*No event-specific payload columns are listed here; this callback still receives the common `client` and `data` fields. For `data`, see the partner documentation for the exact JSON shape.*
+</Accordion>
+<a id="responsesapievents-earlyconnectorinformation" />
+<Accordion title="EarlyConnectorInformation">
+
+Early Voice AI integration session information (sent right after WebSocket upgrade).
+
+Event constant: `ResponsesAPIEvents.EarlyConnectorInformation`
 
 **Payload**
 
@@ -4149,6 +4177,17 @@ Event constant: `RealtimeAPIEvents.ConnectorInformation`
 
 *No event-specific payload columns are listed here; this callback still receives the common `client` and `data` fields. For `data`, see the partner documentation for the exact JSON shape.*
 </Accordion>
+<a id="realtimeapievents-earlyconnectorinformation" />
+<Accordion title="EarlyConnectorInformation">
+
+Early Voice AI integration session information (sent right after WebSocket upgrade).
+
+Event constant: `RealtimeAPIEvents.EarlyConnectorInformation`
+
+**Payload**
+
+*No event-specific payload columns are listed here; this callback still receives the common `client` and `data` fields. For `data`, see the partner documentation for the exact JSON shape.*
+</Accordion>
 </AccordionGroup>
 
 </Tab>
@@ -4523,6 +4562,17 @@ Event constant: `LiveAPIEvents.WebSocketError`
 Contains Voice AI integration session information.
 
 Event constant: `LiveAPIEvents.ConnectorInformation`
+
+**Payload**
+
+*No event-specific payload columns are listed here; this callback still receives the common `client` and `data` fields. For `data`, see the partner documentation for the exact JSON shape.*
+</Accordion>
+<a id="liveapievents-earlyconnectorinformation" />
+<Accordion title="EarlyConnectorInformation">
+
+Early Voice AI integration session information (sent right after WebSocket upgrade).
+
+Event constant: `LiveAPIEvents.EarlyConnectorInformation`
 
 **Payload**
 

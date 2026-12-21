@@ -1,0 +1,86 @@
+---
+title: "Android: Collecting logs"
+subtitle: "Collect Android SDK logs for troubleshooting in Voximplant."
+---
+
+{/*
+  TODO [rewrite-docs, batch-02-followup]: per Chad's plan (migration-mapping.md), the three
+  "collecting logs" pages (web + ios + android) should be consolidated into a single
+  Troubleshooting / SDK logs section. Migrated as a standalone page in batch-02 so the content
+  reaches the Ask AI RAG index immediately; restructuring is owned by the rewrite-docs skill.
+  Source: vox-docs-en/src/guides/troubleshooting/android-logs.md
+  Decision date: 2026-04-21.
+*/}
+
+This article will help you to collect logs from Android SDK and WebRTC.
+
+## Collect Logcat logs (from Android Studio)
+
+Logcat is a command-line tool that dumps a log of system messages when the device throws an error and sends messages that you have written from your app with the `Log` class.
+
+1. Open **Logcat** tab in Android Studio or select **View** → **Tool Windows** → **Logcat** from the menu bar.
+2. Filter device logs by the `VOXSDK` tag.
+3. We recommend enabling `timestamp` in `Datetime` format and `thread id` in the **Logcat Formatting Options**.
+
+![Logcat](../../../assets/platform/sdks/guides-troubleshooting-logsandroid-logcat.png)
+
+![Logcat Formatting options](../../../assets/platform/sdks/guides-troubleshooting-logsandroid-options.png)
+
+4. Reproduce the problem
+5. Once the problem is reproduced, select all logs in the logcat with `Ctrl + A` (Windows, Linux, Chrome OS) or `⌘ + A` (Mac), paste it into any text editor, and save the file. The recommended file extensions are “.log” and “.txt”
+
+Learn more about Logcat in the [Android Developers](https://developer.android.com/studio/command-line/logcat) user guide.
+
+## Collect logs to file (from Application)
+
+Voximplant Android SDK provides the [ILogListener](/api-reference/androidsdk/client/iloglistener) interface that allows developers to collect the SDK log messages and save them in any convenient place, for example into a file.
+
+[ILogListener](/api-reference/androidsdk/client/iloglistener) interface allows the applications to implement a log handler method that provides the following information:
+
+1. log message level represented by [LogLevel](/api-reference/androidsdk/client/loglevel) enum
+2. log message in String format
+
+A file logger can be configured at an application startup.
+
+```kotlin title="Sample FileLogger"
+// (1) should implement ILogListener interface
+class FileLogger(context: Context) : ILogListener {
+    private lateinit var fileHandler: FileHandler
+
+    init {
+        // The log file is saved to the `data/data/app_name/` directory.
+        fileHandler = FileHandler(context.filesDir.path + "/VOXSDK.log").apply {
+            formatter = SimpleFormatter()
+        }
+        // (2) Invoke Voximplant.setLogListener() to handle Voximplant SDK log messages.
+        Voximplant.setLogListener(this)
+    }
+
+    // (3) Write a log message in ILogListener.onLogMessage to a file.
+    override fun onLogMessage(level: LogLevel, log: String) {
+        val logLevel = when (level) {
+            LogLevel.ERROR -> Level.SEVERE
+            LogLevel.WARNING -> Level.WARNING
+            LogLevel.INFO -> Level.INFO
+            LogLevel.DEBUG -> Level.CONFIG
+            LogLevel.VERBOSE -> Level.FINEST
+        }
+        fileHandler.publish(LogRecord(logLevel, log))
+    }
+}
+```
+
+## Extended logs
+
+Voximplant Android SDK allows developers to enable extended logs that include WebRTC logs of level info, warnings, and errors.
+
+It is important to consider that extended logs will lead to a significant increase in the volume of logs, and may also affect application performance. It is recommended that extended logs are enabled only for diagnosing problems with audio and video transmission and at the request of technical support specialists.
+
+To enable extended logs, use [ClientConfig.enableDebugLogging](/api-reference/androidsdk/client/clientconfig#enabledebuglogging) on the SDK initialization:
+
+```kotlin title="enableDebugLogging"
+val clientConfig = ClientConfig().apply {
+    enableDebugLogging = true
+}
+Voximplant.getClientInstance(Executors.newSingleThreadExecutor(), context, clientConfig)
+```
