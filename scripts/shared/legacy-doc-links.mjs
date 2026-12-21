@@ -21,7 +21,7 @@ const GUIDE_LINKS = new Map([
     '/feature-guides/features/call-lists/automated-dial-lists#csv-table-setup',
   ],
   ['/docs/guides/speech/asr', '/api-reference/voxengine/asr'],
-  ['/docs/guides/speech/ivr', '/platform/voxengine/integrations'],
+  ['/docs/guides/speech/ivr', '/platform/speech-processing/building-an-ivr'],
   ['/docs/guides/speech/realtime-tts#voxtts', '/api-reference/voxengine/vox-tts'],
   ['/docs/guides/speech/stt', '/api-reference/voxengine/asr'],
   ['/docs/guides/speech/stt#passing-parameters-directly-to-the-provider', '/api-reference/voxengine/asr'],

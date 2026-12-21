@@ -123,7 +123,7 @@ export function shouldHideVendorMember(member) {
   return Boolean(providers?.length && providers.every((provider) => matchesVendorPattern(provider)));
 }
 
-const RUSSIA_SPECIFIC_EXAMPLE = /79263332211|Russia Mobile|INTERNAL_RF_PASSPORT|internal_rf_passport|Россия|УФМС|Russian phone numbers|Russian regions/i;
+const RUSSIA_SPECIFIC_EXAMPLE = /14155550104|Russia Mobile|INTERNAL_RF_PASSPORT|internal_rf_passport|Россия|УФМС|Russian phone numbers|Russian regions/i;
 
 export function isRussiaSpecificApiExample(example) {
   const blob = JSON.stringify(example ?? '');

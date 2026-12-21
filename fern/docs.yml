@@ -195,7 +195,7 @@ tabs:
     icon: fa-duotone fa-network-wired
     slug: platform
   sdk:
-    display-name: web/mobile SDKs
+    display-name: Web/mobile SDKs
     icon: fa-duotone fa-code
     slug: sdk
   api-reference:
@@ -970,10 +970,6 @@ navigation:
             path: ./pages/platform/voxengine/subusers.mdx
             slug: subusers
             icon: fa-duotone fa-user-gear
-          - page: Integrations
-            path: ./pages/platform/voxengine/integrations.mdx
-            slug: integrations
-            icon: fa-duotone fa-puzzle-piece
           - page: Firewall
             path: ./pages/platform/voxengine/firewall.mdx
             slug: firewall
@@ -1850,7 +1846,19 @@ navigation:
                 icon: fa-duotone fa-list-ol
             skip-slug: true
             collapsed: true
-      - section: Management API
+      - section: Management API v.2
+        slug: management-api-v2
+        collapsed: true
+        contents:
+          - page: Overview
+            path: docs/pages/api-reference/management-api-v2/overview.mdx
+            slug: overview
+            icon: fa-duotone fa-list-check
+          - api: Reference
+            api-name: management-api-v2
+            icon: fa-duotone fa-sliders
+            summary: docs/pages/api-reference/management-api-v2/reference.mdx
+      - section: Management API v.1
         slug: management-api
         collapsed: true
         contents:
@@ -10020,6 +10028,8 @@ redirects:
     destination: /platform/telephony/whatsapp-business-calling
   - source: /platform/messaging/whats-app-business
     destination: /platform/telephony/whatsapp-business-calling
+  - source: /platform/voxengine/integrations
+    destination: /platform/speech-processing/text-to-speech
   - source: /voice-ai/bring-your-own-llm
     destination: /voice-ai/bring-your-own-llm/introduction
   - source: /voice-ai/bring-your-own-llm/azure-openai-realtime
