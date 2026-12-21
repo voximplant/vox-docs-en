@@ -23,6 +23,7 @@
     "api-ref:management:build": "node scripts/management-api/build-management-api.mjs",
     "api-ref:management:audit": "node scripts/management-api/audit-management-api.mjs",
     "api-ref:management:check-generated": "node scripts/management-api/check-generated.mjs",
+    "api-ref:management-v2:test": "node --test scripts/management-api-v2/import-public-openapi.test.mjs",
     "api-ref:sdk": "node scripts/sdk-reference/docc/build-docc.mjs && node scripts/sdk-reference/voxdoc/generate.mjs && node scripts/sdk-reference/changelogs/generate.mjs && node scripts/sdk-reference/integrate.mjs",
     "api-ref:sdk:check": "node scripts/sdk-reference/docc/build-docc.mjs --check && node scripts/sdk-reference/voxdoc/generate.mjs --check && node scripts/sdk-reference/changelogs/generate.mjs --check && node scripts/sdk-reference/integrate.mjs --check && node scripts/sdk-reference/check-output.mjs",
     "api-ref:sdk:test": "node --test scripts/sdk-reference/docc/test.mjs scripts/sdk-reference/docc/swift-signature.test.mjs scripts/sdk-reference/voxdoc/test.mjs scripts/sdk-reference/voxdoc/navigation.test.mjs scripts/sdk-reference/voxdoc/ts-highlight.test.mjs scripts/sdk-reference/voxdoc/swift-highlight.test.mjs scripts/sdk-reference/platforms/contract.test.mjs scripts/sdk-reference/platforms/reactnative/test.mjs scripts/sdk-reference/platforms/reactnative-v2/test.mjs scripts/sdk-reference/platforms/web4/test.mjs scripts/sdk-reference/platforms/androidsdk/test.mjs scripts/sdk-reference/platforms/flutter/dart-signature.test.mjs scripts/sdk-reference/platforms/flutter/flutter-reference.test.mjs scripts/sdk-reference/platforms/iossdk2/test.mjs scripts/shared/legacy-doc-links.test.mjs scripts/sdk-reference/changelogs/test.mjs",
@@ -35,6 +36,6 @@
     "docs:dev": "node node_modules/fern-api/cli.cjs docs dev",
     "check": "npm run docs:fern",
     "docs:links": "npm run check && npm run docs:fragments",
-    "check:reference": "npm run api-ref:voxengine:check-generated && npm run api-ref:management:check-generated && npm run api-ref:sdk:check && npm run api-ref:sdk:test"
+    "check:reference": "npm run api-ref:voxengine:check-generated && npm run api-ref:management:check-generated && npm run api-ref:management-v2:test && npm run api-ref:sdk:check && npm run api-ref:sdk:test"
   }
 }
