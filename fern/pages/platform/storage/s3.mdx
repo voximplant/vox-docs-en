@@ -16,6 +16,8 @@ Voximplant allows you to export call and conference recordings directly to your 
 
 ---
 
+<a id="how-to-use-an-s3-compatible-storage" />
+
 ## How to configure S3-compatible storage
 
 To connect custom storage, register your storage credentials in your Voximplant account and attach the storage profile to your target application:
@@ -37,6 +39,8 @@ All future call and conference recordings initiated by this application will be 
 
 ---
 
+<a id="how-to-test-an-s3-compatible-storage-before-usage" />
+
 ## Testing your storage integration
 
 You can verify that your credentials and bucket permissions work properly before deploying live call recordings:
@@ -48,9 +52,13 @@ Voximplant uploads a small test file to your bucket and reports whether the writ
 
 ---
 
+<a id="what-permissions-do-i-need-on-the-provider-side" />
+
 ## Provider permissions and credentials
 
 Your storage credentials must grant write permissions on the target bucket. Specific configuration steps vary across providers:
+
+<a id="amazon-web-services" />
 
 ### Amazon Web Services (AWS)
 
@@ -65,6 +73,8 @@ Store your Secret Access Key securely upon creation. AWS will not display it aga
 4. In the Voximplant Control Panel, configure the host URL: `https://s3.amazonaws.com/`.
 
 Refer to AWS documentation on S3 permissions and Configuring ACLs for details.
+
+<a id="google-cloud" />
 
 ### Google Cloud Storage
 
@@ -100,6 +110,8 @@ Refer to MinIO documentation on Identity and Access Management.
 
 ---
 
+<a id="cloud-storage-errors" />
+
 ## Troubleshooting storage errors
 
 If recording uploads fail, check your session debug logs in Call History for the following error codes:
@@ -110,6 +122,8 @@ If recording uploads fail, check your session debug logs in Call History for the
 * **`SignatureDoesNotMatch`**: The secret access key entered in the Control Panel does not match the access key ID.
 
 ---
+
+<a id="updating-s3-access-keys" />
 
 ## Rotating S3 access keys
 

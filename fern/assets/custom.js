@@ -249,6 +249,74 @@
 })();
 
 (function () {
+  const platformOrigin = "https://manage.voximplant.com";
+  const storageKey = "voximplant.docs.campaign";
+  const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const linkSelector = "a[href]";
+
+  const query = new URLSearchParams(window.location.search);
+  let campaign = new URLSearchParams();
+  for (const key of utmKeys) {
+    const value = query.get(key);
+    if (value) campaign.set(key, value);
+  }
+
+  try {
+    if (campaign.size) {
+      sessionStorage.setItem(storageKey, campaign.toString());
+    } else {
+      campaign = new URLSearchParams(sessionStorage.getItem(storageKey));
+    }
+  } catch {
+    // The current page's campaign still works when storage is blocked.
+  }
+
+  if (!campaign.size) return;
+
+  function forwardUtms(link) {
+    let destination;
+    try {
+      destination = new URL(link.getAttribute("href"), document.baseURI);
+    } catch {
+      return;
+    }
+    if (destination.protocol !== "https:" || destination.origin !== platformOrigin) return;
+
+    const originalHref = destination.href;
+    for (const key of utmKeys) {
+      const value = campaign.get(key);
+      if (value && !destination.searchParams.has(key)) {
+        destination.searchParams.set(key, value);
+      }
+    }
+    if (destination.href !== originalHref) link.setAttribute("href", destination.href);
+  }
+
+  function updateLinks(root) {
+    if (root.matches(linkSelector)) forwardUtms(root);
+    root.querySelectorAll(linkSelector).forEach(forwardUtms);
+  }
+
+  // Fern can mount or rewrite anchors during client-side navigation.
+  const observer = new MutationObserver((records) => {
+    for (const record of records) {
+      if (record.type === "attributes" && record.target.matches(linkSelector)) {
+        forwardUtms(record.target);
+      }
+      for (const node of record.addedNodes) {
+        if (node.nodeType === Node.ELEMENT_NODE) updateLinks(node);
+      }
+    }
+  });
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["href"],
+  });
+  updateLinks(document.documentElement);
+})();
+
+(function () {
   const resetTimers = new WeakMap();
 
   document.addEventListener("click", async function (event) {

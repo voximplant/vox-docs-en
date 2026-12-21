@@ -1,6 +1,6 @@
 /**
  * ===
- * VoxEngine version: 7.89.0
+ * VoxEngine version: 7.92.1
  * ===
  */
 
@@ -340,6 +340,12 @@ declare namespace Agentic {
      * @eventpayload _VoiceDSPConnectorInformationEvent
      */
     ConnectorInformation = 'Agentic.VoiceDSP.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _VoiceDSPConnectorInformationEvent
+     */
+    EarlyConnectorInformation = 'Agentic.VoiceDSP.EarlyConnectorInformation',
   }
 
   /**
@@ -354,6 +360,7 @@ declare namespace Agentic {
     [VoiceDSPEvents.Reset]: _VoiceDSPResetEvent;
     [VoiceDSPEvents.Error]: _VoiceDSPErrorEvent;
     [VoiceDSPEvents.ConnectorInformation]: _VoiceDSPConnectorInformationEvent;
+    [VoiceDSPEvents.EarlyConnectorInformation]: _VoiceDSPConnectorInformationEvent;
   }
 
   /**
@@ -4580,6 +4587,12 @@ declare namespace Cartesia {
      * @eventpayload _CartesiaAgentsEvent
      */
     ConnectorInformation = 'Cartesia.Agents.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _CartesiaAgentsEvent
+     */
+    EarlyConnectorInformation = 'Cartesia.Agents.EarlyConnectorInformation',
   }
 
   /**
@@ -4594,6 +4607,7 @@ declare namespace Cartesia {
     [AgentsEvents.Custom]: _CartesiaAgentsEvent;
     [AgentsEvents.WebSocketError]: _CartesiaAgentsEvent;
     [AgentsEvents.ConnectorInformation]: _CartesiaAgentsEvent;
+    [AgentsEvents.EarlyConnectorInformation]: _CartesiaAgentsEvent;
   }
 
   /**
@@ -6074,6 +6088,12 @@ declare namespace Deepgram {
      * @eventpayload _VoiceAgentEvent
      */
     ConnectorInformation = 'Deepgram.VoiceAgent.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _VoiceAgentEvent
+     */
+    EarlyConnectorInformation = 'Deepgram.VoiceAgent.EarlyConnectorInformation',
   }
 
   /**
@@ -6098,6 +6118,7 @@ declare namespace Deepgram {
     [VoiceAgentEvents.History]: _VoiceAgentEvent;
     [VoiceAgentEvents.WebSocketError]: _VoiceAgentEvent;
     [VoiceAgentEvents.ConnectorInformation]: _VoiceAgentEvent;
+    [VoiceAgentEvents.EarlyConnectorInformation]: _VoiceAgentEvent;
   }
 
   /**
@@ -6836,6 +6857,11 @@ declare namespace ElevenLabs {
      * @param parameters Event parameters
      */
     userMessage(parameters: Object): void
+
+    /**
+     * Resets the turn timeout without changing conversation content. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-to-server-events#user-activity](https://elevenlabs.io/docs/eleven-agents/customization/events/client-to-server-events#user-activity)
+     */
+    userActivity(): void
   }
 }
   
@@ -6880,13 +6906,13 @@ declare namespace ElevenLabs {
     UserTranscript = 'ElevenLabs.Agents.UserTranscript',
 
     /**
-     * Contains complete agent message. Sent with first audio chunk. Used for display and history. [https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response](https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response)
+     * Delivers the agent message once its text is complete; in voice conversations this usually arrives after audio for that message has started streaming. For incremental text while it is generated, use [ElevenLabs.AgentsEvents.AgentChatResponsePart]. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response)
      * @eventpayload _AgentsEvent
      */
     AgentResponse = 'ElevenLabs.Agents.AgentResponse',
 
     /**
-     * Contains truncated response after interruption. Updates displayed message. Maintains conversation accuracy. [https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response_correction](https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response_correction)
+     * Contains truncated response after interruption. Updates displayed message. Maintains conversation accuracy. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_correction](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_correction)
      * @eventpayload _AgentsEvent
      */
     AgentResponseCorrection = 'ElevenLabs.Agents.AgentResponseCorrection',
@@ -6927,17 +6953,65 @@ declare namespace ElevenLabs {
      */
     WebSocketError = 'ElevenLabs.Agents.WebSocketError',
 
-     /**
+    /**
      * Contains Voice AI integration session information.
      * @eventpayload _AgentsEvent
      */
     ConnectorInformation = 'ElevenLabs.Agents.ConnectorInformation',
 
     /**
-     * Indicates when the agent has executed a tool function. Contains tool metadata and execution status. Provides visibility into agent tool usage during conversations. [https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_tool_response](https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_tool_response)
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _AgentsEvent
+     */
+    EarlyConnectorInformation = 'ElevenLabs.Agents.EarlyConnectorInformation',
+
+    /**
+     * Indicates when the agent has executed a tool function, including tool type and error status. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response)
      * @eventpayload _AgentsEvent
      */
     AgentToolResponse = 'ElevenLabs.Agents.AgentToolResponse',
+
+    /**
+     * Queue admission status for a queued call. Sent once as waiting after metadata, then once as admitted or timed_out. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#queue_status](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#queue_status)
+     * @eventpayload _AgentsEvent
+     */
+    QueueStatus = 'ElevenLabs.Agents.QueueStatus',
+
+    /**
+     * Incremental agent text part for text-only or opt-in voice chat; not sent while a blocking guardrail holds the full response. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_chat_response_part](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_chat_response_part)
+     * @eventpayload _AgentsEvent
+     */
+    AgentChatResponsePart = 'ElevenLabs.Agents.AgentChatResponsePart',
+
+    /**
+     * Marks the end of an agent response, including tool calls. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_complete](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_complete)
+     * @eventpayload _AgentsEvent
+     */
+    AgentResponseComplete = 'ElevenLabs.Agents.AgentResponseComplete',
+
+    /**
+     * Custom LLM metadata for a response. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_metadata](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_metadata)
+     * @eventpayload _AgentsEvent
+     */
+    AgentResponseMetadata = 'ElevenLabs.Agents.AgentResponseMetadata',
+
+    /**
+     * Full tool result when it exceeds the short form; may be truncated server-side above 64 KB. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response_full_payload](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response_full_payload)
+     * @eventpayload _AgentsEvent
+     */
+    AgentToolResponseFullPayload = 'ElevenLabs.Agents.AgentToolResponseFullPayload',
+
+    /**
+     * MCP tool invocation with parameters and execution state. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#mcp_tool_call](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#mcp_tool_call)
+     * @eventpayload _AgentsEvent
+     */
+    McpToolCall = 'ElevenLabs.Agents.McpToolCall',
+
+    /**
+     * Guardrail ended the conversation rather than completing a successful retry. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#guardrail_triggered](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#guardrail_triggered)
+     * @eventpayload _AgentsEvent
+     */
+    GuardrailTriggered = 'ElevenLabs.Agents.GuardrailTriggered',
   }
 
   /**
@@ -6958,7 +7032,15 @@ declare namespace ElevenLabs {
     [AgentsEvents.InternalTentativeAgentResponse]: _AgentsEvent;
     [AgentsEvents.WebSocketError]: _AgentsEvent;
     [AgentsEvents.ConnectorInformation]: _AgentsEvent;
+    [AgentsEvents.EarlyConnectorInformation]: _AgentsEvent;
     [AgentsEvents.AgentToolResponse]: _AgentsEvent;
+    [AgentsEvents.QueueStatus]: _AgentsEvent;
+    [AgentsEvents.AgentChatResponsePart]: _AgentsEvent;
+    [AgentsEvents.AgentResponseComplete]: _AgentsEvent;
+    [AgentsEvents.AgentResponseMetadata]: _AgentsEvent;
+    [AgentsEvents.AgentToolResponseFullPayload]: _AgentsEvent;
+    [AgentsEvents.McpToolCall]: _AgentsEvent;
+    [AgentsEvents.GuardrailTriggered]: _AgentsEvent;
   }
 
   /**
@@ -7477,6 +7559,12 @@ declare namespace Gemini {
      * @eventpayload _LiveAPIEvent
      */
     ConnectorInformation = 'Gemini.LiveAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _LiveAPIEvent
+     */
+    EarlyConnectorInformation = 'Gemini.LiveAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -7488,6 +7576,7 @@ declare namespace Gemini {
     [LiveAPIEvents.ToolCall]: _LiveAPIEvent;
     [LiveAPIEvents.ToolCallCancellation]: _LiveAPIEvent;
     [LiveAPIEvents.ConnectorInformation]: _LiveAPIEvent;
+    [LiveAPIEvents.EarlyConnectorInformation]: _LiveAPIEvent;
   }
 
   /**
@@ -7695,6 +7784,12 @@ declare namespace Hush {
      * @eventpayload _HushNoiseSuppressionConnectorInformationEvent
      */
     ConnectorInformation = 'Hush.NoiseSuppression.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _HushNoiseSuppressionConnectorInformationEvent
+     */
+    EarlyConnectorInformation = 'Hush.NoiseSuppression.EarlyConnectorInformation',
   }
 
   /**
@@ -7704,6 +7799,7 @@ declare namespace Hush {
     [NoiseSuppressionEvents.Reset]: _HushNoiseSuppressionResetEvent;
     [NoiseSuppressionEvents.Error]: _HushNoiseSuppressionErrorEvent;
     [NoiseSuppressionEvents.ConnectorInformation]: _HushNoiseSuppressionConnectorInformationEvent;
+    [NoiseSuppressionEvents.EarlyConnectorInformation]: _HushNoiseSuppressionConnectorInformationEvent;
   }
 
   /**
@@ -8275,6 +8371,12 @@ declare namespace Inworld {
      * @eventpayload _RealtimeAPIEvent
      */
     ConnectorInformation = 'Inworld.RealtimeAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _RealtimeAPIEvent
+     */
+    EarlyConnectorInformation = 'Inworld.RealtimeAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -8322,6 +8424,7 @@ declare namespace Inworld {
     [RealtimeAPIEvents.RateLimitsUpdated]: _RealtimeAPIEvent;
     [RealtimeAPIEvents.WebSocketError]: _RealtimeAPIEvent;
     [RealtimeAPIEvents.ConnectorInformation]: _RealtimeAPIEvent;
+    [RealtimeAPIEvents.EarlyConnectorInformation]: _RealtimeAPIEvent;
   }
 
   /**
@@ -8673,6 +8776,12 @@ declare namespace Jev {
      * @eventpayload _SystemOneEvent
      */
     ConnectorInformation = 'Jev.SystemOne.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _SystemOneEvent
+     */
+    EarlyConnectorInformation = 'Jev.SystemOne.EarlyConnectorInformation',
   }
 
   /**
@@ -8683,6 +8792,7 @@ declare namespace Jev {
     [SystemOneEvents.Result]: _SystemOneResultEvent;
     [SystemOneEvents.Error]: _SystemOneErrorEvent;
     [SystemOneEvents.ConnectorInformation]: _SystemOneEvent;
+    [SystemOneEvents.EarlyConnectorInformation]: _SystemOneEvent;
   }
 
   /**
@@ -8978,6 +9088,12 @@ declare namespace MCP {
     * @eventpayload _ServerEvent
     */
     ConnectorInformation = 'MCP.Server.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _ServerEvent
+     */
+    EarlyConnectorInformation = 'MCP.Server.EarlyConnectorInformation',
   }
 
   /**
@@ -8989,6 +9105,7 @@ declare namespace MCP {
     [ServerEvents.ToolResult]: _ServerEvent;
     [ServerEvents.MCPError]: _ServerEvent;
     [ServerEvents.ConnectorInformation]: _ServerEvent;
+    [ServerEvents.EarlyConnectorInformation]: _ServerEvent;
   }
 
   /**
@@ -10275,6 +10392,12 @@ declare namespace OpenAI {
     * @eventpayload _ChatCompletionsAPIEvent
     */
     ConnectorInformation = 'OpenAI.ChatCompletionsAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _ChatCompletionsAPIEvent
+     */
+    EarlyConnectorInformation = 'OpenAI.ChatCompletionsAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -10299,6 +10422,7 @@ declare namespace OpenAI {
     [ChatCompletionsAPIEvents.ChatCompletionsAPIError]: _ChatCompletionsAPIEvent;
 
     [ChatCompletionsAPIEvents.ConnectorInformation]: _ChatCompletionsAPIEvent;
+    [ChatCompletionsAPIEvents.EarlyConnectorInformation]: _ChatCompletionsAPIEvent;
   }
 
   /**
@@ -10739,6 +10863,12 @@ declare namespace OpenAI {
      * @eventpayload _LiveAPIEvent
      */
     ConnectorInformation = 'OpenAI.LiveAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _LiveAPIEvent
+     */
+    EarlyConnectorInformation = 'OpenAI.LiveAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -10774,6 +10904,7 @@ declare namespace OpenAI {
     [LiveAPIEvents.InfoEvent]: _LiveAPIEvent;
     [LiveAPIEvents.WebSocketError]: _LiveAPIEvent;
     [LiveAPIEvents.ConnectorInformation]: _LiveAPIEvent;
+    [LiveAPIEvents.EarlyConnectorInformation]: _LiveAPIEvent;
   }
 
   /**
@@ -11254,6 +11385,12 @@ declare namespace OpenAI {
     * @eventpayload _RealtimeAPIEvent
     */
     ConnectorInformation = 'OpenAI.RealtimeAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _RealtimeAPIEvent
+     */
+    EarlyConnectorInformation = 'OpenAI.RealtimeAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -11305,6 +11442,7 @@ declare namespace OpenAI {
     [RealtimeAPIEvents.RateLimitsUpdated]: _RealtimeAPIEvent;
     [RealtimeAPIEvents.WebSocketError]: _RealtimeAPIEvent;
     [RealtimeAPIEvents.ConnectorInformation]: _RealtimeAPIEvent;
+    [RealtimeAPIEvents.EarlyConnectorInformation]: _RealtimeAPIEvent;
   }
 
   /**
@@ -11718,6 +11856,12 @@ declare namespace OpenAI {
     * @eventpayload _ResponsesAPIEvent
     */
     ConnectorInformation = 'OpenAI.ResponsesAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _ResponsesAPIEvent
+     */
+    EarlyConnectorInformation = 'OpenAI.ResponsesAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -11779,6 +11923,7 @@ declare namespace OpenAI {
     [ResponsesAPIEvents.ResponsesAPIError]: _ResponsesAPIEvent;
 
     [ResponsesAPIEvents.ConnectorInformation]: _ResponsesAPIEvent;
+    [ResponsesAPIEvents.EarlyConnectorInformation]: _ResponsesAPIEvent;
   }
 
   /**
@@ -11980,6 +12125,12 @@ declare namespace Pipecat {
      * @eventpayload _PipecatTurnConnectorInformationEvent
      */
     ConnectorInformation = 'Pipecat.Turn.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _PipecatTurnConnectorInformationEvent
+     */
+    EarlyConnectorInformation = 'Pipecat.Turn.EarlyConnectorInformation',
   }
 
   /**
@@ -11990,6 +12141,7 @@ declare namespace Pipecat {
     [TurnEvents.Reset]: _PipecatTurnResetEvent;
     [TurnEvents.Error]: _PipecatTurnErrorEvent;
     [TurnEvents.ConnectorInformation]: _PipecatTurnConnectorInformationEvent;
+    [TurnEvents.EarlyConnectorInformation]: _PipecatTurnConnectorInformationEvent;
   }
 
   /**
@@ -12226,6 +12378,15 @@ declare class Player extends BasePlayer {
 
 declare namespace QwenCloud {
   /**
+   * Creates a new [QwenCloud.LiveAPIClient] instance.
+   * @param parameters The [QwenCloud.LiveAPIClient] parameters
+   */
+  function createLiveAPIClient(
+    parameters: LiveAPIClientParameters
+  ): Promise<QwenCloud.LiveAPIClient>;
+}
+declare namespace QwenCloud {
+  /**
    * Creates a new [QwenCloud.VoiceAgentAPIClient] instance.
    * @param parameters The [QwenCloud.VoiceAgentAPIClient] parameters
    */
@@ -12268,9 +12429,9 @@ declare namespace QwenCloud {
    */
   interface _Event {
     /**
-     * The [QwenCloud.VoiceAgentAPIClient] instance.
+     * The [QwenCloud.VoiceAgentAPIClient] or [QwenCloud.LiveAPIClient] instance.
      */
-    client: VoiceAgentAPIClient;
+    client: VoiceAgentAPIClient | LiveAPIClient;
   }
 
   /**
@@ -12284,6 +12445,288 @@ declare namespace QwenCloud {
   interface _WebSocketMediaEndedQwenCloudEvent extends _Event, _WebSocketMediaEndedWithoutWebSocketEvent {}
 }
 
+declare namespace QwenCloud {
+  /**
+   * @private
+   */
+  interface _LiveAPIClientEvents extends _Events, _LiveAPIEvents {
+  }
+}
+declare namespace QwenCloud {
+  /**
+   * [QwenCloud.LiveAPIClient] parameters. Can be passed as arguments to the [QwenCloud.createLiveAPIClient] method.
+   */
+  interface LiveAPIClientParameters extends _VoiceAIClientParameters {
+    /**
+     * The Qwen Cloud API key. Sent as `Authorization: Bearer`.
+     */
+    apiKey: string;
+    /**
+     * Optional. The Live model. [https://www.qwencloud.com/models/qwen-audio-3.1-live](https://www.qwencloud.com/models/qwen-audio-3.1-live).
+     * Note: The default value is **qwen-audio-3.1-live**.
+     */
+    model?: string;
+    /**
+     * Optional. Qwen Cloud workspace id. Sent as the `X-DashScope-WorkSpace` header.
+     */
+    workspace?: string;
+    /**
+     * Optional. The base URL for the Qwen Cloud API.
+     * For Live, you can set a regional host here (for example `https://cn-beijing.maas.qwencloudapi.com/`) or use [region].
+     */
+    baseUrl?: string;
+    /**
+     * Optional. Qwen Cloud MaaS region id used to reach the Live endpoint (for example `ap-southeast-1` or `cn-beijing`).
+     * Note: The default value is **ap-southeast-1**.
+     */
+    region?: string;
+  }
+}
+declare namespace QwenCloud {
+  class LiveAPIClient {
+    /**
+     * Returns the LiveAPIClient id.
+     */
+    id(): string;
+
+    /**
+     * Returns the Qwen Cloud WebSocket id.
+     */
+    webSocketId(): string;
+
+    /**
+     * Closes the Qwen Cloud connection (over WebSocket) or connection attempt.
+     */
+    close(): void;
+
+    /**
+     * Starts sending media from Qwen Cloud (via WebSocket) to the media unit. Qwen Cloud works in real time.
+     * @param mediaUnit Media unit that receives media
+     * @param parameters Optional interaction parameters
+     */
+    sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void;
+
+    /**
+     * Stops sending media from Qwen Cloud (via WebSocket) to the media unit.
+     * @param mediaUnit Media unit that stops receiving media
+     */
+    stopMediaTo(mediaUnit: VoxMediaUnit): void;
+
+    /**
+     * Clears the Qwen Cloud WebSocket media buffer.
+     * @param parameters Optional. Media buffer clearing parameters
+     */
+    clearMediaBuffer(parameters?: ClearMediaBufferParameters): void;
+
+    /**
+     * Adds a handler for the specified [QwenCloud.LiveAPIEvents] or [QwenCloud.Events] event. Use only functions as handlers; anything except a function leads to the error and scenario termination when a handler is called.
+     * @param event Event class (i.e., [QwenCloud.LiveAPIEvents.SessionUpdated])
+     * @param callback Handler function. A single parameter is passed - object with event information
+     */
+    addEventListener<T extends keyof QwenCloud._LiveAPIClientEvents>(
+      event: QwenCloud.Events | QwenCloud.LiveAPIEvents | T,
+      callback: (event: QwenCloud._LiveAPIClientEvents[T]) => any
+    ): void;
+
+    /**
+     * Removes a handler for the specified [QwenCloud.LiveAPIEvents] or [QwenCloud.Events] event.
+     * @param event Event class (i.e., [QwenCloud.LiveAPIEvents.SessionUpdated])
+     * @param callback Optional. Handler function. If not specified, all handler functions are removed
+     */
+    removeEventListener<T extends keyof QwenCloud._LiveAPIClientEvents>(
+      event: QwenCloud.Events | QwenCloud.LiveAPIEvents | T,
+      callback?: (event: QwenCloud._LiveAPIClientEvents[T]) => any
+    ): void;
+
+    /**
+     * Updates the Live session configuration. Send this before the first audio frame. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-update](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-update)
+     * @param parameters Event parameters
+     */
+    sessionUpdate(parameters: Object): void;
+
+    /**
+     * Creates a session input item. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-item-create](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-item-create)
+     * @param parameters Event parameters
+     */
+    sessionItemCreate(parameters: Object): void;
+
+    /**
+     * Mutes input audio to the Live model. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-input-audio-mute](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-input-audio-mute)
+     * @param parameters Optional. Event parameters
+     */
+    sessionInputAudioMute(parameters?: Object): void;
+
+    /**
+     * Unmutes input audio to the Live model. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-input-audio-unmute](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-input-audio-unmute)
+     * @param parameters Optional. Event parameters
+     */
+    sessionInputAudioUnmute(parameters?: Object): void;
+
+    /**
+     * Closes the Live session. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-close](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-close)
+     * @param parameters Optional. Event parameters
+     */
+    sessionClose(parameters?: Object): void;
+
+    /**
+     * Appends thinking context to the Live session. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-thinking-append](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-thinking-append)
+     * @param parameters Event parameters
+     */
+    sessionThinkingAppend(parameters: Object): void;
+
+    /**
+     * Appends instructions to the Live session. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-instruction-append](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-instruction-append)
+     * @param parameters Event parameters
+     */
+    sessionInstructionAppend(parameters: Object): void;
+
+    /**
+     * Appends commentary the caller should hear. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-commentary-append](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#session-commentary-append)
+     * @param parameters Event parameters
+     */
+    sessionCommentaryAppend(parameters: Object): void;
+
+    /**
+     * Creates a response item on the delegated backend. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#response-item-create](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#response-item-create)
+     * @param parameters Event parameters
+     */
+    responseItemCreate(parameters: Object): void;
+
+    /**
+     * Requests a response from the delegated backend. [https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#response-create](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events#response-create)
+     * @param parameters Optional. Event parameters
+     */
+    responseCreate(parameters?: Object): void;
+  }
+}
+declare namespace QwenCloud {
+  /**
+   * Add the following line to your scenario code to use the events:
+   * ```
+   * require(Modules.QwenCloud);
+   * ```
+   * @event
+   */
+  enum LiveAPIEvents {
+    /**
+     * The unknown event.
+     * @eventpayload _LiveAPIEvent
+     */
+    Unknown = 'QwenCloud.LiveAPI.Unknown',
+
+    /**
+     * Sent when an error occurs. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#error](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#error)
+     * @eventpayload _LiveAPIEvent
+     */
+    Error = 'QwenCloud.LiveAPI.Error',
+
+    /**
+     * Returned after session.update is applied. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-updated](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-updated)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionUpdated = 'QwenCloud.LiveAPI.SessionUpdated',
+
+    /**
+     * Incremental transcript for user input audio. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-input-transcript-delta](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-input-transcript-delta)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionInputTranscriptDelta = 'QwenCloud.LiveAPI.SessionInputTranscriptDelta',
+
+    /**
+     * Incremental transcript for assistant output audio. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-output-transcript-delta](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-output-transcript-delta)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionOutputTranscriptDelta = 'QwenCloud.LiveAPI.SessionOutputTranscriptDelta',
+
+    /**
+     * The Live session delegated work to the client or a backend. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-delegation-created](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-delegation-created)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionDelegationCreated = 'QwenCloud.LiveAPI.SessionDelegationCreated',
+
+    /**
+     * A streaming backend response event wrapped for the Live session. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#response-event](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#response-event)
+     * @eventpayload _LiveAPIEvent
+     */
+    ResponseEvent = 'QwenCloud.LiveAPI.ResponseEvent',
+
+    /**
+     * The server appended session commentary for the caller to hear. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-commentary-appended](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-commentary-appended)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionCommentaryAppended = 'QwenCloud.LiveAPI.SessionCommentaryAppended',
+
+    /**
+     * A session lifecycle or progress event. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-event](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-event)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionEvent = 'QwenCloud.LiveAPI.SessionEvent',
+
+    /**
+     * Updated session usage counters. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-usage-updated](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-usage-updated)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionUsageUpdated = 'QwenCloud.LiveAPI.SessionUsageUpdated',
+
+    /**
+     * The Live session closed. [https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-closed](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events#session-closed)
+     * @eventpayload _LiveAPIEvent
+     */
+    SessionClosed = 'QwenCloud.LiveAPI.SessionClosed',
+
+    /**
+     * The WebSocket error response event.
+     * @eventpayload _LiveAPIEvent
+     */
+    WebSocketError = 'QwenCloud.LiveAPI.WebSocketError',
+
+    /**
+     * Contains Voice AI integration session information.
+     * @eventpayload _LiveAPIEvent
+     */
+    ConnectorInformation = 'QwenCloud.LiveAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _LiveAPIEvent
+     */
+    EarlyConnectorInformation = 'QwenCloud.LiveAPI.EarlyConnectorInformation',
+  }
+
+  /**
+   * @private
+   */
+  interface _LiveAPIEvents {
+    [LiveAPIEvents.Unknown]: _LiveAPIEvent;
+    [LiveAPIEvents.Error]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionUpdated]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionInputTranscriptDelta]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionOutputTranscriptDelta]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionDelegationCreated]: _LiveAPIEvent;
+    [LiveAPIEvents.ResponseEvent]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionCommentaryAppended]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionEvent]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionUsageUpdated]: _LiveAPIEvent;
+    [LiveAPIEvents.SessionClosed]: _LiveAPIEvent;
+    [LiveAPIEvents.WebSocketError]: _LiveAPIEvent;
+    [LiveAPIEvents.ConnectorInformation]: _LiveAPIEvent;
+    [LiveAPIEvents.EarlyConnectorInformation]: _LiveAPIEvent;
+  }
+
+  /**
+   * @private
+   */
+  interface _LiveAPIEvent {
+    /**
+     * The [QwenCloud.LiveAPIClient] instance.
+     */
+    client: LiveAPIClient;
+    /**
+     * The event payload from the Voice AI integration.
+     */
+    data?: { customEvent?: string; payload?: Object };
+  }
+}
 /**
  * Qwen Cloud realtime voice agent API integration.
  * <br>
@@ -12320,6 +12763,10 @@ declare namespace QwenCloud {
      * Optional. Qwen Cloud workspace id. Sent as the `X-DashScope-WorkSpace` header.
      */
     workspace?: string;
+    /**
+     * Optional. The base URL for the Qwen Cloud API. 
+     */
+    baseUrl?: string;
   }
 }
 
@@ -12641,6 +13088,12 @@ declare namespace QwenCloud {
      * @eventpayload _VoiceAgentAPIEvent
      */
     ConnectorInformation = 'QwenCloud.VoiceAgentAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _VoiceAgentAPIEvent
+     */
+    EarlyConnectorInformation = 'QwenCloud.VoiceAgentAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -12681,6 +13134,7 @@ declare namespace QwenCloud {
     [VoiceAgentAPIEvents.VoiceprintAudioListFailed]: _VoiceAgentAPIEvent;
     [VoiceAgentAPIEvents.WebSocketError]: _VoiceAgentAPIEvent;
     [VoiceAgentAPIEvents.ConnectorInformation]: _VoiceAgentAPIEvent;
+    [VoiceAgentAPIEvents.EarlyConnectorInformation]: _VoiceAgentAPIEvent;
   }
 
   /**
@@ -13673,6 +14127,12 @@ declare namespace Silero {
      * @eventpayload _SileroVADConnectorInformationEvent
      */
     ConnectorInformation = 'Silero.VAD.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _SileroVADConnectorInformationEvent
+     */
+    EarlyConnectorInformation = 'Silero.VAD.EarlyConnectorInformation',
   }
 
   /**
@@ -13683,6 +14143,7 @@ declare namespace Silero {
     [VADEvents.Reset]: _SileroVADResetEvent;
     [VADEvents.Error]: _SileroVADErrorEvent;
     [VADEvents.ConnectorInformation]: _SileroVADConnectorInformationEvent;
+    [VADEvents.EarlyConnectorInformation]: _SileroVADConnectorInformationEvent;
   }
 
   /**
@@ -15004,6 +15465,12 @@ declare namespace Ultravox {
      * @eventpayload _WebSocketAPIEvent
      */
     ConnectorInformation = 'Ultravox.WebSocketAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _WebSocketAPIEvent
+     */
+    EarlyConnectorInformation = 'Ultravox.WebSocketAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -15020,6 +15487,7 @@ declare namespace Ultravox {
     [WebSocketAPIEvents.PlaybackClearBuffer]: _WebSocketAPIEvent;
     [WebSocketAPIEvents.WebSocketError]: _WebSocketAPIEvent;
     [WebSocketAPIEvents.ConnectorInformation]: _WebSocketAPIEvent;
+    [WebSocketAPIEvents.EarlyConnectorInformation]: _WebSocketAPIEvent;
   }
 
   /**
@@ -15138,6 +15606,7 @@ declare interface VoxMediaUnitMap {
   ['Ultravox.WebSocketAPIClient']: Ultravox.WebSocketAPIClient,
   ['Yandex.RealtimeAPIClient']: Yandex.RealtimeAPIClient,
   ['Cartesia.AgentsClient']: Cartesia.AgentsClient,
+  ['QwenCloud.LiveAPIClient']: QwenCloud.LiveAPIClient,
   ['QwenCloud.VoiceAgentAPIClient']: QwenCloud.VoiceAgentAPIClient,
   ['Deepgram.VoiceAgentClient']: Deepgram.VoiceAgentClient,
   ['XAI.VoiceAgentAPIClient']: XAI.VoiceAgentAPIClient,
@@ -23228,6 +23697,12 @@ declare namespace XAI {
     * @eventpayload _VoiceAgentAPIEvent
     */
     ConnectorInformation = 'XAI.VoiceAgentAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _VoiceAgentAPIEvent
+     */
+    EarlyConnectorInformation = 'XAI.VoiceAgentAPI.EarlyConnectorInformation',
   }
 
   /**
@@ -23273,6 +23748,7 @@ declare namespace XAI {
     [VoiceAgentAPIEvents.MCPListToolsFailed]: _VoiceAgentAPIEvent;
     [VoiceAgentAPIEvents.WebSocketError]: _VoiceAgentAPIEvent;
     [VoiceAgentAPIEvents.ConnectorInformation]: _VoiceAgentAPIEvent;
+    [VoiceAgentAPIEvents.EarlyConnectorInformation]: _VoiceAgentAPIEvent;
   }
 
   /**
@@ -23522,6 +23998,12 @@ declare namespace Yandex {
      * @eventpayload _YandexRealtimeAPIEvent
      */
     ConnectorInformation = 'Yandex.RealtimeAPI.ConnectorInformation',
+
+    /**
+     * Early Voice AI integration session information (sent right after WebSocket upgrade).
+     * @eventpayload _YandexRealtimeAPIEvent
+     */
+    EarlyConnectorInformation = 'Yandex.RealtimeAPI.EarlyConnectorInformation',
 
     /**
      * Returned when an error occurs, which could be a client problem or a server problem.[https://yandex.cloud/ru/docs/ai-studio/serverEvents/realtimeServerError](https://yandex.cloud/ru/docs/ai-studio/serverEvents/realtimeServerError)
@@ -23785,6 +24267,7 @@ declare namespace Yandex {
     [RealtimeAPIEvents.HTTPResponse]: _YandexRealtimeAPIEvent;
     [RealtimeAPIEvents.WebSocketError]: _YandexRealtimeAPIEvent;
     [RealtimeAPIEvents.ConnectorInformation]: _YandexRealtimeAPIEvent;
+    [RealtimeAPIEvents.EarlyConnectorInformation]: _YandexRealtimeAPIEvent;
     [RealtimeAPIEvents.Error]: _YandexRealtimeAPIEvent;
     [RealtimeAPIEvents.SessionCreated]: _YandexRealtimeAPIEvent;
     [RealtimeAPIEvents.SessionUpdated]: _YandexRealtimeAPIEvent;
@@ -28026,7 +28509,7 @@ declare interface TTSPlayerParameters {
    * Optional. Whether the media server removes SSML tags from the synthesis text before sending it to the TTS provider. The default value is **false**.
    * <br>
    */
-  removeSsmlTags?: boolean;
+  removeSSMLTags?: boolean;
 }
 
 /**

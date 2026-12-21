@@ -40,11 +40,16 @@ Create an application before you write code, rent numbers, or place a call.
 
 ---
 
+<a id="scenario-tips" />
+<a id="see-also" />
+
 ## Create a scenario
 
 A scenario contains the business logic for your application. Scenarios are serverless JavaScript files executed directly inside Voximplant's global media runtime (VoxEngine).
 
 Scenarios use the [ECMAScript 2022](https://402.ecma-international.org/9.0/) standard and run on the [Firefox 115](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/115) SpiderMonkey engine. They define when to answer or initiate calls, synthesize speech (TTS), transcribe audio (STT), bridge media streams, and interact with external APIs.
+
+<a id="creating-a-scenario" />
 
 ### How to create a scenario
 
@@ -90,6 +95,8 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 You can also create, update, and manage scenarios programmatically using the [Management API](/overview/how-voximplant-works/management-api) or automate deployments from your local IDE using [VoxEngine CI](/overview/how-voximplant-works/voxengine-ci).
 </Info>
 
+<a id="executing-a-scenario" />
+
 ### How scenarios execute
 
 A saved scenario does not run automatically — it requires a **routing rule** to define when and how it executes.
@@ -98,6 +105,8 @@ Scenarios can be triggered through three mechanisms:
 * **Incoming calls**: When a caller dials a rented phone number, connects via an SDK, or sends a SIP request matching a routing rule.
 * **Management API requests**: Trigger outgoing workflows by calling API methods such as [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) or [StartConference](/api-reference/management-api/reference/scenarios/start-conference).
 * **Manual launch**: Test and debug scenarios directly from the Control Panel by selecting a rule and clicking **Run**.
+
+<a id="calling-functions-from-other-scenarios" />
 
 ### Sharing code across multiple scenarios
 
@@ -118,6 +127,8 @@ Because all scenarios assigned to a single routing rule share the same global sc
 Routing rules act as the switchboard for your Voximplant application. Whenever an incoming phone call, SIP connection, or SDK session reaches the platform, routing rules evaluate the destination and decide which scenario or scenarios to execute.
 
 Without an active routing rule, you cannot make or receive calls, start conferences, or execute any scenario logic.
+
+<a id="creating-a-routing-rule" />
 
 ### How to create a routing rule
 
@@ -153,9 +164,13 @@ When traffic reaches your application, Voximplant evaluates your routing rules t
 * **Top-to-bottom evaluation**: Rules are evaluated sequentially from top to bottom. The **first** rule whose pattern matches the destination executes, and evaluation stops immediately.
 * **Rule priority**: Reorder rules in the Control Panel by dragging them. Rules placed higher in the list hold higher evaluation priority. Place specific patterns (e.g., `^1[0-9]{2}$` for 3-digit extensions) above catch-all patterns (`.*`).
 
+<a id="launching-a-routing-rule" />
+
 ### Ways to launch a routing rule
 
 Incoming PSTN calls, incoming SIP calls, and SDK client calls can trigger a routing rule when the destination matches its pattern. You can also launch scenarios programmatically via the Management API.
+
+<a id="checking-a-routing-rule" />
 
 ### Testing your routing rules
 
@@ -195,6 +210,8 @@ Voximplant offers two types of numbers:
 Test numbers cannot be used as outgoing Caller IDs and are subject to platform limits: a maximum of **100 calls per day** and **3 calls per minute**. For live production deployments, always use real numbers.
 </Warning>
 
+<a id="buying-a-phone-number" />
+
 ### How to buy a phone number
 
 <Steps>
@@ -218,6 +235,8 @@ Test numbers cannot be used as outgoing Caller IDs and are subject to platform l
 <Info title="Telecom regulations and verification (KYC)">
 Depending on the country, local telecom regulations may require identity verification or proof of a local address before a number is activated. If verification is required, you will be prompted to submit the necessary documents in the Control Panel after purchase. If a country or city is not available for self-service purchase, contact [support](/help/support) to reserve numbers through our carrier team.
 </Info>
+
+<a id="attaching-a-phone-number-to-an-application" />
 
 ### Attach a phone number to an application
 
@@ -267,6 +286,8 @@ username@appname.accountname.voximplant.com
 * **`username`**: The individual user's login identifier (e.g., `alice` or `agent_101`).
 * **`appname`**: The name of the Voximplant application where the user was created.
 * **`accountname`**: Your Voximplant account name.
+
+<a id="how-to-create-a-user" />
 
 ### How to create a user in the Control Panel
 

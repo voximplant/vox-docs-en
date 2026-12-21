@@ -1,0 +1,127 @@
+---
+title: "Basics"
+subtitle: "Learn how to use Voximplant Management API to control Voximplant accounts and services."
+---
+
+The Voximplant Management API provides control of Voximplant accounts and services. You can use it to integrate with service-side applications for the management of phone numbers, calling, messaging, billing, logs, call records, user access, and more. The Management API includes an HTTP interface and many client library options for the most popular programming languages for easy use.
+
+The **Control API** allows you to:
+- Start scenarios/conferences programmatically
+- Control active VoxEngine sessions and exchange information with them
+- Handle automated call campaigns by creating multiple JavaScript sessions in parallel
+
+The **Provisioning API** allows you to:
+- Create and edit Voximplant accounts, as well as child accounts
+- Create and edit service accounts (including managing their permissions)
+- Edit Voximplant applications, users, and rules
+- Start execution of existing Voximplant scenarios
+- Exchange data with active Voximplant sessions
+
+The **Phone Number API** handles manipulations related to phone numbers, caller IDs, and SIP registrations, as follows:
+- Purchase numbers, activate them, and bind them to applications
+- Check if numbers support SMS; if so, enable receiving and sending SMS
+- Manage SIP registrations
+- Check call history or download it as CSV
+
+<Warning title="Downloading history reports">
+  When you download call history reports via the [DownloadHistoryReport](/api-reference/management-api/reference/history/download-history-report) method, the file can be compressed (.gzip). If you use CURL for making requests, pass the `--compressed` key with the request for CURL to process the compressed file correctly.
+</Warning>
+
+See the entire tree of methods in the [API reference](/api-reference/management-api/reference).
+
+## Examples
+
+### User management
+
+The SDK needs to connect to the cloud and log in via Voximplant user credentials.
+
+You can create users manually via [the control panel](https://manage.voximplant.com/) or programmatically via the HTTP API.
+
+Here are the methods to call via API to create/delete/get users, etc:
+* [AddUser](/api-reference/management-api/reference/users/add-user) – adds a new user.
+* [DelUser](/api-reference/management-api/reference/users/del-user) – deletes the specified user(s).
+* [GetUsers](/api-reference/management-api/reference/users/get-users) – shows the users of the specified account.
+* [SetUserInfo](/api-reference/management-api/reference/users/set-user-info) – edits the user.
+* [TransferMoneyToUser](/api-reference/management-api/reference/users) – transfers the account's money to the user or transfers the user's money to the account if the money amount is negative.
+
+Here is an example of an **addUser** request (follow the method links to find the other requests):
+
+```curl title="addUser request — Request"
+curl "https://api.voximplant.com/platform_api/AddUser/?api_key=API_KEY&account_id=1&user_name=iden1&user_display_name=iden1&user_password=1234567&application_id=1"
+```
+
+```json title="addUser request — Response"
+{
+    "result": 1,
+    "user_id": 1
+}
+```
+
+<Info title="Use a full username of the user assigned to the Voximplant app">
+  Voximplant requires fully qualified credentials to select which application handles the call. A login attempt fails if the user is not assigned to the specified application in the [Voximplant control panel](https://manage.voximplant.com/).
+</Info>
+
+This is how you should log in on the example of the Web SDK:
+
+```javascript title="WebSDK example"
+sdk
+  .login('username@appname.accname.voximplant.com', 'pass')
+  .then(() => {
+    // This code is executed on successful login
+  })
+  .catch(() => {
+    // This code is executed on error (wrong name, pass etc)
+  });
+
+```
+
+To manage ChildAccounts, read [the ChildAccounts article](/platform/management-api/child-accounts).
+
+### Session management
+
+You can start the Voximplant cloud's JavaScript session programmatically via the [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) or [StartConference](/api-reference/management-api/reference/scenarios/start-conference) methods that accept the Voximplant application [rule identifier](https://manage.voximplant.com/applications).
+
+Find the rule identifier in the **Routing** section inside each particular [application](https://manage.voximplant.com/applications):
+
+![Rule identifier](../../../assets/platform/management-api/guides-managementapi-basics-rule.png)
+
+Given the account ID, API key, and rule ID, a request to start a new JavaScript scenario looks like this:
+
+```curl title="Start a scenario — Request"
+curl "https://api.voximplant.com/platform_api/StartScenarios/?api_key=API_KEY&account_id=1&rule_id=1&script_custom_data=mystr"
+```
+
+```json title="Start a scenario — Response"
+{
+  "result": 1,
+  "media_session_access_url": "http:\/\/192.0.2.1:12092\/request?id=93e41c6e20811b9b.1380201554.0@192.0.2.1&token=EXAMPLE_TOKEN"
+}
+```
+
+Scenarios started via the HTTP Management API can then initiate one or more outgoing calls; it is also possible to automate mass outgoing calls via the [CreateCallList](/api-reference/management-api/reference/call-lists/create-call-list) method that accepts a list of data items and creates multiple JavaScript sessions in parallel, passing individual data items to sessions so JavaScript code can initiate calls to the specified numbers and use other data to process such calls.
+
+The **media_session_access_url** is returned in response to let the developer control the created session. When the developer makes an HTTP request to **media_session_access_url**, the [AppEvents.HttpRequest](/api-reference/voxengine/app-events#httprequest) event is triggered in the scenario. A developer can process it and return some data right away or use [httpRequest](/api-reference/voxengine/net#httprequest) to notify an external web service about some event that can happen later.
+
+## API clients
+
+All modern languages let a developer make HTTP requests and handle HTTP responses, but now there is no need to create your own wrappers for our API, just use the API client libraries which ensure you are using the API in the best-supported manner. The API libraries speed up the development and let developers focus on the high-level aspects of their work instead of taking care of the low-level details of requests/responses.
+
+### Available libraries
+
+Currently, we have the following libraries:
+
+* [Node.js](https://www.npmjs.com/package/@voximplant/apiclient-nodejs)
+* [Go](https://github.com/voximplant/apiclient-go)
+* [Python](https://pypi.org/project/voximplant-apiclient/)
+* [PHP](https://packagist.org/packages/voximplant/apiclient-php)
+* [Java](https://github.com/voximplant/apiclient-java)
+* [.Net](https://github.com/voximplant/apiclient-dotnet)
+
+### Usage
+
+Although the API libraries differ from each other, some of the prerequisites are common for them. To use any of our libraries, you need the following:
+
+* [A Voximplant account](https://manage.voximplant.com/auth)
+* [A service account](/api-reference/management-api/authorization) to grant access to Management API on behalf of your main account
+
+Specific prerequisites along with usage nuances for each particular library are described in the corresponding [GitHub README files](https://github.com/orgs/voximplant/repositories?language=&q=+apiclient&sort=&type=all).

@@ -5,12 +5,26 @@ subtitle: 'Qwen Cloud realtime voice agent API integration. Add the following li
 
 ## Classes
 
+- [LiveAPIClient](/api-reference/voxengine/qwen-cloud/live-api-client)
 - [VoiceAgentAPIClient](/api-reference/voxengine/qwen-cloud/voice-agent-api-client)
 ## Enums
 
 - [Events](/api-reference/voxengine/qwen-cloud/events) — Add the following line to your scenario code to use the events: ``` require(Modules.QwenCloud); ```
+- [LiveAPIEvents](/api-reference/voxengine/qwen-cloud/live-api-events) — Add the following line to your scenario code to use the events: ``` require(Modules.QwenCloud); ```
 - [VoiceAgentAPIEvents](/api-reference/voxengine/qwen-cloud/voice-agent-api-events) — Add the following line to your scenario code to use the events: ``` require(Modules.QwenCloud); ```
 ## Functions
+
+### createLiveAPIClient
+
+Creates a new [QwenCloud.LiveAPIClient](/api-reference/voxengine/qwen-cloud/live-api-client) instance.
+
+```ts
+createLiveAPIClient(parameters: LiveAPIClientParameters): Promise<QwenCloud.LiveAPIClient>
+```
+
+**Parameters**
+
+<ParamField path="parameters" type="LiveAPIClientParameters" required />
 
 ### createVoiceAgentAPIClient
 
@@ -26,6 +40,86 @@ createVoiceAgentAPIClient(parameters: VoiceAgentAPIClientParameters): Promise<Qw
 
 ## Types
 
+### LiveAPIClientParameters
+
+*Extends:* `_VoiceAIClientParameters`
+
+[QwenCloud.LiveAPIClient](/api-reference/voxengine/qwen-cloud/live-api-client) parameters. Can be passed as arguments to the `QwenCloud.createLiveAPIClient` method.
+
+<a id="liveapiclientparameters-apikey" />
+<ParamField path="apiKey" type="string">
+The Qwen Cloud API key. Sent as `Authorization: Bearer`.
+</ParamField>
+
+<a id="liveapiclientparameters-baseurl" />
+<ParamField path="baseUrl" type="string">
+_optional_
+
+Optional. The base URL for the Qwen Cloud API.
+For Live, you can set a regional host here (for example `https://cn-beijing.maas.qwencloudapi.com/`) or use `region`.
+</ParamField>
+
+<a id="liveapiclientparameters-model" />
+<ParamField path="model" type="string">
+_optional_
+
+Optional. The Live model. [https://www.qwencloud.com/models/qwen-audio-3.1-live](https://www.qwencloud.com/models/qwen-audio-3.1-live).
+Note: The default value is **qwen-audio-3.1-live**.
+</ParamField>
+
+<a id="liveapiclientparameters-region" />
+<ParamField path="region" type="string">
+_optional_
+
+Optional. Qwen Cloud MaaS region id used to reach the Live endpoint (for example `ap-southeast-1` or `cn-beijing`).
+Note: The default value is **ap-southeast-1**.
+</ParamField>
+
+<a id="liveapiclientparameters-workspace" />
+<ParamField path="workspace" type="string">
+_optional_
+
+Optional. Qwen Cloud workspace id. Sent as the `X-DashScope-WorkSpace` header.
+</ParamField>
+
+#### Inherited fields
+
+<a id="liveapiclientparameters-onwebsocketclose" />
+<ParamField path="onWebSocketClose" type="(event: _WebSocketCloseEvent) => void">
+_optional, inherited from _VoiceAIClientParameters_
+
+Optional. A callback function that is called when the [WebSocket](/api-reference/voxengine/websocket) connection is closed.
+</ParamField>
+
+<a id="liveapiclientparameters-privacy" />
+<ParamField path="privacy" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Whether to enable the privacy functionality.
+
+If privacy is enabled, the logging for the WebSocket connection is disabled.
+
+NOTE: the default value is **false**.
+</ParamField>
+
+<a id="liveapiclientparameters-statistics" />
+<ParamField path="statistics" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Enables statistics functionality.
+</ParamField>
+
+<a id="liveapiclientparameters-trace" />
+<ParamField path="trace" type="boolean">
+_optional, inherited from _WebSocketBasedClientParameters_
+
+Optional. Whether to enable the tracing functionality.
+
+If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage.
+
+NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues.
+</ParamField>
+
 ### VoiceAgentAPIClientParameters
 
 *Extends:* `_VoiceAIClientParameters`
@@ -35,6 +129,13 @@ createVoiceAgentAPIClient(parameters: VoiceAgentAPIClientParameters): Promise<Qw
 <a id="voiceagentapiclientparameters-apikey" />
 <ParamField path="apiKey" type="string">
 The Qwen Cloud API key. Sent as `Authorization: Bearer`.
+</ParamField>
+
+<a id="voiceagentapiclientparameters-baseurl" />
+<ParamField path="baseUrl" type="string">
+_optional_
+
+Optional. The base URL for the Qwen Cloud API.
 </ParamField>
 
 <a id="voiceagentapiclientparameters-model" />

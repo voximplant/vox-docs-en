@@ -662,6 +662,10 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 ```
 
+<a id="setup" />
+<a id="recognize-speech-on-a-call" />
+<a id="pass-a-provider-request" />
+
 ### Sarvam
 
 Sarvam real-time speech recognition over WebSocket. For API details, see Sarvam's documentation
@@ -677,12 +681,21 @@ To use Sarvam realtime speech-to-text in your application:
 
 > :info: Custom `api_key` values are not supported. MediaServer authenticates with the platform Sarvam key.
 
-#### Scenario flags
+<a id="scenario-flags" />
 
-- `interimResults` is ignored. Partial transcripts are controlled by `stream_type` in the provider `request` (MediaServer defaults to **balanced** when omitted).
-- `singleUtterance` is ignored. The session continues after each `ASR.Result`.
+#### Receive transcripts
 
-MediaServer fixes `encoding=linear16`, `sample_rate=16000`, and `endpointing=vad`. Do not pass these in `request`; they are stripped if present.
+Subscribe to [ASREvents.InterimResult](/api-reference/voxengine/asr-events#interimresult) for partial transcripts while the caller is speaking and to [ASREvents.Result](/api-reference/voxengine/asr-events#result) for the final transcript of each utterance. Both events include the original Sarvam message in `response`.
+
+Set `stream_type` in the `request` object passed to [VoxEngine.createASR](/api-reference/voxengine/voxengine#createasr). Voximplant ignores `interimResults` for Sarvam.
+
+- `fast` delivers partial transcripts with lower latency, plus final transcripts.
+- `balanced` delivers partial transcripts with higher accuracy, plus final transcripts. This is the default.
+- `simulated` delivers only final transcripts.
+
+Voximplant ignores `singleUtterance` for Sarvam. Recognition continues after each final result.
+
+Voximplant sets `encoding` to `linear16`, `sample_rate` to `16000`, and `endpointing` to `vad`. Do not pass these fields in `request`. Voximplant removes them if they are present.
 
 #### Usage
 

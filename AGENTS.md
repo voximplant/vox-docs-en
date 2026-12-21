@@ -12,4 +12,4 @@ Run `npm ci`, `npm run check:author`, and `npm run check:reference`. The style l
 - Management API input: `scripts/management-api/legacy/input.json`. Run `npm run api-ref:management:build`, then `npm run api-ref:management:audit`.
 - Client SDK inputs: `scripts/sdk-reference/`. Run `npm run api-ref:sdk`, `npm run api-ref:sdk:check`, and `npm run api-ref:sdk:test`.
 
-Edit generator inputs and implementation, then regenerate. Generated MDX, OpenAPI, and generated navigation blocks should not receive hand edits. Keep the existing `api-reference` URL prefix and preserve legacy `reference` URLs through redirects. CI validates checked-in snapshots and does not publish the site.
+Edit generator inputs and implementation, then regenerate. Generated MDX, OpenAPI, and generated navigation blocks should not receive hand edits. Keep the existing `api-reference` URL prefix and preserve legacy `reference` URLs through redirects. PR checks validate checked-in snapshots. Publishing and the reference update workflows are opt-in. See the Fern publishing section in Readme.md for activation and rollback.

@@ -1,0 +1,24 @@
+name: Validate SDK reference snapshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    # Documentation checks already runs both SDK checks for every PR.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run api-ref:sdk:check
+      - run: npm run api-ref:sdk:test
+      - run: npm run docs:fragments

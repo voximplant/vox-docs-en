@@ -1,0 +1,136 @@
+name: Update Management API
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate the GitLab snapshot without committing or publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-docs-reference
+  queue: max
+
+jobs:
+  sync:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (inputs.dry_run || vars.DOCS_REFERENCE_WRITES_ENABLED == 'true')
+    environment: management-api-sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify main branch protection
+        if: ${{ !github.ref_protected }}
+        run: |
+          echo "::error::Configure branch protection or a ruleset for main before running Management API sync."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read GitLab snapshot
+        id: source
+        env:
+          GITLAB_KEY: ${{ secrets.MANAGEMENT_API_GITLAB_DEPLOY_KEY }}
+          GITLAB_KNOWN_HOSTS: ${{ vars.MANAGEMENT_API_GITLAB_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${GITLAB_KEY:?Missing Management API deploy key}"
+          : "${GITLAB_KNOWN_HOSTS:?Missing pinned GitLab SSH host key}"
+          umask 077
+          source_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$source_dir"' EXIT
+          printf '%s\n' "$GITLAB_KEY" > "$source_dir/key"
+          printf '%s\n' "$GITLAB_KNOWN_HOSTS" > "$source_dir/known_hosts"
+          unset GITLAB_KEY
+          export GIT_SSH_COMMAND="ssh -F /dev/null -i $source_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$source_dir/known_hosts -o GlobalKnownHostsFile=/dev/null"
+          git clone --quiet --depth=1 --filter=blob:none --single-branch --branch master --no-tags --no-checkout --no-recurse-submodules \
+            git@git.zingaya.com:sites/http-api-doc.git "$source_dir/repo"
+          sha="$(git -C "$source_dir/repo" rev-parse HEAD)"
+          candidate="$(mktemp "$RUNNER_TEMP/management-input.XXXXXX")"
+          git -C "$source_dir/repo" show "$sha:input.json" > "$candidate"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          printf 'GitLab source commit: `%s`\n' "$sha" >> "$GITHUB_STEP_SUMMARY"
+          if ! cmp -s "$candidate" scripts/management-api/legacy/input.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate and stage update
+        if: steps.source.outputs.changed == 'true'
+        env:
+          CANDIDATE: ${{ steps.source.outputs.candidate }}
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+        run: |
+          npm ci
+          bash scripts/management-api/prepare-sync.sh "$CANDIDATE"
+
+      - name: Report dry-run result
+        if: inputs.dry_run
+        env:
+          CHANGED: ${{ steps.source.outputs.changed }}
+        run: |
+          if [[ "$CHANGED" == 'true' ]]; then
+            echo 'Dry run passed. The changed snapshot is ready to publish.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Dry run passed. The snapshot is already current.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Push validated snapshot to main
+        id: push
+        if: steps.source.outputs.changed == 'true' && !inputs.dry_run
+        env:
+          CANDIDATE: ${{ steps.source.outputs.candidate }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'management-api-sync[bot]'
+          git config user.email 'management-api-sync[bot]@users.noreply.github.com'
+          for attempt in 1 2; do
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            base="$(git rev-parse HEAD)"
+            git commit -m "Update Management API snapshot from GitLab $SOURCE_SHA"
+            if git push origin HEAD:refs/heads/main; then
+              pushed_sha="$(git rev-parse HEAD)"
+              echo "sha=$pushed_sha" >> "$GITHUB_OUTPUT"
+              printf 'Pushed Fern commit: `%s`\n' "$pushed_sha" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [[ "$attempt" == 2 ]]; then
+              exit 1
+            fi
+            git fetch --no-tags origin refs/heads/main
+            if [[ "$(git rev-parse FETCH_HEAD)" == "$base" ]]; then
+              echo 'Push failed without a concurrent change to main.' >&2
+              exit 1
+            fi
+            git reset --hard FETCH_HEAD
+            npm ci
+            bash scripts/management-api/prepare-sync.sh "$CANDIDATE"
+          done
+
+      - name: Start production publication
+        if: >-
+          steps.push.outputs.sha != '' && vars.DOCS_PRODUCTION_ENABLED == 'true' &&
+          vars.DOCS_PRODUCTION_AUTO_PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=docs-reference-updated
+
+      - name: Remove downloaded snapshot
+        if: always() && steps.source.outputs.candidate != ''
+        env:
+          CANDIDATE: ${{ steps.source.outputs.candidate }}
+        run: rm -f -- "$CANDIDATE"

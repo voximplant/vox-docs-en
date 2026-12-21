@@ -1,0 +1,84 @@
+name: Import Reference Snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Reference source
+        type: choice
+        options: [management-api, sdk-web-v5]
+        required: true
+      inbox_commit:
+        description: Commit on the source branch in fern-reference-inputs
+        type: string
+        required: true
+      dry_run:
+        description: Validate without pushing or publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-docs-reference
+  queue: max
+
+jobs:
+  import:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (inputs.dry_run || vars.DOCS_REFERENCE_WRITES_ENABLED == 'true')
+    environment: reference-import
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify main branch protection
+        if: ${{ !github.ref_protected }}
+        run: |
+          echo '::error::Configure branch protection or a ruleset for main before importing reference snapshots.'
+          exit 1
+
+      - name: Validate inputs
+        env:
+          SOURCE: ${{ inputs.source }}
+          INBOX_COMMIT: ${{ inputs.inbox_commit }}
+        run: |
+          case "$SOURCE" in
+            management-api|sdk-web-v5) ;;
+            *) exit 1 ;;
+          esac
+          [[ "$INBOX_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: docs
+
+      - name: Verify inbox credential
+        env:
+          REFERENCE_INBOX_READ_KEY: ${{ secrets.REFERENCE_INBOX_READ_KEY }}
+        run: |
+          : "${REFERENCE_INBOX_READ_KEY:?Configure the read-only deploy key in the reference-import environment}"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: voximplant/fern-reference-inputs
+          ref: refs/heads/${{ inputs.source }}
+          ssh-key: ${{ secrets.REFERENCE_INBOX_READ_KEY }}
+          path: inbox
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import, verify and optionally publish
+        working-directory: docs
+        env:
+          SOURCE: ${{ inputs.source }}
+          INBOX_COMMIT: ${{ inputs.inbox_commit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          DOCS_PRODUCTION_ENABLED: ${{ vars.DOCS_PRODUCTION_ENABLED }}
+          DOCS_PRODUCTION_AUTO_PUBLISH: ${{ vars.DOCS_PRODUCTION_AUTO_PUBLISH }}
+        run: bash scripts/import-reference-snapshot.sh

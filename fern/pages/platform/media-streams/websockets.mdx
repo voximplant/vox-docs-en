@@ -8,6 +8,9 @@ Media streaming over WebSockets uses standardized JSON event payloads categorize
 
 ---
 
+<a id="websocket-connectivity-overview" />
+<a id="outgoing-websocket-connections" />
+
 ## Outgoing connection
 
 To establish an outgoing connection, create a [WebSocket](/api-reference/voxengine/websocket) instance using the [VoxEngine.createWebSocket](/api-reference/voxengine/voxengine#createwebsocket) method. It accepts two parameters: a **URL** (in the format `wss://domain/path`) and an optional **protocols** array.
@@ -26,6 +29,8 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (event) => {
 ```
 
 ---
+
+<a id="incoming-websocket-connections" />
 
 ## Incoming connection
 
@@ -49,6 +54,8 @@ The maximum number of concurrent incoming WebSocket connections cannot exceed th
 </Warning>
 
 ---
+
+<a id="working-with-audio-media" />
 
 ## Sending audio and text data via WebSocket
 
@@ -93,6 +100,9 @@ async def main():
 asyncio.run(main())
 ```
 
+<a id="sending-call-audio-to-a-websocket" />
+<a id="receiving-payload-and-parameter-details" />
+
 ### Streaming audio from a call to WebSocket
 
 To stream live audio from a call into a WebSocket endpoint, use [call.sendMediaTo](/api-reference/voxengine/call#sendmediato). You can configure a preferred encoding format and custom parameters (defaults to `PCM8` if unspecified):
@@ -117,6 +127,10 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
   };
 });
 ```
+
+<a id="attaching-websocket-audio-to-a-call" />
+<a id="sending-payload-and-parameter-details" />
+<a id="changing-the-media-codec" />
 
 ### Streaming audio from WebSocket to a call
 
@@ -291,9 +305,17 @@ ffmpeg -i ./record.mp3 -f mulaw -acodec pcm_mulaw -ac 1 -ar 8000 output.raw
 
 ---
 
+<a id="media-stream-format" />
+<a id="mediainfo" />
+<a id="send-mediainfo" />
+<a id="audio-duration" />
+
 ## Media stream message lifecycle
 
 Streaming media over WebSockets follows a standardized three-part message lifecycle:
+
+<a id="startevent" />
+<a id="send-startevent" />
 
 ### 1. Data stream start (`start`)
 
@@ -322,6 +344,10 @@ The `event` parameter is mandatory for system messages. You cannot use both `eve
 To read `customParameters` passed from your external client inside a VoxEngine scenario, access `message.customParameters` on the `WebSocketEvents.MediaEventStarted` event object.
 </Info>
 
+<a id="chunk-and-timestamp" />
+<a id="send-chunk-and-timestamp" />
+<a id="tag" />
+
 ### 2. Audio data chunk (`media`)
 
 ```json title="2. Audio chunk message"
@@ -335,6 +361,9 @@ To read `customParameters` passed from your external client inside a VoxEngine s
   } 
 }
 ```
+
+<a id="stopevent" />
+<a id="send-stopevent" />
 
 ### 3. Data stream termination (`stop`)
 

@@ -55,6 +55,8 @@ If `is_sms_supported` is `true`, numbers in that category can be used for SMS me
 
 ---
 
+<a id="enable-sms-functionality" />
+
 ## Enabling SMS on a phone number
 
 SMS capabilities are disabled by default when you purchase a number. You must enable SMS before sending or receiving messages.
@@ -65,6 +67,8 @@ SMS capabilities are disabled by default when you purchase a number. You must en
 2. Locate your number, click the actions menu (**⋮**), and select **Edit**.
 3. Toggle the **Enable SMS** switch to the active position.
 4. Click **Save**.
+
+<a id="http-api-request" />
 
 ### Enable or disable SMS via the Management API
 
@@ -100,6 +104,8 @@ To log message bodies in your account history for compliance or debugging, navig
 
 Voximplant supports both one-way application-to-person (A2P) broadcasts and two-way interactive messaging.
 
+<a id="send-one-way-sms" />
+
 ### One-way A2P SMS
 
 Use the [A2PSendSms](/api-reference/management-api/reference/sms/a2p-send-sms) method to send one-way notifications, alerts, or OTP verification codes:
@@ -133,6 +139,8 @@ curl -X POST "https://api.voximplant.com/platform_api/A2PSendSms" \
 }
 ```
 
+<a id="send-two-way-sms" />
+
 ### Two-way conversational SMS
 
 For two-way conversations where customers can reply directly to your number, use the [SendSmsMessage](/api-reference/management-api/reference/sms/send-sms-message) method:
@@ -165,6 +173,8 @@ The callback payload contains an `IncomingSmsCallbackItem` with the following de
 * Destination phone number (your Voximplant number)
 * SMS body text
 * Message timestamp
+
+<a id="callbacks-usage" />
 
 ### Configure your webhook endpoint
 

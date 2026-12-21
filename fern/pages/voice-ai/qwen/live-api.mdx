@@ -1,0 +1,123 @@
+---
+title: Live API
+subtitle: Full-duplex Qwen Cloud voice with background delegation
+---
+
+
+The Qwen Cloud Live API client connects a Voximplant call to Alibaba Cloud's Qwen-Audio Live API over WebSocket. The voice model listens and speaks at the same time. Slower work, such as a lookup, can run in the background while the voice model keeps talking with the caller.
+
+Qwen Cloud exposes two clients in VoxEngine:
+
+- **Voice Agent API** uses `/api-ws/v1/realtime` and `QwenCloud.createVoiceAgentAPIClient`. The default model is `qwen-audio-3.1-realtime-plus`. A tool call pauses the conversational turn until the scenario returns the result. See the [overview](/voice-ai/qwen-cloud/overview).
+- **Live API** uses `/api-ws/v1/live` and `QwenCloud.createLiveAPIClient`. It returns a `QwenCloud.LiveAPIClient`. The default model is `qwen-audio-3.1-live`. Delegated work runs while the voice turn continues.
+
+The default region is `ap-southeast-1`. Pass `region` (`ap-southeast-1` or `cn-beijing`) or set `baseUrl` to a regional host such as `https://cn-beijing.maas.qwencloudapi.com/`. When `baseUrl` is omitted, the client uses `https://maas.qwencloudapi.com/`.
+
+Learn more about the [Qwen-Audio Live API](https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live).
+
+**Jump to the [Full VoxEngine scenario](#full-voxengine-scenario).**
+
+## How a session works
+
+- Require `Modules.QwenCloud` and create the client with `QwenCloud.createLiveAPIClient`. The API key is sent as `Authorization: Bearer`. An optional workspace id is sent as `X-DashScope-WorkSpace`.
+- Call `sessionUpdate` before the first audio frame. Set `turn_detection.type` to `duplex` for full-duplex speech.
+- Wait for `QwenCloud.LiveAPIEvents.SessionUpdated`, then bridge media with `VoxEngine.sendMediaBetween`.
+- Set `delegation.type` to `client` when the scenario handles delegated work. The Live API can also delegate that work to a Model Studio backend model (Responses mode). The example uses client delegation.
+- Captions arrive as `SessionInputTranscriptDelta` and `SessionOutputTranscriptDelta`. Append each fragment in order.
+- Call `sessionClose` when the conversation ends. `SessionClosed` means the Live session has closed. Then call `close`.
+
+The client can also insert an item with `sessionItemCreate`, and mute input with `sessionInputAudioMute` and `sessionInputAudioUnmute`.
+
+## Prerequisites
+
+- A Qwen Cloud API key stored in Voximplant [Secrets](/platform/storage/secret-storage) under `QWEN_API_KEY`. This is the same secret as the Voice Agent guides.
+- Optional: a Qwen Cloud workspace id, passed as `workspace`.
+- An incoming entrypoint for the caller:
+  - [Phone number](/platform/getting-started#buy-a-phone-number)
+  - [WhatsApp](/voice-ai/network-options/whatsapp)
+  - [SIP user / SIP registration](/voice-ai/network-options/sip)
+  - [App user](/platform/getting-started#create-users)
+- A [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination to this scenario.
+
+## Create the client
+
+```js title="Create a Qwen Cloud Live client"
+const liveAPIClient = await QwenCloud.createLiveAPIClient({
+  apiKey: VoxEngine.getSecretValue("QWEN_API_KEY"),
+  region: "ap-southeast-1",
+});
+```
+
+## Update the session
+
+Send `sessionUpdate` before the first audio frame. `model` defaults to `qwen-audio-3.1-live`. The example sets `qwen-audio-4.0-realtime-preview` explicitly. `voice` in the example is `zhixia`.
+
+```js title="Configure a duplex Live session"
+liveAPIClient.sessionUpdate({
+  event_id: "evt_session_update_01",
+  session: {
+    model: "qwen-audio-4.0-realtime-preview",
+    modalities: ["text", "audio"],
+    voice: "zhixia",
+    instructions:
+      "You are a helpful voice assistant. Greet the caller briefly and keep replies short.",
+    turn_detection: {
+      type: "duplex",
+    },
+    delegation: {
+      type: "client",
+    },
+  },
+});
+```
+
+## Bridge call audio
+
+Bridge audio after the session update is applied. Answer the call with `disableDtxForAudio: true`, as in the example, so silence frames stay on the audio path.
+
+```js title="Bridge audio after SessionUpdated"
+liveAPIClient.addEventListener(QwenCloud.LiveAPIEvents.SessionUpdated, () => {
+  VoxEngine.sendMediaBetween(call, liveAPIClient);
+});
+```
+
+## Delegation
+
+In client mode the scenario handles delegated work. Listen for `QwenCloud.LiveAPIEvents.SessionDelegationCreated` and `QwenCloud.LiveAPIEvents.ResponseEvent`.
+
+These methods continue a delegated turn. Parameter objects follow the [Qwen-Audio Live client events](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events):
+
+- `sessionInstructionAppend` adds instructions.
+- `sessionThinkingAppend` adds thinking context.
+- `sessionCommentaryAppend` adds commentary the caller should hear. Use it to share progress while a backend lookup runs.
+- `responseItemCreate` creates a response item on the delegated backend.
+- `responseCreate` requests the next response from the delegated backend.
+
+`QwenCloud.LiveAPIEvents.Error` and `QwenCloud.LiveAPIEvents.WebSocketError` report failures.
+
+## Close the session
+
+```js title="Close the Live session"
+liveAPIClient.sessionClose();
+liveAPIClient.addEventListener(QwenCloud.LiveAPIEvents.SessionClosed, () => {
+  liveAPIClient.close();
+});
+```
+
+## Full VoxEngine scenario
+
+<Code
+  src="../../../examples/qwen/voxeengine-qwen-live.js"
+  title="voxeengine-qwen-live.js"
+  language="javascript"
+  maxLines={0}
+/>
+
+## More information
+
+- [Qwen Cloud overview](/voice-ai/qwen-cloud/overview)
+- [Qwen Cloud module API reference](/api-reference/voxengine/qwen-cloud)
+- [qwen-audio-3.1-live](https://www.qwencloud.com/models/qwen-audio-3.1-live)
+- [Qwen-Audio Live API](https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live)
+- [Qwen-Audio Live client events](https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events)
+- [Qwen-Audio Live server events](https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events)

@@ -98,6 +98,8 @@ Call `ICall.answer()`. Once the call connects (`ICallListener.onCallConnected()`
 To reject the call:
 Call `ICall.reject()`. When the call ends (`ICallListener.onCallDisconnected()`), set the `Connection` status to disconnected using `setDisconnected()` and call `Connection.destroy()`.
 
+<a id="manage-ongoing-call" />
+
 ### Manage an ongoing call
 
 During an active call, you can:
@@ -128,6 +130,8 @@ call?.hold(hold, object : ICallCompletionHandler {
 <Warning title="Concurrent call behavior across Android versions">
 On Android API level 28 (Android 9) and higher, when a user answers an incoming cellular (PSTN) call, `TelecomManager` automatically places the active VoIP call on hold, allowing it to be resumed after the cellular call ends. On API level 27 and lower, only one application can maintain an ongoing call at a time; answering an incoming cellular call terminates the active VoIP call.
 </Warning>
+
+<a id="end-ongoing-call" />
 
 ### End an ongoing call
 

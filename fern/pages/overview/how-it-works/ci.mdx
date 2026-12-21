@@ -35,6 +35,8 @@ If you already have a service account key file, you can reuse it. Learn more in 
 
 ---
 
+<a id="configure-ci" />
+
 ## Configure VoxEngine CI
 
 ### 1. Install the CLI
@@ -90,6 +92,8 @@ To enable type checking, add or update `tsconfig.json` in your project root:
 
 ---
 
+<a id="create-apps-scenarios-and-rules-with-ci" />
+
 ## Project structure and file conventions
 
 <Warning title="Resource consistency">
@@ -107,6 +111,8 @@ Each application folder contains an `application.config.json` file:
   "applicationName": "your-application-name.your-account-name.voximplant.com"
 }
 ```
+
+<a id="rules-and-scenarios" />
 
 ### Routing rules and scenarios
 
@@ -143,6 +149,8 @@ VoxEngine CI supports both JavaScript and TypeScript scenarios. During build, `.
 
 ---
 
+<a id="modify-scenarios-and-rules-with-ci" />
+
 ## Deploying and modifying scenarios
 
 To upload an application along with its rules and scenarios to the platform:
@@ -171,6 +179,8 @@ npx voxengine-ci upload --application-name your-application-name --dry-run
 
 ---
 
+<a id="usage-examples" />
+
 ## CLI command reference
 
 | Command | Description |
@@ -184,9 +194,13 @@ npx voxengine-ci upload --application-name your-application-name --dry-run
 
 ---
 
+<a id="cicd-templates" />
+
 ## CI/CD pipeline templates
 
 Automate deployments across your environments using ready-to-use CI/CD configurations.
+
+<a id="gitlab" />
 
 ### GitLab CI/CD
 
@@ -209,6 +223,8 @@ deploy-voxengine:
 ```
 
 Configure `VOX_CI_CREDENTIALS_CONTENT` in your GitLab repository under **Settings** → **CI/CD** → **Variables**.
+
+<a id="github" />
 
 ### GitHub Actions
 
@@ -247,6 +263,8 @@ Define `VOX_CI_CREDENTIALS_CONTENT` under **Settings** → **Secrets and variabl
 
 ### Jenkins
 
+<a id="using-jenkinsfile" />
+
 #### Pipeline script (Jenkinsfile)
 
 Add a `Jenkinsfile` to your project repository:
@@ -270,6 +288,8 @@ pipeline {
 }
 ```
 
+<a id="creating-a-job-via-the-freestyle-project-item" />
+
 #### Freestyle project configuration
 
 1. In Jenkins, create a new item and select **Freestyle project**.
@@ -283,6 +303,8 @@ npx voxengine-ci upload --application-name my_first_application
 ```
 
 ---
+
+<a id="instruments" />
 
 ## Related tools
 

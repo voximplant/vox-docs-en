@@ -292,6 +292,25 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 | --- | --- |
 | `void` | Does not return a value. |
 
+<a id="useractivity" />
+### <Icon icon="fa-duotone fa-function" /> userActivity
+
+Resets the turn timeout without changing conversation content. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-to-server-events#user-activity](https://elevenlabs.io/docs/eleven-agents/customization/events/client-to-server-events#user-activity)
+
+```ts
+userActivity(): void
+```
+
+**Parameters**
+
+This method does not accept parameters.
+
+**Returns**
+
+| Type | Description |
+| --- | --- |
+| `void` | Does not return a value. |
+
 <a id="usermessage" />
 ### <Icon icon="fa-duotone fa-function" /> userMessage
 
@@ -491,7 +510,7 @@ Example `data`:
 <a id="-agentresponse" />
 <Accordion title="AgentResponse">
 
-Contains complete agent message. Sent with first audio chunk. Used for display and history. [https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response](https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response)
+Delivers the agent message once its text is complete; in voice conversations this usually arrives after audio for that message has started streaming. For incremental text while it is generated, use `ElevenLabs.AgentsEvents.AgentChatResponsePart`. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response)
 
 Event constant: `AgentsEvents.AgentResponse`
 
@@ -517,7 +536,7 @@ Example `data`:
 <a id="-agentresponsecorrection" />
 <Accordion title="AgentResponseCorrection">
 
-Contains truncated response after interruption. Updates displayed message. Maintains conversation accuracy. [https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response_correction](https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_response_correction)
+Contains truncated response after interruption. Updates displayed message. Maintains conversation accuracy. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_correction](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_correction)
 
 Event constant: `AgentsEvents.AgentResponseCorrection`
 
@@ -678,12 +697,28 @@ Event constant: `AgentsEvents.ConnectorInformation`
 | `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
 | `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
 </Accordion>
+<a id="agentsevents-earlyconnectorinformation" />
+<a id="earlyconnectorinformation" />
+<a id="-earlyconnectorinformation" />
+<Accordion title="EarlyConnectorInformation">
+
+Early Voice AI integration session information (sent right after WebSocket upgrade).
+
+Event constant: `AgentsEvents.EarlyConnectorInformation`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
 <a id="agentsevents-agenttoolresponse" />
 <a id="agenttoolresponse" />
 <a id="-agenttoolresponse" />
 <Accordion title="AgentToolResponse">
 
-Indicates when the agent has executed a tool function. Contains tool metadata and execution status. Provides visibility into agent tool usage during conversations. [https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_tool_response](https://elevenlabs.io/docs/agents-platform/customization/events/client-events#agent_tool_response)
+Indicates when the agent has executed a tool function, including tool type and error status. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response)
 
 Event constant: `AgentsEvents.AgentToolResponse`
 
@@ -703,5 +738,117 @@ Example `data`:
   "type": "agent_tool_response"
 }
 ```
+</Accordion>
+<a id="agentsevents-queuestatus" />
+<a id="queuestatus" />
+<a id="-queuestatus" />
+<Accordion title="QueueStatus">
+
+Queue admission status for a queued call. Sent once as waiting after metadata, then once as admitted or timed_out. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#queue_status](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#queue_status)
+
+Event constant: `AgentsEvents.QueueStatus`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
+<a id="agentsevents-agentchatresponsepart" />
+<a id="agentchatresponsepart" />
+<a id="-agentchatresponsepart" />
+<Accordion title="AgentChatResponsePart">
+
+Incremental agent text part for text-only or opt-in voice chat; not sent while a blocking guardrail holds the full response. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_chat_response_part](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_chat_response_part)
+
+Event constant: `AgentsEvents.AgentChatResponsePart`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
+<a id="agentsevents-agentresponsecomplete" />
+<a id="agentresponsecomplete" />
+<a id="-agentresponsecomplete" />
+<Accordion title="AgentResponseComplete">
+
+Marks the end of an agent response, including tool calls. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_complete](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_complete)
+
+Event constant: `AgentsEvents.AgentResponseComplete`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
+<a id="agentsevents-agentresponsemetadata" />
+<a id="agentresponsemetadata" />
+<a id="-agentresponsemetadata" />
+<Accordion title="AgentResponseMetadata">
+
+Custom LLM metadata for a response. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_metadata](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_response_metadata)
+
+Event constant: `AgentsEvents.AgentResponseMetadata`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
+<a id="agentsevents-agenttoolresponsefullpayload" />
+<a id="agenttoolresponsefullpayload" />
+<a id="-agenttoolresponsefullpayload" />
+<Accordion title="AgentToolResponseFullPayload">
+
+Full tool result when it exceeds the short form; may be truncated server-side above 64 KB. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response_full_payload](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#agent_tool_response_full_payload)
+
+Event constant: `AgentsEvents.AgentToolResponseFullPayload`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
+<a id="agentsevents-mcptoolcall" />
+<a id="mcptoolcall" />
+<a id="-mcptoolcall" />
+<Accordion title="McpToolCall">
+
+MCP tool invocation with parameters and execution state. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#mcp_tool_call](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#mcp_tool_call)
+
+Event constant: `AgentsEvents.McpToolCall`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
+</Accordion>
+<a id="agentsevents-guardrailtriggered" />
+<a id="guardrailtriggered" />
+<a id="-guardrailtriggered" />
+<Accordion title="GuardrailTriggered">
+
+Guardrail ended the conversation rather than completing a successful retry. Requires enabling in client_events. [https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#guardrail_triggered](https://elevenlabs.io/docs/eleven-agents/customization/events/client-events#guardrail_triggered)
+
+Event constant: `AgentsEvents.GuardrailTriggered`
+
+**Payload**
+
+| Field | Type | Req. | Description |
+| --- | --- | --- | --- |
+| `client` | `AgentsClient` | ✓ | The [ElevenLabs.AgentsClient](/api-reference/voxengine/elevenlabs#agentsclient) instance. |
+| `data` | <code>&#123; custom<wbr />Event?: string; payload?: Object; &#125;</code> | ✗ | The 'payload' parameter contains the event's data. |
 </Accordion>
 </AccordionGroup>

@@ -1,0 +1,45 @@
+name: Publish Staging Docs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-staging-docs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check documentation
+        env:
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+        run: |
+          npm run check:reference
+          npm run check:author
+
+      - name: Publish to the existing Fern staging instance
+        env:
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_PREVIEW_API_KEY }}
+        run: |
+          set -euo pipefail
+          : "${FERN_TOKEN:?Configure the repository FERN_TOKEN for staging}"
+          node scripts/configure-preview-analytics.mjs
+          node node_modules/fern-api/cli.cjs generate --docs --instance voximplant-new.docs.buildwithfern.com --no-prompt

@@ -229,6 +229,8 @@ VoxEngine.addEventListener(AppEvents.Started, () => {
 
 ---
 
+<a id="launching-the-call-list" />
+
 ## Launching campaigns via Management API
 
 Call lists are created and started using the [CreateCallList](/api-reference/management-api/reference/call-lists/create-call-list) Management API method.
@@ -260,6 +262,9 @@ November 16th;Daenerys;16501234568;Targaryen;;;"{""result"":true,""duration"":18
 
 ---
 
+<a id="editing-parameters-in-real-time" />
+<a id="how-it-works" />
+
 ## Handling retries and dynamic editing
 
 When a call attempt fails (such as reaching a busy signal or voicemail), you can modify the task parameters in real time and reschedule a retry instead of marking the task as failed.
@@ -277,6 +282,8 @@ Using `CallList.requestNextAttempt()`, you can modify parameters for the **curre
 | **`start_execution_time`** | `HH:MM:SS` (24h UTC) | Start of the daily calling window. |
 | **`end_execution_time`** | `HH:MM:SS` (24h UTC) | End of the daily calling window. |
 | **`error`** | String | Error description explaining why the attempt was rescheduled. |
+
+<a id="editing-a-tasks-next-attempt-date" />
 
 ### Scheduling future retry dates
 
@@ -471,9 +478,13 @@ VoxEngine.addEventListener(AppEvents.Started, (e) => {
 
 ---
 
+<a id="processing-user-input" />
+
 ## Processing user feedback
 
 You can collect survey responses, confirmations, and user input through keypad tones or voice commands.
+
+<a id="handle-dtmf-tones" />
 
 ### Handle DTMF keypad input
 
@@ -538,6 +549,8 @@ const handlePlaybackFinished = (e) => {
   }
 };
 ```
+
+<a id="handle-user-speech" />
 
 ### Handle speech recognition (STT)
 
