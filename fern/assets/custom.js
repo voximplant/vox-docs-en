@@ -392,10 +392,26 @@
     return "";
   }
 
-  function classify(trimmed, index) {
+  // The original Shiki light color is the reliable signal for tokens that the
+  // text alone cannot identify, such as the middle of a multi-line string.
+  var SHIKI_STRING = "rgb(34, 134, 58)";
+  var SHIKI_COMMENT = "rgb(194, 195, 197)";
+  var SHIKI_JSON_KEY = /rgb\(211, 47, 47\).*--shiki-dark:\s*#F8F8F8/i;
+
+  function shikiStyle(span) {
+    return span.getAttribute("style") || span.getAttribute("data-fern-style") || "";
+  }
+
+  function classify(trimmed, index, style) {
     var t = trimmed[index];
     if (!t) return "plain";
-    if (isComment(t)) return "comment";
+    if (SHIKI_JSON_KEY.test(style)) return "property";
+    if (style.indexOf(SHIKI_COMMENT) !== -1) return "comment";
+    if (style.indexOf(SHIKI_STRING) !== -1) {
+      var follower = neighbor(trimmed, index, 1);
+      return follower.charAt(0) === ":" ? "property" : "string";
+    }
+    if (isComment(t) && !isString(t)) return "comment";
     if (isString(t)) {
       var afterString = neighbor(trimmed, index, 1);
       if (afterString === ":" || afterString.charAt(0) === ":") return "property";
@@ -419,14 +435,8 @@
 
     if (called || t.charAt(0) === ".") return "method";
     if (next === "." || next.charAt(0) === ".") {
-      var memberIndex = index + 1;
-      while (memberIndex < trimmed.length && (!trimmed[memberIndex] || trimmed[memberIndex] === ".")) {
-        memberIndex += 1;
-      }
-      var member = trimmed[memberIndex] || "";
-      var afterMember = neighbor(trimmed, memberIndex, 1);
-      if (afterMember.charAt(0) === "(" || member.charAt(0) === ".") return "type";
-      return pascal ? "type" : "plain";
+      // Anything accessed with a dot is an object or a class.
+      return "type";
     }
     if (pascal && afterDot) return "plain";
     if (pascal) return "type";
@@ -455,7 +465,7 @@
       var span = spans[s];
       var src = span.textContent || "";
       if (span.getAttribute("data-vox-src") === src) continue;
-      span.setAttribute("data-vox-token", classify(trimmed, s));
+      span.setAttribute("data-vox-token", classify(trimmed, s, shikiStyle(span)));
       span.setAttribute("data-vox-src", src);
     }
   }

@@ -175,6 +175,14 @@ html.dark {
   color: var(--vox-tok-muted) !important;
 }
 
+/* Fern wraps with `break-all`, which cuts identifiers in half. Break between
+   words and punctuation first, and inside a word only if it cannot fit. */
+.fern-code-block .word-wrap .code-block-line-content,
+.fern-code-block .word-wrap .code-block-line-content span {
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
 .fern-code-block {
   background-color: var(--vox-code-bg) !important;
   border-color: var(--vox-code-border) !important;
