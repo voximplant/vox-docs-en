@@ -14,9 +14,13 @@ getInfo(number: string, country?: string): Info
 
 **Parameters**
 
-<ParamField path="number" type="string" required />
+<ParamField path="number" type="string" required>
+Phone number in country specific format, or E.164 if starts with +
+</ParamField>
 
-<ParamField path="country" type="string" />
+<ParamField path="country" type="string">
+2-digit country code to get number format, if not specified, number is treated as E.164, e.g. "RU", "US"
+</ParamField>
 
 ## Types
 

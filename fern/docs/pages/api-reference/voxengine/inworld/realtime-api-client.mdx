@@ -14,9 +14,13 @@ addEventListener(event: Inworld.Events | Inworld.RealtimeAPIEvents | T, callback
 
 **Parameters**
 
-<ParamField path="event" type="Inworld.Events | Inworld.RealtimeAPIEvents | T" required />
+<ParamField path="event" type="Inworld.Events | Inworld.RealtimeAPIEvents | T" required>
+Event class (i.e., `Inworld.RealtimeAPIEvents.SessionCreated`).
+</ParamField>
 
-<ParamField path="callback" type="(event: Inworld._RealtimeAPIClientEvents[T]) => any" required />
+<ParamField path="callback" type="(event: Inworld._RealtimeAPIClientEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information.
+</ParamField>
 
 ### clearMediaBuffer
 
@@ -28,7 +32,9 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 **Parameters**
 
-<ParamField path="parameters" type="ClearMediaBufferParameters" />
+<ParamField path="parameters" type="ClearMediaBufferParameters">
+Optional. Media buffer clearing parameters.
+</ParamField>
 
 ### close
 
@@ -48,7 +54,9 @@ conversationItemCreate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### conversationItemDelete
 
@@ -60,7 +68,9 @@ conversationItemDelete(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### conversationItemRetrieve
 
@@ -72,7 +82,9 @@ conversationItemRetrieve(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### conversationItemTruncate
 
@@ -84,7 +96,9 @@ conversationItemTruncate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### id
 
@@ -104,7 +118,9 @@ inputAudioBufferAppend(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### inputAudioBufferClear
 
@@ -116,7 +132,9 @@ inputAudioBufferClear(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### inputAudioBufferCommit
 
@@ -128,7 +146,9 @@ inputAudioBufferCommit(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### outputAudioBufferClear
 
@@ -140,7 +160,9 @@ outputAudioBufferClear(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### removeEventListener
 
@@ -152,9 +174,13 @@ removeEventListener(event: Inworld.Events | Inworld.RealtimeAPIEvents | T, callb
 
 **Parameters**
 
-<ParamField path="event" type="Inworld.Events | Inworld.RealtimeAPIEvents | T" required />
+<ParamField path="event" type="Inworld.Events | Inworld.RealtimeAPIEvents | T" required>
+Event class (i.e., `Inworld.RealtimeAPIEvents.SessionCreated`).
+</ParamField>
 
-<ParamField path="callback" type="(event: Inworld._RealtimeAPIClientEvents[T]) => any" />
+<ParamField path="callback" type="(event: Inworld._RealtimeAPIClientEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed.
+</ParamField>
 
 ### responseCancel
 
@@ -166,7 +192,9 @@ responseCancel(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### responseCreate
 
@@ -178,7 +206,9 @@ responseCreate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### responseSpeak
 
@@ -190,7 +220,9 @@ responseSpeak(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### sendMediaTo
 
@@ -202,9 +234,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media.
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional interaction parameters.
+</ParamField>
 
 ### sessionUpdate
 
@@ -216,7 +252,9 @@ sessionUpdate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event payload object.
+</ParamField>
 
 ### stopMediaTo
 
@@ -228,7 +266,9 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that stops receiving media.
+</ParamField>
 
 ### webSocketId
 

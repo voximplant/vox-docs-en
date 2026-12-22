@@ -588,9 +588,9 @@ export function buildOpenApiDocument(input, overrides = {}) {
           scheme: 'bearer',
           bearerFormat: 'JWT',
           description:
-            'Voximplant Management API uses signed JWT tokens generated from your service-account private key. Pass the token in the `Authorization` header as a Bearer value:\n\n' +
+            'Voximplant Management API v1 uses signed JWT tokens generated from your service-account private key. Pass the token in the `Authorization` header as a Bearer value:\n\n' +
             '```\nAuthorization: Bearer $VOXIMPLANT_TOKEN\n```\n\n' +
-            'See [Authorization](/api-reference/management-api/authorization) for ready-to-copy snippets in bash, Python, Node.js and Go that turn your `credentials.json` into a token.',
+            'See [Authorization](/api-reference/management-api/authorization) for a ready-to-copy bash snippet that turns your `credentials.json` into a token. Management API v2 also accepts SID authorization.',
         },
       },
     },

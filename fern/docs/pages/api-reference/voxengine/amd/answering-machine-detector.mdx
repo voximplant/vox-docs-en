@@ -15,9 +15,13 @@ addEventListener(event: AMD.Events | T, callback: (event: AMD._Events[T]) => any
 
 **Parameters**
 
-<ParamField path="event" type="AMD.Events | T" required />
+<ParamField path="event" type="AMD.Events | T" required>
+Event class (e.g., `AMD.Events.DetectionComplete`)
+</ParamField>
 
-<ParamField path="callback" type="(event: AMD._Events[T]) => any" required />
+<ParamField path="callback" type="(event: AMD._Events[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### detect
 
@@ -45,9 +49,13 @@ removeEventListener(event: AMD.Events | T, callback?: (event: AMD._Events[T]) =>
 
 **Parameters**
 
-<ParamField path="event" type="AMD.Events | T" required />
+<ParamField path="event" type="AMD.Events | T" required>
+Event class (i.e., `AMD.Events.DetectionComplete`)
+</ParamField>
 
-<ParamField path="callback" type="(event: AMD._Events[T]) => any" />
+<ParamField path="callback" type="(event: AMD._Events[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ## Properties
 

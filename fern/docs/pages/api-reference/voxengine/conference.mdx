@@ -16,7 +16,9 @@ add(parameters: EndpointParameters): Endpoint
 
 **Parameters**
 
-<ParamField path="parameters" type="EndpointParameters" required />
+<ParamField path="parameters" type="EndpointParameters" required>
+Endpoint parameters
+</ParamField>
 
 <ParamField path="parameters.receiveParameters" type="ReceiveParameters">
 _optional_
@@ -52,9 +54,13 @@ addEventListener(event: ConferenceEvents | T, callback: (event: _ConferenceEvent
 
 **Parameters**
 
-<ParamField path="event" type="ConferenceEvents | T" required />
+<ParamField path="event" type="ConferenceEvents | T" required>
+Event class (i.e., `ConferenceEvents.Started`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _ConferenceEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _ConferenceEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### get
 
@@ -66,7 +72,9 @@ get(id: string): Endpoint
 
 **Parameters**
 
-<ParamField path="id" type="string" required />
+<ParamField path="id" type="string" required>
+Endpoint's id
+</ParamField>
 
 ### getList
 
@@ -94,9 +102,13 @@ removeEventListener(event: ConferenceEvents | T, callback?: (event: _ConferenceE
 
 **Parameters**
 
-<ParamField path="event" type="ConferenceEvents | T" required />
+<ParamField path="event" type="ConferenceEvents | T" required>
+Event class (i.e., `ConferenceEvents.Started`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _ConferenceEvents[T]) => any" />
+<ParamField path="callback" type="(event: _ConferenceEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### sendMediaTo
 
@@ -108,9 +120,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional. WebSocket interaction only parameters
+</ParamField>
 
 ### stop
 
@@ -130,4 +146,6 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that does not need to receive media from this conference anymore
+</ParamField>

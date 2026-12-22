@@ -25,9 +25,13 @@ reportError(error: string | Object, callback?: (result: Net.HttpRequestResult) =
 
 **Parameters**
 
-<ParamField path="error" type="string | Object" required />
+<ParamField path="error" type="string | Object" required>
+Error string or JSON
+</ParamField>
 
-<ParamField path="callback" type="(result: Net.HttpRequestResult) => void" />
+<ParamField path="callback" type="(result: Net.HttpRequestResult) => void">
+Optional. Callback to execute when a result is processed
+</ParamField>
 
 ### reportErrorAsync
 
@@ -43,7 +47,9 @@ reportErrorAsync(error: string | Object): Promise<Net.HttpRequestResult>
 
 **Parameters**
 
-<ParamField path="error" type="string | Object" required />
+<ParamField path="error" type="string | Object" required>
+Error string or JSON
+</ParamField>
 
 ### reportProgress
 
@@ -55,9 +61,13 @@ reportProgress(progress: string | Object, callback?: (result: Net.HttpRequestRes
 
 **Parameters**
 
-<ParamField path="progress" type="string | Object" required />
+<ParamField path="progress" type="string | Object" required>
+Progress description string or JSON
+</ParamField>
 
-<ParamField path="callback" type="(result: Net.HttpRequestResult) => void" />
+<ParamField path="callback" type="(result: Net.HttpRequestResult) => void">
+Optional. Callback to execute when a result is processed
+</ParamField>
 
 ### reportProgressAsync
 
@@ -69,7 +79,9 @@ reportProgressAsync(progress: string | Object): Promise<Net.HttpRequestResult>
 
 **Parameters**
 
-<ParamField path="progress" type="string | Object" required />
+<ParamField path="progress" type="string | Object" required>
+Progress description string or JSON
+</ParamField>
 
 ### reportResult
 
@@ -82,9 +94,13 @@ reportResult(result: string | Object, callback?: (result: Net.HttpRequestResult)
 
 **Parameters**
 
-<ParamField path="result" type="string | Object" required />
+<ParamField path="result" type="string | Object" required>
+Result description string or JSON
+</ParamField>
 
-<ParamField path="callback" type="(result: Net.HttpRequestResult) => void" />
+<ParamField path="callback" type="(result: Net.HttpRequestResult) => void">
+Optional. Callback to execute when a result is processed
+</ParamField>
 
 ### reportResultAsync
 
@@ -97,7 +113,9 @@ reportResultAsync(result: string | Object): Promise<Net.HttpRequestResult>
 
 **Parameters**
 
-<ParamField path="result" type="string | Object" required />
+<ParamField path="result" type="string | Object" required>
+Result description string or JSON
+</ParamField>
 
 ### requestNextAttempt
 
@@ -115,9 +133,13 @@ requestNextAttempt(data: Object, callback?: (result: Net.HttpRequestResult) => v
 
 **Parameters**
 
-<ParamField path="data" type="Object" required />
+<ParamField path="data" type="Object" required>
+Data to update
+</ParamField>
 
-<ParamField path="callback" type="(result: Net.HttpRequestResult) => void" />
+<ParamField path="callback" type="(result: Net.HttpRequestResult) => void">
+Optional. Callback function to execute after the request is done
+</ParamField>
 
 ### requestNextAttemptAsync
 
@@ -135,7 +157,9 @@ requestNextAttemptAsync(data: Object): Promise<Net.HttpRequestResult>
 
 **Parameters**
 
-<ParamField path="data" type="Object" required />
+<ParamField path="data" type="Object" required>
+Data to update
+</ParamField>
 
 ### sendPDSTaskStatus
 
@@ -147,7 +171,9 @@ sendPDSTaskStatus(status: string): void
 
 **Parameters**
 
-<ParamField path="status" type="string" required />
+<ParamField path="status" type="string" required>
+Status of the PDS task
+</ParamField>
 
 ### sendUserFeedback
 
@@ -159,4 +185,6 @@ sendUserFeedback(feedback: string): void
 
 **Parameters**
 
-<ParamField path="feedback" type="string" required />
+<ParamField path="feedback" type="string" required>
+User feedback
+</ParamField>

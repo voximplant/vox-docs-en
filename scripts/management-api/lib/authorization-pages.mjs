@@ -12,7 +12,7 @@ const TARGETS = [
 
 const FRONTMATTER = `---
 title: "Authorization"
-subtitle: "Learn how to authenticate with Service accounts and API keys to use Voximplant Management API."
+subtitle: "Authenticate Management API requests with a service account JWT or SID."
 ---`;
 
 export function syncAuthorizationPages() {

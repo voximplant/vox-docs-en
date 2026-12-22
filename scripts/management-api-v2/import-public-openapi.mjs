@@ -52,6 +52,12 @@ export function preparePublicSpec(source, server) {
       description: 'Send a service account JWT as `Authorization: Bearer <JWT>`. Create the token as described in [Authorization](/api-reference/management-api/authorization).',
     };
   }
+  if (components.securitySchemes?.sessionAuth) {
+    components.securitySchemes.sessionAuth = {
+      ...components.securitySchemes.sessionAuth,
+      description: 'Send `Authorization: SID <account_id>/<session_id>` with an active session. See [Authorization](/api-reference/management-api/authorization).',
+    };
+  }
 
   // Fern otherwise renders these required-only branches as "any" and rejects
   // valid examples. Repeat the shared object constraints inside each branch

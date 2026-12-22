@@ -1,10 +1,12 @@
 # Key-Value Storage
 
-Voximplant provides a built-in cloud database for storing persistent key-value pairs accessible across all scenarios within an application.
+Voximplant provides built-in key-value storage for application scenarios. Each key expires after a time-to-live (TTL) that you set when you write the value. The maximum TTL is 90 days (7,776,000 seconds).
 
 You can store an unlimited number of key-value pairs:
 * **Keys**: Strings up to 200 characters.
 * **Values**: Strings up to 2,000 characters.
+
+[`ApplicationStorage.put()`](/api-reference/voxengine/application-storage#put) requires `ttl` in seconds. The allowed range is 0 to 7,776,000. The platform converts that TTL to an `expireAt` Unix timestamp on the stored object. See the [ApplicationStorage reference](/api-reference/voxengine/application-storage#put) for the parameter description.
 
 *Use case example*: Key-Value Storage is ideal for phone number masking in rideshare or delivery applications. An order ID serves as the key, and the masked phone numbers of the customer and courier serve as values, connecting the parties without exposing their private personal numbers.
 
@@ -79,7 +81,7 @@ if (!res || res.value === null) {
 }
 ```
 
-Next, increment the counter and persist the updated value back to storage:
+Next, increment the counter and write the updated value back to storage with the same TTL:
 
 ```javascript title="Increment and update storage key" wordWrap
 const next = current + 1;
@@ -104,4 +106,4 @@ After updating the key-value pair, the scenario answers the call, synthesizes a 
 1. Open the web softphone and log in with your application user credentials.
 2. Enter any destination string and click **Call**.
 3. Listen to the synthesized greeting announcing your cumulative call count.
-4. Hang up and place another call to confirm that the counter increments persistently.
+4. Hang up and place another call to confirm that the counter increments across calls until the key expires.

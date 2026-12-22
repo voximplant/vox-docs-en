@@ -14,9 +14,13 @@ addEventListener(event: QwenCloud.Events | QwenCloud.LiveAPIEvents | T, callback
 
 **Parameters**
 
-<ParamField path="event" type="QwenCloud.Events | QwenCloud.LiveAPIEvents | T" required />
+<ParamField path="event" type="QwenCloud.Events | QwenCloud.LiveAPIEvents | T" required>
+Event class (i.e., `QwenCloud.LiveAPIEvents.SessionUpdated`)
+</ParamField>
 
-<ParamField path="callback" type="(event: QwenCloud._LiveAPIClientEvents[T]) => any" required />
+<ParamField path="callback" type="(event: QwenCloud._LiveAPIClientEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### clearMediaBuffer
 
@@ -28,7 +32,9 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 **Parameters**
 
-<ParamField path="parameters" type="ClearMediaBufferParameters" />
+<ParamField path="parameters" type="ClearMediaBufferParameters">
+Optional. Media buffer clearing parameters
+</ParamField>
 
 ### close
 
@@ -56,9 +62,13 @@ removeEventListener(event: QwenCloud.Events | QwenCloud.LiveAPIEvents | T, callb
 
 **Parameters**
 
-<ParamField path="event" type="QwenCloud.Events | QwenCloud.LiveAPIEvents | T" required />
+<ParamField path="event" type="QwenCloud.Events | QwenCloud.LiveAPIEvents | T" required>
+Event class (i.e., `QwenCloud.LiveAPIEvents.SessionUpdated`)
+</ParamField>
 
-<ParamField path="callback" type="(event: QwenCloud._LiveAPIClientEvents[T]) => any" />
+<ParamField path="callback" type="(event: QwenCloud._LiveAPIClientEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### responseCreate
 
@@ -70,7 +80,9 @@ responseCreate(parameters?: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" />
+<ParamField path="parameters" type="Object">
+Optional. Event parameters
+</ParamField>
 
 ### responseItemCreate
 
@@ -82,7 +94,9 @@ responseItemCreate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event parameters
+</ParamField>
 
 ### sendMediaTo
 
@@ -94,9 +108,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional interaction parameters
+</ParamField>
 
 ### sessionClose
 
@@ -108,7 +126,9 @@ sessionClose(parameters?: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" />
+<ParamField path="parameters" type="Object">
+Optional. Event parameters
+</ParamField>
 
 ### sessionCommentaryAppend
 
@@ -120,7 +140,9 @@ sessionCommentaryAppend(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event parameters
+</ParamField>
 
 ### sessionInputAudioMute
 
@@ -132,7 +154,9 @@ sessionInputAudioMute(parameters?: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" />
+<ParamField path="parameters" type="Object">
+Optional. Event parameters
+</ParamField>
 
 ### sessionInputAudioUnmute
 
@@ -144,7 +168,9 @@ sessionInputAudioUnmute(parameters?: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" />
+<ParamField path="parameters" type="Object">
+Optional. Event parameters
+</ParamField>
 
 ### sessionInstructionAppend
 
@@ -156,7 +182,9 @@ sessionInstructionAppend(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event parameters
+</ParamField>
 
 ### sessionItemCreate
 
@@ -168,7 +196,9 @@ sessionItemCreate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event parameters
+</ParamField>
 
 ### sessionThinkingAppend
 
@@ -180,7 +210,9 @@ sessionThinkingAppend(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event parameters
+</ParamField>
 
 ### sessionUpdate
 
@@ -192,7 +224,9 @@ sessionUpdate(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Event parameters
+</ParamField>
 
 ### stopMediaTo
 
@@ -204,7 +238,9 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that stops receiving media
+</ParamField>
 
 ### webSocketId
 

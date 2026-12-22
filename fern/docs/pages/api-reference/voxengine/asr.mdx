@@ -17,11 +17,17 @@ new ASR(id: string, language: string, dictionary: string)
 
 **Parameters**
 
-<ParamField path="id" type="string" required />
+<ParamField path="id" type="string" required>
+ASR id
+</ParamField>
 
-<ParamField path="language" type="string" required />
+<ParamField path="language" type="string" required>
+Recognition language
+</ParamField>
 
-<ParamField path="dictionary" type="string" required />
+<ParamField path="dictionary" type="string" required>
+Recognition dictionary
+</ParamField>
 
 ```ts
 new ASR(id: string, language: string, dictionary: string)
@@ -29,11 +35,17 @@ new ASR(id: string, language: string, dictionary: string)
 
 **Parameters**
 
-<ParamField path="id" type="string" required />
+<ParamField path="id" type="string" required>
+ASR id
+</ParamField>
 
-<ParamField path="language" type="string" required />
+<ParamField path="language" type="string" required>
+Recognition language
+</ParamField>
 
-<ParamField path="dictionary" type="string" required />
+<ParamField path="dictionary" type="string" required>
+Recognition dictionary
+</ParamField>
 
 ## Methods
 
@@ -47,9 +59,13 @@ addEventListener(event: ASREvents | T, callback: (event: _ASREvents[T]) => any):
 
 **Parameters**
 
-<ParamField path="event" type="ASREvents | T" required />
+<ParamField path="event" type="ASREvents | T" required>
+Event class (i.e., `ASREvents.Stopped`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _ASREvents[T]) => any" required />
+<ParamField path="callback" type="(event: _ASREvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### dictionary
 
@@ -85,9 +101,13 @@ removeEventListener(event: ASREvents | T, callback?: (event: _ASREvents[T]) => a
 
 **Parameters**
 
-<ParamField path="event" type="ASREvents | T" required />
+<ParamField path="event" type="ASREvents | T" required>
+Event class (i.e., `ASREvents.Stopped`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _ASREvents[T]) => any" />
+<ParamField path="callback" type="(event: _ASREvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### stop
 

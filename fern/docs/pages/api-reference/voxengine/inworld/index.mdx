@@ -63,7 +63,7 @@ The required `parameters` object is typed as <code>Inworld.RealtimeAPI<wbr />Cli
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>RealtimeAPI<wbr />Client<wbr />Parameters</code> | ✓ | [Inworld.RealtimeAPIClient](/api-reference/voxengine/inworld/realtime-api-client) parameters. Can be passed as arguments to the `Inworld.createRealtimeAPIClient` method. |
+| `parameters` | <code>RealtimeAPI<wbr />Client<wbr />Parameters</code> | ✓ | The [Inworld.RealtimeAPIClient](/api-reference/voxengine/inworld/realtime-api-client) parameters. |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -99,7 +99,7 @@ The optional `parameters` object is typed as <code>Inworld.RealtimeTTS<wbr />Pla
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>RealtimeTTS<wbr />Player<wbr />Parameters</code> | ✗ | [Inworld.RealtimeTTSPlayer](/api-reference/voxengine/inworld#realtimettsplayer) parameters. Can be passed as arguments to the `Inworld.createRealtimeTTSPlayer` method. |
+| `parameters` | <code>RealtimeTTS<wbr />Player<wbr />Parameters</code> | ✗ | Realtime TTS player parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -148,7 +148,7 @@ send(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | Inworld TTS WebSocket message. Common message shapes: send_text, flush_context, close_context.  See the [partner API reference](https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech-websocket). |
+| `parameters` | `Object` | ✓ | Object provides the parameters directly to the Inworld provider context. Find more information in the [documentation](https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech-websocket) Inworld TTS WebSocket message. Common message shapes: send_text, flush_context, close_context.  See the [partner API reference](https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech-websocket). |
 
 **Returns**
 
@@ -187,8 +187,8 @@ addEventListener(event: PlayerEvents | string, callback: (event: object) => any)
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>PlayerEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>PlayerEvents \| string</code> | ✓ | Event class (i.e., `PlayerEvents.PlaybackFinished`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -253,8 +253,8 @@ removeEventListener(event: PlayerEvents | string, callback?: (event: object) => 
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>PlayerEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>PlayerEvents \| string</code> | ✓ | Event class (i.e., `PlayerEvents.PlaybackFinished`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -298,8 +298,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | WebSocket interaction only parameters |
 
 **Returns**
 
@@ -343,7 +343,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that does not need to receive media from this conference anymore |
 
 **Returns**
 

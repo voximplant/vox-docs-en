@@ -17,9 +17,13 @@ addEventListener(event: Agentic.VoiceDSPEvents | T, callback: (event: Agentic._V
 
 **Parameters**
 
-<ParamField path="event" type="Agentic.VoiceDSPEvents | T" required />
+<ParamField path="event" type="Agentic.VoiceDSPEvents | T" required>
+Event class (for example `Agentic.VoiceDSPEvents.TurnStopped`)
+</ParamField>
 
-<ParamField path="callback" type="(event: Agentic._VoiceDSPEvents[T]) => any" required />
+<ParamField path="callback" type="(event: Agentic._VoiceDSPEvents[T]) => any" required>
+Handler function. A single parameter is passed — object with event information
+</ParamField>
 
 ### close
 
@@ -47,9 +51,13 @@ removeEventListener(event: Agentic.VoiceDSPEvents | T, callback?: (event: Agenti
 
 **Parameters**
 
-<ParamField path="event" type="Agentic.VoiceDSPEvents | T" required />
+<ParamField path="event" type="Agentic.VoiceDSPEvents | T" required>
+Event class
+</ParamField>
 
-<ParamField path="callback" type="(event: Agentic._VoiceDSPEvents[T]) => any" />
+<ParamField path="callback" type="(event: Agentic._VoiceDSPEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### reset
 

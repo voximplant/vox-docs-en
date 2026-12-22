@@ -55,7 +55,7 @@ box(instructions?: Object): Object
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `instructions` | `Object` | ✗ |  |
+| `instructions` | `Object` | ✗ | What to locate. Defaults to `null` |
 
 **Returns**
 
@@ -77,8 +77,8 @@ choice(instructions: Object, criteria: Object): Object
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `instructions` | `Object` | ✓ |  |
-| `criteria` | `Object` | ✓ |  |
+| `instructions` | `Object` | ✓ | The question. `null` leaves it undescribed |
+| `criteria` | `Object` | ✓ | Labels mapped to descriptions. `null` leaves that label undescribed |
 
 **Returns**
 
@@ -99,7 +99,7 @@ createSystemOneClient(parameters: SystemOneClientParameters): Promise<SystemOneC
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>SystemOne<wbr />Client<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>SystemOne<wbr />Client<wbr />Parameters</code> | ✓ | The [Jev.SystemOneClient](/api-reference/voxengine/jev#systemoneclient) parameters |
 
 **Returns**
 
@@ -122,8 +122,8 @@ noul(instructions?: Object, criteria?: Object): Object
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `instructions` | `Object` | ✗ |  |
-| `criteria` | `Object` | ✗ |  |
+| `instructions` | `Object` | ✗ | The question. `null` leaves it undescribed |
+| `criteria` | `Object` | ✗ | Descriptions of the yes and no outcomes |
 
 **Returns**
 
@@ -146,8 +146,8 @@ score(instructions: Object, criteria: Object): Object
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `instructions` | `Object` | ✓ |  |
-| `criteria` | `Object` | ✓ |  |
+| `instructions` | `Object` | ✓ | The question. `null` leaves it undescribed |
+| `criteria` | `Object` | ✓ | At least two descriptions indexed by score from zero |
 
 **Returns**
 
@@ -172,8 +172,8 @@ addEventListener(event: Jev.Events | Jev.SystemOneEvents | string, callback: (ev
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Jev.Events \| Jev.<wbr />SystemOne<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>Jev.Events \| Jev.<wbr />SystemOne<wbr />Events \| string</code> | ✓ | Event class (i.e., `Jev.SystemOneEvents.Result`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -232,8 +232,8 @@ removeEventListener(event: Jev.Events | Jev.SystemOneEvents | string, callback?:
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Jev.Events \| Jev.<wbr />SystemOne<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>Jev.Events \| Jev.<wbr />SystemOne<wbr />Events \| string</code> | ✓ | Event class (i.e., `Jev.SystemOneEvents.Result`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -256,7 +256,7 @@ systemOne(parameters: SystemOneRequest): Promise<Object>
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>SystemOne<wbr />Request</code> | ✓ |  |
+| `parameters` | <code>SystemOne<wbr />Request</code> | ✓ | Request parameters |
 
 **Returns**
 

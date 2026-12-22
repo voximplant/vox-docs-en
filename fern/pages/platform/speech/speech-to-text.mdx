@@ -141,7 +141,7 @@ Unlike audio and video recordings, transcription results are not available immed
 The response JSON contains a records array with a transcription_url field that points to the transcription as plain text:
 
 ```bash title="GetCallHistory request" wordWrap
-curl "https://api.voximplant.com/platform_api/GetCallHistory/?api_key=API_KEY&account_id=1&from_date=2019-08-01%2000%3A00%3A00&to_date=2019-08-07%2000%3A00%3A00&with_records=true"
+curl -H "Authorization: Bearer YOUR_GENERATED_JWT" "https://api.voximplant.com/platform_api/GetCallHistory/?from_date=2019-08-01%2000%3A00%3A00&to_date=2019-08-07%2000%3A00%3A00&with_records=true"
 ```
 ```text title="GetCallHistory return" wordWrap
 Left 00:00:03 - 00:00:05 : Hello, this is a transcription test.

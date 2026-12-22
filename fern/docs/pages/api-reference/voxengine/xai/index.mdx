@@ -74,7 +74,7 @@ The optional `parameters` object is typed as <code>XAI.RealtimeTTS<wbr />Player<
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>RealtimeTTS<wbr />Player<wbr />Parameters</code> | ✗ | [XAI.RealtimeTTSPlayer](/api-reference/voxengine/xai/realtime-tts-player) parameters. Can be passed as arguments to the `XAI.createRealtimeTTSPlayer` method. |
+| `parameters` | <code>RealtimeTTS<wbr />Player<wbr />Parameters</code> | ✗ | Realtime TTS player parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -116,7 +116,7 @@ The required `parameters` object is typed as <code>XAI.VoiceAgent<wbr />APIClien
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>VoiceAgent<wbr />APIClient<wbr />Parameters</code> | ✓ | [XAI.VoiceAgentAPIClient](/api-reference/voxengine/xai#voiceagentapiclient) parameters. Can be passed as arguments to the `XAI.createVoiceAgentAPIClient` method. |
+| `parameters` | <code>VoiceAgent<wbr />APIClient<wbr />Parameters</code> | ✓ | The [XAI.VoiceAgentAPIClient](/api-reference/voxengine/xai#voiceagentapiclient) parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -149,8 +149,8 @@ addEventListener(event: XAI.Events | XAI.VoiceAgentAPIEvents | string, callback:
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>XAI.Events \| XAI.<wbr />VoiceAgent<wbr />APIEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>XAI.Events \| XAI.<wbr />VoiceAgent<wbr />APIEvents \| string</code> | ✓ | Event class (i.e., `XAI.VoiceAgentAPIEvents.ConversationCreated`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -170,7 +170,7 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ |  |
+| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ | Media buffer clearing parameters |
 
 **Returns**
 
@@ -208,7 +208,7 @@ conversationItemCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | xAI conversation.item.create client message. Common fields include type, event_id, and item; item can be a user message, assistant message, function call, or function call output.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#conversation.item.create). |
+| `parameters` | `Object` | ✓ | Event parameters xAI conversation.item.create client message. Common fields include type, event_id, and item; item can be a user message, assistant message, function call, or function call output.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#conversation.item.create). |
 
 **Returns**
 
@@ -247,7 +247,7 @@ conversationItemDelete(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -267,7 +267,7 @@ conversationItemTruncate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -305,7 +305,7 @@ inputAudioBufferClear(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | xAI input_audio_buffer.clear client message. Common fields include type and optional event_id.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.clear). |
+| `parameters` | `Object` | ✓ | Event parameters xAI input_audio_buffer.clear client message. Common fields include type and optional event_id.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#input_audio_buffer.clear). |
 
 **Returns**
 
@@ -333,7 +333,7 @@ inputAudioBufferCommit(parameters?: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✗ |  |
+| `parameters` | `Object` | ✗ | Event parameters |
 
 **Returns**
 
@@ -353,8 +353,8 @@ removeEventListener(event: XAI.Events | XAI.VoiceAgentAPIEvents | string, callba
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>XAI.Events \| XAI.<wbr />VoiceAgent<wbr />APIEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>XAI.Events \| XAI.<wbr />VoiceAgent<wbr />APIEvents \| string</code> | ✓ | Event class (i.e., `XAI.VoiceAgentAPIEvents.ConversationCreated`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -374,7 +374,7 @@ responseCancel(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -394,7 +394,7 @@ responseCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | xAI response.create client message. Common fields include type, optional event_id, and optional response configuration.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#response.create). |
+| `parameters` | `Object` | ✓ | Event parameters xAI response.create client message. Common fields include type, optional event_id, and optional response configuration.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#response.create). |
 
 **Returns**
 
@@ -422,8 +422,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | Optional interaction parameters |
 
 **Returns**
 
@@ -443,7 +443,7 @@ sessionUpdate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | xAI session.update client message. Common fields include type, optional event_id, and session, which can configure prompt, voice, audio formats, turn detection, and tools.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#session.update). |
+| `parameters` | `Object` | ✓ | Event parameters xAI session.update client message. Common fields include type, optional event_id, and session, which can configure prompt, voice, audio formats, turn detection, and tools.  See the [partner API reference](https://docs.x.ai/developers/rest-api-reference/inference/voice#session.update). |
 
 **Returns**
 
@@ -478,7 +478,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that stops receiving media |
 
 **Returns**
 
