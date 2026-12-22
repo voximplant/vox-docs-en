@@ -29,42 +29,9 @@ For complete endpoint documentation and schemas, refer to the [Management API re
 
 ## Authentication and service accounts
 
-Management API requests authenticate server-to-server using **Service Accounts**. Instead of exposing your primary account credentials, you generate cryptographic key pairs linked to a service account and authenticate requests using signed JSON Web Tokens (JWT).
-
-### How to create a service account
-
-To generate service account credentials in the Voximplant Control Panel:
-
-1. Log in to the [Voximplant Control Panel](https://manage.voximplant.com).
-2. In the top or sidebar settings menu, navigate to **Settings** → **Service Accounts**.
-3. Click **Add** in the upper-right corner.
-4. Enter a descriptive name and optional description for the service account (for example, `backend-call-dispatcher`).
-5. Select the **Roles** required for your integration (see [Role-based permissions](#role-based-permissions)).
-6. Click **Generate key**.
-
-Your browser automatically downloads a credentials JSON file.
-
-<Warning title="Store your private key securely">
-The downloaded JSON file contains your `account_id`, `service_account_id`, `key_id`, and your RSA `private_key`. Store this file securely in your backend secret manager. Voximplant does not store a copy of your private key and cannot retrieve it if lost.
-</Warning>
-
 <a id="request-examples" />
 
-### Authenticating API requests
-
-To authenticate a request, your server generates a short-lived JSON Web Token (JWT) signed with your RSA private key (using the RS256 algorithm) and passes it in the HTTP request:
-
-```bash title="Example Management API request" wordWrap
-curl -X POST "https://api.voximplant.com/platform_api/StartScenarios" \
-  -H "Authorization: Bearer YOUR_GENERATED_JWT" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "rule_id": 12345,
-    "script_custom_data": "{\"customerId\": \"user_987\"}"
-  }'
-```
-
-For complete step-by-step instructions and code samples, refer to the [authorization guide](/api-reference/management-api/authorization).
+Authenticate Management API requests with a service account JWT. See [Authorization](/platform/management-api/authorization) for service account setup, key creation, and request examples.
 
 ---
 

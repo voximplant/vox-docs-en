@@ -1,0 +1,60 @@
+# Hidden SID authorization (not published)
+
+This file is outside `fern/` and is not imported by any public page.
+Public Management API docs currently describe only JWT (Bearer) authorization.
+
+## How to restore
+
+1. Paste the **SID authorization** section below at the end of
+   `fern/snippets/management-api-authorization.mdx`.
+2. Restore the previous public wording that mentioned SID on:
+   - `fern/snippets/management-api-authorization.mdx` (intro sentences)
+   - `fern/docs/pages/api-reference/management-api/authorization.mdx` subtitle
+   - `fern/docs/pages/api-reference/management-api-v2/authorization.mdx` subtitle
+   - `fern/pages/platform/management-api/authorization.mdx` subtitle
+   - `fern/docs/pages/api-reference/management-api-v2/overview.mdx`
+   - `fern/docs/pages/api-reference/management-api-v2/reference.mdx`
+   - `fern/docs/pages/api-reference/management-api/section-overview.mdx`
+   - `fern/docs/pages/api-reference/management-api/overview.mdx`
+3. Restore SID in the generators, then regenerate:
+   - `scripts/management-api-v2/import-public-openapi.mjs` (`sessionAuth`)
+   - `scripts/management-api-v2/import-public-openapi.test.mjs`
+   - `scripts/management-api/lib/management-api-core.mjs` (JwtAuth description)
+   - `npm run api-ref:management:build`
+   - re-import Management API v2 OpenAPI, or restore `sessionAuth` in
+     `fern/apis/management-api-v2/openapi.json`
+4. Update `scripts/management-api/lib/authorization-pages.mjs` if the
+   published subtitle should mention SID again.
+
+## Previous public intro
+
+Most Voximplant Management API calls require authentication and authorization, which link API calls to your account. Authenticate with a service account JWT sent as a Bearer token, or with SID authorization. For method-level HTTP documentation, see the [Management API reference](/api-reference/management-api/reference) and the [Management API v2 reference](/api-reference/management-api-v2/reference).
+
+Management API v1 accepts `Authorization: Bearer <JWT>`. Management API v2 accepts `Authorization: Bearer <JWT>` or `Authorization: SID <account_id>/<session_id>`.
+
+Previous subtitle: Authenticate Management API requests with a service account JWT or SID.
+
+## SID authorization
+
+Management API v2 accepts an active session in the `Authorization` header:
+
+```http
+Authorization: SID <account_id>/<session_id>
+```
+
+Replace `<account_id>` with the account ID and `<session_id>` with the session identifier. The request then uses the permissions of the session user.
+
+```curl title="SID authorization — Request"
+curl -H "Authorization: SID ${ACCOUNT_ID}/${SESSION_ID}" https://platform-api-v2.node13.mx.voximplant.net/v2/applications
+```
+
+Use the API host for your account's region. The example uses the Mexico production node.
+
+## Previous generated / overview SID mentions
+
+- Management API v2 overview: Send a service account JWT as `Authorization: Bearer <JWT>`, or send `Authorization: SID <account_id>/<session_id>` with an active session.
+- Management API v2 reference summary: `Authorization: SID <account_id>/<session_id>` with an active session.
+- Management API v1 section overview: how Management API v2 accepts SID authorization.
+- Management API v1 reference summary: SID authorization on Management API v2.
+- Management API v1 JwtAuth description: Management API v2 also accepts SID authorization.
+- Management API v2 `sessionAuth` security scheme: Send `Authorization: SID <account_id>/<session_id>` with an active session.

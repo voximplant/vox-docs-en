@@ -14,6 +14,8 @@ const diff = spawnSync(
     'fern/apis/management-api/openapi.yml',
     'fern/docs/pages/api-reference/management-api/errors.mdx',
     'fern/docs/pages/api-reference/management-api/authorization.mdx',
+    'fern/docs/pages/api-reference/management-api-v2/authorization.mdx',
+    'fern/pages/platform/management-api/authorization.mdx',
   ],
   { stdio: 'inherit', shell: false },
 );

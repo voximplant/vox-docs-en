@@ -43,13 +43,9 @@ test('imports only public v2 routes and the components they use', () => {
       ...publicSpec.components.securitySchemes.bearerAuth,
       description: 'Send a service account JWT as `Authorization: Bearer <JWT>`. Create the token as described in [Authorization](/api-reference/management-api/authorization).',
     },
-    sessionAuth: {
-      ...publicSpec.components.securitySchemes.sessionAuth,
-      description: 'Send `Authorization: SID <account_id>/<session_id>` with an active session. See [Authorization](/api-reference/management-api/authorization).',
-    },
   });
   assert.equal(result.info.title, 'Voximplant Management API v2');
-  assert.deepEqual(result.security, publicSpec.security);
+  assert.deepEqual(result.security, [{ bearerAuth: [] }]);
   assert.deepEqual(result.servers, [{ url: server }]);
 });
 
