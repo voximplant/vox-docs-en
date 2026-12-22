@@ -33,6 +33,60 @@
   border-color: var(--border);
 }
 
+/* Code-block scrollbars: gray instead of the accent green. */
+:root {
+  --vox-code-scroll: #73767d;
+}
+
+.fern-code-block .fern-scroll-area-thumb,
+.fern-endpoint-request-snippet .fern-scroll-area-thumb,
+.fern-endpoint-response-snippet .fern-scroll-area-thumb {
+  background-color: var(--vox-code-scroll) !important;
+}
+
+.fern-code-block .fern-scroll-area-scrollbar,
+.fern-endpoint-request-snippet .fern-scroll-area-scrollbar,
+.fern-endpoint-response-snippet .fern-scroll-area-scrollbar {
+  background-color: transparent;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport],
+.fern-code-block .fern-scroll-area-viewport,
+.fern-code-block pre,
+.fern-endpoint-request-snippet [data-radix-scroll-area-viewport],
+.fern-endpoint-response-snippet [data-radix-scroll-area-viewport],
+.fern-endpoint-request-snippet pre,
+.fern-endpoint-response-snippet pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vox-code-scroll) transparent;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport]::-webkit-scrollbar,
+.fern-code-block .fern-scroll-area-viewport::-webkit-scrollbar,
+.fern-code-block pre::-webkit-scrollbar,
+.fern-endpoint-request-snippet pre::-webkit-scrollbar,
+.fern-endpoint-response-snippet pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb,
+.fern-code-block .fern-scroll-area-viewport::-webkit-scrollbar-thumb,
+.fern-code-block pre::-webkit-scrollbar-thumb,
+.fern-endpoint-request-snippet pre::-webkit-scrollbar-thumb,
+.fern-endpoint-response-snippet pre::-webkit-scrollbar-thumb {
+  background-color: var(--vox-code-scroll);
+  border-radius: 999px;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport]::-webkit-scrollbar-track,
+.fern-code-block .fern-scroll-area-viewport::-webkit-scrollbar-track,
+.fern-code-block pre::-webkit-scrollbar-track,
+.fern-endpoint-request-snippet pre::-webkit-scrollbar-track,
+.fern-endpoint-response-snippet pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
