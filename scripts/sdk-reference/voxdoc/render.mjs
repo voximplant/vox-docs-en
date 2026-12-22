@@ -1018,6 +1018,6 @@ export function renderOverview(model) {
   const groupings = [[isWeb ? 'Modules' : 'Packages', ['module', 'ref_folder']], ...PAGE_GROUPS.slice(1)];
   const changelogLink = isWeb ? '' : ' · [Changelog](/api-reference/androidsdk3/changelog)';
   return finish(`---\ntitle: ${quote(title)}\nsubtitle: ${quote(`API reference for the Voximplant ${title}`)}\n---\n\n`
-    + `[Quickstart](/sdk/${platform}/getting-started) · [Migration guide](/platform/sdks/${migrationGuide})${changelogLink}\n\n`
+    + `[Quickstart](/sdk/${platform}/getting-started) · [Migration guide](/sdk/migration-and-authorization/${migrationGuide})${changelogLink}\n\n`
     + renderPageIndex(model.roots, groupings, 2));
 }

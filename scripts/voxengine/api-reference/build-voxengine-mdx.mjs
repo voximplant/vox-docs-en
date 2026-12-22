@@ -92,7 +92,7 @@ function updateDocsYmlVoxEngineNav(navigation) {
   const apiReferenceMatch = /^  - tab: api-reference\s*$/m.exec(docs);
   const apiReferenceStart = apiReferenceMatch?.index || 0;
   const startMatch = findLineAfter(docs, /^      - section: VoxEngine\s*$/gm, apiReferenceStart);
-  const endMatch = findLineAfter(docs, /^      - section: Management API\s*$/gm, startMatch?.index || apiReferenceStart);
+  const endMatch = findLineAfter(docs, /^      - section: Management API v2\s*$/gm, startMatch?.index || apiReferenceStart);
   if (!startMatch || !endMatch || startMatch.index >= endMatch.index) {
     console.warn('Could not locate VoxEngine API Reference block in fern/docs.yml; _nav.yml was still updated.');
     return;

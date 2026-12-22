@@ -72,7 +72,7 @@ test('events stay pages, payload anchors stay scoped, and v5 redirects stay put'
 test('Web SDK v4 pages compile and verified guides stay on websdk4', async () => {
   const overview = result.pages.get('overview.mdx');
   assert.match(overview, /\[Quickstart\]\(\/sdk\/web\/getting-started\)/);
-  assert.match(overview, /\[Migration guide\]\(\/platform\/sdks\/web-sdk-migration-guide\)/);
+  assert.match(overview, /\[Migration guide\]\(\/sdk\/migration-and-authorization\/web-sdk-migration-guide\)/);
   assert.doesNotMatch(overview, /\/api-reference\/websdk5\//);
   for (const [file, source] of result.pages) {
     await assert.doesNotReject(async () => compile({ value: source, path: file }), file);

@@ -84,7 +84,7 @@ You can find more information about WebSocket media payloads in the [media strea
 
 ## Sending emails
 
-Sometimes it is convenient or even necessary to send emails to an external service. To do that, you can use either the [sendMail](/api-reference/voxengine/net#sendmail) or [sendMailAsync](/api-reference/voxengine/net#sendmailasync) methods. Create `SMTP_LOGIN` and `SMTP_PASSWORD` [Secrets](/platform/storage/secret-storage) with your SMTP credentials. Both methods process the [SendMailResult](/api-reference/voxengine/net#sendmailresult) object after a successful call.
+Sometimes it is convenient or even necessary to send emails to an external service. To do that, you can use either the [sendMail](/api-reference/voxengine/net#sendmail) or [sendMailAsync](/api-reference/voxengine/net#sendmailasync) methods. Create `SMTP_LOGIN` and `SMTP_PASSWORD` [Secrets](/platform/application-storage/secret-storage) with your SMTP credentials. Both methods process the [SendMailResult](/api-reference/voxengine/net#sendmailresult) object after a successful call.
 
 ```javascript title="Synchronous email" wordWrap
 const smtpLogin = VoxEngine.getSecretValue('SMTP_LOGIN');
