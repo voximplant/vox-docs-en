@@ -18,8 +18,8 @@ Use this pattern when you have an Azure OpenAI Realtime model deployment and wan
 - Quota for the selected Realtime model and deployment type. Azure OpenAI quota is region-specific, so confirm the requested model has available quota in the target region. See [Azure OpenAI quotas and limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits).
 - An Azure OpenAI Realtime model deployment, for example `gpt-realtime-1.5`. The `model` value in this VoxEngine scenario should match the Azure deployment name.
 - The Azure OpenAI resource endpoint from Foundry. The current Azure v1 API format uses `/openai/v1` in the endpoint URL. See [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle).
-- Store the Azure OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `AZURE_API_KEY`.
-- Store the Azure OpenAI endpoint in Voximplant [Secrets](/platform/storage/secret-storage) under `AZURE_OPENAI_BASE_URL`.
+- Store the Azure OpenAI API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `AZURE_API_KEY`.
+- Store the Azure OpenAI endpoint in Voximplant [Secrets](/platform/application-storage/secret-storage) under `AZURE_OPENAI_BASE_URL`.
 - Create a Voximplant [routing rule](/platform/getting-started#create-a-routing-rule) that points your test destination to this scenario.
 
 ## Azure setup checklist
@@ -28,8 +28,8 @@ Use this pattern when you have an Azure OpenAI Realtime model deployment and wan
 2. Confirm the target region supports your Realtime model and has quota.
 3. Deploy a GPT Realtime model from the Foundry **Build** area. For `gpt-realtime-1.5`, use the deployed model name as the `AZURE_OPENAI_MODEL` value in the scenario.
 4. Open the deployment details and copy both the API key and Azure OpenAI endpoint.
-5. Add the API key to Voximplant [Secrets](/platform/storage/secret-storage) as `AZURE_API_KEY`.
-6. Add the Azure OpenAI endpoint to Voximplant [Secrets](/platform/storage/secret-storage) as `AZURE_OPENAI_BASE_URL`.
+5. Add the API key to Voximplant [Secrets](/platform/application-storage/secret-storage) as `AZURE_API_KEY`.
+6. Add the Azure OpenAI endpoint to Voximplant [Secrets](/platform/application-storage/secret-storage) as `AZURE_OPENAI_BASE_URL`.
 7. Keep the `AZURE_OPENAI_MODEL` scenario constant set to the Azure deployment name, not just the model family name unless you used the same value for the deployment name.
 8. Test the deployment in the Foundry Audio playground before routing live calls through Voximplant.
 
@@ -87,7 +87,7 @@ graph LR
 
 - VoxEngine OpenAI module API: https://voximplant.com/docs/api-reference/overviews/voxengine/openai
 - Realtime client parameters: [OpenAI.createRealtimeAPIClient](/api-reference/voxengine/openai#createrealtimeapiclient)
-- Voximplant Secrets: [Secret storage](/platform/storage/secret-storage)
+- Voximplant Secrets: [Secret storage](/platform/application-storage/secret-storage)
 - Voximplant routing rules: [Routing rules](/platform/getting-started#create-a-routing-rule)
 - Azure OpenAI Realtime audio: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/realtime-audio
 - Azure OpenAI v1 API: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
