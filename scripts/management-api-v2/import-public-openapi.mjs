@@ -6,6 +6,14 @@ import path from 'node:path';
 const publicPath = '/v3/api-docs/public';
 const output = new URL('../../fern/apis/management-api-v2/openapi.json', import.meta.url);
 const methods = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']);
+const hiddenSecuritySchemes = new Set(['sessionAuth']);
+
+function stripHiddenSecurity(security) {
+  if (!Array.isArray(security)) return security;
+  return security.filter(requirement =>
+    requirement && typeof requirement === 'object'
+    && Object.keys(requirement).every(name => !hiddenSecuritySchemes.has(name)));
+}
 
 export function preparePublicSpec(source, server) {
   if (!source.openapi?.startsWith('3.') || source.info?.description?.trim() !== 'Public API documentation.') {
@@ -39,7 +47,11 @@ export function preparePublicSpec(source, server) {
     for (const child of Object.values(value)) visit(child);
   }
   visit(paths);
-  const securityNames = new Set([source, ...operations]
+  const publicSecurity = stripHiddenSecurity(source.security);
+  for (const operation of operations) {
+    if (operation.security) operation.security = stripHiddenSecurity(operation.security);
+  }
+  const securityNames = new Set([{ security: publicSecurity }, ...operations]
     .flatMap(item => (item.security ?? []).flatMap(requirement => Object.keys(requirement))));
   for (const name of securityNames) {
     const scheme = source.components?.securitySchemes?.[name];
@@ -50,12 +62,6 @@ export function preparePublicSpec(source, server) {
     components.securitySchemes.bearerAuth = {
       ...components.securitySchemes.bearerAuth,
       description: 'Send a service account JWT as `Authorization: Bearer <JWT>`. Create the token as described in [Authorization](/api-reference/management-api/authorization).',
-    };
-  }
-  if (components.securitySchemes?.sessionAuth) {
-    components.securitySchemes.sessionAuth = {
-      ...components.securitySchemes.sessionAuth,
-      description: 'Send `Authorization: SID <account_id>/<session_id>` with an active session. See [Authorization](/api-reference/management-api/authorization).',
     };
   }
 
@@ -84,7 +90,7 @@ export function preparePublicSpec(source, server) {
       version: source.info.version,
     },
     servers: [{ url: server }],
-    security: source.security,
+    security: publicSecurity,
     ...(source.tags && { tags: source.tags.filter(tag => operations.some(operation => operation.tags?.includes(tag.name))) }),
     paths,
     components,

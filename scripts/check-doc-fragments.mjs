@@ -163,10 +163,22 @@ function collectAnchors(filePath, contents) {
   return new Set([...explicitCounts.keys(), ...headings, ...currentIconHeadings]);
 }
 
+function readRoutedPageContents(filePath) {
+  const contents = fs.readFileSync(filePath, 'utf8');
+  return contents.replace(/<Markdown\s+src=["']([^"']+)["']\s*\/>/g, (match, src) => {
+    const snippetPath = path.resolve(DOCS_ROOT, String(src).replace(/^\//, ''));
+    if (!fs.existsSync(snippetPath)) {
+      errors.push(`${path.relative(REPO_ROOT, filePath)}: missing snippet ${src}`);
+      return match;
+    }
+    return fs.readFileSync(snippetPath, 'utf8');
+  });
+}
+
 const anchorsByFile = new Map();
 for (const filePath of fileToRoutes.keys()) {
   if (!filePath.endsWith('.mdx') || !fs.existsSync(filePath)) { errors.push(`Routed page must exist and be MDX: ${filePath}`); continue; }
-  anchorsByFile.set(filePath, collectAnchors(filePath, fs.readFileSync(filePath, 'utf8')));
+  anchorsByFile.set(filePath, collectAnchors(filePath, readRoutedPageContents(filePath)));
 }
 
 function normalizeTargetRoute(rawRoute, sourceRoute) {
@@ -239,7 +251,7 @@ for (const href of navigationFragmentLinks) {
 
 for (const [sourceFile, routes] of fileToRoutes) {
   if (!fs.existsSync(sourceFile) || !sourceFile.endsWith('.mdx')) continue;
-  const contents = stripFencedCodeBlocks(fs.readFileSync(sourceFile, 'utf8'));
+  const contents = stripFencedCodeBlocks(readRoutedPageContents(sourceFile));
   const sourceRoute = [...routes][0];
   for (const match of contents.matchAll(/\]\(\s*\)|\bhref\s*=\s*["']\s*["']/g)) errors.push(`${path.relative(REPO_ROOT, sourceFile)}:${lineNumberAt(contents, match.index)}: empty link destination`);
 

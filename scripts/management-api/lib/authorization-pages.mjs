@@ -5,24 +5,44 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 
-const BODY_PATH = path.join(REPO_ROOT, 'fern/docs/pages/_partials/management-api-authorization-body.mdx');
+const SNIPPET = '<Markdown src="/snippets/management-api-authorization.mdx" />';
+const SUBTITLE = 'Authenticate Management API requests with a service account JWT.';
+const CANONICAL = 'https://docs.voximplant.ai/api-reference/management-api/authorization';
+
 const TARGETS = [
-  path.join(REPO_ROOT, 'fern/docs/pages/api-reference/management-api/authorization.mdx'),
+  {
+    path: path.join(REPO_ROOT, 'fern/docs/pages/api-reference/management-api/authorization.mdx'),
+    canonical: false,
+  },
+  {
+    path: path.join(REPO_ROOT, 'fern/docs/pages/api-reference/management-api-v2/authorization.mdx'),
+    canonical: true,
+  },
+  {
+    path: path.join(REPO_ROOT, 'fern/pages/platform/management-api/authorization.mdx'),
+    canonical: true,
+  },
 ];
 
-const FRONTMATTER = `---
+function pageContents(canonical) {
+  const canonicalLine = canonical ? `canonical-url: ${CANONICAL}\n` : '';
+  return `---
 title: "Authorization"
-subtitle: "Authenticate Management API requests with a service account JWT or SID."
----`;
+subtitle: "${SUBTITLE}"
+${canonicalLine}---
+
+${SNIPPET}
+`;
+}
 
 export function syncAuthorizationPages() {
-  const body = fs.readFileSync(BODY_PATH, 'utf-8').trim();
-  const contents = `${FRONTMATTER}\n\n${body}\n`;
+  const written = [];
 
   for (const target of TARGETS) {
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, contents, 'utf-8');
+    fs.mkdirSync(path.dirname(target.path), { recursive: true });
+    fs.writeFileSync(target.path, pageContents(target.canonical), 'utf-8');
+    written.push(target.path);
   }
 
-  return TARGETS;
+  return written;
 }
