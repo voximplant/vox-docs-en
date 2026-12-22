@@ -14,9 +14,13 @@ addEventListener(event: OpenAI.Beta.Events | OpenAI.Beta.RealtimeAPIEvents | T, 
 
 **Parameters**
 
-<ParamField path="event" type="OpenAI.Beta.Events | OpenAI.Beta.RealtimeAPIEvents | T" required />
+<ParamField path="event" type="OpenAI.Beta.Events | OpenAI.Beta.RealtimeAPIEvents | T" required>
+Event class (i.e., `OpenAI.Beta.RealtimeAPIEvents.Error`)
+</ParamField>
 
-<ParamField path="callback" type="(event: OpenAI.Beta._RealtimeAPIClientEvents[T]) => any" required />
+<ParamField path="callback" type="(event: OpenAI.Beta._RealtimeAPIClientEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### clearMediaBuffer
 
@@ -28,7 +32,9 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 **Parameters**
 
-<ParamField path="parameters" type="ClearMediaBufferParameters" />
+<ParamField path="parameters" type="ClearMediaBufferParameters">
+Optional. Media buffer clearing parameters
+</ParamField>
 
 ### close
 
@@ -48,11 +54,17 @@ conversationItemCreate(previousItemId: string | null, item: Object, eventId?: st
 
 **Parameters**
 
-<ParamField path="previousItemId" type="string | null" required />
+<ParamField path="previousItemId" type="string | null" required>
+The ID of the preceding item after which the new item will be inserted. If set to null, the new item will be appended to the end of the conversation. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/create#realtime_client_events/conversation/item/create-previous_item_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/create#realtime_client_events/conversation/item/create-previous_item_id)
+</ParamField>
 
-<ParamField path="item" type="Object" required />
+<ParamField path="item" type="Object" required>
+The item to add to the conversation. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/create#realtime_client_events/conversation/item/create-item](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/create#realtime_client_events/conversation/item/create-item)
+</ParamField>
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/create#realtime_client_events/conversation/item/create-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/create#realtime_client_events/conversation/item/create-event_id)
+</ParamField>
 
 ### conversationItemDelete
 
@@ -64,9 +76,13 @@ conversationItemDelete(itemId: string, eventId?: string): void
 
 **Parameters**
 
-<ParamField path="itemId" type="string" required />
+<ParamField path="itemId" type="string" required>
+The ID of the item to delete. (https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/delete#realtime_client_events/conversation/item/delete-item_id)
+</ParamField>
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/delete#realtime_client_events/conversation/item/delete-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/delete#realtime_client_events/conversation/item/delete-event_id)
+</ParamField>
 
 ### conversationItemRetrieve
 
@@ -78,9 +94,13 @@ conversationItemRetrieve(itemId: string, eventId?: string): void
 
 **Parameters**
 
-<ParamField path="itemId" type="string" required />
+<ParamField path="itemId" type="string" required>
+The ID of the item to retrieve. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/retrieve#realtime_client_events/conversation/item/retrieve-item_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/retrieve#realtime_client_events/conversation/item/retrieve-item_id)
+</ParamField>
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/retrieve#realtime_client_events/conversation/item/retrieve-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/retrieve#realtime_client_events/conversation/item/retrieve-event_id)
+</ParamField>
 
 ### conversationItemTruncate
 
@@ -92,13 +112,21 @@ conversationItemTruncate(itemId: string, contentIndex: number, audioEndMs: numbe
 
 **Parameters**
 
-<ParamField path="itemId" type="string" required />
+<ParamField path="itemId" type="string" required>
+The ID of the assistant message item to truncate. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-item_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-item_id)
+</ParamField>
 
-<ParamField path="contentIndex" type="number" required />
+<ParamField path="contentIndex" type="number" required>
+The index of the content part to truncate. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-content_index](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-content_index)
+</ParamField>
 
-<ParamField path="audioEndMs" type="number" required />
+<ParamField path="audioEndMs" type="number" required>
+Inclusive duration up to which audio is truncated, in milliseconds. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-audio_end_ms](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-audio_end_ms)
+</ParamField>
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/conversation/item/truncate#realtime_client_events/conversation/item/truncate-event_id)
+</ParamField>
 
 ### id
 
@@ -118,9 +146,13 @@ removeEventListener(event: OpenAI.Beta.Events | OpenAI.Beta.RealtimeAPIEvents | 
 
 **Parameters**
 
-<ParamField path="event" type="OpenAI.Beta.Events | OpenAI.Beta.RealtimeAPIEvents | T" required />
+<ParamField path="event" type="OpenAI.Beta.Events | OpenAI.Beta.RealtimeAPIEvents | T" required>
+Event class (i.e., `OpenAI.Beta.RealtimeAPIEvents.Error`)
+</ParamField>
 
-<ParamField path="callback" type="(event: OpenAI.Beta._RealtimeAPIClientEvents[T]) => any" />
+<ParamField path="callback" type="(event: OpenAI.Beta._RealtimeAPIClientEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### responseCancel
 
@@ -132,7 +164,9 @@ responseCancel(eventId?: string): void
 
 **Parameters**
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/response/cancel#realtime_client_events/response/cancel-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/response/cancel#realtime_client_events/response/cancel-event_id)
+</ParamField>
 
 ### responseCreate
 
@@ -144,9 +178,14 @@ responseCreate(response: Object, eventId?: string): void
 
 **Parameters**
 
-<ParamField path="response" type="Object" required />
+<ParamField path="response" type="Object" required>
+The response resource. [https://platform.openai.com/docs/api-reference/realtime_client_events/response/create#realtime_client_events/response/create-response](https://platform.openai.com/docs/api-reference/realtime_client_events/response/create#realtime_client_events/response/create-response).
+NOTE: the 'input_audio_format' parameter will be ignored
+</ParamField>
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/response/create#realtime_client_events/response/create-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/response/create#realtime_client_events/response/create-event_id)
+</ParamField>
 
 ### sendMediaTo
 
@@ -158,9 +197,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional interaction parameters
+</ParamField>
 
 ### sessionUpdate
 
@@ -172,9 +215,14 @@ sessionUpdate(session: Object, eventId?: string): void
 
 **Parameters**
 
-<ParamField path="session" type="Object" required />
+<ParamField path="session" type="Object" required>
+Realtime session object configuration.[https://platform.openai.com/docs/api-reference/realtime_client_events/session/update#realtime_client_events/session/update-session](https://platform.openai.com/docs/api-reference/realtime_client_events/session/update#realtime_client_events/session/update-session).
+NOTE: the 'input_audio_format' parameter will be ignored
+</ParamField>
 
-<ParamField path="eventId" type="string" />
+<ParamField path="eventId" type="string">
+Optional. Client-generated ID used to identify this event. [https://platform.openai.com/docs/api-reference/realtime_client_events/session/update#realtime_client_events/session/update-event_id](https://platform.openai.com/docs/api-reference/realtime_client_events/session/update#realtime_client_events/session/update-event_id)
+</ParamField>
 
 ### stopMediaTo
 
@@ -186,7 +234,9 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that stops receiving media
+</ParamField>
 
 ### webSocketId
 

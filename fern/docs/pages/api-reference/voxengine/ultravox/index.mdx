@@ -48,7 +48,7 @@ createWebSocketAPIClient(parameters: WebSocketAPIClientParameters): Promise<Ultr
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>WebSocketAPI<wbr />Client<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>WebSocketAPI<wbr />Client<wbr />Parameters</code> | ✓ | The [Ultravox.WebSocketAPIClient](/api-reference/voxengine/ultravox#websocketapiclient) parameters |
 
 **Returns**
 
@@ -73,8 +73,8 @@ addEventListener(event: Ultravox.Events | Ultravox.WebSocketAPIEvents | string, 
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Ultravox.<wbr />Events \| Ultravox.<wbr />WebSocketAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>Ultravox.<wbr />Events \| Ultravox.<wbr />WebSocketAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `Ultravox.WebSocketAPIEvents.Transcript`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -95,7 +95,7 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ |  |
+| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ | Media buffer clearing parameters |
 
 **Returns**
 
@@ -116,7 +116,7 @@ clientToolResult(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -156,7 +156,7 @@ dataConnectionToolResult(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -177,7 +177,7 @@ forcedAgentMessage(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -198,7 +198,7 @@ hangUp(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -241,7 +241,7 @@ inputTextMessage(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -262,8 +262,8 @@ removeEventListener(event: Ultravox.Events | Ultravox.WebSocketAPIEvents | strin
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Ultravox.<wbr />Events \| Ultravox.<wbr />WebSocketAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>Ultravox.<wbr />Events \| Ultravox.<wbr />WebSocketAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `Ultravox.WebSocketAPIEvents.Transcript`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -284,8 +284,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | Optional interaction parameters |
 
 **Returns**
 
@@ -306,7 +306,7 @@ setOutputMedium(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -327,7 +327,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that stops receiving media |
 
 **Returns**
 
@@ -348,7 +348,7 @@ userTextMessage(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 

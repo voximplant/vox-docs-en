@@ -37,9 +37,13 @@ addEventListener(event: StreamingAgentEvents | T, callback: (event: _StreamingAg
 
 **Parameters**
 
-<ParamField path="event" type="StreamingAgentEvents | T" required />
+<ParamField path="event" type="StreamingAgentEvents | T" required>
+Event class (i.e., `StreamingAgentEvents.Connected`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _StreamingAgentEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _StreamingAgentEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### audioTracks
 
@@ -67,9 +71,13 @@ removeEventListener(event: StreamingAgentEvents | T, callback?: (event: _Streami
 
 **Parameters**
 
-<ParamField path="event" type="StreamingAgentEvents | T" required />
+<ParamField path="event" type="StreamingAgentEvents | T" required>
+Event class (i.e., `StreamingAgentEvents.Connected`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _StreamingAgentEvents[T]) => any" />
+<ParamField path="callback" type="(event: _StreamingAgentEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### setActiveTrack
 
@@ -84,7 +92,9 @@ setActiveTrack(tracks: { audioTrack?: number; videoTrack?: number }): void
 
 **Parameters**
 
-<ParamField path="tracks" type="{ audioTrack?: number; videoTrack?: number }" required />
+<ParamField path="tracks" type="{ audioTrack?: number; videoTrack?: number }" required>
+Audio and video track to set as active
+</ParamField>
 
 ### stop
 

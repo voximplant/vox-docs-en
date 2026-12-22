@@ -14,9 +14,13 @@ addEventListener(event: Hush.NoiseSuppressionEvents | Hush.Events | T, callback:
 
 **Parameters**
 
-<ParamField path="event" type="Hush.NoiseSuppressionEvents | Hush.Events | T" required />
+<ParamField path="event" type="Hush.NoiseSuppressionEvents | Hush.Events | T" required>
+Event class (i.e., `Hush.NoiseSuppressionEvents.Reset`)
+</ParamField>
 
-<ParamField path="callback" type="(event: Hush._HushNoiseSuppressionClientEvents[T]) => any" required />
+<ParamField path="callback" type="(event: Hush._HushNoiseSuppressionClientEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### clearMediaBuffer
 
@@ -28,7 +32,9 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 **Parameters**
 
-<ParamField path="parameters" type="ClearMediaBufferParameters" />
+<ParamField path="parameters" type="ClearMediaBufferParameters">
+Optional. Media buffer clearing parameters
+</ParamField>
 
 ### close
 
@@ -56,9 +62,13 @@ removeEventListener(event: Hush.NoiseSuppressionEvents | Hush.Events | T, callba
 
 **Parameters**
 
-<ParamField path="event" type="Hush.NoiseSuppressionEvents | Hush.Events | T" required />
+<ParamField path="event" type="Hush.NoiseSuppressionEvents | Hush.Events | T" required>
+Event class (i.e., `Hush.NoiseSuppressionEvents.Reset`)
+</ParamField>
 
-<ParamField path="callback" type="(event: Hush._HushNoiseSuppressionClientEvents[T]) => any" />
+<ParamField path="callback" type="(event: Hush._HushNoiseSuppressionClientEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### reset
 
@@ -78,9 +88,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional interaction parameters
+</ParamField>
 
 ### stop
 
@@ -100,7 +114,9 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that stops receiving media
+</ParamField>
 
 ### webSocketId
 

@@ -14,11 +14,17 @@ httpRequest(url: string, callback: (result: HttpRequestResult) => void, options?
 
 **Parameters**
 
-<ParamField path="url" type="string" required />
+<ParamField path="url" type="string" required>
+HTTP url to query
+</ParamField>
 
-<ParamField path="callback" type="(result: HttpRequestResult) => void" required />
+<ParamField path="callback" type="(result: HttpRequestResult) => void" required>
+Function to be called on completion. The function receives a response object of type `HttpRequestResult` as a first argument
+</ParamField>
 
-<ParamField path="options" type="HttpRequestOptions" />
+<ParamField path="options" type="HttpRequestOptions">
+Advanced settings
+</ParamField>
 
 ### httpRequestAsync
 
@@ -30,9 +36,13 @@ httpRequestAsync(url: string, options?: HttpRequestOptions): Promise<HttpRequest
 
 **Parameters**
 
-<ParamField path="url" type="string" required />
+<ParamField path="url" type="string" required>
+HTTP url to query
+</ParamField>
 
-<ParamField path="options" type="HttpRequestOptions" />
+<ParamField path="options" type="HttpRequestOptions">
+Advanced settings
+</ParamField>
 
 ### sendMail
 
@@ -44,19 +54,33 @@ sendMail(mailServerAddress: string, from: string, to: string | string[], title: 
 
 **Parameters**
 
-<ParamField path="mailServerAddress" type="string" required />
+<ParamField path="mailServerAddress" type="string" required>
+SMTP server to send email
+</ParamField>
 
-<ParamField path="from" type="string" required />
+<ParamField path="from" type="string" required>
+From address of email
+</ParamField>
 
-<ParamField path="to" type="string | string[]" required />
+<ParamField path="to" type="string | string[]" required>
+To address or list of addresses
+</ParamField>
 
-<ParamField path="title" type="string" required />
+<ParamField path="title" type="string" required>
+Message title
+</ParamField>
 
-<ParamField path="body" type="string" required />
+<ParamField path="body" type="string" required>
+Message body
+</ParamField>
 
-<ParamField path="callback" type="(result: SendMailResult) => void" required />
+<ParamField path="callback" type="(result: SendMailResult) => void" required>
+Function to be called on completion. The function receives a response object of type `SendMailResult` as a first argument
+</ParamField>
 
-<ParamField path="options" type="SendMailOptions" />
+<ParamField path="options" type="SendMailOptions">
+Optional. Advanced settings
+</ParamField>
 
 ### sendMailAsync
 
@@ -68,17 +92,29 @@ sendMailAsync(mailServerAddress: string, from: string, to: string | string[], ti
 
 **Parameters**
 
-<ParamField path="mailServerAddress" type="string" required />
+<ParamField path="mailServerAddress" type="string" required>
+SMTP server address
+</ParamField>
 
-<ParamField path="from" type="string" required />
+<ParamField path="from" type="string" required>
+From address of the email
+</ParamField>
 
-<ParamField path="to" type="string | string[]" required />
+<ParamField path="to" type="string | string[]" required>
+To address or list of addresses
+</ParamField>
 
-<ParamField path="title" type="string" required />
+<ParamField path="title" type="string" required>
+Message title
+</ParamField>
 
-<ParamField path="body" type="string" required />
+<ParamField path="body" type="string" required>
+Message body
+</ParamField>
 
-<ParamField path="options" type="SendMailOptions" />
+<ParamField path="options" type="SendMailOptions">
+Optional. Advanced settings
+</ParamField>
 
 ## Types
 

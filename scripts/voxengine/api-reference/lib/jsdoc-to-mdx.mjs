@@ -219,11 +219,16 @@ export function extractJsDoc(jsDocs) {
   }));
 
   const examples = tags.filter((t) => t.name === 'example').map((t) => t.text);
-  const params = tags.filter((t) => t.name === 'param').map((t) => {
-    // JSDoc @param text usually looks like "name - description" or "{Type} name description"
-    const match = /^(?:\{[^}]+\}\s+)?([A-Za-z_$][\w$.]*)\s*[-:]?\s*([\s\S]*)$/.exec(t.text);
+  const params = doc.getTags().filter((t) => t.getTagName() === 'param').map((t) => {
+    // ts-morph JSDocParameterTag.getCommentText() is the description only.
+    // The parameter name lives on getName(); older comment text may still
+    // include "name - description" or "{Type} name description".
+    const structuredName = typeof t.getName === 'function' ? String(t.getName() || '').trim() : '';
+    const text = normalizeLineEndings(t.getCommentText() || '').trim();
+    if (structuredName) return { name: structuredName, text };
+    const match = /^(?:\{[^}]+\}\s+)?([A-Za-z_$][\w$.]*)\s*[-:]?\s*([\s\S]*)$/.exec(text);
     if (match) return { name: match[1], text: match[2].trim() };
-    return { name: '', text: t.text };
+    return { name: '', text };
   });
   const returnsTag = tags.find((t) => t.name === 'returns' || t.name === 'return');
   const deprecatedTag = tags.find((t) => t.name === 'deprecated');

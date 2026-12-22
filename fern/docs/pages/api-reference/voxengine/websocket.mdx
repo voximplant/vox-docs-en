@@ -39,9 +39,13 @@ addEventListener(event: WebSocketEvents | T, callback: (event: _WebSocketEvents[
 
 **Parameters**
 
-<ParamField path="event" type="WebSocketEvents | T" required />
+<ParamField path="event" type="WebSocketEvents | T" required>
+Event class (i.e., `WebSocketEvents.OPEN`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _WebSocketEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _WebSocketEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### clearMediaBuffer
 
@@ -53,7 +57,9 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 **Parameters**
 
-<ParamField path="parameters" type="ClearMediaBufferParameters" />
+<ParamField path="parameters" type="ClearMediaBufferParameters">
+Optional. Media buffer clearing parameters
+</ParamField>
 
 ### close
 
@@ -81,9 +87,13 @@ removeEventListener(event: WebSocketEvents | T, callback?: (event: _WebSocketEve
 
 **Parameters**
 
-<ParamField path="event" type="WebSocketEvents | T" required />
+<ParamField path="event" type="WebSocketEvents | T" required>
+Event class (i.e., `WebSocketEvents.OPEN`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _WebSocketEvents[T]) => any" />
+<ParamField path="callback" type="(event: _WebSocketEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### send
 
@@ -95,7 +105,9 @@ send(data: string): void
 
 **Parameters**
 
-<ParamField path="data" type="string" required />
+<ParamField path="data" type="string" required>
+Data to send through a [WebSocket](/api-reference/voxengine/websocket)
+</ParamField>
 
 ### sendMediaTo
 
@@ -107,9 +119,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional. WebSocket interaction only parameters
+</ParamField>
 
 ### stopMediaTo
 
@@ -121,9 +137,13 @@ stopMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that stops receiving media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional. WebSocket interaction only parameters
+</ParamField>
 
 ## Properties
 

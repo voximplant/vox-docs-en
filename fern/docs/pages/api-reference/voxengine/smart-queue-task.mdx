@@ -21,9 +21,13 @@ addEventListener(event: SmartQueueEvents | T, callback: (event: _SmartQueueEvent
 
 **Parameters**
 
-<ParamField path="event" type="SmartQueueEvents | T" required />
+<ParamField path="event" type="SmartQueueEvents | T" required>
+Event class (i.e., `SmartQueueEvents.OperatorReached`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _SmartQueueEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _SmartQueueEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### end
 
@@ -35,9 +39,13 @@ end(description: string, terminationStatus?: TerminationStatus): void
 
 **Parameters**
 
-<ParamField path="description" type="string" required />
+<ParamField path="description" type="string" required>
+Description of the task's end reason.
+</ParamField>
 
-<ParamField path="terminationStatus" type="TerminationStatus" />
+<ParamField path="terminationStatus" type="TerminationStatus">
+Optional. [TerminationStatus](/api-reference/voxengine/termination-status) value that describes the task's end reason. If not specified, the task is ended with the `TerminationStatus.CLIENT_TERMINATE` status.
+</ParamField>
 
 ### removeEventListener
 
@@ -49,9 +57,13 @@ removeEventListener(event: SmartQueueEvents | T, callback?: (event: _SmartQueueE
 
 **Parameters**
 
-<ParamField path="event" type="SmartQueueEvents | T" required />
+<ParamField path="event" type="SmartQueueEvents | T" required>
+Event class (i.e., `SmartQueueEvents.OperatorReached`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _SmartQueueEvents[T]) => any" />
+<ParamField path="callback" type="(event: _SmartQueueEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ## Properties
 

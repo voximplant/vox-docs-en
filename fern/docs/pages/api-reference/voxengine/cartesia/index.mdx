@@ -48,7 +48,7 @@ createAgentsClient(parameters: AgentsClientParameters): Promise<Cartesia.AgentsC
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>AgentsClient<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>AgentsClient<wbr />Parameters</code> | ✓ | The [Cartesia.AgentsClient](/api-reference/voxengine/cartesia#agentsclient) parameters |
 
 **Returns**
 
@@ -69,8 +69,8 @@ createRealtimeTTSPlayer(text: string, parameters?: RealtimeTTSPlayerParameters):
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `text` | `string` | ✓ |  |
-| `parameters` | <code>RealtimeTTS<wbr />Player<wbr />Parameters</code> | ✗ |  |
+| `text` | `string` | ✓ | Text to synthesize |
+| `parameters` | <code>RealtimeTTS<wbr />Player<wbr />Parameters</code> | ✗ | Realtime TTS player parameters |
 
 **Returns**
 
@@ -95,8 +95,8 @@ addEventListener(event: Cartesia.Events | Cartesia.AgentsEvents | string, callba
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Cartesia.<wbr />Events \| Cartesia.<wbr />AgentsEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>Cartesia.<wbr />Events \| Cartesia.<wbr />AgentsEvents \| string</code> | ✓ | Event class (i.e., `Cartesia.AgentsEvents.ACK`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -117,7 +117,7 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ |  |
+| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ | Media buffer clearing parameters |
 
 **Returns**
 
@@ -157,7 +157,7 @@ custom(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -178,7 +178,7 @@ dtmf(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -218,8 +218,8 @@ removeEventListener(event: Cartesia.Events | Cartesia.AgentsEvents | string, cal
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Cartesia.<wbr />Events \| Cartesia.<wbr />AgentsEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>Cartesia.<wbr />Events \| Cartesia.<wbr />AgentsEvents \| string</code> | ✓ | Event class (i.e., `Cartesia.AgentsEvents.ACK`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -240,8 +240,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | Optional interaction parameters |
 
 **Returns**
 
@@ -262,7 +262,7 @@ start(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -283,7 +283,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that stops receiving media |
 
 **Returns**
 

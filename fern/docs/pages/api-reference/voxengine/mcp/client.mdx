@@ -15,9 +15,13 @@ addEventListener(event: MCP.Events | MCP.ServerEvents | T, callback: (event: MCP
 
 **Parameters**
 
-<ParamField path="event" type="MCP.Events | MCP.ServerEvents | T" required />
+<ParamField path="event" type="MCP.Events | MCP.ServerEvents | T" required>
+Event class (i.e., `MCP.ServerEvents.ToolsList`)
+</ParamField>
 
-<ParamField path="callback" type="(event: MCP._ClientEvents[T]) => any" required />
+<ParamField path="callback" type="(event: MCP._ClientEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### callTool
 
@@ -29,7 +33,9 @@ callTool(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Request parameters
+</ParamField>
 
 ### close
 
@@ -57,7 +63,9 @@ listTools(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Request parameters
+</ParamField>
 
 ### removeEventListener
 
@@ -69,9 +77,13 @@ removeEventListener(event: MCP.Events | MCP.ServerEvents | T, callback?: (event:
 
 **Parameters**
 
-<ParamField path="event" type="MCP.Events | MCP.ServerEvents | T" required />
+<ParamField path="event" type="MCP.Events | MCP.ServerEvents | T" required>
+Event class (i.e., `MCP.ServerEvents.ToolsList`)
+</ParamField>
 
-<ParamField path="callback" type="(event: MCP._ClientEvents[T]) => any" />
+<ParamField path="callback" type="(event: MCP._ClientEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### webSocketId
 

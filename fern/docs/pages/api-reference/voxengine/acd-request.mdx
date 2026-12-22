@@ -15,9 +15,13 @@ addEventListener(event: ACDEvents | T, callback: (event: _ACDEvents[T]) => any):
 
 **Parameters**
 
-<ParamField path="event" type="ACDEvents | T" required />
+<ParamField path="event" type="ACDEvents | T" required>
+Event class (i.e., `ACDEvents.Offline`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _ACDEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _ACDEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### cancel
 
@@ -53,6 +57,10 @@ removeEventListener(event: ACDEvents | T, callback?: (event: _ACDEvents[T]) => a
 
 **Parameters**
 
-<ParamField path="event" type="ACDEvents | T" required />
+<ParamField path="event" type="ACDEvents | T" required>
+Event class (i.e., `ACDEvents.Offline`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _ACDEvents[T]) => any" />
+<ParamField path="callback" type="(event: _ACDEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
