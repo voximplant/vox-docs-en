@@ -76,7 +76,7 @@ export const platform = definePlatform({
   },
   overviewLinks: [
     '[Quickstart](/sdk/web/getting-started)',
-    '[Migration guide](/platform/sdks/web-sdk-migration-guide)',
+    '[Migration guide](/sdk/migration-and-authorization/web-sdk-migration-guide)',
     '[Changelog](/api-reference/websdk4/changelog)',
   ],
   moduleGroupLabel: 'Modules',

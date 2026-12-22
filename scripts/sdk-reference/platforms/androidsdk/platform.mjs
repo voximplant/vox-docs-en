@@ -102,7 +102,7 @@ export const platform = definePlatform({
   },
   overviewLinks: [
     '[Quickstart](/sdk/android/getting-started)',
-    '[Migration guide](/platform/sdks/android-migration-guide)',
+    '[Migration guide](/sdk/migration-and-authorization/android-migration-guide)',
   ],
   moduleGroupLabel: 'Modules',
   repository: 'https://voximplant.com/api/v2/getDoc?fqdn=references.androidsdk',

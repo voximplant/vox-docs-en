@@ -819,10 +819,10 @@ navigation:
       - section: Contact center
         collapsed: true
         contents:
-          - page: Voice
+          - page: Contact center components
             path: ./pages/platform/contact-center/voice.mdx
 
-            slug: voice
+            slug: contact-center-components
             icon: fa-duotone fa-headset
           - page: Video
             path: ./pages/platform/contact-center/video.mdx
@@ -870,10 +870,10 @@ navigation:
 
             slug: custom-data
             icon: fa-duotone fa-brackets-curly
-          - page: Key-value storage
+          - page: Application storage
             path: ./pages/platform/storage/key-value-storage.mdx
 
-            slug: key-value-storage
+            slug: application-storage
             icon: fa-duotone fa-database
           - page: Secret storage
             path: ./pages/platform/storage/secret-storage.mdx
@@ -975,35 +975,6 @@ navigation:
             slug: firewall
 
             icon: fa-duotone fa-shield
-      - section: SDK migration and authorization
-        collapsed: true
-        slug: sdks
-        contents:
-          - page: Android migration guide
-            slug: android-migration-guide
-            path: ./pages/platform/sdks/android-migration-guide.mdx
-            icon: fa-brands fa-android
-          - page: Web SDK migration guide
-            slug: web-sdk-migration-guide
-            path: ./pages/platform/sdks/web-sdk-migration-guide.mdx
-            icon: fa-duotone fa-browser
-          - page: One-time key authorization
-            slug: authorization-onetimekey
-            path: ./pages/platform/sdks/authorization-onetimekey.mdx
-            icon: fa-duotone fa-key
-          - page: Authorization tokens
-            path: ./pages/platform/sdks/authorization-tokens.mdx
-            slug: authorization-tokens
-            icon: fa-duotone fa-key
-          - page: Custom video sources
-            path: ./pages/platform/sdks/custom-video-sources.mdx
-            slug: custom-video-sources
-            icon: fa-duotone fa-video
-          - page: Screen sharing
-            path: ./pages/platform/sdks/screen-sharing.mdx
-            slug: screen-sharing
-
-            icon: fa-duotone fa-screencast
   - tab: sdk
     layout:
       - page: Overview
@@ -1143,6 +1114,35 @@ navigation:
 
             slug: voice-and-video-calls
             icon: fa-duotone fa-phone-volume
+      - section: SDK migration and authorization
+        collapsed: true
+        slug: migration-and-authorization
+        contents:
+          - page: Android migration guide
+            slug: android-migration-guide
+            path: ./pages/platform/sdks/android-migration-guide.mdx
+            icon: fa-brands fa-android
+          - page: Web SDK migration guide
+            slug: web-sdk-migration-guide
+            path: ./pages/platform/sdks/web-sdk-migration-guide.mdx
+            icon: fa-duotone fa-browser
+          - page: One-time key authorization
+            slug: authorization-onetimekey
+            path: ./pages/platform/sdks/authorization-onetimekey.mdx
+            icon: fa-duotone fa-key
+          - page: Authorization tokens
+            path: ./pages/platform/sdks/authorization-tokens.mdx
+            slug: authorization-tokens
+            icon: fa-duotone fa-key
+          - page: Custom video sources
+            path: ./pages/platform/sdks/custom-video-sources.mdx
+            slug: custom-video-sources
+            icon: fa-duotone fa-video
+          - page: Screen sharing
+            path: ./pages/platform/sdks/screen-sharing.mdx
+            slug: screen-sharing
+
+            icon: fa-duotone fa-screencast
 
   - tab: api-reference
     layout:
@@ -1846,7 +1846,7 @@ navigation:
                 icon: fa-duotone fa-list-ol
             skip-slug: true
             collapsed: true
-      - section: Management API v.2
+      - section: Management API v2
         slug: management-api-v2
         collapsed: true
         contents:
@@ -1858,7 +1858,7 @@ navigation:
             api-name: management-api-v2
             icon: fa-duotone fa-sliders
             summary: docs/pages/api-reference/management-api-v2/reference.mdx
-      - section: Management API v.1
+      - section: Management API v1
         slug: management-api
         collapsed: true
         contents:
@@ -7374,10 +7374,10 @@ navigation:
 
             slug: sdk-statistics
             icon: fa-duotone fa-mobile
-          - page: Call quality detection
+          - page: Wideband audio detection
             path: ./pages/help/quality.mdx
 
-            slug: call-quality-detection
+            slug: wideband-audio-detection
             icon: fa-duotone fa-waveform-lines
           - page: Microphone troubleshooting
             path: ./pages/help/microphone.mdx
@@ -7423,7 +7423,7 @@ redirects:
   - source: /faq/overview
     destination: "/voice-ai/faq"
   - source: /feature-guides/features/call-quality
-    destination: "/help/troubleshooting/call-quality-detection"
+    destination: "/help/troubleshooting/wideband-audio-detection"
   - source: /feature-guides/features/call-transfers
     destination: "/platform/telephony/call-transfers"
   - source: /feature-guides/features/s3-compatible-storage
@@ -7461,7 +7461,7 @@ redirects:
   - source: /platform/sdks/android-connectionservice
     destination: "/sdk/android/connection-service-integration"
   - source: /platform/sdks/authorization/authorization-tokens
-    destination: "/platform/sdks/authorization-tokens"
+    destination: "/sdk/migration-and-authorization/authorization-tokens"
   - source: /platform/sdks/collecting-logs/logs-android
     destination: "/sdk/android/collecting-logs"
   - source: /platform/sdks/collecting-logs/logs-ios
@@ -7758,7 +7758,7 @@ redirects:
   - source: /platform/management-api/authorization
     destination: "/api-reference/management-api/authorization"
   - source: /platform/sdks/authorization/authorization-onetimekey
-    destination: "/platform/sdks/authorization-onetimekey"
+    destination: "/sdk/migration-and-authorization/authorization-onetimekey"
   - source: /platform/sdks/push-notifications/push-notifications-android
     destination: "/sdk/android/push-notifications"
   - source: /platform/sdks/push-notifications/push-notifications-ios
@@ -7770,7 +7770,7 @@ redirects:
   - source: /platform/voxengine/how-billing-works
     destination: "/platform/how-billing-works"
   - source: /platform/voxengine/key-value-storage
-    destination: "/platform/storage/key-value-storage"
+    destination: "/platform/storage/application-storage"
   - source: /platform/voxengine/limits
     destination: "/help/troubleshooting/limits-and-restrictions"
   - source: /platform/voxengine/management-api-usage
@@ -10264,6 +10264,77 @@ redirects:
     destination: /voice-ai/x-ai-grok-voice-agent/outgoing-call
   - source: /voice-ai/xai/overview
     destination: /voice-ai/x-ai-grok-voice-agent/overview
+  # Direct redirects for pages moved or renamed in the 22.12.2026 content review.
+  - source: /platform/sdks/android-migration-guide
+    destination: /sdk/migration-and-authorization/android-migration-guide
+  - source: /platform/sdks/android-migration-guide.md
+    destination: /sdk/migration-and-authorization/android-migration-guide.md
+  - source: /platform/sdks/android-migration-guide.mdx
+    destination: /sdk/migration-and-authorization/android-migration-guide.mdx
+  - source: /platform/sdks/web-sdk-migration-guide
+    destination: /sdk/migration-and-authorization/web-sdk-migration-guide
+  - source: /platform/sdks/web-sdk-migration-guide.md
+    destination: /sdk/migration-and-authorization/web-sdk-migration-guide.md
+  - source: /platform/sdks/web-sdk-migration-guide.mdx
+    destination: /sdk/migration-and-authorization/web-sdk-migration-guide.mdx
+  - source: /platform/sdks/authorization-onetimekey
+    destination: /sdk/migration-and-authorization/authorization-onetimekey
+  - source: /platform/sdks/authorization-onetimekey.md
+    destination: /sdk/migration-and-authorization/authorization-onetimekey.md
+  - source: /platform/sdks/authorization-onetimekey.mdx
+    destination: /sdk/migration-and-authorization/authorization-onetimekey.mdx
+  - source: /platform/sdks/authorization-tokens
+    destination: /sdk/migration-and-authorization/authorization-tokens
+  - source: /platform/sdks/authorization-tokens.md
+    destination: /sdk/migration-and-authorization/authorization-tokens.md
+  - source: /platform/sdks/authorization-tokens.mdx
+    destination: /sdk/migration-and-authorization/authorization-tokens.mdx
+  - source: /platform/sdks/custom-video-sources
+    destination: /sdk/migration-and-authorization/custom-video-sources
+  - source: /platform/sdks/custom-video-sources.md
+    destination: /sdk/migration-and-authorization/custom-video-sources.md
+  - source: /platform/sdks/custom-video-sources.mdx
+    destination: /sdk/migration-and-authorization/custom-video-sources.mdx
+  - source: /platform/sdks/screen-sharing
+    destination: /sdk/migration-and-authorization/screen-sharing
+  - source: /platform/sdks/screen-sharing.md
+    destination: /sdk/migration-and-authorization/screen-sharing.md
+  - source: /platform/sdks/screen-sharing.mdx
+    destination: /sdk/migration-and-authorization/screen-sharing.mdx
+  - source: /platform/storage/key-value-storage
+    destination: /platform/storage/application-storage
+  - source: /platform/storage/key-value-storage.md
+    destination: /platform/storage/application-storage.md
+  - source: /platform/storage/key-value-storage.mdx
+    destination: /platform/storage/application-storage.mdx
+  - source: /platform/contact-center/voice
+    destination: /platform/contact-center/contact-center-components
+  - source: /platform/contact-center/voice.md
+    destination: /platform/contact-center/contact-center-components.md
+  - source: /platform/contact-center/voice.mdx
+    destination: /platform/contact-center/contact-center-components.mdx
+  - source: /help/troubleshooting/call-quality-detection
+    destination: /help/troubleshooting/wideband-audio-detection
+  - source: /help/troubleshooting/call-quality-detection.md
+    destination: /help/troubleshooting/wideband-audio-detection.md
+  - source: /help/troubleshooting/call-quality-detection.mdx
+    destination: /help/troubleshooting/wideband-audio-detection.mdx
+  - source: /feature-guides/features/call-quality.md
+    destination: /help/troubleshooting/wideband-audio-detection.md
+  - source: /feature-guides/features/call-quality.mdx
+    destination: /help/troubleshooting/wideband-audio-detection.mdx
+  - source: /platform/voxengine/key-value-storage.md
+    destination: /platform/storage/application-storage.md
+  - source: /platform/voxengine/key-value-storage.mdx
+    destination: /platform/storage/application-storage.mdx
+  - source: /platform/sdks/authorization/authorization-tokens.md
+    destination: /sdk/migration-and-authorization/authorization-tokens.md
+  - source: /platform/sdks/authorization/authorization-tokens.mdx
+    destination: /sdk/migration-and-authorization/authorization-tokens.mdx
+  - source: /platform/sdks/authorization/authorization-onetimekey.md
+    destination: /sdk/migration-and-authorization/authorization-onetimekey.md
+  - source: /platform/sdks/authorization/authorization-onetimekey.mdx
+    destination: /sdk/migration-and-authorization/authorization-onetimekey.mdx
   # VoxEngine API reference redirects (generated; do not edit manually)
   - source: /api-reference/voxengine/application-storage/overview
     destination: /api-reference/voxengine/application-storage

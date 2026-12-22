@@ -9,7 +9,7 @@ const methods = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'pat
 
 export function preparePublicSpec(source, server) {
   if (!source.openapi?.startsWith('3.') || source.info?.description?.trim() !== 'Public API documentation.') {
-    throw new Error('Expected the public Swagger document for Management API v.2.');
+    throw new Error('Expected the public Swagger document for Management API v2.');
   }
   const paths = Object.fromEntries(Object.entries(source.paths ?? {}).filter(([route]) => route.startsWith('/v2/')));
   const operations = Object.values(paths).flatMap(item =>
@@ -17,7 +17,7 @@ export function preparePublicSpec(source, server) {
   );
   const ids = operations.map(operation => operation.operationId);
   if (ids.length === 0 || ids.some(id => !id) || new Set(ids).size !== ids.length) {
-    throw new Error('Expected nonempty, uniquely named public v.2 operations.');
+    throw new Error('Expected nonempty, uniquely named public v2 operations.');
   }
 
   const components = {};
@@ -46,6 +46,12 @@ export function preparePublicSpec(source, server) {
     if (!scheme) throw new Error(`Missing OpenAPI security scheme: ${name}`);
     (components.securitySchemes ??= {})[name] = scheme;
   }
+  if (components.securitySchemes?.bearerAuth) {
+    components.securitySchemes.bearerAuth = {
+      ...components.securitySchemes.bearerAuth,
+      description: 'Send a service account JWT as `Authorization: Bearer <JWT>`. Create the token as described in [Authorization](/api-reference/management-api/authorization).',
+    };
+  }
 
   // Fern otherwise renders these required-only branches as "any" and rejects
   // valid examples. Repeat the shared object constraints inside each branch
@@ -67,7 +73,7 @@ export function preparePublicSpec(source, server) {
   return {
     openapi: source.openapi,
     info: {
-      title: 'Voximplant Management API v.2',
+      title: 'Voximplant Management API v2',
       description: 'Public REST operations for managing Voximplant resources.',
       version: source.info.version,
     },

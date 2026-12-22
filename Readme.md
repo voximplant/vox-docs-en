@@ -30,7 +30,7 @@ This repository commits should comply to **conventional commits** format, used i
 docs(section): [TASK-123] do something
 ```
 
-## Management API v.2 reference
+## Management API v2 reference
 
 The reference uses the production Swagger **Public** group. The checked-in snapshot was imported from `platform-api-v2` release `v0.0.128` after confirming the contract matched the tested node90 snapshot. To refresh after an API release, run:
 

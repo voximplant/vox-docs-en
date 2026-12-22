@@ -33,12 +33,19 @@ const publicSpec = {
   },
 };
 
-test('imports only public v.2 routes and the components they use', () => {
+test('imports only public v2 routes and the components they use', () => {
   const result = preparePublicSpec(publicSpec, server);
   assert.deepEqual(result.paths, { '/v2/applications': publicSpec.paths['/v2/applications'] });
   assert.deepEqual(result.components.schemas, { Application: publicSpec.components.schemas.Application });
   assert.deepEqual(result.components.responses, publicSpec.components.responses);
-  assert.deepEqual(result.components.securitySchemes, publicSpec.components.securitySchemes);
+  assert.deepEqual(result.components.securitySchemes, {
+    bearerAuth: {
+      ...publicSpec.components.securitySchemes.bearerAuth,
+      description: 'Send a service account JWT as `Authorization: Bearer <JWT>`. Create the token as described in [Authorization](/api-reference/management-api/authorization).',
+    },
+    sessionAuth: publicSpec.components.securitySchemes.sessionAuth,
+  });
+  assert.equal(result.info.title, 'Voximplant Management API v2');
   assert.deepEqual(result.security, publicSpec.security);
   assert.deepEqual(result.servers, [{ url: server }]);
 });
