@@ -358,7 +358,9 @@
     class: 1, import: 1, export: 1, from: 1, default: 1, async: 1, try: 1,
     catch: 1, finally: 1, throw: 1, typeof: 1, instanceof: 1, in: 1, of: 1,
     true: 1, false: 1, null: 1, undefined: 1, this: 1, void: 1, yield: 1,
-    static: 1, extends: 1, super: 1, debugger: 1, with: 1
+    static: 1, extends: 1, super: 1, debugger: 1, with: 1,
+    def: 1, None: 1, True: 1, False: 1, elif: 1, pass: 1, lambda: 1, as: 1,
+    and: 1, or: 1, not: 1, is: 1, then: 1, fi: 1, done: 1, esac: 1
   };
   var painting = false;
   var scheduled = false;
@@ -397,6 +399,9 @@
     if (isString(t)) return "string";
     if (KEYWORDS[t]) return "keyword";
     if (t === "," || t === "=>") return "muted";
+    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t) || /^0x[0-9a-f]+$/i.test(t)) {
+      return "plain";
+    }
 
     var name = identName(t);
     if (!name) return "plain";
@@ -409,18 +414,19 @@
     var pascal = /^[A-Z]/.test(name);
 
     if (called || t.charAt(0) === ".") return "method";
-    if (pascal && next.charAt(0) === ".") {
+    if (next === "." || next.charAt(0) === ".") {
       var memberIndex = index + 1;
       while (memberIndex < trimmed.length && (!trimmed[memberIndex] || trimmed[memberIndex] === ".")) {
         memberIndex += 1;
       }
+      var member = trimmed[memberIndex] || "";
       var afterMember = neighbor(trimmed, memberIndex, 1);
-      if (afterMember.charAt(0) === "(") return "method";
-      return "type";
+      if (afterMember.charAt(0) === "(" || member.charAt(0) === ".") return "type";
+      return pascal ? "type" : "plain";
     }
     if (pascal && afterDot) return "plain";
     if (pascal) return "type";
-    if (afterDot || keyed) return "property";
+    if (keyed) return "property";
     return "plain";
   }
 
