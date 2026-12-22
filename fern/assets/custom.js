@@ -431,8 +431,10 @@
     var called = next.charAt(0) === "(";
     var afterDot = prev === "." || t.charAt(0) === ".";
     var keyed = t.charAt(t.length - 1) === ":" || next.charAt(0) === ":";
+    var objectKey = keyed && (prev === "" || prev === "{" || prev === "," || prev.charAt(prev.length - 1) === "{" || prev.charAt(prev.length - 1) === ",");
     var pascal = /^[A-Z]/.test(name);
 
+    if (t.charAt(0) === "." && pascal) return "plain";
     if (called || t.charAt(0) === ".") return "method";
     if (next === "." || next.charAt(0) === ".") {
       // Anything accessed with a dot is an object or a class.
@@ -440,7 +442,7 @@
     }
     if (pascal && afterDot) return "plain";
     if (pascal) return "type";
-    if (keyed) return "property";
+    if (objectKey) return "property";
     return "plain";
   }
 
