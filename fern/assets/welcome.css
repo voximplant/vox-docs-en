@@ -203,23 +203,35 @@ html:has(.welcome-page) .prose p {
 }
 
 .welcome-dots-rotator {
+  display: flex;
   flex: none;
+  justify-content: center;
   transform: rotate(180deg);
 }
 
 .welcome-dots-clip {
   position: relative;
+  display: flex;
+  justify-content: center;
   width: 1440px;
   height: 570px;
   overflow: hidden;
 }
 
 .welcome-dots-clip img {
-  position: absolute;
+  position: relative;
   left: 16px;
   top: -178px;
   display: block;
+  flex: none;
+  width: 1424px;
+  height: 700px;
   max-width: none;
+}
+
+.welcome-dots-clip img.welcome-dots-tile {
+  display: none;
+  left: 0;
 }
 
 html:has(.welcome-page) .fern-layout-footer {
@@ -248,6 +260,22 @@ html:has(.welcome-page) .fern-layout-footer-toolbar {
 
   .welcome-dots-clip {
     width: min(1440px, 100vw);
+  }
+}
+
+/* Wider than the designed 1440 canvas: repeat the native 1424px artwork.
+   Do not scale or stretch; overflow clips the extra tiles. */
+@media (min-width: 1441px) {
+  .welcome-dots-clip {
+    width: 100vw;
+  }
+
+  .welcome-dots-clip img {
+    left: 0;
+  }
+
+  .welcome-dots-clip img.welcome-dots-tile {
+    display: block;
   }
 }
 
