@@ -25,7 +25,7 @@ Although you can use the [GetSubscriptionPrice](/api-reference/management-api/re
 
 Here is an example of getting phone number rates for Mexico:
 
-```
+``` wordWrap
 # Initialize the Voximplant API client
 voxapi = VoximplantAPI("credentials.json")
 
@@ -53,7 +53,7 @@ Voximplant has up to 3 price lists for calls to specific countries: domestic, EE
 
 Here is an example of how to get rates in account currency for domestic outgoing calls for a specific country:
 
-```
+``` wordWrap
 def print_price(price_info):
     print(f"{price_info['price_group_name']} - {price_info['price']}")
 
@@ -96,7 +96,7 @@ print_rates_for_country(voxapi, "MX")
 
 Getting international call rates is similar, but you do not need to check the domestic rates, and two country codes have to be analyzed: the source country code to make an EEA/international call, and the destination country code where the call needs to arrive:
 
-```
+``` wordWrap
 def print_price(price_info):
     print(f"{price_info['price_group_name']} - {price_info['price']}")
 
@@ -137,7 +137,7 @@ That is why to get rates for incoming calls to specific number types, informatio
 
 Here is an example of receiving rates for incoming calls to Colombian toll-free numbers:
 
-```
+``` wordWrap
 def print_price(price_info):
     print(f"{price_info['price_group_name']} - {price_info['price']}")
 

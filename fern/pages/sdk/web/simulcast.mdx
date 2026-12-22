@@ -185,7 +185,7 @@ In the Web SDK, you can control incoming video feeds and request specific resolu
 
 Pass `simulcast: true` when connecting to a conference:
 
-```javascript title="Join conference with simulcast"
+```javascript title="Join conference with simulcast" wordWrap
 const conference = VoxImplant.getInstance().callConference({
   number: "conf_room_1",
   simulcast: true
@@ -196,7 +196,7 @@ const conference = VoxImplant.getInstance().callConference({
 
 You can pause and resume incoming video for specific participants:
 
-```javascript title="Enable or disable remote video"
+```javascript title="Enable or disable remote video" wordWrap
 // Disable incoming video for an endpoint
 await mediaRenderer.disable();
 
@@ -211,7 +211,7 @@ const isEnabled = mediaRenderer.enabled();
 
 Ask the server to deliver a specific resolution tailored to your UI container:
 
-```javascript title="Request specific resolution"
+```javascript title="Request specific resolution" wordWrap
 // Request 640x480 video layer from the server
 await mediaRenderer.requestVideoSize(640, 480);
 
@@ -223,7 +223,7 @@ console.log(mediaRenderer.videoSize); // { width: 640, height: 480 }
 
 Listen for active speaker changes on endpoints to update visual highlights:
 
-```javascript title="Subscribe to active speaker events"
+```javascript title="Subscribe to active speaker events" wordWrap
 // Participant started talking
 endpoint.addEventListener(EndpointEvents.VoiceStart, ({ endpoint }) => {
   console.log(`Participant ${endpoint.id} started speaking`);
@@ -260,7 +260,7 @@ conference.remove(call);
 
 Query endpoints and control stream transmission programmatically:
 
-```javascript title="Manage streams and directions"
+```javascript title="Manage streams and directions" wordWrap
 // Inspect connected endpoints
 const endpoints = conference.getList();
 const endpoint = conference.get(endpointId);
@@ -281,7 +281,7 @@ endpoint.requestVideoSize(640, 480);
 
 Subscribe to conference events in your scenario to react to room changes:
 
-```javascript title="Subscribe to conference stream events"
+```javascript title="Subscribe to conference stream events" wordWrap
 // Endpoint added to conference
 conference.addEventListener(ConferenceEvents.EndpointAdded, (event) => {
   // Handle new participant

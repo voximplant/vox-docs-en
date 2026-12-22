@@ -14,7 +14,7 @@ VoxEngine scenarios follow an event-driven architecture, enabling developers to 
 
 Some events are **nested**, meaning you must **first subscribe to a parent event** before accessing child events. For example, to handle [CallEvents](/api-reference/voxengine/call#callevents), such as Connected or [ToneReceived](/api-reference/voxengine/call#tonereceived), you must first subscribe to the parent [CallAlerting](/api-reference/voxengine/app-events#callalerting) event. Handling [CallAlerting](/api-reference/voxengine/app-events#callalerting) provides the [Call](/api-reference/voxengine/call) object, which emits its own events:
 
-```javascript title="Handle nested call events"
+```javascript title="Handle nested call events" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   // The incoming call object is available in e.call
   e.call.handleTones(true); // Enable processing tone signals
@@ -31,7 +31,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 Without subscribing to the parent event, an **incoming** call object and its child events are not accessible. For **outgoing** calls initiated by the scenario, create the call object directly via call methods:
 
-```javascript title="Create and handle an outgoing call"
+```javascript title="Create and handle an outgoing call" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, () => {
   // Create an outbound call when the scenario starts
   const call = VoxEngine.callPSTN("numberToCall", "confirmedCallerId");

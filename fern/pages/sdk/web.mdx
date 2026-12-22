@@ -20,7 +20,7 @@ For all new integrations, use Web SDK v5. Designed for modern web development, W
 
 Web SDK v5 is distributed as an NPM package. Add the `@voximplant/websdk` package to your project using your preferred package manager:
 
-```bash title="Install Web SDK v5"
+```bash title="Install Web SDK v5" wordWrap
 npm install @voximplant/websdk --save
 # or
 yarn add @voximplant/websdk
@@ -36,7 +36,7 @@ Web SDK v5 uses a modular architecture built around an IoC container. To get sta
 
 The Client module is built in and accessible directly via the [core.client](/api-reference/websdk5/core/core#client) property. To extend functionality (for example, to add voice and video calls or media stream management), register optional module loaders via [Core.registerModules](/api-reference/websdk5/core/core#registermodules):
 
-```javascript title="Initialize and register modules"
+```javascript title="Initialize and register modules" wordWrap
 import { Core } from '@voximplant/websdk';
 import { CallLoader } from '@voximplant/websdk/modules/call-manager';
 import { StreamLoader } from '@voximplant/websdk/modules/stream';
@@ -53,7 +53,7 @@ core.registerModules([
 
 To reduce your initial bundle size, you can load Voximplant modules asynchronously on demand. Modern bundlers like Webpack or Vite will automatically split these dynamic imports into separate chunks:
 
-```javascript title="Dynamic module loading"
+```javascript title="Dynamic module loading" wordWrap
 // 1. Dynamically import and register the module on demand
 const NoiseSuppressionBalancedModule = import('@voximplant/websdk/modules/noise-suppression-balanced');
 NoiseSuppressionBalancedModule.then(({ NoiseSuppressionBalancedLoader }) => {
@@ -83,7 +83,7 @@ Failed [Client.connect()](/api-reference/websdk5/core/client#connect) and [Clien
 
 You can use standard `try...catch` blocks and `instanceof` checks to handle connection and authentication failures globally:
 
-```javascript title="Connection and authentication with error handling"
+```javascript title="Connection and authentication with error handling" wordWrap
 import { 
   Core, 
   ConnectionNode, 
@@ -130,7 +130,7 @@ Key mechanisms:
 
 Subscribe to events with [Client.addEventListener()](/api-reference/websdk5/core/client#addeventlistener) and to state changes with the [Watchable.watch()](/api-reference/websdk5/core/watchable/watchable#watch) API:
 
-```javascript title="Listen to connection events and state"
+```javascript title="Listen to connection events and state" wordWrap
 import {
   Core,
   ClientEvent,
@@ -187,7 +187,7 @@ Web SDK v4 is distributed via a CDN or the legacy `voximplant-websdk` NPM packag
 
 Include the following script tag in your HTML file to load the legacy SDK:
 
-```html title="Load Web SDK v4 via CDN"
+```html title="Load Web SDK v4 via CDN" wordWrap
 <script type="text/javascript" src="https://unpkg.com/voximplant-websdk@VERSION"></script>
 ```
 
@@ -215,7 +215,7 @@ When initializing and connecting the SDK to the Voximplant Cloud, you need to sp
 
 Obtain the Voximplant client instance via VoxImplant.getInstance and initialize it with Client.init:
 
-```javascript title="Initialize Web SDK v4"
+```javascript title="Initialize Web SDK v4" wordWrap
 const sdk = VoxImplant.getInstance();
 // Specify your account's assigned node.
 const ACCOUNT_NODE = VoxImplant.ConnectionNode.NODE_n;
@@ -234,7 +234,7 @@ try {
 
 To establish a connection to the Voximplant Cloud, use the Client.connect method. Once connected, authenticate the user with the Client.login method:
 
-```javascript title="Web SDK v4 connection and login"
+```javascript title="Web SDK v4 connection and login" wordWrap
 const sdk = VoxImplant.getInstance();
 // Specify your account's assigned node.
 const ACCOUNT_NODE = VoxImplant.ConnectionNode.NODE_n;

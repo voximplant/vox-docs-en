@@ -18,7 +18,7 @@ Manage incoming and outgoing SIP traffic between Voximplant and external PBXs, s
 
 To dial an external SIP address from your cloud scenario, use the [callSIP](/api-reference/voxengine/voxengine#callsip) method:
 
-```javascript title="SIP call transport options"
+```javascript title="SIP call transport options" wordWrap
 // Use default UDP transport
 const call = VoxEngine.callSIP('sip:alice@example.com');
 
@@ -34,7 +34,7 @@ Voximplant uses UDP as the default transport protocol for SIP calls. To use TCP,
 
 To encrypt signaling with TLS, change the URI prefix from `sip:` to `sips:`, or append `;transport=tls` to the URI:
 
-```javascript title="Enable TLS for SIP calls"
+```javascript title="Enable TLS for SIP calls" wordWrap
 // Use the sips: URI prefix
 const call = VoxEngine.callSIP('sips:alice@example.org:5061', {
   callerid: '5510',
@@ -135,7 +135,7 @@ Status change notifications can be dispatched via email or HTTP callbacks. Learn
 
 To place an outgoing call through an active SIP registration, pass its `regId` to [VoxEngine.callSIP](/api-reference/voxengine/voxengine#callsip):
 
-```javascript title="Outgoing call via SIP registration"
+```javascript title="Outgoing call via SIP registration" wordWrap
 const call = VoxEngine.callSIP("12125550199", {
   regId: 12345, // Registration ID from the control panel or API
 });
@@ -194,7 +194,7 @@ To inform the transferor of the transfer status, invoke one of the following met
 * [notifyBlindTransferSuccess()](/api-reference/voxengine/call#notifyblindtransfersuccess): Signals that the transfer target has answered.
 * [notifyBlindTransferFailed()](/api-reference/voxengine/call#notifyblindtransferfailed): Signals that the transfer failed, passing a status code and reason description.
 
-```javascript title="Handle blind transfer in existing session"
+```javascript title="Handle blind transfer in existing session" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
   setTimeout(() => VoxEngine.terminate(), 100000);
   const outCall = VoxEngine.callUser({
@@ -231,7 +231,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
 
 If you need to bridge the transfer to an external SIP URI using [callSIP](/api-reference/voxengine/voxengine#callsip) instead of routing to an application user with [callUser](/api-reference/voxengine/voxengine#calluser), extract the target destination from the incoming SIP headers:
 
-```javascript title="Transfer call to a SIP endpoint"
+```javascript title="Transfer call to a SIP endpoint" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
   setTimeout(() => VoxEngine.terminate(), 100000);
   const outCall = VoxEngine.callUser({

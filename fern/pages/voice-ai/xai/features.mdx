@@ -41,7 +41,7 @@ This incoming example showcases Grok tools (function calling, file_search, web_s
 
 The VoxEngine examples explicitly pass `model: "grok-voice-latest"` when creating the client. Use the optional `model` parameter when you need to pin a specific xAI Voice Agent model instead of relying on the provider default:
 
-```js
+```js wordWrap
 const voiceAgentAPIClient = await XAI.createVoiceAgentAPIClient({
   xAIApiKey: VoxEngine.getSecretValue("XAI_API_KEY"),
   model: "grok-voice-latest",
@@ -54,7 +54,7 @@ For the xAI model list and lifecycle notes, see https://docs.x.ai/developers/mod
 
 When `InputAudioBufferSpeechStarted` fires, clear the media buffer so the caller can interrupt the agent:
 
-```js
+```js wordWrap
 voiceAgentAPIClient.addEventListener(
   XAI.VoiceAgentAPIEvents.InputAudioBufferSpeechStarted,
   () => voiceAgentAPIClient.clearMediaBuffer()
@@ -65,7 +65,7 @@ voiceAgentAPIClient.addEventListener(
 
 Function calling lets Grok request actions from VoxEngine (transfer, hang up, fetch data) and receive a structured response. For official Grok tool guidance, see https://docs.x.ai/docs/guides/tools/overview#function-calling.
 
-```js
+```js wordWrap
 {
   type: "function",
   name: "forward_to_agent",
@@ -80,7 +80,7 @@ Function calling lets Grok request actions from VoxEngine (transfer, hang up, fe
 
 Handle tool calls and return outputs to the agent:
 
-```js
+```js wordWrap
 voiceAgentAPIClient.addEventListener(
   XAI.VoiceAgentAPIEvents.ResponseFunctionCallArgumentsDone,
   (event) => {
@@ -108,7 +108,7 @@ voiceAgentAPIClient.addEventListener(
 
 Use `file_search` to ground responses in your documents. Upload files to Grok, then reference the collection (vector store) ID in your session tools. For official Grok tool guidance, see https://docs.x.ai/docs/guides/tools/overview#file-search.
 
-```js
+```js wordWrap
 {
   type: "file_search",
   vector_store_ids: [COLLECTION_ID],
@@ -123,7 +123,7 @@ Use `file_search` to ground responses in your documents. Upload files to Grok, t
 
 Enable `web_search` when you want Grok to fetch public web information at runtime. For official Grok tool guidance, see https://docs.x.ai/docs/guides/tools/overview#web-search.
 
-```js
+```js wordWrap
 { type: "web_search" }
 ```
 
@@ -131,7 +131,7 @@ Enable `web_search` when you want Grok to fetch public web information at runtim
 
 Use `x_search` to limit Grok's social search to specific X handles. For official Grok tool guidance, see https://docs.x.ai/docs/guides/tools/overview#x-search.
 
-```js
+```js wordWrap
 {
   type: "x_search",
   allowed_x_handles: ["voximplant", "aylarov"],
@@ -160,4 +160,5 @@ This scenario includes barge-in handling, function calling, file search, web sea
   title="voxeengine-grok-features.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

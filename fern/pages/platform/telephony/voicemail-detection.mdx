@@ -21,7 +21,7 @@ The machine learning voicemail detection model is currently optimized for Brazil
 
 To detect voicemails on calls placed to standard mobile or landline numbers, pass your AMD instance to the outgoing call configuration:
 
-```javascript title="Voicemail detection for PSTN calls"
+```javascript title="Voicemail detection for PSTN calls" wordWrap
 require(Modules.AI);
 
 const amdParameters = {
@@ -63,7 +63,7 @@ amd.addEventListener(AMD.Events.DetectionError, (error) => {
 
 Voicemail detection operates identically across external SIP trunks and PBX endpoints:
 
-```javascript title="Voicemail detection for SIP calls"
+```javascript title="Voicemail detection for SIP calls" wordWrap
 require(Modules.AI);
 
 const amdParameters = {
@@ -101,7 +101,7 @@ Instead of instantiating AMD before placing a call, you can create the detector 
 
 #### Event-based approach
 
-```javascript title="Event-based AMD initialization"
+```javascript title="Event-based AMD initialization" wordWrap
 require(Modules.AI);
 
 const call = VoxEngine.callPSTN('phone number to call', 'rented or verified phone number');
@@ -148,7 +148,7 @@ call.addEventListener(CallEvents.AudioStarted, () => {
 
 #### Async/await approach
 
-```javascript title="Async/await AMD initialization"
+```javascript title="Async/await AMD initialization" wordWrap
 require(Modules.AI);
 
 const call = VoxEngine.callPSTN('phone number to call', 'rented or verified phone number');
@@ -206,7 +206,7 @@ The beep detector allows scenarios to listen for audio tones at specific frequen
   * `timeout`: A boolean indicating whether the operation timed out (`undefined` if a beep was successfully detected, `true` if the timeout elapsed, or `false` if detection was manually disabled).
 * [BeepDetectionError](/api-reference/voxengine/call#beepdetectionerror): Fires if an error occurs during detection. The event payload includes a `reason` property describing the failure.
 
-```javascript title="Beep detection scenario"
+```javascript title="Beep detection scenario" wordWrap
 const params = { frequencies: [915, 1371, 1777], timeout: 6000 };
 call.enableBeepDetection(params);
 

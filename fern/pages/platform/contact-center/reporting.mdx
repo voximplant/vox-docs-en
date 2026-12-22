@@ -28,13 +28,13 @@ These metrics can be ingested by supervisor dashboards, agent desktop status dis
 
 To inspect the real-time state of a SmartQueue — including all assigned agents, active statuses, and time spent in status — use the [GetSQState](/api-reference/management-api/reference/smartqueue/get-sq-state) method:
 
-```bash title="Get current queue state"
+```bash title="Get current queue state" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/GetSQState" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&sq_queue_id=1"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {
@@ -96,13 +96,13 @@ curl -X POST "https://api.voximplant.com/platform_api/GetSQState" \
 
 To query metrics for a queue over the past 30 minutes, use [GetSmartQueueRealtimeMetrics](/api-reference/management-api/reference/smartqueue/get-smart-queue-realtime-metrics):
 
-```bash title="Get 30-minute metrics"
+```bash title="Get 30-minute metrics" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/GetSmartQueueRealtimeMetrics" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&report_type=sum_agents_dialing_time"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {
@@ -128,13 +128,13 @@ curl -X POST "https://api.voximplant.com/platform_api/GetSmartQueueRealtimeMetri
 
 To retrieve metrics for a queue aggregated over the last 2 days, use [GetSmartQueueDayHistory](/api-reference/management-api/reference/smartqueue/get-smart-queue-day-history):
 
-```bash title="Get 2-day history"
+```bash title="Get 2-day history" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/GetSmartQueueDayHistory" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&report_type=sum_agents_online_time"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {
@@ -171,13 +171,13 @@ Voximplant retains reporting data across the following aggregations:
 
 To request a historical report, call [RequestSmartQueueHistory](/api-reference/management-api/reference/smartqueue/request-smart-queue-history):
 
-```bash title="Request historical report"
+```bash title="Request historical report" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/RequestSmartQueueHistory" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&sq_queue_id=1&report_type=service_level&max_waiting_sec=6&from_date=2021-03-17 00:00:00&to_date=2021-03-17 22:00:00"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": 1,
   "history_report_id": 533
@@ -186,7 +186,7 @@ curl -X POST "https://api.voximplant.com/platform_api/RequestSmartQueueHistory" 
 
 This method enqueues report generation and returns a `history_report_id`. Once generated, download the CSV file using [DownloadHistoryReport](/api-reference/management-api/reference/history/download-history-report):
 
-```bash title="Download report"
+```bash title="Download report" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/DownloadHistoryReport" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&history_report_id=533"

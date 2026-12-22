@@ -25,7 +25,7 @@ This example answers an incoming Voximplant call, connects it to ElevenLabs Agen
 
 ElevenLabs Agents send tool requests via `ElevenLabs.AgentsEvents.ClientToolCall`. The example extracts the tool name and parameters, runs a stub implementation, and sends the result back via `clientToolResult`:
 
-```js title="Tool handling"
+```js title="Tool handling" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.ClientToolCall, (event) => {
   const payload = event?.data?.payload || event?.data || {};
   const toolName = payload.tool_name || payload.toolName || payload.name;
@@ -45,7 +45,7 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.ClientToolCall, (event) =>
 
 ## Barge-in
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   agentsClient.clearMediaBuffer();
 });
@@ -62,4 +62,5 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   title="voxeengine-elevenlabs-tool-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

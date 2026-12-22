@@ -15,7 +15,7 @@ Screen sharing works in all desktop web browsers, such as Chrome, Edge, Safari, 
 
 To share the screen **during an active call** started via [call()](/api-reference/websdk4/voximplant/client#call) method, use the [shareScreen()](/api-reference/websdk4/voximplant/call#sharescreen) method during an active call. This method replaces the user video with screen sharing. Please note that you cannot share both the user video and device screen simultaneously.
 
-```javascript title="shareScreen() method example"
+```javascript title="shareScreen() method example" wordWrap
 // during an active call
 call
   .shareScreen()
@@ -43,7 +43,7 @@ The [joinAsSharing()](/api-reference/websdk4/voximplant/client#joinassharing) me
 - **sendAudio**: optional boolean parameter that specifies whether to send audio track or not
 - **extraHeaders**: optional X-headers to pass into the call's INVITE message
 
-```javascript title="joinAsSharing() method example"
+```javascript title="joinAsSharing() method example" wordWrap
 const sharingCall = client.joinAsSharing('my_conf');
 ```
 
@@ -51,7 +51,7 @@ To stop screen sharing that is connected as a separate conference participant, u
 
 To track if a user changed the video to screen sharing or vice versa, subscribe to the [MediaRendererUpdated](/api-reference/websdk4/voximplant/hardware/hardwareevents#mediarendererupdated) event. The result of this event has the **type** parameter, which specifies the video source.
 
-```javascript title="MediaRendererUpdated event example"
+```javascript title="MediaRendererUpdated event example" wordWrap
 client.addEventListener(VoxImplant.Hardware.HardwareEvents.MediaRendererUpdated, (res) => {
   if(res.type === 'sharing') {
     // the video source is changed to screen sharing

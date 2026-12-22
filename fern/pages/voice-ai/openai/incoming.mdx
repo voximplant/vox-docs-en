@@ -75,7 +75,7 @@ voiceAIClient.sessionUpdate({
 
 Once the session is ready, bridge audio both ways between the call and OpenAI:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
 
@@ -83,7 +83,7 @@ VoxEngine.sendMediaBetween(call, voiceAIClient);
 
 The scenario clears buffered model audio whenever OpenAI detects caller speech:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechStarted, () => {
   voiceAIClient.clearMediaBuffer();
 });
@@ -98,6 +98,7 @@ voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechSt
       title="voxeengine-openai-answer-incoming-call.js"
       language="javascript"
       maxLines={0}
+      wordWrap
     />
   </Tab>
   <Tab title="GPT Realtime 1.5" language="gpt-realtime-1.5">

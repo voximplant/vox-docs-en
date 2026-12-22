@@ -19,7 +19,7 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and bridg
 
 The example expects destination and caller ID in `customData` passed to the routing rule:
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -62,7 +62,7 @@ Outgoing setup follows this order:
 
 The scenario deliberately creates and starts the Cartesia session only after the callee answers:
 
-```js title="Create Cartesia client after callee answers"
+```js title="Create Cartesia client after callee answers" wordWrap
 call.addEventListener(CallEvents.Connected, async () => {
   voiceAIClient = await Cartesia.createAgentsClient({
     apiKey: VoxEngine.getSecretValue('CARTESIA_API_KEY'),
@@ -86,7 +86,7 @@ voiceAIClient.start({
 
 Then connect audio between the PSTN leg and Cartesia:
 
-```js title="Bridge media"
+```js title="Bridge media" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
 
@@ -107,4 +107,5 @@ The example also adds:
   title="voxeengine-cartesia-outbound.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

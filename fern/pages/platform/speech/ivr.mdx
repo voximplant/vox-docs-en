@@ -25,7 +25,7 @@ You need a phone number to receive incoming calls to your IVR. If your IVR forwa
 
 To use the IVR module, require it at the beginning of your scenario:
 
-```javascript title="Require IVR module"
+```javascript title="Require IVR module" wordWrap
 require(Modules.IVR);
 ```
 
@@ -41,7 +41,7 @@ The IVR module supports four primary state types:
 
 Plays an audio file or TTS prompt and immediately transitions to the next state or triggers an `onInputComplete` callback once playback concludes:
 
-```javascript title="Prompt with no input"
+```javascript title="Prompt with no input" wordWrap
 const mainState = new IVRState("main", {
   type: "noinput",
   prompt: {
@@ -55,7 +55,7 @@ const mainState = new IVRState("main", {
 
 Presents a menu where each DTMF key branches to a different destination state. If the user presses an unmapped key or fails to press a key before the timeout expires, custom fallback handlers are invoked:
 
-```javascript title="Selection menu"
+```javascript title="Selection menu" wordWrap
 function onInputTimeout() {
   // Handle case where caller does not make a selection
 }
@@ -82,7 +82,7 @@ menuState.settings.nextStates["0"] = menuState;
 
 Collects an exact number of digits — ideal for entering extensions, PINs, or account codes:
 
-```javascript title="Fixed-length input"
+```javascript title="Fixed-length input" wordWrap
 function onInputFinished(data) {
   // User entered the required number of digits (e.g., 3-digit extension)
   console.log("Extension entered:", data);
@@ -110,7 +110,7 @@ const extensionState = new IVRState(
 
 Collects an arbitrary number of digits terminated by a delimiter key (such as `#`), or validated dynamically via an input validation function:
 
-```javascript title="Variable-length input with delimiter"
+```javascript title="Variable-length input with delimiter" wordWrap
 function onInputFinished(data) {
   // Input complete; data contains digits entered before the '#' key
 }
@@ -135,7 +135,7 @@ const accountNumberState = new IVRState(
 
 You can also validate input dynamically on every keypress using `inputValidator`:
 
-```javascript title="Dynamic input validation"
+```javascript title="Dynamic input validation" wordWrap
 function validate(input) {
   // Mark input complete if the user presses the same digit twice in a row
   if (input.length >= 2 && input[input.length - 1] === input[input.length - 2]) {
@@ -164,7 +164,7 @@ const dynamicState = new IVRState(
 
 The following scenario answers incoming calls, prompts callers for a 3-digit extension, and dials a registered user on success or forwards to a queue on timeout:
 
-```javascript title="Extension router scenario"
+```javascript title="Extension router scenario" wordWrap
 require(Modules.IVR);
 
 function onInputFinished(extension) {
@@ -222,7 +222,7 @@ You can link multiple `IVRState` instances to build complex branching trees:
 * **Menu selection**: Callers press `1` to hear automated information (such as hours of operation), `2` to enter an internal extension, or `3` to enter an external phone number to forward to.
 * **Call forwarding**: Use `VoxEngine.callPSTN()` and `VoxEngine.easyProcess()` to transfer callers to mobile or landline numbers entered via keypad.
 
-```javascript title="Multi-level IVR example"
+```javascript title="Multi-level IVR example" wordWrap
 require(Modules.IVR); // enable IVR module
 
 let call;

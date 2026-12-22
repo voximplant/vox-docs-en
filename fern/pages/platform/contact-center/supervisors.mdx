@@ -14,7 +14,7 @@ Three supervision modes are available:
 
 To enable supervisor audio mixing, require the conference module in your VoxEngine scenario:
 
-```javascript title="Require the conference module"
+```javascript title="Require the conference module" wordWrap
 require(Modules.Conference);
 
 let conf;
@@ -22,7 +22,7 @@ let conf;
 
 Next, initiate the supervisor's call and set up disconnect and failure handlers. If the supervisor disconnects or fails to connect, the agent and the client should continue their conversation without interruption:
 
-```javascript title="Create and manage a supervisor call"
+```javascript title="Create and manage a supervisor call" wordWrap
 // Initiate the supervisor's call leg
 const supervisorCall = VoxEngine.callUser("username", "call-center");
 
@@ -52,7 +52,7 @@ In silent monitoring mode, the supervisor hears both the agent and the client, b
 * Stream mixed conference audio to the supervisor.
 * Maintain direct bidirectional media between the operator and client:
 
-```javascript title="Supervision mode"
+```javascript title="Supervision mode" wordWrap
 operatorCall.sendMediaTo(conf);
 clientCall.sendMediaTo(conf);
 conf.sendMediaTo(supervisorCall);
@@ -69,7 +69,7 @@ In whispering mode, the supervisor can speak directly to the agent without the c
 * Client audio is sent into the conference so both the supervisor and agent hear the client.
 * Operator audio is sent directly to the client:
 
-```javascript title="Whispering mode"
+```javascript title="Whispering mode" wordWrap
 VoxEngine.sendMediaBetween(operatorCall, conf);
 VoxEngine.sendMediaBetween(supervisorCall, conf);
 clientCall.sendMediaTo(conf);
@@ -82,7 +82,7 @@ operatorCall.sendMediaTo(clientCall);
 
 In conference mode, the supervisor, agent, and client participate in a full three-way conversation where everyone can hear and speak to one another as in a standard [conference](/platform/telephony/conferences):
 
-```javascript title="Conference mode"
+```javascript title="Conference mode" wordWrap
 VoxEngine.sendMediaBetween(operatorCall, conf);
 VoxEngine.sendMediaBetween(supervisorCall, conf);
 VoxEngine.sendMediaBetween(clientCall, conf);

@@ -31,7 +31,7 @@ Refer to the ApplicationStorage API reference for complete parameter specificati
 
 Here is the complete scenario for tracking and announcing call counts:
 
-```javascript title="Key-Value Storage call counter scenario"
+```javascript title="Key-Value Storage call counter scenario" wordWrap
 require(Modules.ApplicationStorage);
 
 const storageTTL = { day: 86400, week: 604800 };
@@ -67,7 +67,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, async (e) => {
 
 First, retrieve the existing `totalCalls` counter from storage. If no record exists, initialize the key with `'0'` and specify a time-to-live (TTL) expiration:
 
-```javascript title="Check and initialize storage key"
+```javascript title="Check and initialize storage key" wordWrap
 const res = await ApplicationStorage.get('totalCalls');
 let current;
 
@@ -81,7 +81,7 @@ if (!res || res.value === null) {
 
 Next, increment the counter and persist the updated value back to storage:
 
-```javascript title="Increment and update storage key"
+```javascript title="Increment and update storage key" wordWrap
 const next = current + 1;
 
 try {

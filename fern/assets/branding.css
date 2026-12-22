@@ -33,6 +33,184 @@
   border-color: var(--border);
 }
 
+/* Code-block scrollbars: gray instead of the accent green. */
+:root {
+  --vox-code-scroll: #73767d;
+}
+
+.fern-code-block .fern-scroll-area-thumb,
+.fern-endpoint-request-snippet .fern-scroll-area-thumb,
+.fern-endpoint-response-snippet .fern-scroll-area-thumb {
+  background-color: var(--vox-code-scroll) !important;
+}
+
+.fern-code-block .fern-scroll-area-scrollbar,
+.fern-endpoint-request-snippet .fern-scroll-area-scrollbar,
+.fern-endpoint-response-snippet .fern-scroll-area-scrollbar {
+  background-color: transparent;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport],
+.fern-code-block .fern-scroll-area-viewport,
+.fern-code-block pre,
+.fern-endpoint-request-snippet [data-radix-scroll-area-viewport],
+.fern-endpoint-response-snippet [data-radix-scroll-area-viewport],
+.fern-endpoint-request-snippet pre,
+.fern-endpoint-response-snippet pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vox-code-scroll) transparent;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport]::-webkit-scrollbar,
+.fern-code-block .fern-scroll-area-viewport::-webkit-scrollbar,
+.fern-code-block pre::-webkit-scrollbar,
+.fern-endpoint-request-snippet pre::-webkit-scrollbar,
+.fern-endpoint-response-snippet pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb,
+.fern-code-block .fern-scroll-area-viewport::-webkit-scrollbar-thumb,
+.fern-code-block pre::-webkit-scrollbar-thumb,
+.fern-endpoint-request-snippet pre::-webkit-scrollbar-thumb,
+.fern-endpoint-response-snippet pre::-webkit-scrollbar-thumb {
+  background-color: var(--vox-code-scroll);
+  border-radius: 999px;
+}
+
+.fern-code-block [data-radix-scroll-area-viewport]::-webkit-scrollbar-track,
+.fern-code-block .fern-scroll-area-viewport::-webkit-scrollbar-track,
+.fern-code-block pre::-webkit-scrollbar-track,
+.fern-endpoint-request-snippet pre::-webkit-scrollbar-track,
+.fern-endpoint-response-snippet pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Light theme: code body uses the same gray fill as the header. */
+:root {
+  --vox-code-bg: #f5f5f6;
+  --vox-code-border: #ebeaeb;
+  --vox-code-title: #3d3c43;
+  --vox-code-line: #9f9fa2;
+}
+
+html.dark {
+  --vox-code-bg: #15131c;
+  --vox-code-border: #29272f;
+  --vox-code-title: #c5c5c7;
+  --vox-code-line: #7f7e82;
+}
+
+/* Syntax roles from Figma 126:2252 + 135 etalons. Colors live in CSS so theme
+   switching does not need a second paint pass. */
+:root {
+  --vox-tok-plain: #29272f;
+  --vox-tok-keyword: #bf6801;
+  --vox-tok-method: #42209e;
+  --vox-tok-property: #048f75;
+  --vox-tok-type: #42209e;
+  --vox-tok-string: #bf6801;
+  --vox-tok-comment: #636167;
+  --vox-tok-muted: #636167;
+}
+
+html.dark {
+  --vox-tok-plain: #c5c5c7;
+  --vox-tok-keyword: #f08301;
+  --vox-tok-method: #659fff;
+  --vox-tok-property: #f08301;
+  --vox-tok-type: #ab8cff;
+  --vox-tok-string: #f08301;
+  --vox-tok-comment: #7f7e82;
+  --vox-tok-muted: #9f9fa2;
+}
+
+.fern-code-block [data-vox-token="plain"],
+.fern-endpoint-request-snippet [data-vox-token="plain"],
+.fern-endpoint-response-snippet [data-vox-token="plain"] {
+  color: var(--vox-tok-plain) !important;
+}
+
+.fern-code-block [data-vox-token="keyword"],
+.fern-endpoint-request-snippet [data-vox-token="keyword"],
+.fern-endpoint-response-snippet [data-vox-token="keyword"] {
+  color: var(--vox-tok-keyword) !important;
+}
+
+.fern-code-block [data-vox-token="method"],
+.fern-endpoint-request-snippet [data-vox-token="method"],
+.fern-endpoint-response-snippet [data-vox-token="method"] {
+  color: var(--vox-tok-method) !important;
+}
+
+.fern-code-block [data-vox-token="property"],
+.fern-endpoint-request-snippet [data-vox-token="property"],
+.fern-endpoint-response-snippet [data-vox-token="property"] {
+  color: var(--vox-tok-property) !important;
+}
+
+.fern-code-block [data-vox-token="type"],
+.fern-endpoint-request-snippet [data-vox-token="type"],
+.fern-endpoint-response-snippet [data-vox-token="type"] {
+  color: var(--vox-tok-type) !important;
+}
+
+.fern-code-block [data-vox-token="string"],
+.fern-endpoint-request-snippet [data-vox-token="string"],
+.fern-endpoint-response-snippet [data-vox-token="string"] {
+  color: var(--vox-tok-string) !important;
+}
+
+.fern-code-block [data-vox-token="comment"],
+.fern-endpoint-request-snippet [data-vox-token="comment"],
+.fern-endpoint-response-snippet [data-vox-token="comment"] {
+  color: var(--vox-tok-comment) !important;
+}
+
+.fern-code-block [data-vox-token="muted"],
+.fern-endpoint-request-snippet [data-vox-token="muted"],
+.fern-endpoint-response-snippet [data-vox-token="muted"] {
+  color: var(--vox-tok-muted) !important;
+}
+
+.fern-code-block {
+  background-color: var(--vox-code-bg) !important;
+  border-color: var(--vox-code-border) !important;
+}
+
+.fern-code-block .fern-code-block-header,
+.fern-code-block .fern-code-header,
+.fern-endpoint-request-snippet .fern-code-block-header,
+.fern-endpoint-response-snippet .fern-code-block-header,
+.fern-endpoint-request-snippet .fern-code-header,
+.fern-endpoint-response-snippet .fern-code-header {
+  background-color: var(--vox-code-bg) !important;
+  color: var(--vox-code-title);
+}
+
+.fern-code-block .fern-code-block-title-label,
+.fern-code-block .fern-code-label {
+  color: var(--vox-code-title) !important;
+}
+
+.fern-code-block .code-block-root,
+.fern-code-block pre,
+.fern-code-block .fern-scroll-area,
+.fern-code-block .fern-scroll-area-viewport,
+.fern-endpoint-request-snippet,
+.fern-endpoint-response-snippet,
+.fern-endpoint-request-snippet .code-block-root,
+.fern-endpoint-response-snippet .code-block-root {
+  background-color: var(--vox-code-bg) !important;
+}
+
+.fern-code-block .code-block-flow.show-gutter .code-block-line::before,
+.fern-endpoint-request-snippet .code-block-flow.show-gutter .code-block-line::before,
+.fern-endpoint-response-snippet .code-block-flow.show-gutter .code-block-line::before {
+  color: var(--vox-code-line) !important;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }

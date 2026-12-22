@@ -16,7 +16,7 @@ but the overall pattern is similar: trigger the call, listen for `CallEvents.Con
 The call methods require a `callerId`. For phone numbers this should be a verified caller ID or a purchased Voximplant number.
 For WhatsApp, this should be a verified WhatsApp Business number.
 
-```js title="Outgoing Voice AI pattern"
+```js title="Outgoing Voice AI pattern" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, () => {
   // Retrieve information passed when the scenario was triggered
   const { destination, callerId } = JSON.parse(VoxEngine.customData());
@@ -66,7 +66,7 @@ Custom script from the control panel demo:
 
 Use `curl` to call `StartScenarios` and pass the same `script_custom_data` JSON payload from your terminal.
 
-```bash title="CLI example via StartScenarios"
+```bash title="CLI example via StartScenarios" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/StartScenarios/" \
   --data-urlencode "account_id=$VOX_ACCOUNT_ID" \
   --data-urlencode "api_key=$VOX_API_KEY" \
@@ -100,7 +100,7 @@ To call the Management API via `curl` or one of the [Management API clients](/pl
 When you need to dial many contacts, you can run your outgoing scenario against an uploaded CSV number table and have each scenario execution
 pull the next destination.
 
-```js title="Call list task pattern with CallList module"
+```js title="Call list task pattern with CallList module" wordWrap
 require(Modules.CallList); // Enable CallList methods
 
 VoxEngine.addEventListener(AppEvents.Started, () => {

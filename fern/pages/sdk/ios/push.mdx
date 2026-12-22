@@ -91,7 +91,7 @@ The Voximplant platform supports two Apple credential types for VoIP push notifi
 #### Bundle identifiers and multiple apps
 Voximplant can route push notifications to multiple iOS apps with different bundle IDs under the same Voximplant application. When adding a credential, specify the bundle identifier. When registering the device token in your client code, pass the matching bundle identifier to VIClient.registerVoIPPushNotificationsToken(_:bundleId:completion:):
 
-```swift title="Register token with bundle ID"
+```swift title="Register token with bundle ID" wordWrap
 let client = VIClient.shared
 client.registerVoIPPushNotificationsToken(
     pushCredentials.token,
@@ -129,7 +129,7 @@ To receive push notifications, your application must obtain a VoIP device token 
 
 Create a `PKPushRegistry` instance early in your application lifecycle (such as in your `AppDelegate` or application startup flow):
 
-```swift title="Obtain and register PushKit token"
+```swift title="Obtain and register PushKit token" wordWrap
 import PushKit
 import VoximplantCore
 
@@ -185,7 +185,7 @@ Pass the push payload to VIClient.handlePushNotification(pushPayload:) to extrac
 Every received VoIP push notification must be reported to CallKit immediately. If an application receives a VoIP push and fails to report it, iOS will terminate the application. Repeated failures will cause the operating system to revoke VoIP push delivery entirely for your app.
 </Warning>
 
-```swift title="Handle VoIP push and report to CallKit"
+```swift title="Handle VoIP push and report to CallKit" wordWrap
 import PushKit
 import CallKit
 import VoximplantCore

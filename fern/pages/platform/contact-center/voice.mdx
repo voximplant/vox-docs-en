@@ -56,7 +56,7 @@ An agent workspace is the client application where agents receive, manage, and p
 
 When initializing the Web SDK, pass `queueType` set to `SmartQueue`:
 
-```javascript title="Initialize Web SDK with SmartQueue"
+```javascript title="Initialize Web SDK with SmartQueue" wordWrap
 VoxImplant.getInstance().init({
   queueType: VoxImplant.QueueTypes.SmartQueue
 });
@@ -68,7 +68,7 @@ At a minimum, an agent workspace must provide controls to:
 
 To process incoming calls, handle the `IncomingCall` event and provide UI handlers to answer or decline the call:
 
-```javascript title="Handle incoming calls in the workspace"
+```javascript title="Handle incoming calls in the workspace" wordWrap
 // Subscribe to the IncomingCall event
 sdk.on(VoxImplant.Events.IncomingCall, (e) => {
   // Answer call handler
@@ -127,7 +127,7 @@ To update an agent's status from the client application, call the setOperatorACD
 The Web SDK method setOperatorACDStatus is shared between SmartQueue and legacy ACD v1. Ensure you supply valid SmartQueue status constants when updating agent states.
 </Warning>
 
-```javascript title="Set agent status"
+```javascript title="Set agent status" wordWrap
 function setStatus(newStatus) {
   VoxImplant.getInstance().setOperatorACDStatus(newStatus);
 }
@@ -139,13 +139,13 @@ You can configure up to 10 custom statuses with customized display names (`CUSTO
 
 To assign a display name to a custom status, call the [SQ_SetAgentCustomStatusMapping](/api-reference/management-api/reference/smartqueue/sq-set-agent-custom-status-mapping) HTTP API method:
 
-```bash title="Set custom status name"
+```bash title="Set custom status name" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_SetAgentCustomStatusMapping" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&sq_status_name=CUSTOM_3&custom_status_name=Lunch&application_id=1"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": 1
 }
@@ -153,13 +153,13 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_SetAgentCustomStatusMap
 
 To inspect existing custom status mappings, use [SQ_GetAgentCustomStatusMapping](/api-reference/management-api/reference/smartqueue/sq-get-agent-custom-status-mapping):
 
-```bash title="Get custom status mappings"
+```bash title="Get custom status mappings" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_GetAgentCustomStatusMapping" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     { "sq_status_name": "READY" },
@@ -182,13 +182,13 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_GetAgentCustomStatusMap
 
 To delete a custom status name mapping, use [SQ_DeleteAgentCustomStatusMapping](/api-reference/management-api/reference/smartqueue/sq-delete-agent-custom-status-mapping):
 
-```bash title="Delete custom status mapping"
+```bash title="Delete custom status mapping" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_DeleteAgentCustomStatusMapping" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&sq_status_name=CUSTOM_3&application_id=1"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": 1
 }
@@ -196,7 +196,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_DeleteAgentCustomStatus
 
 To assign a custom status to an agent in the client application, pass the status constant (not the display name) to setOperatorACDStatus:
 
-```javascript title="Set custom status in client SDK"
+```javascript title="Set custom status in client SDK" wordWrap
 function setLunch() {
   VoxImplant.getInstance().setOperatorACDStatus(VoxImplant.OperatorACDStatuses.CustomStatus_3);
 }
@@ -211,7 +211,7 @@ In a contact center, the primary role of the VoxEngine [scenario](/platform/gett
 
 Use the [enqueueTask](/api-reference/voxengine/voxengine#enqueuetask) method to place a call into a queue:
 
-```javascript title="Voice contact center scenario"
+```javascript title="Voice contact center scenario" wordWrap
 require(Modules.SmartQueue);
 
 const MODES = {

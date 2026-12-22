@@ -116,7 +116,7 @@ Optionally, you can use an **Entity** to identify DTMF entries via a regular exp
 
 You can send supported events from Voximplant's side for Dialogflow CX's [event handler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/EventHandler) to process the event. To send the event, define `sendEvent`in the [MarkerReached](/api-reference/voxengine/ccai/events/participant#markerreached). Please note that you need to **stop the outgoing media** to the conversation participant for Dialogflow CX to receive the event. Then use the [analyzeContent](/api-reference/voxengine/ccai/participant#analyzecontent) method to send the event as shown in the code example:
 
-```javascript title="Sending events"
+```javascript title="Sending events" wordWrap
 conversationParticipant.addEventListener(CCAI.Events.Participant.MarkerReached, (e) => {
   if (sendEvent) {
     call.stopMediaTo(conversationParticipant);
@@ -148,7 +148,7 @@ See the Dialogflow CX [parameter documentation](https://cloud.google.com/dialogf
 
 To send data to Dialogflow CX, for example, the incoming phone number, use the following code example:
 
-```javascript title="Sending parameters"
+```javascript title="Sending parameters" wordWrap
 conversationParticipant.analyzeContent({
     eventInput: {
         name: "WELCOME",
@@ -191,7 +191,7 @@ The default VoxEngine scenario that the *One-click integration* creates already 
 
 VoxEngine recognizes a `liveAgentHandoff` request as follows. The template code simply sets a global `transfer` variable to **true**.
 
-```javascript title="Recognize a liveAgentHandoff request"
+```javascript title="Recognize a liveAgentHandoff request" wordWrap
 conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) => {
   if (e.response.automatedAgentReply?.responseMessages) {
     e.response.automatedAgentReply.responseMessages.forEach((response) => {
@@ -206,7 +206,7 @@ conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) =
 
 Then, after the [PlaybackFinished](/api-reference/voxengine/ccai/events/participant#playbackfinished) event indicates that any preceding synthesized speech or audio finishes, check the `transfer` value, place an outgoing call with [VoxEngine.callPSTN](/api-reference/voxengine/voxengine#callpstn), and connect the media with [VoxEngine.easyProcess](/api-reference/voxengine/voxengine#easyprocess). Enter the destination phone number, such as your call center, and one of your caller IDs in the `callPSTN` function.
 
-```javascript title="Initiate a call"
+```javascript title="Initiate a call" wordWrap
 conversationParticipant.addEventListener(CCAI.Events.Participant.PlaybackFinished, (e) => {
   if (hangup) {
     endConversation();
@@ -235,7 +235,7 @@ In this scenario, modify the call transfer behavior to report a completed transf
 
 Alter the `CCAI.Events.Participant.PlaybackFinished` code to monitor the telephony connection and send events to Dialogflow CX:
 
-```javascript title="Monitor the telephony connection"
+```javascript title="Monitor the telephony connection" wordWrap
 conversationParticipant.addEventListener(CCAI.Events.Participant.PlaybackFinished, (e) => {
   if (transfer) {
     transfer = false;
@@ -298,7 +298,7 @@ Dialogflow CX lacks a user interface for selecting your agent’s synthesized vo
 
 To change the text-to-speech voice, add a `synthesizeSpeechConfig` object to the `replyAudioConfig` within `dialogflowSettings` as part of the `conversation.addParticipant` configuration object. See the example for the object structure:
 
-```javascript title="Specify the agent's voice setting"
+```javascript title="Specify the agent's voice setting" wordWrap
 conversationParticipant = conversation.addParticipant({
   call: call,
   options: { role: 'END_USER' },
@@ -322,7 +322,7 @@ You can use any Google Cloud text-to-speech voice, including voices for differen
 
 If you need to use a non-Google voice for any reason, you can process the agent's response event, then read the reply to your customer with the Voximplant [text-to-speech](/voice-ai/speech-guides/open-ai-tts-voices) engine:
 
-```javascript title="Use a non-default voice"
+```javascript title="Use a non-default voice" wordWrap
 conversationParticipant.addEventListener(CCAI.Events.Participant.Response, (e) => {
   if (e.response.replyText) {
     // you can use both the call.say() and the VoxEngine.createTTSPlayer() methods
@@ -337,7 +337,7 @@ Alternatively, you may use the [VoiceList.Google](/api-reference/voxengine/voice
 
 If you want to use this scenario with outgoing calling, you need to remove the [AppEvents.CallAlerting](/api-reference/voxengine/app-events#callalerting) code block and create a new [AppEvents.Started](/api-reference/voxengine/app-events#started) block. The important part is the [callPSTN](/api-reference/voxengine/voxengine#callpstn) method, which places a call when the scenario starts. Use the following logic:
 
-```javascript title="AppEvents.Started code block"
+```javascript title="AppEvents.Started code block" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, (e) => {
   let number = VoxEngine.customData(); // we assume that a callee's number arrives as customData in e.164 format
   call = VoxEngine.callPSTN(number, 'CALLER_ID'); // replace CALLER_ID with a real number
@@ -355,7 +355,7 @@ VoxEngine.addEventListener(AppEvents.Started, (e) => {
 
 You may wonder what to do with the old `AppEvents.Started` block. Move its contents to the new `onCallConnected` function and delete the old block:
 
-```javascript title="onCallConnected function code"
+```javascript title="onCallConnected function code" wordWrap
 function onCallConnected(ev) {
   isCallConnected = true;
   agent = new CCAI.Agent(agentId, region);
@@ -395,7 +395,7 @@ Daenerys;Targaryen;+16501234568
 Modify the scenario so it processes every row of the file and places the calls.
 Your `AppEvents.Started` block should look like this (omit the `AppEvents.CallAlerting` block here):
 
-```javascript title="AppEvents.Started for call lists"
+```javascript title="AppEvents.Started for call lists" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, function (ev) {
   let data = VoxEngine.customData();
   let parsedData = JSON.parse(data);
@@ -416,7 +416,7 @@ VoxEngine.addEventListener(AppEvents.Started, function (ev) {
 
 The `onCallConnected` function remains the same as it is for the outgoing call to one person:
 
-```javascript title="onCallConnected for call lists"
+```javascript title="onCallConnected for call lists" wordWrap
 function onCallConnected(ev) {
   isCallConnected = true;
   agent = new CCAI.Agent(agentId, region);
@@ -433,7 +433,7 @@ function onCallConnected(ev) {
 
 And tell the CallList processor about a successful or unsuccessful call result:
 
-```javascript title="Call results"
+```javascript title="Call results" wordWrap
 function handleCallDisconnected(e) {
   conversation.stop();
   // Tell the CallList processor about a successful call result
