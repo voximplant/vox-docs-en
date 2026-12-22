@@ -372,7 +372,7 @@
 
   function isComment(text) {
     var t = trim(text);
-    return t.indexOf("//") === 0 || t.indexOf("/*") === 0 || t.indexOf("*/") !== -1 || /^\*\s/.test(t);
+    return t.indexOf("//") === 0 || t.indexOf("/*") === 0 || t.indexOf("*/") !== -1 || /^\*\s/.test(t) || /^#(?!\{)/.test(t);
   }
 
   function isString(text) {
@@ -396,7 +396,11 @@
     var t = trimmed[index];
     if (!t) return "plain";
     if (isComment(t)) return "comment";
-    if (isString(t)) return "string";
+    if (isString(t)) {
+      var afterString = neighbor(trimmed, index, 1);
+      if (afterString === ":" || afterString.charAt(0) === ":") return "property";
+      return "string";
+    }
     if (KEYWORDS[t]) return "keyword";
     if (t === "," || t === "=>") return "muted";
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t) || /^0x[0-9a-f]+$/i.test(t)) {
@@ -430,8 +434,19 @@
     return "plain";
   }
 
+  function tokenSpans(line) {
+    var candidates = line.querySelectorAll("[data-fern-style], span[style]");
+    var spans = [];
+    for (var i = 0; i < candidates.length; i += 1) {
+      var el = candidates[i];
+      if (el.querySelector && el.querySelector("[data-fern-style], span[style]")) continue;
+      spans.push(el);
+    }
+    return spans;
+  }
+
   function paintLine(line) {
-    var spans = line.querySelectorAll("[data-fern-style]");
+    var spans = tokenSpans(line);
     var count = spans.length;
     if (!count) return;
     var trimmed = new Array(count);
@@ -454,47 +469,65 @@
     for (var l = 0; l < lines.length; l += 1) paintLine(lines[l]);
   }
 
-  function paintAll() {
+  var pending = [];
+
+  function enqueue(block) {
+    if (!block || pending.indexOf(block) !== -1) return;
+    pending.push(block);
+  }
+
+  function collectBlocks(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.matches && node.matches(BLOCK)) enqueue(node);
+    else if (node.closest) enqueue(node.closest(BLOCK));
+    if (!node.querySelectorAll) return;
+    var nested = node.querySelectorAll(BLOCK);
+    for (var i = 0; i < nested.length; i += 1) enqueue(nested[i]);
+  }
+
+  function paintPending() {
     if (painting) return;
     painting = true;
     try {
-      var blocks = document.querySelectorAll(BLOCK);
-      for (var i = 0; i < blocks.length; i += 1) paintBlock(blocks[i]);
+      if (!pending.length) {
+        collectBlocks(document.documentElement);
+      }
+      var blocks = pending;
+      pending = [];
+      for (var i = 0; i < blocks.length; i += 1) {
+        if (blocks[i] && blocks[i].isConnected) paintBlock(blocks[i]);
+      }
     } finally {
       painting = false;
     }
   }
 
-  function schedule() {
+  function schedule(node) {
+    if (node) collectBlocks(node);
     if (scheduled || painting) return;
     scheduled = true;
     requestAnimationFrame(function () {
       scheduled = false;
-      paintAll();
+      paintPending();
     });
   }
 
-  function nodeHasBlock(node) {
-    if (!node || node.nodeType !== 1) return false;
-    if (node.matches && node.matches(BLOCK)) return true;
-    return Boolean(node.querySelector && node.querySelector(BLOCK));
-  }
-
-  paintAll();
-  document.addEventListener("astro:page-load", schedule);
-  document.addEventListener("astro:after-swap", schedule);
+  collectBlocks(document.documentElement);
+  paintPending();
+  document.addEventListener("astro:page-load", function () { schedule(document.documentElement); });
+  document.addEventListener("astro:after-swap", function () { schedule(document.documentElement); });
 
   var observer = new MutationObserver(function (records) {
     if (painting) return;
+    var found = false;
     for (var i = 0; i < records.length; i += 1) {
       var added = records[i].addedNodes;
       for (var j = 0; j < added.length; j += 1) {
-        if (nodeHasBlock(added[j])) {
-          schedule();
-          return;
-        }
+        collectBlocks(added[j]);
+        found = true;
       }
     }
+    if (found && pending.length) schedule();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
