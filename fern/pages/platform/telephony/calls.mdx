@@ -12,7 +12,7 @@ Follow this guide to learn how to create a Voximplant user.
 
 To call another Voximplant user, use the [callUser](/api-reference/voxengine/voxengine#calluser) method in your scenario. Specify the user you want to call in the **username** parameter and the callerID you want to show to the **callerid** parameter. See the example scenario to understand how it works.
 
-```javascript title="Call a Voximplant user"
+```javascript title="Call a Voximplant user" wordWrap
 // Initiate an outgoing call based on the dialed number
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   const newCall = VoxEngine.callUser({
@@ -32,7 +32,7 @@ Please note that if you are making a call via web or mobile SDK, it consists of 
 
 You can make a **peer-to-peer call**, which connects two devices directly instead of routing through Voximplant servers. It provides better connection security and audio/video quality. To make a peer-to-peer call, use the [callUserDirect](/api-reference/voxengine/voxengine#calluserdirect) method.
 
-```javascript title="Peer-to-peer call"
+```javascript title="Peer-to-peer call" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   const newCall = VoxEngine.callUserDirect(e.call, e.destination, {
     displayName: e.displayName,
@@ -59,7 +59,7 @@ You can use the following numbers as your caller ID:
 
 Understand how it works by looking at the example scenario.
 
-```javascript title="Call a phone number"
+```javascript title="Call a phone number" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   e.call.ring();
   const call = VoxEngine.callPSTN('numberToCall', 'confirmedCallerId');
@@ -73,7 +73,7 @@ Please note that if you are making a call **from a US phone number to a US desti
 
 In this case, the scenario for US to US phone calls looks like this.
 
-```javascript title="US to US phone call"
+```javascript title="US to US phone call" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   e.call.ring();
   const call = VoxEngine.callPSTN('numberToCall', 'confirmedCallerId');
@@ -85,7 +85,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 To call a SIP address, use the [callSIP](/api-reference/voxengine/voxengine#callsip) method in your scenario.
 
-```javascript title="Call SIP"
+```javascript title="Call SIP" wordWrap
 // Use the default (UDP) transport
 let callWithUDP = VoxEngine.callSIP('sip:alice@example.com');
 
@@ -99,7 +99,7 @@ Voximplant uses UDP as the default protocol for SIP calls. If you want to use th
 
 To **enable TLS support** for your SIP calls, change the `sip:` prefix of your address to the `sips:` prefix or simply specify the TLS transport type. See the code example.
 
-```javascript title="Enable TLS for SIP calls"
+```javascript title="Enable TLS for SIP calls" wordWrap
 // add sips at the beginning of the URI
 const call = VoxEngine.callSIP('sips:alice@example.org:5061', {
   callerid: '5510',
@@ -125,7 +125,7 @@ To process incoming calls, subscribe to the [CallAlerting](/api-reference/voxeng
 
 You can use the [call.startEarlyMedia](/api-reference/voxengine/call#startearlymedia) method to cast early media to the call before it is answered. It allows you to play music or synthesize speech such as a voicemail prompt.
 
-```javascript title="Answer a call in a scenario"
+```javascript title="Answer a call in a scenario" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   // this code is executed in the cloud on every incoming call
   e.call.startEarlyMedia(null, e.scheme);
@@ -151,4 +151,4 @@ A call can be in the early media state for up to 60 seconds.
 **A**: To find the reason, subscribe to the CallEvents.Failed event and read the **e.code** property. It contains the error code. You can find the list of error codes in the event description.
 
 **Q**: **Can I share the same variable across different scenarios?**  
-**A**: If both your scenarios are attached to the same routing rule, they execute in one context and share all the variables between them. If you want to share a variable between two different JS sessions, you can use [Key-value storage](/platform/storage/key-value-storage) to save the variable.
+**A**: If both your scenarios are attached to the same routing rule, they execute in one context and share all the variables between them. If you want to share a variable between two different JS sessions, you can use [Key-value storage](/platform/application-storage/key-value-storage) to save the variable.

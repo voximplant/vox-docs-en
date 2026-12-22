@@ -49,7 +49,7 @@ Install [Node.js](https://nodejs.org/en/) and [Express.js](https://expressjs.com
 
 Since you set the **Security salt** value, it is possible to save it to the backend server to check the hash later. Calculate the hash using the **MD5** algorithm:
 
-```javascript
+```javascript wordWrap
 md5(Security salt + account_id + api_key + callback_id)
 ```
 
@@ -57,7 +57,7 @@ The backend server stores the **Security salt**, **account_id**, and **api_key**
 
 Create a file with the following backend code:
 
-```javascript title="Backend code"
+```javascript title="Backend code" wordWrap
 const express = require('express');
 const crypto = require('crypto');
 

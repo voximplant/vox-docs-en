@@ -2,7 +2,7 @@
 
 Learn how to record one-on-one audio and video calls, as well as composite multi-party video conferences into single video files in Voximplant.
 
-Recordings can be stored in the Voximplant Cloud or exported directly to your own [custom S3-compatible storage](/platform/storage/s-3-compatible-storage).
+Recordings can be stored in the Voximplant Cloud or exported directly to your own [custom S3-compatible storage](/platform/application-storage/s-3-compatible-storage).
 
 ---
 
@@ -29,7 +29,7 @@ call.record({ video: true });
 
 Alternatively, use the `Recorder` module for audio recording:
 
-```javascript title="Record audio via Recorder module"
+```javascript title="Record audio via Recorder module" wordWrap
 require(Modules.Recorder);
 
 const recorder = VoxEngine.createRecorder();
@@ -52,7 +52,7 @@ You can pass configuration parameters to `call.record()` or `VoxEngine.createRec
 * **`lossless`**: When `true`, records uncompressed audio in FLAC format.
 * **`stereo`**: When `true`, records distinct left and right channels for call participants.
 
-```javascript title="Customizing recorder parameters"
+```javascript title="Customizing recorder parameters" wordWrap
 // Custom parameters on Call.record()
 call.record({
   hd_audio: true,
@@ -80,7 +80,7 @@ One-on-one video calls can be recorded in MP4 (H.264 codec) or WebM (VP8 codec),
 
 To retrieve the download URL for a completed recording in your scenario, subscribe to the CallEvents.RecordStarted event on the call object:
 
-```javascript title="Retrieve recording URL"
+```javascript title="Retrieve recording URL" wordWrap
 call.addEventListener(CallEvents.RecordStarted, (event) => {
   Logger.write(`Recording started: ${event.url}`);
 });
@@ -128,7 +128,7 @@ require(Modules.Recorder);
 
 2. Configure recorder parameters:
 
-```javascript title="2. Prepare recorder properties"
+```javascript title="2. Prepare recorder properties" wordWrap
 const createRecorderParams = {
   video: true,
   expire: RecordExpireTime.THREEMONTHS,
@@ -153,7 +153,7 @@ Key `videoopt` configuration options:
 
 3. Instantiate the recorder and start recording when the conference begins:
 
-```javascript title="3. Create recorder and attach to conference"
+```javascript title="3. Create recorder and attach to conference" wordWrap
 const recorder = VoxEngine.createRecorder(createRecorderParams);
 
 conf.addEventListener(ConferenceEvents.Started, () => {
@@ -164,7 +164,7 @@ conf.addEventListener(ConferenceEvents.Started, () => {
 
 Here is a complete scenario showing conference creation and mixed recording:
 
-```javascript title="Complete conference recording scenario"
+```javascript title="Complete conference recording scenario" wordWrap
 require(Modules.Conference);
 require(Modules.Recorder);
 
@@ -301,7 +301,7 @@ Manage priorities dynamically using the following methods:
 
 In `tribune` layout, the endpoint with the highest priority occupies the primary large pane:
 
-```javascript title="Manage layout priorities"
+```javascript title="Manage layout priorities" wordWrap
 require(Modules.Conference);
 require(Modules.Recorder);
 
@@ -396,7 +396,7 @@ VoxEngine.addEventListener(AppEvents.Started, () => {
 
 By default, recordings are saved in the Voximplant Cloud. You can automatically export completed recordings directly to your own Amazon S3 or S3-compatible storage bucket (such as Google Cloud Storage or MinIO).
 
-To configure custom storage buckets, refer to the [S3-compatible storage guide](/platform/storage/s-3-compatible-storage).
+To configure custom storage buckets, refer to the [S3-compatible storage guide](/platform/application-storage/s-3-compatible-storage).
 
 ---
 
@@ -484,7 +484,7 @@ In your VoxEngine scenario, require the `StreamingAgent` module and create a str
 * Specify `H264` as your video codec. RTMP streaming requires the **H.264** codec.
 * Send audio and video from the call to the streaming agent using [call.sendMediaTo()](/api-reference/voxengine/call#sendmediato).
 
-```javascript title="Streaming scenario example"
+```javascript title="Streaming scenario example" wordWrap
 require(Modules.StreamingAgent);
 
 VoxEngine.setVideoCodec(VideoCodecs.H264);

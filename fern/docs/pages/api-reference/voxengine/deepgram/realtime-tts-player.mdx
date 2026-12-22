@@ -27,7 +27,9 @@ configure(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Object provides the parameters for the Deepgram provider Configure message. Find more information in the [documentation](https://developers.deepgram.com/reference/text-to-speech/speak-flux#send.SpeakV2Configure)
+</ParamField>
 
 ### flush
 
@@ -52,7 +54,9 @@ sendText(parameters: Object): void
 
 **Parameters**
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Object provides the parameters directly to the Deepgram provider Speak message. Find more information in the [documentation](https://developers.deepgram.com/reference/text-to-speech/speak-flux#send.SpeakV2Speak) for **flux-*** models and in the [documentation](https://developers.deepgram.com/reference/text-to-speech/speak-streaming#send.SpeakV1Text) for Aura models.
+</ParamField>
 
 ## Inherited Methods
 
@@ -68,9 +72,13 @@ addEventListener(event: PlayerEvents | T, callback: (event: _PlayerEvents[T]) =>
 
 **Parameters**
 
-<ParamField path="event" type="PlayerEvents | T" required />
+<ParamField path="event" type="PlayerEvents | T" required>
+Event class (i.e., `PlayerEvents.PlaybackFinished`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _PlayerEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _PlayerEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### id
 
@@ -104,9 +112,13 @@ removeEventListener(event: PlayerEvents | T, callback?: (event: _PlayerEvents[T]
 
 **Parameters**
 
-<ParamField path="event" type="PlayerEvents | T" required />
+<ParamField path="event" type="PlayerEvents | T" required>
+Event class (i.e., `PlayerEvents.PlaybackFinished`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _PlayerEvents[T]) => any" />
+<ParamField path="callback" type="(event: _PlayerEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### resume
 
@@ -130,9 +142,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional. WebSocket interaction only parameters
+</ParamField>
 
 ### stop
 
@@ -156,4 +172,6 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that does not need to receive media from this conference anymore
+</ParamField>

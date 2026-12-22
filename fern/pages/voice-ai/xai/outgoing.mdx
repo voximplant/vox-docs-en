@@ -12,7 +12,7 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and conne
 
 ## Prerequisites
 
-- An xAI API key stored in Voximplant [Secrets](/platform/storage/secret-storage) under `XAI_API_KEY`.
+- An xAI API key stored in Voximplant [Secrets](/platform/application-storage/secret-storage) under `XAI_API_KEY`.
 - A Grok voice model selected in the example code. The default sample explicitly uses `grok-voice-latest`; change `GROK_MODEL` if your xAI account should use another Voice Agent model.
 - A verified or rented caller ID that can place outgoing PSTN calls.
 - Start this scenario via a routing rule (for production use the Management API to start the rule).
@@ -21,7 +21,7 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and conne
 
 Pass the destination and caller ID when starting the scenario:
 
-```json
+```json wordWrap
 {"destination":"+15551234567","callerId":"+13322776633"}
 ```
 
@@ -43,7 +43,7 @@ Relevant guides:
 
 Bridge the PSTN call to Grok once the WebSocket media session is live:
 
-```js
+```js wordWrap
 VoxEngine.sendMediaBetween(call, voiceAgentAPIClient);
 ```
 
@@ -58,4 +58,5 @@ VoxEngine.sendMediaBetween(call, voiceAgentAPIClient);
   title="voxeengine-grok-place-outbound-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

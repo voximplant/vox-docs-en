@@ -18,7 +18,7 @@ Creating a voice conference with the Web SDK follows the same lifecycle as a one
 
 Prepare your call settings with video disabled and invoke `callConference()`, passing your target conference name or room number:
 
-```javascript title="Join an audio conference"
+```javascript title="Join an audio conference" wordWrap
 const joinVoiceConference = (conferenceId) => {
   const callSettings = {
     number: conferenceId,
@@ -60,7 +60,7 @@ Video conferences support multi-party video rooms with simulcast video quality m
 
 When joining a video conference, enable `simulcast` in your call settings. Simulcast transmits multiple video qualities from the client, allowing the Voximplant media server to distribute optimal resolutions to each participant based on their network conditions and grid layout size:
 
-```javascript title="Join a video conference"
+```javascript title="Join a video conference" wordWrap
 const joinVideoConference = (conferenceId) => {
   const callSettings = {
     number: conferenceId,
@@ -86,7 +86,7 @@ In addition to standard two-way audio and video participation, the Web SDK suppo
 * **Join as viewer (joinAsViewer())**: Joins the conference in receive-only mode. Viewers receive incoming audio and video streams without sending local camera or microphone tracks.
 * **Join as screen share (joinAsSharing())**: Joins the conference as a secondary, dedicated screen-sharing participant, allowing you to stream your desktop alongside your camera feed.
 
-```javascript title="Join as viewer or screen share"
+```javascript title="Join as viewer or screen share" wordWrap
 // Join as receive-only viewer
 const viewerCall = sdk.joinAsViewer("my_conference_room");
 
@@ -111,7 +111,7 @@ Declare container elements in your HTML to render local and remote video streams
 
 Specify these container IDs during SDK initialization:
 
-```javascript title="Configure video containers on SDK init"
+```javascript title="Configure video containers on SDK init" wordWrap
 await sdk.init({
   localVideoContainerId: "localvideo",
   remoteVideoContainerId: "remotevideo"
@@ -122,7 +122,7 @@ await sdk.init({
 
 To display your own camera stream, call `sdk.showLocalVideo(true)` once connected. Alternatively, you can manage the local video renderer manually using `StreamManager`:
 
-```javascript title="Render local camera video"
+```javascript title="Render local camera video" wordWrap
 // Method A: Automatic rendering using initialized container ID
 sdk.showLocalVideo(true);
 
@@ -141,7 +141,7 @@ In Voximplant, each remote participant in a conference is represented as an **En
 
 Subscribe to `EndpointAdded` on the call, then listen for `RemoteMediaAdded` to attach participant video streams to the DOM:
 
-```javascript title="Render remote conference participants"
+```javascript title="Render remote conference participants" wordWrap
 let conferenceCall;
 
 const startConference = (conferenceId) => {
@@ -193,7 +193,7 @@ const startConference = (conferenceId) => {
 
 To detect whether a connecting participant has their camera turned on or off, inspect the `kind` property inside the endpoint's `RemoteMediaAdded` event:
 
-```javascript title="Inspect participant media type"
+```javascript title="Inspect participant media type" wordWrap
 conferenceCall.addEventListener(VoxImplant.CallEvents.EndpointAdded, (event) => {
   event.endpoint.addEventListener(VoxImplant.EndpointEvents.RemoteMediaAdded, (mediaEvent) => {
     if (mediaEvent.mediaRenderer.kind === "video") {

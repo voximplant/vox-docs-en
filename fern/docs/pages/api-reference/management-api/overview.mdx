@@ -23,17 +23,18 @@ which use `multipart/form-data`.
 
 ## Authorization
 
-The recommended authentication flow uses a signed JWT from a service-account
-private key and sends it as a bearer token:
+Management API v1 authenticates with a signed JWT from a service-account
+private key, sent as a bearer token:
 
 ```http
 Authorization: Bearer <token>
 ```
 
 See [Authorization](/api-reference/management-api/authorization) for
-ready-to-copy snippets that turn your `credentials.json` into a token. Some
-methods additionally require a role; the `x-voximplant-roles` extension in the
-method description lists allowed roles.
+ready-to-copy snippets that turn your `credentials.json` into a token, and for
+SID authorization on Management API v2. Some methods additionally require a
+role; the `x-voximplant-roles` extension in the method description lists
+allowed roles.
 
 ## Errors
 

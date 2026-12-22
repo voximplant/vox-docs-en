@@ -98,7 +98,7 @@ The required `parameters` object is typed as <code>OpenAI.Chat<wbr />Completions
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>Chat<wbr />Completions<wbr />APIClient<wbr />Parameters</code> | ✓ | [OpenAI.ChatCompletionsAPIClient](/api-reference/voxengine/openai#chatcompletionsapiclient) parameters. Can be passed as arguments to the `OpenAI.createChatCompletionsAPIClient` method. |
+| `parameters` | <code>Chat<wbr />Completions<wbr />APIClient<wbr />Parameters</code> | ✓ | The [OpenAI.ChatCompletionsAPIClient](/api-reference/voxengine/openai#chatcompletionsapiclient) parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -145,7 +145,7 @@ The required `parameters` object is typed as <code>OpenAI.ResponsesAPI<wbr />Cli
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>ResponsesAPI<wbr />Client<wbr />Parameters</code> | ✓ | [OpenAI.ResponsesAPIClient](/api-reference/voxengine/openai#responsesapiclient) parameters. Can be passed as arguments to the `OpenAI.createResponsesAPIClient` method. |
+| `parameters` | <code>ResponsesAPI<wbr />Client<wbr />Parameters</code> | ✓ | The [OpenAI.ResponsesAPIClient](/api-reference/voxengine/openai#responsesapiclient) parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -191,7 +191,7 @@ The required `parameters` object is typed as <code>OpenAI.RealtimeAPI<wbr />Clie
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>RealtimeAPI<wbr />Client<wbr />Parameters</code> | ✓ | [OpenAI.RealtimeAPIClient](/api-reference/voxengine/openai#realtimeapiclient) parameters. Can be passed as arguments to the `OpenAI.createRealtimeAPIClient` method. |
+| `parameters` | <code>RealtimeAPI<wbr />Client<wbr />Parameters</code> | ✓ | The [OpenAI.RealtimeAPIClient](/api-reference/voxengine/openai#realtimeapiclient) parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -236,7 +236,7 @@ The required `parameters` object is typed as <code>OpenAI.LiveAPI<wbr />Client<w
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>LiveAPI<wbr />Client<wbr />Parameters</code> | ✓ | [OpenAI.LiveAPIClient](/api-reference/voxengine/openai#liveapiclient) parameters. Can be passed as arguments to the `OpenAI.createLiveAPIClient` method. |
+| `parameters` | <code>LiveAPI<wbr />Client<wbr />Parameters</code> | ✓ | The [OpenAI.LiveAPIClient](/api-reference/voxengine/openai#liveapiclient) parameters |
 | ↳ `statistics` | `boolean` | ✗ | Enables statistics functionality. |
 | ↳ `trace` | `boolean` | ✗ | Whether to enable the tracing functionality. If tracing is enabled, a URL to the trace file appears in the 'websocket.created' message. The file contains all sent and received WebSocket messages in the plain text format. The file is uploaded to the S3 storage. NOTE: enable this only for diagnostic purposes. You can provide the trace file to our support team to help investigate issues. |
 | ↳ `privacy` | `boolean` | ✗ | Whether to enable the privacy functionality. If privacy is enabled, the logging for the WebSocket connection is disabled. NOTE: the default value is **false**. |
@@ -556,8 +556,8 @@ addEventListener(event: OpenAI.Events | OpenAI.ChatCompletionsAPIEvents | string
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />Chat<wbr />Completions<wbr />APIEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />Chat<wbr />Completions<wbr />APIEvents \| string</code> | ✓ | Event class (i.e., `OpenAI.ChatCompletionsAPIEvents.ContentDelta`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -602,7 +602,7 @@ createChatCompletions(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Chat completion parameters |
 
 **Returns**
 
@@ -644,8 +644,8 @@ removeEventListener(event: OpenAI.Events | OpenAI.ChatCompletionsAPIEvents | str
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />Chat<wbr />Completions<wbr />APIEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />Chat<wbr />Completions<wbr />APIEvents \| string</code> | ✓ | Event class (i.e., `OpenAI.ChatCompletionsAPIEvents.ContentDelta`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -692,8 +692,8 @@ addEventListener(event: OpenAI.Events | OpenAI.ResponsesAPIEvents | string, call
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />ResponsesAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />ResponsesAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `OpenAI.ResponsesAPIEvents.ResponseCompleted`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -735,7 +735,7 @@ createResponses(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Response parameters |
 
 **Returns**
 
@@ -775,8 +775,8 @@ removeEventListener(event: OpenAI.Events | OpenAI.ResponsesAPIEvents | string, c
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />ResponsesAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />ResponsesAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `OpenAI.ResponsesAPIEvents.ResponseCompleted`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -822,8 +822,8 @@ addEventListener(event: OpenAI.Events | OpenAI.RealtimeAPIEvents | string, callb
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />RealtimeAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />RealtimeAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `OpenAI.RealtimeAPIEvents.SessionCreated`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -846,7 +846,7 @@ clearMediaBuffer(parameters?: ClearMediaBufferParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ |  |
+| `parameters` | <code>ClearMedia<wbr />Buffer<wbr />Parameters</code> | ✗ | Media buffer clearing parameters |
 
 **Returns**
 
@@ -888,7 +888,7 @@ conversationItemCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -911,7 +911,7 @@ conversationItemDelete(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -934,7 +934,7 @@ conversationItemRetrieve(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -957,7 +957,7 @@ conversationItemTruncate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -999,7 +999,7 @@ inputAudioBufferClear(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1022,7 +1022,7 @@ inputAudioBufferCommit(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1043,8 +1043,8 @@ removeEventListener(event: OpenAI.Events | OpenAI.RealtimeAPIEvents | string, ca
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />RealtimeAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />RealtimeAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `OpenAI.RealtimeAPIEvents.SessionCreated`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -1067,7 +1067,7 @@ responseCancel(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1089,7 +1089,7 @@ responseCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | OpenAI Realtime response.create client event. Triggers model inference for a new assistant response.  See the [partner API reference](https://developers.openai.com/api/reference/resources/realtime). |
+| `parameters` | `Object` | ✓ | Event parameters OpenAI Realtime response.create client event. Triggers model inference for a new assistant response.  See the [partner API reference](https://developers.openai.com/api/reference/resources/realtime). |
 
 **Returns**
 
@@ -1119,8 +1119,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | Optional interaction parameters |
 
 **Returns**
 
@@ -1142,7 +1142,7 @@ sessionClose(parameters?: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✗ |  |
+| `parameters` | `Object` | ✗ | Event parameters |
 
 **Returns**
 
@@ -1164,7 +1164,7 @@ sessionUpdate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ | OpenAI Realtime session.update client event. Updates session configuration such as model, instructions, and tools.  See the [partner API reference](https://developers.openai.com/api/reference/resources/realtime). |
+| `parameters` | `Object` | ✓ | Event parameters OpenAI Realtime session.update client event. Updates session configuration such as model, instructions, and tools.  See the [partner API reference](https://developers.openai.com/api/reference/resources/realtime). |
 
 **Returns**
 
@@ -1194,7 +1194,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that stops receiving media |
 
 **Returns**
 
@@ -1240,8 +1240,8 @@ addEventListener(event: OpenAI.Events | OpenAI.LiveAPIEvents | string, callback:
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />LiveAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />LiveAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `OpenAI.LiveAPIEvents.SessionStarted`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -1283,7 +1283,7 @@ decisionCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1306,7 +1306,7 @@ decisionItemCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1329,7 +1329,7 @@ decisionItemDelete(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1369,8 +1369,8 @@ removeEventListener(event: OpenAI.Events | OpenAI.LiveAPIEvents | string, callba
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />LiveAPI<wbr />Events \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>OpenAI.<wbr />Events \| OpenAI.<wbr />LiveAPI<wbr />Events \| string</code> | ✓ | Event class (i.e., `OpenAI.LiveAPIEvents.SessionStarted`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -1391,7 +1391,7 @@ responseCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1414,7 +1414,7 @@ responseItemCreate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1435,8 +1435,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | Optional interaction parameters |
 
 **Returns**
 
@@ -1457,7 +1457,7 @@ sessionClose(parameters?: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✗ |  |
+| `parameters` | `Object` | ✗ | Event parameters |
 
 **Returns**
 
@@ -1480,7 +1480,7 @@ sessionCommentaryAppend(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1503,7 +1503,7 @@ sessionInputAudioMute(parameters?: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✗ |  |
+| `parameters` | `Object` | ✗ | Event parameters |
 
 **Returns**
 
@@ -1526,7 +1526,7 @@ sessionInputAudioUnmute(parameters?: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✗ |  |
+| `parameters` | `Object` | ✗ | Event parameters |
 
 **Returns**
 
@@ -1549,7 +1549,7 @@ sessionInstructionsAppend(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1572,7 +1572,7 @@ sessionOutputAudioFixturePlay(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1595,7 +1595,7 @@ sessionStart(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1618,7 +1618,7 @@ sessionThinkingAppend(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1639,7 +1639,7 @@ sessionUpdate(parameters: Object): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | `Object` | ✓ |  |
+| `parameters` | `Object` | ✓ | Event parameters |
 
 **Returns**
 
@@ -1660,7 +1660,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that stops receiving media |
 
 **Returns**
 

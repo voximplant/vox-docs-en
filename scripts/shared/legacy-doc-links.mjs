@@ -28,7 +28,7 @@ const GUIDE_LINKS = new Map([
   ['/docs/guides/speech/tts#passing-parameters-directly-to-the-provider', '/feature-guides/speech/openai-tts'],
   ['/docs/guides/voice/agent', 'https://docs.x.ai/docs/guides/voice/agent'],
   ['/docs/guides/voice/agent#grok-voice-agent-api', 'https://docs.x.ai/docs/guides/voice/agent#grok-voice-agent-api'],
-  ['/docs/guides/voxengine/kvs', '/platform/voxengine/key-value-storage'],
+  ['/docs/guides/voxengine/kvs', '/platform/application-storage/key-value-storage'],
   ['/docs/guides/voxengine/limits', '/platform/voxengine/limits'],
   ['/docs/guides/voxengine/management-api', '/platform/voxengine/management-api-usage'],
   ['/docs/guides/voxengine/remote-sessions', '/platform/voxengine/remote-sessions'],

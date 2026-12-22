@@ -26,7 +26,7 @@ Add the BOM and the required modules to your module-level build file (`build.gra
 - `android-sdk-calls` — Required to support audio and video calling features.
 - `android-sdk-renderer-compose` — Provides Jetpack Compose components and utilities to render video streams (such as local or remote camera feeds) in a declarative Compose-based user interface.
 
-```kotlin title="build.gradle.kts dependencies"
+```kotlin title="build.gradle.kts dependencies" wordWrap
 dependencies {
     // ...
     // Specify the BOM version from the changelog
@@ -39,7 +39,7 @@ dependencies {
 
 The SDK requires Java 17 support. Configure it in your `build.gradle.kts` file:
 
-```kotlin title="Java 17 compatibility"
+```kotlin title="Java 17 compatibility" wordWrap
 android {
     // ...
     compileOptions {
@@ -83,7 +83,7 @@ Before using any Voximplant features, initialize the SDK core system by calling 
 
 While you can initialize the SDK anywhere in your application (for example, in your `MainActivity` or a custom manager class) as long as you pass a valid Context, we recommend doing it once in a custom [Application](/platform/getting-started#create-an-application) class. This ensures the SDK is fully initialized and globally available as soon as your application starts:
 
-```kotlin title="Initialize VICore in Application class"
+```kotlin title="Initialize VICore in Application class" wordWrap
 import android.app.Application
 import com.voximplant.android.sdk.core.VICore
 
@@ -98,7 +98,7 @@ class MyApplication : Application() {
 
 After the core is initialized, connection and user authentication are managed via the singleton [Client](/api-reference/androidsdk3/android/sdk/core/client) instance. You can obtain this thread-safe client anywhere in your codebase:
 
-```kotlin title="Obtain Client singleton"
+```kotlin title="Obtain Client singleton" wordWrap
 import com.voximplant.android.sdk.core.Client
 
 // Obtain the client singleton
@@ -123,7 +123,7 @@ When initializing and connecting the SDK to the Voximplant Cloud, you need to sp
 
 Configure global session listeners, connect to your specified Voximplant node, and authenticate a user upon establishing a successful connection:
 
-```kotlin title="Connect and log in"
+```kotlin title="Connect and log in" wordWrap
 import com.voximplant.android.sdk.core.AuthParams
 import com.voximplant.android.sdk.core.ClientSessionListener
 import com.voximplant.android.sdk.core.ConnectOptions
@@ -200,7 +200,7 @@ To upgrade an existing project, refer to the Android Migration Guide.
 
 Unlike SDK v3, SDK v2 is distributed as a monolithic package. Add it to your build configuration along with Java 11 compatibility options:
 
-```kotlin title="build.gradle (SDK v2)"
+```kotlin title="build.gradle (SDK v2)" wordWrap
 dependencies {
     // ...
     // Monolithic Voximplant SDK v2 package
@@ -220,7 +220,7 @@ android {
 
 In SDK v2, connection and login are handled through `IClient` instance listeners. Instantiate the client, configure session listeners, and authenticate a user:
 
-```kotlin title="Legacy connect and log in"
+```kotlin title="Legacy connect and log in" wordWrap
 // 1. Create client configuration and instantiate the client
 val clientConfig = ClientConfig()
 val client: IClient = Voximplant.getClientInstance(

@@ -31,9 +31,13 @@ createRealtimeTTSPlayer(text: string, parameters?: RealtimeTTSPlayerParameters):
 
 **Parameters**
 
-<ParamField path="text" type="string" required />
+<ParamField path="text" type="string" required>
+Text to synthesize. Must be from 1 to 2500 characters. An empty string creates the player and does not send a text message
+</ParamField>
 
-<ParamField path="parameters" type="RealtimeTTSPlayerParameters" />
+<ParamField path="parameters" type="RealtimeTTSPlayerParameters">
+Realtime TTS player parameters. configParameters is required
+</ParamField>
 
 ## Types
 

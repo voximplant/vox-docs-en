@@ -31,7 +31,7 @@ To authenticate VoxEngine CI with your Voximplant account, you need a service ac
 3. Create a service account with the `Applications` and `Scenarios` roles and generate an RSA key pair.
 4. Download the generated credentials JSON file.
 
-If you already have a service account key file, you can reuse it. Learn more in API keys and Service accounts.
+If you already have a service account key file, you can reuse it. Learn more in [Authorization](/api-reference/management-api/authorization).
 
 ---
 
@@ -43,7 +43,7 @@ If you already have a service account key file, you can reuse it. Learn more in 
 
 Install the `voxengine-ci` package in your local project:
 
-```bash title="Install VoxEngine CI"
+```bash title="Install VoxEngine CI" wordWrap
 npm install @voximplant/voxengine-ci --save-dev
 ```
 
@@ -51,7 +51,7 @@ npm install @voximplant/voxengine-ci --save-dev
 
 Create a `.env` file in your project root to specify the path to your credentials file and target source directory:
 
-```bash title=".env"
+```bash title=".env" wordWrap
 VOX_CI_CREDENTIALS=/path/to/vox_ci_credentials.json
 VOX_CI_ROOT_PATH=/path/to/voxfiles
 ```
@@ -78,7 +78,7 @@ The `voxengine-ci` package includes pinned, versioned TypeScript declarations in
 
 To enable type checking, add or update `tsconfig.json` in your project root:
 
-```json title="tsconfig.json"
+```json title="tsconfig.json" wordWrap
 {
   "compilerOptions": {
     "lib": ["ES2020"]
@@ -106,7 +106,7 @@ Application definitions reside in `voxfiles/applications/<application_name>.<acc
 
 Each application folder contains an `application.config.json` file:
 
-```json title="application.config.json"
+```json title="application.config.json" wordWrap
 {
   "applicationName": "your-application-name.your-account-name.voximplant.com"
 }
@@ -155,25 +155,25 @@ VoxEngine CI supports both JavaScript and TypeScript scenarios. During build, `.
 
 To upload an application along with its rules and scenarios to the platform:
 
-```bash title="Upload application"
+```bash title="Upload application" wordWrap
 npx voxengine-ci upload --application-name your-application-name
 ```
 
 To deploy only the scenarios associated with a specific rule:
 
-```bash title="Upload specific rule"
+```bash title="Upload specific rule" wordWrap
 npx voxengine-ci upload --application-name your-application-name --rule-name your-rule-name
 ```
 
 You can also target resources by ID instead of name:
 
-```bash title="Upload by ID"
+```bash title="Upload by ID" wordWrap
 npx voxengine-ci upload --application-id 123456 --rule-id 7890
 ```
 
 Use the `--dry-run` flag to validate syntax and compile your scenarios locally without deploying changes to the platform:
 
-```bash title="Dry run compilation"
+```bash title="Dry run compilation" wordWrap
 npx voxengine-ci upload --application-name your-application-name --dry-run
 ```
 
@@ -206,7 +206,7 @@ Automate deployments across your environments using ready-to-use CI/CD configura
 
 Include the official VoxEngine CI template in your `.gitlab-ci.yml` pipeline:
 
-```yaml title=".gitlab-ci.yml"
+```yaml title=".gitlab-ci.yml" wordWrap
 include:
   - remote: "https://github.com/voximplant/voxengine-ci/ci-cd-templates/.gitlab.yml"
 
@@ -230,7 +230,7 @@ Configure `VOX_CI_CREDENTIALS_CONTENT` in your GitLab repository under **Setting
 
 Create a workflow file in your repository at `.github/workflows/deploy.yml`:
 
-```yaml title=".github/workflows/deploy.yml"
+```yaml title=".github/workflows/deploy.yml" wordWrap
 name: Deploy VoxEngine Scenarios
 
 on:
@@ -269,7 +269,7 @@ Define `VOX_CI_CREDENTIALS_CONTENT` under **Settings** → **Secrets and variabl
 
 Add a `Jenkinsfile` to your project repository:
 
-```groovy title="Jenkinsfile"
+```groovy title="Jenkinsfile" wordWrap
 pipeline {
     agent any
     tools { nodejs "nodejsinstallation" }
@@ -297,7 +297,7 @@ pipeline {
 3. In **Build Environment**, check **Use secret text(s) or file(s)**, map the `VOX_CI_CREDENTIALS` variable to your uploaded `vox_ci_credentials.json` secret file, and enable NodeJS in PATH.
 4. In the **Build** step, select **Execute shell** and add:
 
-```bash title="Build step execution"
+```bash title="Build step execution" wordWrap
 npm ci
 npx voxengine-ci upload --application-name my_first_application
 ```

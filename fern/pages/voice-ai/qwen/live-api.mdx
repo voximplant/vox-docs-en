@@ -30,7 +30,7 @@ The client can also insert an item with `sessionItemCreate`, and mute input with
 
 ## Prerequisites
 
-- A Qwen Cloud API key stored in Voximplant [Secrets](/platform/storage/secret-storage) under `QWEN_API_KEY`. This is the same secret as the Voice Agent guides.
+- A Qwen Cloud API key stored in Voximplant [Secrets](/platform/application-storage/secret-storage) under `QWEN_API_KEY`. This is the same secret as the Voice Agent guides.
 - Optional: a Qwen Cloud workspace id, passed as `workspace`.
 - An incoming entrypoint for the caller:
   - [Phone number](/platform/getting-started#buy-a-phone-number)
@@ -41,7 +41,7 @@ The client can also insert an item with `sessionItemCreate`, and mute input with
 
 ## Create the client
 
-```js title="Create a Qwen Cloud Live client"
+```js title="Create a Qwen Cloud Live client" wordWrap
 const liveAPIClient = await QwenCloud.createLiveAPIClient({
   apiKey: VoxEngine.getSecretValue("QWEN_API_KEY"),
   region: "ap-southeast-1",
@@ -52,7 +52,7 @@ const liveAPIClient = await QwenCloud.createLiveAPIClient({
 
 Send `sessionUpdate` before the first audio frame. `model` defaults to `qwen-audio-3.1-live`. The example sets `qwen-audio-4.0-realtime-preview` explicitly. `voice` in the example is `zhixia`.
 
-```js title="Configure a duplex Live session"
+```js title="Configure a duplex Live session" wordWrap
 liveAPIClient.sessionUpdate({
   event_id: "evt_session_update_01",
   session: {
@@ -75,7 +75,7 @@ liveAPIClient.sessionUpdate({
 
 Bridge audio after the session update is applied. Answer the call with `disableDtxForAudio: true`, as in the example, so silence frames stay on the audio path.
 
-```js title="Bridge audio after SessionUpdated"
+```js title="Bridge audio after SessionUpdated" wordWrap
 liveAPIClient.addEventListener(QwenCloud.LiveAPIEvents.SessionUpdated, () => {
   VoxEngine.sendMediaBetween(call, liveAPIClient);
 });
@@ -97,7 +97,7 @@ These methods continue a delegated turn. Parameter objects follow the [Qwen-Audi
 
 ## Close the session
 
-```js title="Close the Live session"
+```js title="Close the Live session" wordWrap
 liveAPIClient.sessionClose();
 liveAPIClient.addEventListener(QwenCloud.LiveAPIEvents.SessionClosed, () => {
   liveAPIClient.close();
@@ -111,6 +111,7 @@ liveAPIClient.addEventListener(QwenCloud.LiveAPIEvents.SessionClosed, () => {
   title="voxeengine-qwen-live.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ## More information

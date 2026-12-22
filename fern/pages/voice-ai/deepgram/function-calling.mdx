@@ -16,7 +16,7 @@ This example answers an incoming Voximplant call, connects it to Deepgram Voice 
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your Deepgram API key in Voximplant [Secrets](/platform/storage/secret-storage) under `DEEPGRAM_API_KEY`.
+- Store your Deepgram API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `DEEPGRAM_API_KEY`.
 
 ## Session setup
 
@@ -31,7 +31,7 @@ For function calling, the key part is `SETTINGS_OPTIONS.agent.think.functions`:
 
 Once the `Deepgram.VoiceAgentClient` is created, bridge audio both ways:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAgentClient);
 ```
 
@@ -41,7 +41,7 @@ In the scenario, `Deepgram.VoiceAgentEvents.FunctionCallRequest` delivers one or
 
 Each call includes an `id`, a `name`, and JSON string `arguments`. Respond via `voiceAgentClient.sendFunctionCallResponse(...)` with a `FunctionCallResponse` message containing the same `id`:
 
-```js title="Handle FunctionCallRequest and respond"
+```js title="Handle FunctionCallRequest and respond" wordWrap
 voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.FunctionCallRequest, (event) => {
   const { functions } = event?.data?.payload || {};
   if (!Array.isArray(functions)) return;
@@ -62,7 +62,7 @@ voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.FunctionCallRequest,
 
 As in the other examples, keep the experience interruption-friendly by clearing buffered audio on `UserStartedSpeaking`:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.UserStartedSpeaking, () => {
   voiceAgentClient.clearMediaBuffer();
 });
@@ -91,4 +91,5 @@ For the complete list of supported events:
   title="voxeengine-deepgram-function-calling.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

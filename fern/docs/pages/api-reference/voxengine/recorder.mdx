@@ -15,9 +15,13 @@ addEventListener(event: RecorderEvents | T, callback: (event: _RecorderEvents[T]
 
 **Parameters**
 
-<ParamField path="event" type="RecorderEvents | T" required />
+<ParamField path="event" type="RecorderEvents | T" required>
+Event class (i.e., `RecorderEvents.Stopped`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _RecorderEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _RecorderEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### id
 
@@ -37,7 +41,9 @@ mute(doMute: boolean): void
 
 **Parameters**
 
-<ParamField path="doMute" type="boolean" required />
+<ParamField path="doMute" type="boolean" required>
+Mute/unmute switch
+</ParamField>
 
 ### removeEventListener
 
@@ -49,9 +55,13 @@ removeEventListener(event: RecorderEvents | T, callback?: (event: _RecorderEvent
 
 **Parameters**
 
-<ParamField path="event" type="RecorderEvents | T" required />
+<ParamField path="event" type="RecorderEvents | T" required>
+Event class (i.e., `RecorderEvents.Stopped`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _RecorderEvents[T]) => any" />
+<ParamField path="callback" type="(event: _RecorderEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### stop
 

@@ -346,3 +346,198 @@
     }, 2000));
   }, { capture: true }); // Handle the permalink before Astro's client-side router.
 })();
+
+(function () {
+  // CSS cannot split Shiki collisions: light keywords share a color with
+  // operators, and dark methods share a color with punctuation. This painter
+  // only classifies existing code-block spans, writes idempotent attributes,
+  // and never observes its own attribute updates.
+  var KEYWORDS = {
+    await: 1, const: 1, let: 1, var: 1, function: 1, return: 1, if: 1, else: 1,
+    for: 1, while: 1, do: 1, switch: 1, case: 1, break: 1, continue: 1, new: 1,
+    class: 1, import: 1, export: 1, from: 1, default: 1, async: 1, try: 1,
+    catch: 1, finally: 1, throw: 1, typeof: 1, instanceof: 1, in: 1, of: 1,
+    true: 1, false: 1, null: 1, undefined: 1, this: 1, void: 1, yield: 1,
+    static: 1, extends: 1, super: 1, debugger: 1, with: 1,
+    def: 1, None: 1, True: 1, False: 1, elif: 1, pass: 1, lambda: 1, as: 1,
+    and: 1, or: 1, not: 1, is: 1, then: 1, fi: 1, done: 1, esac: 1
+  };
+  var painting = false;
+  var scheduled = false;
+  var BLOCK = ".fern-code-block, .fern-endpoint-request-snippet, .fern-endpoint-response-snippet";
+
+  function trim(text) {
+    return String(text || "").replace(/^\s+|\s+$/g, "");
+  }
+
+  function isComment(text) {
+    var t = trim(text);
+    return t.indexOf("//") === 0 || t.indexOf("/*") === 0 || t.indexOf("*/") !== -1 || /^\*\s/.test(t) || /^#(?!\{)/.test(t);
+  }
+
+  function isString(text) {
+    var t = trim(text);
+    return /^['"`]/.test(t) || /['"`]$/.test(t) || t === "`";
+  }
+
+  function identName(text) {
+    var t = trim(text).replace(/^\./, "").replace(/:$/, "");
+    return /^[A-Za-z_$][\w$]*$/.test(t) ? t : "";
+  }
+
+  function neighbor(trimmed, index, step) {
+    for (var i = index + step; i >= 0 && i < trimmed.length; i += step) {
+      if (trimmed[i]) return trimmed[i];
+    }
+    return "";
+  }
+
+  // The original Shiki light color is the reliable signal for tokens that the
+  // text alone cannot identify, such as the middle of a multi-line string.
+  var SHIKI_STRING = "rgb(34, 134, 58)";
+  var SHIKI_COMMENT = "rgb(194, 195, 197)";
+  var SHIKI_JSON_KEY = /rgb\(211, 47, 47\).*--shiki-dark:\s*#F8F8F8/i;
+
+  function shikiStyle(span) {
+    return span.getAttribute("style") || span.getAttribute("data-fern-style") || "";
+  }
+
+  function classify(trimmed, index, style) {
+    var t = trimmed[index];
+    if (!t) return "plain";
+    if (SHIKI_JSON_KEY.test(style)) return "property";
+    if (style.indexOf(SHIKI_COMMENT) !== -1) return "comment";
+    if (style.indexOf(SHIKI_STRING) !== -1) {
+      var follower = neighbor(trimmed, index, 1);
+      return follower.charAt(0) === ":" ? "property" : "string";
+    }
+    if (isComment(t) && !isString(t)) return "comment";
+    if (isString(t)) {
+      var afterString = neighbor(trimmed, index, 1);
+      if (afterString === ":" || afterString.charAt(0) === ":") return "property";
+      return "string";
+    }
+    if (KEYWORDS[t]) return "keyword";
+    if (t === "," || t === "=>") return "muted";
+    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t) || /^0x[0-9a-f]+$/i.test(t)) {
+      return "plain";
+    }
+
+    var name = identName(t);
+    if (!name) return "plain";
+
+    var next = neighbor(trimmed, index, 1);
+    var prev = neighbor(trimmed, index, -1);
+    var called = next.charAt(0) === "(";
+    var afterDot = prev === "." || t.charAt(0) === ".";
+    var keyed = t.charAt(t.length - 1) === ":" || next.charAt(0) === ":";
+    var pascal = /^[A-Z]/.test(name);
+
+    if (called || t.charAt(0) === ".") return "method";
+    if (next === "." || next.charAt(0) === ".") {
+      // Anything accessed with a dot is an object or a class.
+      return "type";
+    }
+    if (pascal && afterDot) return "plain";
+    if (pascal) return "type";
+    if (keyed) return "property";
+    return "plain";
+  }
+
+  function tokenSpans(line) {
+    var candidates = line.querySelectorAll("[data-fern-style], span[style]");
+    var spans = [];
+    for (var i = 0; i < candidates.length; i += 1) {
+      var el = candidates[i];
+      if (el.querySelector && el.querySelector("[data-fern-style], span[style]")) continue;
+      spans.push(el);
+    }
+    return spans;
+  }
+
+  function paintLine(line) {
+    var spans = tokenSpans(line);
+    var count = spans.length;
+    if (!count) return;
+    var trimmed = new Array(count);
+    for (var i = 0; i < count; i += 1) trimmed[i] = trim(spans[i].textContent || "");
+    for (var s = 0; s < count; s += 1) {
+      var span = spans[s];
+      var src = span.textContent || "";
+      if (span.getAttribute("data-vox-src") === src) continue;
+      span.setAttribute("data-vox-token", classify(trimmed, s, shikiStyle(span)));
+      span.setAttribute("data-vox-src", src);
+    }
+  }
+
+  function paintBlock(block) {
+    var lines = block.querySelectorAll(".code-block-line");
+    if (!lines.length) {
+      paintLine(block);
+      return;
+    }
+    for (var l = 0; l < lines.length; l += 1) paintLine(lines[l]);
+  }
+
+  var pending = [];
+
+  function enqueue(block) {
+    if (!block || pending.indexOf(block) !== -1) return;
+    pending.push(block);
+  }
+
+  function collectBlocks(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.matches && node.matches(BLOCK)) enqueue(node);
+    else if (node.closest) enqueue(node.closest(BLOCK));
+    if (!node.querySelectorAll) return;
+    var nested = node.querySelectorAll(BLOCK);
+    for (var i = 0; i < nested.length; i += 1) enqueue(nested[i]);
+  }
+
+  function paintPending() {
+    if (painting) return;
+    painting = true;
+    try {
+      if (!pending.length) {
+        collectBlocks(document.documentElement);
+      }
+      var blocks = pending;
+      pending = [];
+      for (var i = 0; i < blocks.length; i += 1) {
+        if (blocks[i] && blocks[i].isConnected) paintBlock(blocks[i]);
+      }
+    } finally {
+      painting = false;
+    }
+  }
+
+  function schedule(node) {
+    if (node) collectBlocks(node);
+    if (scheduled || painting) return;
+    scheduled = true;
+    requestAnimationFrame(function () {
+      scheduled = false;
+      paintPending();
+    });
+  }
+
+  collectBlocks(document.documentElement);
+  paintPending();
+  document.addEventListener("astro:page-load", function () { schedule(document.documentElement); });
+  document.addEventListener("astro:after-swap", function () { schedule(document.documentElement); });
+
+  var observer = new MutationObserver(function (records) {
+    if (painting) return;
+    var found = false;
+    for (var i = 0; i < records.length; i += 1) {
+      var added = records[i].addedNodes;
+      for (var j = 0; j < added.length; j += 1) {
+        collectBlocks(added[j]);
+        found = true;
+      }
+    }
+    if (found && pending.length) schedule();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();

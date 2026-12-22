@@ -16,8 +16,8 @@ This example answers an incoming Voximplant call, connects it to ElevenLabs Agen
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your ElevenLabs API key in Voximplant [Secrets](/platform/storage/secret-storage) under `ELEVENLABS_API_KEY`.
-- Store your ElevenLabs Agent ID in Voximplant [Secrets](/platform/storage/secret-storage) under `ELEVENLABS_AGENT_ID`.
+- Store your ElevenLabs API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `ELEVENLABS_API_KEY`.
+- Store your ElevenLabs Agent ID in Voximplant [Secrets](/platform/application-storage/secret-storage) under `ELEVENLABS_AGENT_ID`.
 - Optional: set `ELEVENLABS_BASE_URL` in the example if your ElevenLabs account should use a custom Agents endpoint - i.e.: `"https://api.eu.residency.elevenlabs.io"`
 - Configure a client tool in your ElevenLabs Agent named `get_weather` that expects a `location` parameter.
 
@@ -25,7 +25,7 @@ This example answers an incoming Voximplant call, connects it to ElevenLabs Agen
 
 ElevenLabs Agents send tool requests via `ElevenLabs.AgentsEvents.ClientToolCall`. The example extracts the tool name and parameters, runs a stub implementation, and sends the result back via `clientToolResult`:
 
-```js title="Tool handling"
+```js title="Tool handling" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.ClientToolCall, (event) => {
   const payload = event?.data?.payload || event?.data || {};
   const toolName = payload.tool_name || payload.toolName || payload.name;
@@ -45,7 +45,7 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.ClientToolCall, (event) =>
 
 ## Barge-in
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   agentsClient.clearMediaBuffer();
 });
@@ -62,4 +62,5 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   title="voxeengine-elevenlabs-tool-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

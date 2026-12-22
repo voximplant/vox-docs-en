@@ -11,9 +11,13 @@ new DialogflowInstance(id: string, parameters: Object)
 
 **Parameters**
 
-<ParamField path="id" type="string" required />
+<ParamField path="id" type="string" required>
+Dialogflow instance id
+</ParamField>
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Dialogflow parameters
+</ParamField>
 
 ```ts
 new DialogflowInstance(id: string, parameters: Object)
@@ -21,9 +25,13 @@ new DialogflowInstance(id: string, parameters: Object)
 
 **Parameters**
 
-<ParamField path="id" type="string" required />
+<ParamField path="id" type="string" required>
+Dialogflow instance id
+</ParamField>
 
-<ParamField path="parameters" type="Object" required />
+<ParamField path="parameters" type="Object" required>
+Dialogflow parameters
+</ParamField>
 
 ## Methods
 
@@ -37,9 +45,13 @@ addEventListener(event: AI.Events | T, callback: (event: AI._Events[T]) => any):
 
 **Parameters**
 
-<ParamField path="event" type="AI.Events | T" required />
+<ParamField path="event" type="AI.Events | T" required>
+A member of [AI.Events](/api-reference/voxengine/ai/events) to handle, e.g. `DialogflowResponse`.
+</ParamField>
 
-<ParamField path="callback" type="(event: AI._Events[T]) => any" required />
+<ParamField path="callback" type="(event: AI._Events[T]) => any" required>
+Handler function. A single parameter is passed: object with event information
+</ParamField>
 
 ### addMarker
 
@@ -51,7 +63,9 @@ addMarker(offset: number): void
 
 **Parameters**
 
-<ParamField path="offset" type="number" required />
+<ParamField path="offset" type="number" required>
+Positive/negative offset in milliseconds from the start/end of media
+</ParamField>
 
 ### id
 
@@ -71,9 +85,13 @@ removeEventListener(event: AI.Events | T, callback?: (event: AI._Events[T]) => a
 
 **Parameters**
 
-<ParamField path="event" type="AI.Events | T" required />
+<ParamField path="event" type="AI.Events | T" required>
+A member of [AI.Events](/api-reference/voxengine/ai/events) to handle, e.g. `DialogflowResponse`.
+</ParamField>
 
-<ParamField path="callback" type="(event: AI._Events[T]) => any" />
+<ParamField path="callback" type="(event: AI._Events[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### sendMediaTo
 
@@ -85,9 +103,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional. WebSocket interaction only parameters
+</ParamField>
 
 ### sendQuery
 
@@ -99,7 +121,9 @@ sendQuery(dialogflowQuery: DialogflowQueryInput): void
 
 **Parameters**
 
-<ParamField path="dialogflowQuery" type="DialogflowQueryInput" required />
+<ParamField path="dialogflowQuery" type="DialogflowQueryInput" required>
+Text string (up to **256 characters**) or an event object
+</ParamField>
 
 ### setOutputAudioConfig
 
@@ -111,7 +135,9 @@ setOutputAudioConfig(outputAudioConfig: DialogflowOutputAudioConfig): void
 
 **Parameters**
 
-<ParamField path="outputAudioConfig" type="DialogflowOutputAudioConfig" required />
+<ParamField path="outputAudioConfig" type="DialogflowOutputAudioConfig" required>
+Config of the audio output
+</ParamField>
 
 ### setPhraseHints
 
@@ -123,7 +149,9 @@ setPhraseHints(phraseHints: { [id: string]: string }): void
 
 **Parameters**
 
-<ParamField path="phraseHints" type="{ [id: string]: string }" required />
+<ParamField path="phraseHints" type="{ [id: string]: string }" required>
+The collection of phrase hints to boost the speech recognition accuracy
+</ParamField>
 
 ### setQueryParameters
 
@@ -135,7 +163,9 @@ setQueryParameters(queryParameters: DialogflowQueryParameters): void
 
 **Parameters**
 
-<ParamField path="queryParameters" type="DialogflowQueryParameters" required />
+<ParamField path="queryParameters" type="DialogflowQueryParameters" required>
+Query parameters
+</ParamField>
 
 ### stop
 

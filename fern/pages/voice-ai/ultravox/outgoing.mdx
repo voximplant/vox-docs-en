@@ -14,7 +14,7 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and bridg
 - Have a PSTN `destination` number you can dial (E.164 format), for example your mobile number.
 - Configure a valid outgoing `callerId` (for example, a rented Voximplant number or a verified caller ID); see [phone numbers](/platform/getting-started#buy-a-phone-number).
 - Pass `destination` and `callerId` as routing rule custom data (this example reads them from `VoxEngine.customData()`): `{"destination":"+15551234567","callerId":"+15557654321"}`.
-- Store your Ultravox API key in Voximplant [Secrets](/platform/storage/secret-storage) under `ULTRAVOX_API_KEY`.
+- Store your Ultravox API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `ULTRAVOX_API_KEY`.
 - Configure tools (function calling): https://docs.ultravox.ai/tools/overview
 
 <Info title="About outgoing caller ID">
@@ -30,7 +30,7 @@ For quick testing, you can start this outgoing scenario from the Voximplant Cont
 3. Click **Run**.
 4. Provide **Custom data** (max 200 bytes) with `destination` and `callerId`:
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -42,7 +42,7 @@ Place outgoing calls with `VoxEngine.callPSTN(number, callerid, parameters?)`.
 
 In the full example, see `VoxEngine.customData()`, the `destination` / `callerId` parse, and the `AppEvents.Started` handler:
 
-```js title="Place the call"
+```js title="Place the call" wordWrap
 call = VoxEngine.callPSTN(destination, callerId);
 call.addEventListener(CallEvents.Connected, async () => {
   // ...
@@ -75,7 +75,7 @@ Relevant guides:
 
 For an outgoing call, create the Ultravox client and bridge audio **after the callee answers** (so the agent does not speak into ringback):
 
-```js title="Create the client and bridge audio"
+```js title="Create the client and bridge audio" wordWrap
 voiceAIClient = await Ultravox.createWebSocketAPIClient({ ... });
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
@@ -84,7 +84,7 @@ VoxEngine.sendMediaBetween(call, voiceAIClient);
 
 Clear the output buffer when the caller starts talking to keep the conversation interruption‑friendly:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(Ultravox.WebSocketAPIEvents.Transcript, (event) => {
   const { role } = event?.data?.payload || {};
   if (role === "user") voiceAIClient.clearMediaBuffer();
@@ -98,4 +98,5 @@ voiceAIClient.addEventListener(Ultravox.WebSocketAPIEvents.Transcript, (event) =
   title="voxeengine-ultravox-place-outbound-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

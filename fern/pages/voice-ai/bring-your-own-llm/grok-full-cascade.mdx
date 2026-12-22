@@ -23,7 +23,7 @@ Jump to the [Full VoxEngine scenario](#full-voxengine-scenario).
 ## Prerequisites
 
 - Create a [VoxEngine scenario](/platform/getting-started#create-a-scenario) and route an incoming call to it through an application's [routing rule](/platform/getting-started#create-a-routing-rule).
-- Store an xAI API key with Responses API access in Voximplant [Secrets](/platform/storage/secret-storage) as `XAI_API_KEY`. This key is required for the LLM; the scenario also uses it for TTS.
+- Store an xAI API key with Responses API access in Voximplant [Secrets](/platform/application-storage/secret-storage) as `XAI_API_KEY`. This key is required for the LLM; the scenario also uses it for TTS.
 - The example imports `Modules.Agentic` and creates VoiceDSP directly; no preceding helper scenario is required.
 
 ## How it works
@@ -64,6 +64,7 @@ The first accepted text delta signals `signalAssistantTurnStarted()` as text is 
   title="voxeengine-grok-full-cascade.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ## More info

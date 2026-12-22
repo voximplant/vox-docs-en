@@ -17,7 +17,7 @@ This example answers an incoming call, connects it to Cartesia Line Agents, and 
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
 - Deploy a Cartesia Line Agent script that sends HTTP callbacks to VoxEngine for tool actions (see the [Cartesia agent example](#cartesia-agent-example-python)).
-- Store your [Cartesia API key](https://play.cartesia.ai/keys) in Voximplant [Secrets](/platform/storage/secret-storage) under `CARTESIA_API_KEY`
+- Store your [Cartesia API key](https://play.cartesia.ai/keys) in Voximplant [Secrets](/platform/application-storage/secret-storage) under `CARTESIA_API_KEY`
 - Store your [Cartesia Agent ID](https://play.cartesia.ai/agents) in Voximplant `ApplicationStorage` under `CARTESIA_AGENT_ID` (the agent ID is not sensitive, so it can live in key-value storage)
 - Ensure your scenario can place outgoing PSTN calls with a verified caller ID (used by transfer) - see [How can I enable Caller ID for outgoing calls](https://voximplant.com/help/faq/how-can-i-enable-caller-id-for-outbound-calls)
 - Store a valid outgoing caller ID in Voximplant `ApplicationStorage` under `PSTN_CALLER_ID` for transfer PSTN dialing
@@ -78,7 +78,7 @@ Minimal response payload:
 ### Passing the control URL and metadata to Cartesia
 Pass the control URL and related call metadata to Cartesia when you start the session.
 
-```js title="Session control URL + start metadata"
+```js title="Session control URL + start metadata" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, (appEvent) => {
   sessionControlUrl = appEvent.accessSecureURL;
 });
@@ -93,7 +93,7 @@ voiceAIClient.start({
 ```
 ### Handling control actions in `AppEvents.HttpRequest`
 
-```js title="HTTP control handler"
+```js title="HTTP control handler" wordWrap
 VoxEngine.addEventListener(AppEvents.HttpRequest, (appEvent) => {
   const cmd = JSON.parse(appEvent.content);
   if (cmd.action === "end_call") {
@@ -136,6 +136,7 @@ The full Cartesia Line Python agent example used with this callback pattern:
   title="cartesia-line-tools-agent.py"
   language="python"
   maxLines={0}
+  wordWrap
 />
 
 This Python sample expects `metadata.vox_session_control_url` and uses it to call back into VoxEngine.
@@ -158,4 +159,5 @@ This Python sample expects `metadata.vox_session_control_url` and uses it to cal
   title="voxeengine-cartesia-tools.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

@@ -137,7 +137,7 @@ for (const [legacyID, swiftID] of legacyAliases) {
 }
 symbols.push({ id: 'references.ios_v3', url: '/api-reference/iossdk/overview', aliases: ['/docs/references/ios_v3', '/api-reference/iossdk'] });
 const guideSymbols = ['ios', 'android', 'web'].map(platform => ({ id: `guide:${platform}`, url: `/sdk/${platform === 'ios' ? 'i-os-and-mac-os' : platform}/getting-started`, aliases: [`/docs/getting-started/platform/${platform}`] }));
-guideSymbols.push(...['android-migration-guide', 'web-sdk-migration-guide'].map(name => ({ id: `guide:${name}`, url: `/platform/sdks/${name}`, aliases: [`/docs/guides/sdk/${name}`] })));
+guideSymbols.push(...['android-migration-guide', 'web-sdk-migration-guide'].map(name => ({ id: `guide:${name}`, url: `/sdk/migration-and-authorization/${name}`, aliases: [`/docs/guides/sdk/${name}`] })));
 guideSymbols.push(
   { id: 'guide:ios:connect', url: '/sdk/i-os-and-mac-os/getting-started#connect-and-log-in', aliases: ['/docs/getting-started/platform/ios#connect-to-the-voximplant-cloud-and-log-in'] },
   { id: 'guide:authorization-onetimekey', url: '/api-reference/management-api/authorization', aliases: ['/docs/guides/sdk/authorization-onetimekey'] },

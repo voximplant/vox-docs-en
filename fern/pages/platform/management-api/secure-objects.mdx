@@ -15,11 +15,7 @@ You can do the same using the [AddApplication](/api-reference/management-api/ref
 
 Recordings support the [Range HTTP request header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Range). It indicates the part of a document that the server should return. Use it for large recordings, so you do not have to wait for the whole video to load, but instead can load it in parts.
 
-Secure objects (recordings and logs) require authorization. You can authorize with:
-1. [A service account](/api-reference/management-api/authorization)
-2. An API key (deprecated)
-
-The first option is preferable. A service account is a way to grant access to the Voximplant Management API on behalf of your main account. Here is how you can access secure objects:
+Secure objects (recordings and logs) require authorization. Authorize with [a service account](/api-reference/management-api/authorization). A service account is a way to grant access to the Voximplant Management API on behalf of your main account. Here is how you can access secure objects:
 1. Create [a new service account](https://manage.voximplant.com/settings/service_accounts) and generate a JSON with credentials in the control panel (Add → Generate a key).
 
 <Warning title="Note">
@@ -34,13 +30,13 @@ The first option is preferable. A service account is a way to grant access to th
 
 When you generate the token, make a simple curl request to obtain your recording:
 
-```bash
+```bash wordWrap
 curl -H "`bash token.sh`" "link_to_your_recording_or_log"
 ```
 
 You can save the recording or log to a file by adding `-o file_name.file_format` to your request:
 
-```bash
+```bash wordWrap
 curl -H "`bash token.sh`" "link_to_your_recording" -o my_recording.mp3
 ```
 
@@ -48,7 +44,7 @@ curl -H "`bash token.sh`" "link_to_your_recording" -o my_recording.mp3
 
 Some API SDKs have special functions for adding auth data to requests to download recordings, like `VoximplantAPI.build_auth_header` in Python. Here is how one can use it to obtain a secure object:
 
-```python title="Get a secure recording/log"
+```python title="Get a secure recording/log" wordWrap
 import requests
 from voximplant.apiclient import VoximplantAPI
 
@@ -61,7 +57,7 @@ print(response)
 
 To save a recording, you can add this code to your Python script:
 
-```python
+```python wordWrap
 with open("my_recording.mp3", "wb") as f:
     f.write(response.content)
 ```

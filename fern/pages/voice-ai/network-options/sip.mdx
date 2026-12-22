@@ -162,11 +162,11 @@ Use `VoxEngine.callSIP()` for outgoing SIP dialing.
   </Step>
 </Steps>
 
-```js title="Outgoing SIP via URI"
+```js title="Outgoing SIP via URI" wordWrap
 const call = VoxEngine.callSIP("sip:1001@pbx.example.com", "+15557654321");
 ```
 
-```js title="Outgoing SIP via registration (regId)"
+```js title="Outgoing SIP via registration (regId)" wordWrap
 const regId = 1234567; // from SIP Registrations list or HTTP API response
 const destination = "1001"; // usually extension/username in your SIP system
 const call = VoxEngine.callSIP(`sip:${destination}`, "+15557654321", { regId });
@@ -174,7 +174,7 @@ const call = VoxEngine.callSIP(`sip:${destination}`, "+15557654321", { regId });
 
 For programmable outgoing launching, start the routing rule from the GUI or call `startScenarios` and pass custom data (for example destination/caller ID) to the scenario.
 
-```json title="Example script_custom_data"
+```json title="Example script_custom_data" wordWrap
 {"callerid":"+15557654321","number":"1001"}
 ```
 

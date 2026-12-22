@@ -47,7 +47,7 @@ createTurnDetector(parameters: TurnDetectorParameters): Promise<Pipecat.TurnDete
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>TurnDetector<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>TurnDetector<wbr />Parameters</code> | ✓ | The [Pipecat.TurnDetector](/api-reference/voxengine/pipecat#turndetector) parameters |
 
 **Returns**
 
@@ -72,8 +72,8 @@ addEventListener(event: Pipecat.TurnEvents | string, callback: (event: object) =
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Pipecat.<wbr />TurnEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>Pipecat.<wbr />TurnEvents \| string</code> | ✓ | Event class (i.e., `Pipecat.TurnEvents.Result`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -151,8 +151,8 @@ removeEventListener(event: Pipecat.TurnEvents | string, callback?: (event: objec
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>Pipecat.<wbr />TurnEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>Pipecat.<wbr />TurnEvents \| string</code> | ✓ | Event class (i.e., `Pipecat.TurnEvents.Result`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 

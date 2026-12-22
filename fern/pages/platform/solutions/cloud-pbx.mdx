@@ -46,7 +46,7 @@ This scenario evaluates whether a call arrives during operating hours:
 * **During business hours**: Plays a greeting and prompts the caller to dial an extension number or wait to be routed to all available extensions.
 * **Outside business hours**: Plays an after-hours prompt and directs the caller to leave a voicemail.
 
-```javascript title="Incoming PBX scenario"
+```javascript title="Incoming PBX scenario" wordWrap
 // String used to store DTMF input
 let input = '';
 // used to store Caller ID
@@ -213,7 +213,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {
 
 This scenario routes calls placed between internal PBX extensions and starts recording the session once connected:
 
-```javascript title="Internal extension call scenario"
+```javascript title="Internal extension call scenario" wordWrap
 VoxEngine.forwardCallToUser(function (call, call2) {
   call.record({ hd_audio: false });
 });
@@ -227,7 +227,7 @@ This scenario handles outgoing calls placed from an internal PBX user to an exte
 To place outgoing calls to external phone numbers, you must specify a verified Caller ID. Use a phone number rented from Voximplant or an external number verified in your account. Refer to [How to call a phone number](/platform/telephony/calls) for details.
 </Warning>
 
-```javascript title="Outgoing PSTN call scenario"
+```javascript title="Outgoing PSTN call scenario" wordWrap
 const officeNumber = 'your-callerid-or-some-office-number';
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, function (e) {

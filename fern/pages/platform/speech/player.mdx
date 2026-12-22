@@ -20,7 +20,7 @@ To play audio during an incoming call, first answer a call. You can also broadca
 
 After creating a TTS or URL player instance, stream its audio to the call using sendMediaTo:
 
-```javascript title="Player usage sample"
+```javascript title="Player usage sample" wordWrap
 let call;
 let player;
 
@@ -81,7 +81,7 @@ Using standalone TTS players or URL players is sufficient when playing one or tw
 
 However, if you want to play multiple tracks sequentially — such as a text-to-speech greeting followed by a pre-recorded audio file — you must manually chain player events, listening for `PlaybackFinished` before creating and starting the next player:
 
-```javascript title="Chaining multiple players manually"
+```javascript title="Chaining multiple players manually" wordWrap
 // Create first player
 const firstPlayer = VoxEngine.createTTSPlayer('Hello from the first player!');
 
@@ -101,7 +101,7 @@ firstPlayer.addEventListener(PlayerEvents.PlaybackFinished, () => {
 
 When you need to play several tracks in sequence, managing nested event handlers becomes cumbersome. The [SequencePlayer](/api-reference/voxengine/sequence-player) solves this by accepting an array of "segments" (audio URLs or TTS strings with individual voice settings) and automatically handling sequential playback and event transitions:
 
-```javascript title="Sequence player approach"
+```javascript title="Sequence player approach" wordWrap
 // define all the SequencePlayer segments
 const firstSegment = {
   text: 'Hello from the first player!'

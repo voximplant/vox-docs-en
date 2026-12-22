@@ -22,6 +22,7 @@ In your scenario, answer the incoming call leg and bridge it to the destination 
   title="VoxEngine: Voice call routing scenario"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ### Video scenario
@@ -32,6 +33,7 @@ For video calls, enable video support on the call legs in your scenario:
   title="VoxEngine: Enable video support"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 To establish direct peer-to-peer connections between two Voximplant users without routing media through cloud servers, use `VoxEngine.callUserDirect()`:
@@ -41,6 +43,7 @@ To establish direct peer-to-peer connections between two Voximplant users withou
   title="VoxEngine: Peer-to-peer video scenario"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ---
@@ -53,7 +56,7 @@ To make an outgoing call, instantiate `VICallSettings`, configure video flags, a
 
 For voice-only calls, disable video flags:
 
-```dart title="Place an outgoing voice call"
+```dart title="Place an outgoing voice call" wordWrap
 import 'package:flutter_voximplant/flutter_voximplant.dart';
 
 Future<void> makeVoiceCall(VIClient client, String destination) async {
@@ -84,7 +87,7 @@ To place a video call:
 2. Manage stream rendering using `VIVideoViewController`.
 3. Display video streams using the native `VIVideoView` widget:
 
-```dart title="Place an outgoing video call and render streams"
+```dart title="Place an outgoing video call and render streams" wordWrap
 import 'package:flutter/material.dart';
 import 'package:flutter_voximplant/flutter_voximplant.dart';
 
@@ -171,7 +174,7 @@ Handle incoming calls by listening to `onIncomingCall` on your `VIClient` instan
 
 ### 1. Answer or decline a voice call
 
-```dart title="Handle incoming voice call"
+```dart title="Handle incoming voice call" wordWrap
 widget.client.onIncomingCall = (client, call, video, headers) async {
   // To answer:
   final callSettings = VICallSettings();
@@ -187,7 +190,7 @@ widget.client.onIncomingCall = (client, call, video, headers) async {
 
 To answer an incoming call with video, pass enabled video flags to `call.answer()` and bind video stream controllers:
 
-```dart title="Handle incoming video call"
+```dart title="Handle incoming video call" wordWrap
 widget.client.onIncomingCall = (client, call, video, headers) async {
   call.onLocalVideoStreamAdded = (call, videoStream) {
     _localVideoController.streamId = videoStream.streamId;

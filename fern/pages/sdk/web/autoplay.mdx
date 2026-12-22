@@ -25,7 +25,7 @@ Sites with high MEI scores are granted automatic video and audio playback privil
 
 If the browser blocks automated media playback, the SDK emits the PlaybackError event. Handle this event by revealing an interactive UI button that calls `play()` on the target media element:
 
-```javascript title="Handle PlaybackError with a manual play button"
+```javascript title="Handle PlaybackError with a manual play button" wordWrap
 const sdk = VoxImplant.getInstance();
 
 sdk.on(VoxImplant.Events.PlaybackError, (event) => {
@@ -55,7 +55,7 @@ Browsers typically request camera and microphone permissions together in a singl
 
 To monitor how users respond to permission prompts, subscribe to the MicAccessResult event. The event payload returns `true` when access is granted and `false` when denied:
 
-```javascript title="Handle MicAccessResult event"
+```javascript title="Handle MicAccessResult event" wordWrap
 const sdk = VoxImplant.getInstance();
 
 sdk.on(VoxImplant.Events.MicAccessResult, (event) => {

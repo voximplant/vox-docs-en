@@ -37,9 +37,13 @@ addEventListener(event: CCAI.Events.Agent | T, callback: (event: CCAI.Events._Ag
 
 **Parameters**
 
-<ParamField path="event" type="CCAI.Events.Agent | T" required />
+<ParamField path="event" type="CCAI.Events.Agent | T" required>
+Event class (i.e., `CCAI.Events.Agent.Started`)
+</ParamField>
 
-<ParamField path="callback" type="(event: CCAI.Events._AgentEvents[T]) => any" required />
+<ParamField path="callback" type="(event: CCAI.Events._AgentEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### destroy
 
@@ -59,7 +63,9 @@ getConversationProfile(request: Object): Promise<GetConversationProfileResult>
 
 **Parameters**
 
-<ParamField path="request" type="Object" required />
+<ParamField path="request" type="Object" required>
+Dialogflow get conversation profile [request data](https://cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2beta1#getconversationprofilerequest)
+</ParamField>
 
 ### getProfilesList
 
@@ -87,9 +93,13 @@ removeEventListener(event: CCAI.Events.Agent | T, callback?: (event: CCAI.Events
 
 **Parameters**
 
-<ParamField path="event" type="CCAI.Events.Agent | T" required />
+<ParamField path="event" type="CCAI.Events.Agent | T" required>
+Event class (i.e., `CCAI.Events.Agent.Started`)
+</ParamField>
 
-<ParamField path="callback" type="(event: CCAI.Events._AgentEvents[T]) => any" />
+<ParamField path="callback" type="(event: CCAI.Events._AgentEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### updateConversationProfile
 
@@ -101,4 +111,6 @@ updateConversationProfile(request: Object): Promise<UpdateConversationProfileRes
 
 **Parameters**
 
-<ParamField path="request" type="Object" required />
+<ParamField path="request" type="Object" required>
+Dialogflow update conversation profile [request data](https://cloud.google.com/dialogflow/es/docs/reference/rpc/google.cloud.dialogflow.v2beta1#updateconversationprofilerequest)
+</ParamField>

@@ -16,7 +16,9 @@ base64_decode(data: string): number[]
 
 **Parameters**
 
-<ParamField path="data" type="string" required />
+<ParamField path="data" type="string" required>
+Data to decode
+</ParamField>
 
 <a id="base64encode" />
 ### <Icon icon="fa-duotone fa-function" /> base64_encode
@@ -29,7 +31,9 @@ base64_encode(data: string | number[]): string
 
 **Parameters**
 
-<ParamField path="data" type="string | number[]" required />
+<ParamField path="data" type="string | number[]" required>
+String or array of integers from 0 to 255 to encode
+</ParamField>
 
 <a id="bytes2hex" />
 ### <Icon icon="fa-duotone fa-function" /> bytes2hex
@@ -42,9 +46,13 @@ bytes2hex(data: number[], toUpperCase: boolean): string
 
 **Parameters**
 
-<ParamField path="data" type="number[]" required />
+<ParamField path="data" type="number[]" required>
+Array of numbers to convert into a string
+</ParamField>
 
-<ParamField path="toUpperCase" type="boolean" required />
+<ParamField path="toUpperCase" type="boolean" required>
+Whether the resulting string has uppercase 'A-F' chars. Default is **false**
+</ParamField>
 
 <a id="bytes2str" />
 ### <Icon icon="fa-duotone fa-function" /> bytes2str
@@ -57,9 +65,13 @@ bytes2str(data: number[], encoding: string): string
 
 **Parameters**
 
-<ParamField path="data" type="number[]" required />
+<ParamField path="data" type="number[]" required>
+Array of integers from 0 to 255 to create a string from
+</ParamField>
 
-<ParamField path="encoding" type="string" required />
+<ParamField path="encoding" type="string" required>
+Encoding to use for string creation, the default value is **utf-8**
+</ParamField>
 
 <a id="clearinterval" />
 ### <Icon icon="fa-duotone fa-function" /> clearInterval
@@ -72,7 +84,9 @@ clearInterval(intervalID: number): void
 
 **Parameters**
 
-<ParamField path="intervalID" type="number" required />
+<ParamField path="intervalID" type="number" required>
+The identifier of the repeated action you want to cancel. This ID is returned by the corresponding call
+</ParamField>
 
 <a id="cleartimeout" />
 ### <Icon icon="fa-duotone fa-function" /> clearTimeout
@@ -85,7 +99,9 @@ clearTimeout(timeoutID: number): void
 
 **Parameters**
 
-<ParamField path="timeoutID" type="number" required />
+<ParamField path="timeoutID" type="number" required>
+The identifier of the timeout you want to cancel. This ID is returned by the corresponding call
+</ParamField>
 
 <a id="getlocaltime" />
 ### <Icon icon="fa-duotone fa-function" /> getLocalTime
@@ -98,9 +114,13 @@ getLocalTime(timezone: string, date: Date): Date
 
 **Parameters**
 
-<ParamField path="timezone" type="string" required />
+<ParamField path="timezone" type="string" required>
+Local timezone in the AREA/LOCATION format of the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+</ParamField>
 
-<ParamField path="date" type="Date" required />
+<ParamField path="date" type="Date" required>
+Instance of the `Date` object
+</ParamField>
 
 <a id="hex2bytes" />
 ### <Icon icon="fa-duotone fa-function" /> hex2bytes
@@ -113,7 +133,9 @@ hex2bytes(data: string): number[]
 
 **Parameters**
 
-<ParamField path="data" type="string" required />
+<ParamField path="data" type="string" required>
+Hex string like "cafec0de"
+</ParamField>
 
 <a id="levenshteindistance" />
 ### <Icon icon="fa-duotone fa-function" /> levenshtein_distance
@@ -126,9 +148,13 @@ levenshtein_distance(str1: string, str2: string): number
 
 **Parameters**
 
-<ParamField path="str1" type="string" required />
+<ParamField path="str1" type="string" required>
+First string
+</ParamField>
 
-<ParamField path="str2" type="string" required />
+<ParamField path="str2" type="string" required>
+Second string
+</ParamField>
 
 <a id="require" />
 ### <Icon icon="fa-duotone fa-function" /> require
@@ -152,9 +178,13 @@ setInterval(callback: () => any, timeout?: number): number
 
 **Parameters**
 
-<ParamField path="callback" type="() => any" required />
+<ParamField path="callback" type="() => any" required>
+A function to be executed every specified milliseconds. The function should not have any parameters, and no return value is expected
+</ParamField>
 
-<ParamField path="timeout" type="number" />
+<ParamField path="timeout" type="number">
+The time, in milliseconds (thousandths of a second), the timer specifies the delay between executions of the specified function or code. If this parameter is less than 100, a value of 100 is used. Note that the actual delay might be longer
+</ParamField>
 
 <a id="settimeout" />
 ### <Icon icon="fa-duotone fa-function" /> setTimeout
@@ -167,9 +197,13 @@ setTimeout(callback: () => any, timeout?: number): number
 
 **Parameters**
 
-<ParamField path="callback" type="() => any" required />
+<ParamField path="callback" type="() => any" required>
+A function to be executed after the timer expires
+</ParamField>
 
-<ParamField path="timeout" type="number" />
+<ParamField path="timeout" type="number">
+The time, in milliseconds (thousandths of a second), the timer should wait before the specified function or code is executed. If this parameter is omitted, a value of 0 is used, meaning execute "immediately", or more accurately, as soon as possible. Note that in either case, the actual delay may be longer than intended
+</ParamField>
 
 <a id="str2bytes" />
 ### <Icon icon="fa-duotone fa-function" /> str2bytes
@@ -182,9 +216,13 @@ str2bytes(data: string, encoding: string): number[]
 
 **Parameters**
 
-<ParamField path="data" type="string" required />
+<ParamField path="data" type="string" required>
+String to parse
+</ParamField>
 
-<ParamField path="encoding" type="string" required />
+<ParamField path="encoding" type="string" required>
+String encoding, the default value is **utf-8**
+</ParamField>
 
 <a id="trace" />
 ### <Icon icon="fa-duotone fa-function" /> trace

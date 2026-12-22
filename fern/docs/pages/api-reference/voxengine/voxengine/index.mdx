@@ -14,9 +14,13 @@ addEventListener(event: AppEvents | T, callback: (event: _AppEvents[T]) => any):
 
 **Parameters**
 
-<ParamField path="event" type="AppEvents | T" required />
+<ParamField path="event" type="AppEvents | T" required>
+Event class (i.e., `AppEvents.Started`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _AppEvents[T]) => any" required />
+<ParamField path="callback" type="(event: _AppEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### allowWebSocketConnections
 
@@ -37,15 +41,25 @@ callConference(conferenceId: string, callerid: string, displayName: string, head
 
 **Parameters**
 
-<ParamField path="conferenceId" type="string" required />
+<ParamField path="conferenceId" type="string" required>
+ID of the conference. The parameter has to be the same as the pattern in the rule so the method triggers appropriate rule with conference logic
+</ParamField>
 
-<ParamField path="callerid" type="string" required />
+<ParamField path="callerid" type="string" required>
+CallerID of the caller that is displayed to the user. Spaces usage is not allowed. Normally it is some phone number that can be used for callback. IMPORTANT: you cannot use test numbers rented from Voximplant as CallerID, use only real numbers
+</ParamField>
 
-<ParamField path="displayName" type="string" required />
+<ParamField path="displayName" type="string" required>
+Name of the caller that is displayed to the user. Normally it is a human-readable version of CallerID, e.g. a person's name
+</ParamField>
 
-<ParamField path="headers" type="{ [header: string]: string }" />
+<ParamField path="headers" type="{ [header: string]: string }">
+Optional. SIP headers to be passed with a call to conference. Custom header names have to begin with the 'X-' prefix. The "X-" headers can be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: \{'X-header':'value'\}
+</ParamField>
 
-<ParamField path="scheme" type="Scheme" />
+<ParamField path="scheme" type="Scheme">
+Optional. Internal information about codecs. Pass the value received from a call event as-is. Do not inspect or modify the object. Reconstructing or mutating the payload can break codec negotiation.
+</ParamField>
 
 ### callPSTN
 
@@ -58,11 +72,20 @@ callPSTN(number: string, callerid: string, parameters?: CallPSTNParameters): Cal
 
 **Parameters**
 
-<ParamField path="number" type="string" required />
+<ParamField path="number" type="string" required>
+phone number to start a call to in the international format (E.164)
+</ParamField>
 
-<ParamField path="callerid" type="string" required />
+<ParamField path="callerid" type="string" required>
+CallerID of the caller that is displayed to the user. Spaces usage is not allowed. A valid phone number that can be used to call back is required. Following phone numbers can be used:
+* A real phone number that is [rented](https://manage.voximplant.com/numbers/my_numbers) from Voximplant. **IMPORTANT**: test numbers cannot be used.
+* Any phone number that is [verified](https://manage.voximplant.com/settings/caller_ids) via an automated call from Voximplant and confirmation code.
+* A phone number from an incoming call to the rented number. It can be retrieved as [Caller ID](/api-reference/voxengine/call#callerid).
+</ParamField>
 
-<ParamField path="parameters" type="CallPSTNParameters" />
+<ParamField path="parameters" type="CallPSTNParameters">
+Optional. Call parameters
+</ParamField>
 
 ### callSIP
 
@@ -74,9 +97,13 @@ callSIP(to: string, parameters?: CallSIPParameters): Call
 
 **Parameters**
 
-<ParamField path="to" type="string" required />
+<ParamField path="to" type="string" required>
+SIP URI to make a call to. Example of an external call: **sip:alice@example.org**. Examples with TLS usage: **sips:alice@example.org:5061** ; **alice@example.org:5061;transport=tls**. The format for calls to another user of the same Voximplant application: user-of-the-application@application.account.voximplant.com
+</ParamField>
 
-<ParamField path="parameters" type="CallSIPParameters" />
+<ParamField path="parameters" type="CallSIPParameters">
+Call parameters. Note that if this parameter is not an object, it is treated as "callerid". Further parameters are treated as "displayName", "password", "authUser", "extraHeaders", "video", "outProxy" respectively
+</ParamField>
 
 ### callUser
 
@@ -89,7 +116,9 @@ callUser(parameters: CallUserParameters): Call
 
 **Parameters**
 
-<ParamField path="parameters" type="CallUserParameters" required />
+<ParamField path="parameters" type="CallUserParameters" required>
+Call parameters
+</ParamField>
 
 ### callUserDirect
 
@@ -105,11 +134,17 @@ callUserDirect(incomingCall: Call, username: string, parameters: CallUserDirectP
 
 **Parameters**
 
-<ParamField path="incomingCall" type="Call" required />
+<ParamField path="incomingCall" type="Call" required>
+incoming call that needs to be forwarded
+</ParamField>
 
-<ParamField path="username" type="string" required />
+<ParamField path="username" type="string" required>
+Name of the Voximplant user to call
+</ParamField>
 
-<ParamField path="parameters" type="CallUserDirectParameters" required />
+<ParamField path="parameters" type="CallUserDirectParameters" required>
+Call parameters
+</ParamField>
 
 ### callWhatsappUser
 
@@ -122,7 +157,9 @@ callWhatsappUser(parameters: CallWhatsappUserParameters): Call
 
 **Parameters**
 
-<ParamField path="parameters" type="CallWhatsappUserParameters" required />
+<ParamField path="parameters" type="CallWhatsappUserParameters" required>
+Call parameters.
+</ParamField>
 
 ### createASR
 
@@ -138,7 +175,9 @@ createASR(parameters: ASRParameters): ASR
 
 **Parameters**
 
-<ParamField path="parameters" type="ASRParameters" required />
+<ParamField path="parameters" type="ASRParameters" required>
+ASR parameters. IMPORTANT: the **profile** parameter is required, the other parameters are optional
+</ParamField>
 
 ### createConference
 
@@ -154,7 +193,9 @@ createConference(parameters: ConferenceParameters): Conference
 
 **Parameters**
 
-<ParamField path="parameters" type="ConferenceParameters" required />
+<ParamField path="parameters" type="ConferenceParameters" required>
+Conference parameters
+</ParamField>
 
 ### createRecorder
 
@@ -170,7 +211,9 @@ createRecorder(parameters?: RecorderParameters): Recorder | ConferenceRecorder
 
 **Parameters**
 
-<ParamField path="parameters" type="RecorderParameters" />
+<ParamField path="parameters" type="RecorderParameters">
+Recorder parameters. Note that if the first parameter is not an object, it is treated as 'name', with second optional parameter as 'secure' boolean flag, default to **false**
+</ParamField>
 
 ### createSequencePlayer
 
@@ -182,7 +225,9 @@ createSequencePlayer(parameters: SequencePlayerParameters): SequencePlayer
 
 **Parameters**
 
-<ParamField path="parameters" type="SequencePlayerParameters" required />
+<ParamField path="parameters" type="SequencePlayerParameters" required>
+Sequence player parameters
+</ParamField>
 
 ### createStreamingAgent
 
@@ -198,7 +243,9 @@ createStreamingAgent(parameters: StreamingAgentParameters): StreamingAgent
 
 **Parameters**
 
-<ParamField path="parameters" type="StreamingAgentParameters" required />
+<ParamField path="parameters" type="StreamingAgentParameters" required>
+Streaming agent parameters
+</ParamField>
 
 ### createToneScriptPlayer
 
@@ -210,9 +257,13 @@ createToneScriptPlayer(script: string, parameters?: ToneScriptPlayerParameters):
 
 **Parameters**
 
-<ParamField path="script" type="string" required />
+<ParamField path="script" type="string" required>
+ToneScript string
+</ParamField>
 
-<ParamField path="parameters" type="ToneScriptPlayerParameters" />
+<ParamField path="parameters" type="ToneScriptPlayerParameters">
+Optional. Tone script player parameters
+</ParamField>
 
 ### createTTSPlayer
 
@@ -225,9 +276,13 @@ createTTSPlayer(text: string, parameters?: TTSPlayerParameters): Player
 
 **Parameters**
 
-<ParamField path="text" type="string" required />
+<ParamField path="text" type="string" required>
+Text to synthesize
+</ParamField>
 
-<ParamField path="parameters" type="TTSPlayerParameters" />
+<ParamField path="parameters" type="TTSPlayerParameters">
+Optional. TTS player parameters
+</ParamField>
 
 ### createURLPlayer
 
@@ -250,9 +305,13 @@ createURLPlayer(request: URLPlayerRequest, parameters?: URLPlayerParameters): Pl
 
 **Parameters**
 
-<ParamField path="request" type="URLPlayerRequest" required />
+<ParamField path="request" type="URLPlayerRequest" required>
+URL player request
+</ParamField>
 
-<ParamField path="parameters" type="URLPlayerParameters" />
+<ParamField path="parameters" type="URLPlayerParameters">
+Optional. URL player parameters
+</ParamField>
 
 ### createWebSocket
 
@@ -264,9 +323,13 @@ createWebSocket(url: string, parameters?: WebSocketParameters): WebSocket
 
 **Parameters**
 
-<ParamField path="url" type="string" required />
+<ParamField path="url" type="string" required>
+URL to connect. For the `wss://` protocol it accepts only domain addresses. For the `ws://` protocol, it can accept both domain and IP addresses
+</ParamField>
 
-<ParamField path="parameters" type="WebSocketParameters" />
+<ParamField path="parameters" type="WebSocketParameters">
+Optional. [WebSocket](/api-reference/voxengine/websocket) parameters
+</ParamField>
 
 ### customData
 
@@ -280,7 +343,9 @@ customData(customData?: string): string
 
 **Parameters**
 
-<ParamField path="customData" type="string" />
+<ParamField path="customData" type="string">
+Optional. Custom session data to set. Maximum size is 200 bytes
+</ParamField>
 
 ### destroyConference
 
@@ -296,7 +361,9 @@ destroyConference(conference: Conference): void
 
 **Parameters**
 
-<ParamField path="conference" type="Conference" required />
+<ParamField path="conference" type="Conference" required>
+Conference to destroy
+</ParamField>
 
 ### disableEventListenersExtendedLogging
 
@@ -334,13 +401,21 @@ easyProcess(call1: Call, call2: Call, onEstablishedCallback?: (call1: Call, call
 
 **Parameters**
 
-<ParamField path="call1" type="Call" required />
+<ParamField path="call1" type="Call" required>
+incoming alerting call
+</ParamField>
 
-<ParamField path="call2" type="Call" required />
+<ParamField path="call2" type="Call" required>
+Newly created outgoing call
+</ParamField>
 
-<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void" />
+<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void">
+Function to be called once the call is established. Both call1 and call2 are passed to this function as parameters
+</ParamField>
 
-<ParamField path="direct" type="boolean" />
+<ParamField path="direct" type="boolean">
+Whether the call is in the P2P mode. It is The default value is **false**
+</ParamField>
 
 ### enableEventListenersExtendedLogging
 
@@ -385,11 +460,17 @@ enqueueACDRequest(queueName: string, callerid: string, parameters?: ACDEnqueuePa
 
 **Parameters**
 
-<ParamField path="queueName" type="string" required />
+<ParamField path="queueName" type="string" required>
+The name of the queue, to where the call is directed. Queue name must be specified exactly as in the control panel
+</ParamField>
 
-<ParamField path="callerid" type="string" required />
+<ParamField path="callerid" type="string" required>
+ID of the caller which is put to the queue. After request is dispatched to the agent, it is possible to get this ID by assigning a handler to the `ACDEvents.OperatorReached` event. The call is stored in the operatorCall property, so you can use the Call.callerid() method. IMPORTANT: virtual numbers rented from Voximplant cannot be used as CallerID, use only real numbers
+</ParamField>
 
-<ParamField path="parameters" type="ACDEnqueueParameters" />
+<ParamField path="parameters" type="ACDEnqueueParameters">
+Optional. ACD request parameters
+</ParamField>
 
 ### enqueueTask
 
@@ -413,11 +494,17 @@ forwardCallToPSTN(numberTransform?: (number: string) => string, onEstablishedCal
 
 **Parameters**
 
-<ParamField path="numberTransform" type="(number: string) => string" />
+<ParamField path="numberTransform" type="(number: string) => string">
+Optional. Function used to transform dialed number to international format. This function accepts dialed number and returns phone number in E.164 format
+</ParamField>
 
-<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void" />
+<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void">
+Optional. Function that is invoked after a call is established. Both calls (incoming and outgoing) are passed to this function
+</ParamField>
 
-<ParamField path="options" type="{ callerid: string }" />
+<ParamField path="options" type="{ callerid: string }">
+An object with a number used as the callerid that is displayed to the callee. Whitespaces are not allowed. A valid phone number that can be used to call back if required
+</ParamField>
 
 ### forwardCallToSIP
 
@@ -429,9 +516,13 @@ forwardCallToSIP(onEstablishedCallback?: (call1: Call, call2: Call) => void, vid
 
 **Parameters**
 
-<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void" />
+<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void">
+Optional. Function that is invoked after call is established. Both calls (incoming and outgoing) are passed to this function
+</ParamField>
 
-<ParamField path="video" type="boolean" />
+<ParamField path="video" type="boolean">
+Whether the call has video support. Please note that the price for audio-only and video calls is different!
+</ParamField>
 
 ### forwardCallToUser
 
@@ -443,9 +534,13 @@ forwardCallToUser(onEstablishedCallback?: (call1: Call, call2: Call) => void, vi
 
 **Parameters**
 
-<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void" />
+<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void">
+Optional. Function that is invoked after call is established. Both calls (incoming and outgoing) are passed to this function
+</ParamField>
 
-<ParamField path="video" type="boolean" />
+<ParamField path="video" type="boolean">
+Whether the call has video support. Please note that the price for audio-only and video calls is different!
+</ParamField>
 
 ### forwardCallToUserDirect
 
@@ -457,7 +552,9 @@ forwardCallToUserDirect(onEstablishedCallback?: (call1: Call, call2: Call) => vo
 
 **Parameters**
 
-<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void" />
+<ParamField path="onEstablishedCallback" type="(call1: Call, call2: Call) => void">
+Optional. Function that is invoked after call is established. Both calls (incoming and outgoing) are passed to this function
+</ParamField>
 
 ### getSecretValue
 
@@ -469,7 +566,9 @@ getSecretValue(name: string): string | undefined
 
 **Parameters**
 
-<ParamField path="name" type="string" required />
+<ParamField path="name" type="string" required>
+Name of the secret. If name is empty or not found, returns **undefined**.
+</ParamField>
 
 ### playSoundAndHangup
 
@@ -484,7 +583,9 @@ playSoundAndHangup(fileURL: string): void
 
 **Parameters**
 
-<ParamField path="fileURL" type="string" required />
+<ParamField path="fileURL" type="string" required>
+URL of audio (mp3) file to play
+</ParamField>
 
 ### removeEventListener
 
@@ -496,9 +597,13 @@ removeEventListener(event: AppEvents | T, callback?: (event: _AppEvents[T]) => a
 
 **Parameters**
 
-<ParamField path="event" type="AppEvents | T" required />
+<ParamField path="event" type="AppEvents | T" required>
+Event class (i.e., `AppEvents.Started`)
+</ParamField>
 
-<ParamField path="callback" type="(event: _AppEvents[T]) => any" />
+<ParamField path="callback" type="(event: _AppEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### sendMediaBetween
 
@@ -510,9 +615,13 @@ sendMediaBetween(mediaUnit1: VoxMediaUnit, mediaUnit2: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit1" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit1" type="VoxMediaUnit" required>
+First media unit
+</ParamField>
 
-<ParamField path="mediaUnit2" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit2" type="VoxMediaUnit" required>
+Second media unit
+</ParamField>
 
 ### setVideoCodec
 
@@ -524,7 +633,9 @@ setVideoCodec(codec: VideoCodecs): void
 
 **Parameters**
 
-<ParamField path="codec" type="VideoCodecs" required />
+<ParamField path="codec" type="VideoCodecs" required>
+Video codec.
+</ParamField>
 
 ### stopMediaBetween
 
@@ -536,9 +647,13 @@ stopMediaBetween(mediaUnit1: VoxMediaUnit, mediaUnit2: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit1" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit1" type="VoxMediaUnit" required>
+First media unit
+</ParamField>
 
-<ParamField path="mediaUnit2" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit2" type="VoxMediaUnit" required>
+Second media unit
+</ParamField>
 
 ### terminate
 

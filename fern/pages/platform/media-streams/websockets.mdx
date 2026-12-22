@@ -21,7 +21,7 @@ Use [WebSocket.close](/api-reference/voxengine/websocket#close) to close the con
 
 The scenario code for establishing an outgoing connection looks like this:
 
-```javascript title="Outgoing WebSocket scenario"
+```javascript title="Outgoing WebSocket scenario" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (event) => {
   const webSocket = VoxEngine.createWebSocket('wss://your-url.example.com');
   // You can handle an outgoing WebSocket connection here
@@ -40,7 +40,7 @@ You can obtain the session's WebSocket URL from the HTTP response of the [StartS
 
 Once connected, stream media between the incoming socket and an active call using [call.sendMediaTo](/api-reference/voxengine/call#sendmediato):
 
-```javascript title="Incoming WebSocket scenario"
+```javascript title="Incoming WebSocket scenario" wordWrap
 VoxEngine.allowWebSocketConnections();
 
 VoxEngine.addEventListener(AppEvents.WebSocket, (event) => {
@@ -63,7 +63,7 @@ The maximum number of concurrent incoming WebSocket connections cannot exceed th
 
 To transmit text or serialized JSON payloads across a WebSocket, use the [WebSocket.send](/api-reference/voxengine/websocket#send) method:
 
-```javascript title="Sending text over WebSocket"
+```javascript title="Sending text over WebSocket" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
   call.answer();
   call.addEventListener(CallEvents.Disconnected, VoxEngine.terminate);
@@ -85,7 +85,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
 
 You can test your WebSocket client logic against a minimal Python echo server:
 
-```python title="Python echo server"
+```python title="Python echo server" wordWrap
 import asyncio
 import websockets
 
@@ -107,7 +107,7 @@ asyncio.run(main())
 
 To stream live audio from a call into a WebSocket endpoint, use [call.sendMediaTo](/api-reference/voxengine/call#sendmediato). You can configure a preferred encoding format and custom parameters (defaults to `PCM8` if unspecified):
 
-```javascript title="Sending audio to WebSocket"
+```javascript title="Sending audio to WebSocket" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
   call.answer();
   call.addEventListener(CallEvents.Disconnected, VoxEngine.terminate);
@@ -136,7 +136,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
 
 You can also stream audio from an external WebSocket server into an active call. The scenario prepares the session WebSocket URL and passes it to the external service, which then connects and streams audio back:
 
-```javascript title="Streaming audio from WebSocket to a call"
+```javascript title="Streaming audio from WebSocket to a call" wordWrap
 let inCall;
 let url;
 
@@ -191,13 +191,13 @@ VoxEngine.addEventListener(AppEvents.WebSocket, ({ websocket }) => {
 
 Once your external server receives the target session URL, it can establish a connection and begin streaming:
 
-```bash title="Run Node.js audio streamer"
+```bash title="Run Node.js audio streamer" wordWrap
 node server_code.js wss://example_session_url
 ```
 
 Here is a Node.js server implementation that reads a local audio file and streams it into the call:
 
-```javascript title="Server code (Node.js)"
+```javascript title="Server code (Node.js)" wordWrap
 const fs = require('node:fs');
 const WebSocketClient = require('websocket').client;
 
@@ -299,7 +299,7 @@ Voximplant buffers incoming media and plays it out in real time. To immediately 
 
 The Node.js server example above accepts raw PCM mu-law 8 kHz mono audio. You can convert existing audio files into this format using FFmpeg:
 
-```bash title="FFmpeg audio conversion"
+```bash title="FFmpeg audio conversion" wordWrap
 ffmpeg -i ./record.mp3 -f mulaw -acodec pcm_mulaw -ac 1 -ar 8000 output.raw
 ```
 
@@ -350,7 +350,7 @@ To read `customParameters` passed from your external client inside a VoxEngine s
 
 ### 2. Audio data chunk (`media`)
 
-```json title="2. Audio chunk message"
+```json title="2. Audio chunk message" wordWrap
 { 
   "event": "media",
   "sequenceNumber": 2, 

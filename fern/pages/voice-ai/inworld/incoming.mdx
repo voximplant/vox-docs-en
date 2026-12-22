@@ -18,14 +18,14 @@ Video link: [Inworld Realtime API and Voximplant incoming SIP demo](https://yout
   - [SIP user or SIP registration](/voice-ai/network-options/sip)
   - [App user](/voice-ai/network-options/web-mobile)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination to this scenario.
-- Store your Inworld API key in Voximplant [Secrets](/platform/storage/secret-storage) under `INWORLD_API_KEY`.
+- Store your Inworld API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `INWORLD_API_KEY`.
 
 ## Session setup
 
 Create an `Inworld.RealtimeAPIClient` with your API key from VoxEngine Secrets and a unique session key.
 The session key is an Inworld session identifier; the example generates a new string per call.
 
-```js title="Create Inworld client"
+```js title="Create Inworld client" wordWrap
 voiceAIClient = await Inworld.createRealtimeAPIClient({
   apiKey: VoxEngine.getSecretValue("INWORLD_API_KEY"),
   sessionKey: `inworld-realtime-demo-${Date.now()}`,
@@ -36,7 +36,7 @@ voiceAIClient = await Inworld.createRealtimeAPIClient({
 After Inworld emits `SessionCreated`, send a `session.update` payload that configures the model, prompt, output modalities, speech recognition, turn detection, voice output, and Inworld-specific provider features.
 The Inworld-specific settings are passed in the `providerData` block inside the same session config:
 
-```js title="Session setup"
+```js title="Session setup" wordWrap
 voiceAIClient.addEventListener(Inworld.RealtimeAPIEvents.SessionCreated, () => {
   voiceAIClient.sessionUpdate({
     session: {
@@ -101,7 +101,7 @@ Once Inworld emits `SessionUpdated`, bridge audio both ways between the call and
 Then create a short text conversation item and call `responseCreate`.
 This explicit seed item gives Inworld a normal user turn to answer, so the agent greets automatically before the caller speaks.
 
-```js title="Connect audio and trigger greeting"
+```js title="Connect audio and trigger greeting" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 voiceAIClient.conversationItemCreate({
   item: {
@@ -126,7 +126,7 @@ voiceAIClient.responseCreate({
 
 When the caller starts speaking, clear any queued Inworld output audio so the caller can interrupt the agent naturally.
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(Inworld.RealtimeAPIEvents.InputAudioBufferSpeechStarted, () => {
   voiceAIClient.outputAudioBufferClear({});
 });
@@ -147,4 +147,5 @@ voiceAIClient.addEventListener(Inworld.RealtimeAPIEvents.InputAudioBufferSpeechS
   title="voxeengine-inworld-answer-incoming-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

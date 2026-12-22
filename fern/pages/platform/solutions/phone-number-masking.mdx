@@ -1,6 +1,6 @@
 # Phone number masking
 
-Learn how to build a phone number masking solution using Voximplant's [Key-Value Storage](/platform/storage/key-value-storage).
+Learn how to build a phone number masking solution using Voximplant's [Key-Value Storage](/platform/application-storage/key-value-storage).
 
 Phone number masking protects user privacy in rideshare, delivery, and marketplace platforms by allowing customers and service providers (such as couriers or drivers) to call each other without revealing their personal phone numbers. Both parties dial a single shared virtual number rented from Voximplant and enter an **order number** on the keypad to connect.
 
@@ -25,7 +25,7 @@ How it works:
 
 Below is the complete scenario implementation for phone number masking using Key-Value Storage:
 
-```javascript title="Phone number masking scenario"
+```javascript title="Phone number masking scenario" wordWrap
 require(Modules.ApplicationStorage);
 
 /**
@@ -333,7 +333,7 @@ store.input += e.tone;
 
 If the caller presses `#`, transfer the call to an operator:
 
-```javascript title="Transfer to support agent"
+```javascript title="Transfer to support agent" wordWrap
 if (e.tone === '#') {
   store.data.need_operator = 'Yes';
   call.removeEventListener(CallEvents.ToneReceived);
@@ -345,7 +345,7 @@ if (e.tone === '#') {
 
 Once the caller enters 5 digits, stop listening for tones and process the input:
 
-```javascript title="Process completed DTMF input"
+```javascript title="Process completed DTMF input" wordWrap
 if (store.input.length >= 5) {
   repeatAskForInput = true;
   Logger.write(`Received number is ${store.input}.`);
@@ -360,7 +360,7 @@ if (store.input.length >= 5) {
 
 Look up the entered order number in storage using [ApplicationStorage.get()](/api-reference/voxengine/application-storage#get):
 
-```javascript title="Lookup order in Key-Value Storage"
+```javascript title="Lookup order in Key-Value Storage" wordWrap
 store.data.order_number = store.input;
 Logger.write('Looking for a match in the key-value store by the entered number: ' + store.input);
 inputReceived = true;
@@ -369,7 +369,7 @@ const kvsAnswer = await ApplicationStorage.get(store.input);
 
 If a record matches, parse the stored courier and customer phone numbers:
 
-```javascript title="Parse order contact numbers"
+```javascript title="Parse order contact numbers" wordWrap
 if (kvsAnswer) {
   store.data.order_search = 'Order is found';
   Logger.write('Received response from kvs: ' + kvsAnswer.value);
@@ -383,7 +383,7 @@ Compare the caller's phone number against the numbers associated with the order:
 * If the caller is the customer, bridge to the courier.
 * If the caller's number does not match either record, prompt them to redial from their registered phone number:
 
-```javascript title="Verify caller identity and route call"
+```javascript title="Verify caller identity and route call" wordWrap
 if (store.caller === courier) {
   Logger.write('Courier is calling');
   store.callee = client;
@@ -410,7 +410,7 @@ if (store.caller === courier) {
 
 If the order number itself does not exist in storage, prompt the caller to re-enter their order ID:
 
-```javascript title="Handle unknown order number"
+```javascript title="Handle unknown order number" wordWrap
 else {
   Logger.write('No match in kvs for the entered number');
   store.data.order_search = 'Order is not found';
@@ -426,7 +426,7 @@ else {
 
 In `callCourierOrClient()`, notify the caller that the connection is underway, initiate the outgoing call to the callee using [callPSTN()](/api-reference/voxengine/voxengine#callpstn), and play hold music to the caller:
 
-```javascript title="Dial destination and play hold music"
+```javascript title="Dial destination and play hold music" wordWrap
 await say(store.data.sub_status === 'Courier' ? phrases.waitForClient : phrases.waitForCourier, call);
 const secondCall = VoxEngine.callPSTN(store.callee, store.callid);
 call.startPlayback('http://cdn.voximplant.com/toto.mp3');
@@ -434,7 +434,7 @@ call.startPlayback('http://cdn.voximplant.com/toto.mp3');
 
 When the callee answers, announce the call context (e.g., "Connecting you with your delivery driver"), stop hold music, and bridge audio between the two legs using `VoxEngine.sendMediaBetween()`:
 
-```javascript title="Announce call to callee and bridge audio"
+```javascript title="Announce call to callee and bridge audio" wordWrap
 secondCall.addEventListener(CallEvents.Connected, async () => {
   store.data.sub_available = 'Yes';
   await say(store.data.sub_status === 'Courier' ? phrases.courierIsCalling : phrases.clientIsCalling, secondCall);
@@ -445,7 +445,7 @@ secondCall.addEventListener(CallEvents.Connected, async () => {
 
 Handle call completion when either party disconnects:
 
-```javascript title="Handle callee disconnect"
+```javascript title="Handle callee disconnect" wordWrap
 secondCall.addEventListener(CallEvents.Disconnected, () => {
   call.hangup();
 });
@@ -453,7 +453,7 @@ secondCall.addEventListener(CallEvents.Disconnected, () => {
 
 If the callee does not answer or is unavailable, notify the caller and terminate the session:
 
-```javascript title="Handle callee unavailable"
+```javascript title="Handle callee unavailable" wordWrap
 secondCall.addEventListener(CallEvents.Failed, async () => {
   store.data.sub_available = 'No';
   call.stopPlayback();
@@ -466,7 +466,7 @@ secondCall.addEventListener(CallEvents.Failed, async () => {
 
 Use [call.say()](/api-reference/voxengine/call#say) to play system prompts to either party. Select a voice from the list of Voximplant TTS providers:
 
-```javascript title="Text-to-speech helper"
+```javascript title="Text-to-speech helper" wordWrap
 function say(text, call = store.call) {
   return new Promise((resolve) => {
     if (call) {
@@ -494,7 +494,7 @@ pip install voximplant-apiclient
 
 2. Seed order records into Key-Value Storage:
 
-```python title="kvs.py"
+```python title="kvs.py" wordWrap
 from voximplant.apiclient import VoximplantAPI, VoximplantException
 
 if __name__ == "__main__":

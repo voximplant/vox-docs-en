@@ -16,14 +16,14 @@ This example answers an incoming Voximplant call and bridges audio to Cartesia L
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your Cartesia API key in Voximplant [Secrets](/platform/storage/secret-storage) under `CARTESIA_API_KEY`
+- Store your Cartesia API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `CARTESIA_API_KEY`
 - Store your Cartesia Agent ID in Voximplant `ApplicationStorage` under `CARTESIA_AGENT_ID` (the agent ID is not sensitive, so it can live in key-value storage)
 
 ## Session setup
 
 Create a `Cartesia.AgentsClient` with your API key, API version, and agent ID:
 
-```js title="Create Cartesia client"
+```js title="Create Cartesia client" wordWrap
 voiceAIClient = await Cartesia.createAgentsClient({
   apiKey: VoxEngine.getSecretValue('CARTESIA_API_KEY'),
   cartesiaVersion: "2025-04-16",
@@ -47,7 +47,7 @@ voiceAIClient.start({
 
 The example logs key lifecycle and debugging events:
 
-```js title="Events (example from the scenario)"
+```js title="Events (example from the scenario)" wordWrap
 voiceAIClient.addEventListener(Cartesia.AgentsEvents.ACK, (event) => {
   Logger.write("===Cartesia.Agents.ACK===");
   if (event?.data) Logger.write(JSON.stringify(event.data));
@@ -65,4 +65,5 @@ voiceAIClient.addEventListener(Cartesia.AgentsEvents.ACK, (event) => {
   title="voxeengine-cartesia-inbound.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

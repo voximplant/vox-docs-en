@@ -10,14 +10,14 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and bridg
 
 ## Prerequisites
 
-- Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `OPENAI_API_KEY`.
+- Store your OpenAI API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `OPENAI_API_KEY`.
 - Ensure outgoing calling is enabled for your Voximplant application and that your caller ID is verified.
 
 ## Outgoing call parameters
 
 The example expects destination and caller ID in `customData` (read via `VoxEngine.customData()`):
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -30,7 +30,7 @@ For quick testing, you can start this outgoing scenario from the Voximplant Cont
 3. Click **Run**.
 4. Provide **Custom data** (max 200 bytes) with `destination` and `callerId`:
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -58,7 +58,7 @@ The outgoing call setup is shared between versions. Only the Realtime model and 
   <Tab title="GPT Realtime 2.1" language="gpt-realtime-2.1">
     The example configures the OpenAI Realtime session with a short system prompt, enables semantic VAD, and uses low reasoning effort.
 
-```js title="GPT Realtime 2.1 session setup"
+```js title="GPT Realtime 2.1 session setup" wordWrap
 voiceAIClient.sessionUpdate({
   session: {
     type: "realtime",
@@ -99,7 +99,7 @@ voiceAIClient.sessionUpdate({
 
 After the callee answers, the example bridges audio both ways:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
 
@@ -107,7 +107,7 @@ VoxEngine.sendMediaBetween(call, voiceAIClient);
 
 The scenario clears buffered model audio whenever OpenAI detects caller speech:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechStarted, () => {
   voiceAIClient.clearMediaBuffer();
 });
@@ -122,6 +122,7 @@ voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechSt
       title="voxeengine-openai-place-outbound-call.js"
       language="javascript"
       maxLines={0}
+      wordWrap
     />
   </Tab>
   <Tab title="GPT Realtime 1.5" language="gpt-realtime-1.5">

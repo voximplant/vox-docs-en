@@ -16,7 +16,7 @@ Let us assume that you need to log a user **myuser** into an application **myapp
 
 3. Calculate the token on your backend.
 
-```javascript
+```javascript wordWrap
 MD5(`${login_key}|${MD5(`${myuser}:voximplant.com:${mypass}`)}`)
 ```
 
@@ -28,7 +28,7 @@ MD5(`${login_key}|${MD5(`${myuser}:voximplant.com:${mypass}`)}`)
 4. Send this token using the [loginWithOneTimeKey](/api-reference/websdk4/voximplant/client#loginwithonetimekey) function.
 5. Finally, you will receive [AuthResult](/api-reference/websdk4/voximplant/eventhandlers/authresult) with **result == true** if the correct password was specified.
 
-```javascript title="Example"
+```javascript title="Example" wordWrap
 // app.js on client
 // Please, change this data before go.
 const appName = 'VOXAPPLICATION';
@@ -66,19 +66,19 @@ voximplant.addEventListener(VoxImplant.Events.AuthResult, (e) => {
 
 Example backend function **PHP**:
 
-```php
+```php wordWrap
 echo md5($_REQUEST['key'].'|'.md5($myuser.':voximplant.com:'.$mypass));
 ```
 
 **Ruby**:
 
-```ruby
+```ruby wordWrap
 require 'digest/md5' concat Digest::MD5.hexdigest(request.POST['key']+'|'+Digest::MD5.hexdigest(myuser+":voximplant.com:"+mypass))
 ```
 
 **Node.js**:
 
-```javascript
+```javascript wordWrap
 const app = express();
 
 let md5 = crypto.createHash('md5');
@@ -98,7 +98,7 @@ app.post('/', cors(), (req, res) => {
 
 **Java(Spring)**:
 
-```java
+```java wordWrap
 @RestController
 @EnableAutoConfiguration
 public class StartPoint {

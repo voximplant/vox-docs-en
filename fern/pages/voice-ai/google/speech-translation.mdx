@@ -21,7 +21,7 @@ This example answers an incoming English call, dials a Spanish-speaking callee, 
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your Gemini API key in Voximplant [Secrets](/platform/storage/secret-storage) under `GEMINI_API_KEY`.
+- Store your Gemini API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `GEMINI_API_KEY`.
 - Store the following non-sensitive values in Voximplant `ApplicationStorage`:
   - `CALLEE_DESTINATION` (Spanish-speaking callee, e.g. `+34911222333`)
   - `PSTN_CALLER_ID` (verified caller ID / purchased Voximplant number)
@@ -58,13 +58,13 @@ In the full scenario, see `GEMINI_CONNECT_CONFIG`:
 
 This example uses a one-way pipeline:
 
-```
+``` wordWrap
 English caller -> Gemini Live API -> Spanish callee
 ```
 
 The code wires the audio like this:
 
-```js title="Connect audio"
+```js title="Connect audio" wordWrap
 call.sendMediaTo(geminiLiveAPIClient);
 geminiLiveAPIClient.sendMediaTo(calleeCall);
 ```
@@ -73,7 +73,7 @@ geminiLiveAPIClient.sendMediaTo(calleeCall);
 
 Gemini includes an `interrupted` flag in `ServerContent` when the caller speaks over TTS. The example clears the media buffer so Gemini stops speaking immediately:
 
-```js title="Barge-in handling"
+```js title="Barge-in handling" wordWrap
 if (payload.interrupted !== undefined) {
   geminiLiveAPIClient.clearMediaBuffer();
 }
@@ -83,7 +83,7 @@ if (payload.interrupted !== undefined) {
 
 The scenario listens for `Gemini.LiveAPIEvents.ServerContent`. If transcripts are enabled, the example logs both languages:
 
-```js title="Transcripts"
+```js title="Transcripts" wordWrap
 if (payload.inputTranscription?.text) Logger.write(`===EN=== ${payload.inputTranscription.text}`);
 if (payload.outputTranscription?.text) Logger.write(`===ES=== ${payload.outputTranscription.text}`);
 ```
@@ -112,4 +112,5 @@ For illustration, it also logs these events:
   title="voxeengine-gemini-s2s-translate.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

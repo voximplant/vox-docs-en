@@ -22,6 +22,7 @@ In your scenario, answer the incoming call leg and bridge it to the destination 
   title="VoxEngine: Voice call routing scenario"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ### Video scenario
@@ -32,6 +33,7 @@ For video calls, enable video support on the call legs in your scenario:
   title="VoxEngine: Enable video support"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 To establish direct peer-to-peer connections between two Voximplant users without routing media through cloud servers, use `VoxEngine.callUserDirect()`:
@@ -41,6 +43,7 @@ To establish direct peer-to-peer connections between two Voximplant users withou
   title="VoxEngine: Peer-to-peer video scenario"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ---
@@ -53,7 +56,7 @@ To make an outgoing call, configure your call settings, pass them to the SDK's `
 
 For voice-only calls, disable video flags in your call settings:
 
-```javascript title="Place an outgoing voice call"
+```javascript title="Place an outgoing voice call" wordWrap
 const placeVoiceCall = (destination) => {
   const callSettings = {
     number: destination,
@@ -98,7 +101,7 @@ Do not manually add `<video>` tags inside your containers. The SDK automatically
 
 2. **Configure SDK initialization**: Specify the container IDs during SDK initialization:
 
-```javascript title="Register video containers on SDK init"
+```javascript title="Register video containers on SDK init" wordWrap
 await sdk.init({
   localVideoContainerId: "localvideo",
   remoteVideoContainerId: "remotevideo"
@@ -111,7 +114,7 @@ Most web browsers block autoplay of video with sound unless initiated by explici
 
 3. **Render local and remote video streams**: Show the local camera preview and subscribe to endpoint events to display the remote video stream:
 
-```javascript title="Place an outgoing video call"
+```javascript title="Place an outgoing video call" wordWrap
 // Show local camera stream
 sdk.showLocalVideo(true);
 const streamManager = VoxImplant.Hardware.StreamManager.get();
@@ -163,7 +166,7 @@ To receive calls, your user must be logged in. Subscribe to the `IncomingCall` e
 
 ### 1. Answer or decline a voice call
 
-```javascript title="Handle incoming voice call"
+```javascript title="Handle incoming voice call" wordWrap
 sdk.on(VoxImplant.Events.IncomingCall, (event) => {
   const call = event.call;
 
@@ -196,7 +199,7 @@ sdk.on(VoxImplant.Events.IncomingCall, (event) => {
 
 To answer an incoming call with video, pass video flags to `call.answer()` and render the local and remote media containers:
 
-```javascript title="Handle incoming video call"
+```javascript title="Handle incoming video call" wordWrap
 sdk.on(VoxImplant.Events.IncomingCall, (event) => {
   const call = event.call;
 

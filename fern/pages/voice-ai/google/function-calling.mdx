@@ -21,13 +21,13 @@ This example answers an incoming call, enables Gemini tool calling, and sends to
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your Gemini API key in Voximplant [Secrets](/platform/storage/secret-storage) under `GEMINI_API_KEY`.
+- Store your Gemini API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `GEMINI_API_KEY`.
 
 ## Tool definitions
 
 The example registers tools in `connectConfig.tools` via `functionDeclarations` and JSON Schema parameters. `gemini-3.8-live` does not accept `thinkingLevel`, so the sample omits `thinkingConfig`.
 
-```js
+```js wordWrap
 const TOOLS = [
   {
     functionDeclarations: [
@@ -51,7 +51,7 @@ const TOOLS = [
 
 Gemini sends tool calls via `Gemini.LiveAPIEvents.ToolCall`. Respond with `sendToolResponse`:
 
-```js
+```js wordWrap
 geminiLiveAPIClient.addEventListener(Gemini.LiveAPIEvents.ToolCall, (event) => {
   const functionCalls = event?.data?.payload?.functionCalls || [];
   const responses = functionCalls.map((fn) => ({
@@ -81,4 +81,5 @@ geminiLiveAPIClient.addEventListener(Gemini.LiveAPIEvents.ToolCall, (event) => {
   title="voxeengine-gemini-function-calling.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

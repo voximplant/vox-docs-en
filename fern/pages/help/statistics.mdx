@@ -35,7 +35,7 @@ In the Web SDK, during a peer-to-peer call with two participants, `CallStats` an
 
 On iOS, subscribe to `VICallDelegate` and implement the `didReceiveStatistics` method to receive `VICallStats`:
 
-```swift title="iOS (Swift)"
+```swift title="iOS (Swift)" wordWrap
 // 1. Conform to VICallDelegate
 class CallManager: NSObject, VICallDelegate {
     var call: VICall?
@@ -52,7 +52,7 @@ class CallManager: NSObject, VICallDelegate {
     }
 }
 ```
-```objc title="iOS (Objective-C)"
+```objc title="iOS (Objective-C)" wordWrap
 // 1. Conform to VICallDelegate
 @interface CallManager : NSObject <VICallDelegate>
 @property (strong, nonatomic) VICall *call;
@@ -79,7 +79,7 @@ class CallManager: NSObject, VICallDelegate {
 
 On Android, implement `ICallListener` and process incoming telemetry in the `onCallStatsReceived` callback:
 
-```kotlin title="Android (Kotlin)"
+```kotlin title="Android (Kotlin)" wordWrap
 // 1. Implement ICallListener
 class CallManager : ICallListener {
     var call: ICall? = null
@@ -94,7 +94,7 @@ class CallManager : ICallListener {
     }
 }
 ```
-```java title="Android (Java)"
+```java title="Android (Java)" wordWrap
 // 1. Implement ICallListener
 class CallManager implements ICallListener {
     ICall call;
@@ -117,7 +117,7 @@ By default, telemetry events arrive every 5 seconds on iOS and Android. You can 
 
 On iOS, configure `statsCollectionInterval` on your `VICallSettings` object before initiating or answering a call:
 
-```swift title="Set collection interval (iOS)"
+```swift title="Set collection interval (iOS)" wordWrap
 let settings = VICallSettings()
 settings.statsCollectionInterval = 1000 // Report stats every 1 second
 
@@ -126,7 +126,7 @@ self.call = self.client?.call(numberField.text!, settings: settings)
 
 On Android, configure `statsCollectionInterval` on your `ClientConfig` instance during client initialization:
 
-```kotlin title="Set collection interval (Android Kotlin)"
+```kotlin title="Set collection interval (Android Kotlin)" wordWrap
 val config = ClientConfig()
 config.statsCollectionInterval = 1000 // Report stats every 1 second
 
@@ -136,7 +136,7 @@ val client = Voximplant.getClientInstance(
     config
 )
 ```
-```java title="Set collection interval (Android Java)"
+```java title="Set collection interval (Android Java)" wordWrap
 ClientConfig config = new ClientConfig();
 config.statsCollectionInterval = 1000; // Report stats every 1 second
 

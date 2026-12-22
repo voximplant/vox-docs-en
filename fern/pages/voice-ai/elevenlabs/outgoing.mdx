@@ -10,8 +10,8 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and bridg
 
 ## Prerequisites
 
-- Store your ElevenLabs API key in Voximplant [Secrets](/platform/storage/secret-storage) under `ELEVENLABS_API_KEY`.
-- Store your ElevenLabs Agent ID in Voximplant [Secrets](/platform/storage/secret-storage) under `ELEVENLABS_AGENT_ID`.
+- Store your ElevenLabs API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `ELEVENLABS_API_KEY`.
+- Store your ElevenLabs Agent ID in Voximplant [Secrets](/platform/application-storage/secret-storage) under `ELEVENLABS_AGENT_ID`.
 - Optional: set `ELEVENLABS_BASE_URL` in the example if your ElevenLabs account should use a custom Agents endpoint.
 - Ensure outgoing calling is enabled for your Voximplant application and that your caller ID is verified.
 
@@ -19,7 +19,7 @@ This example starts a VoxEngine session, places an outgoing PSTN call, and bridg
 
 The example expects destination and caller ID in `customData` (read via `VoxEngine.customData()`):
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -32,7 +32,7 @@ For quick testing, you can start this outgoing scenario from the Voximplant Cont
 3. Click **Run**.
 4. Provide **Custom data** (max 200 bytes) with `destination` and `callerId`:
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -56,13 +56,13 @@ Relevant guides:
 
 After the callee answers, the example creates an `ElevenLabs.AgentsClient` and bridges audio:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, agentsClient);
 ```
 
 ## Barge-in
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   agentsClient.clearMediaBuffer();
 });
@@ -79,4 +79,5 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   title="voxeengine-elevenlabs-outbound.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

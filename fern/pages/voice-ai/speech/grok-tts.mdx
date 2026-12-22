@@ -17,7 +17,7 @@ Pass `voice` and `language` in `connectionParameters` when creating the player. 
 
 ### Optional: Bring your own xAI API key
 
-The `apiKey` parameter is optional. To use your own xAI account, store its API key in Voximplant [Secrets](/platform/storage/secret-storage) as `XAI_API_KEY`. The example reads it synchronously with `VoxEngine.getSecretValue('XAI_API_KEY')` and passes it only when present. Omit the secret to use Voximplant's provider credentials and TTS billing.
+The `apiKey` parameter is optional. To use your own xAI account, store its API key in Voximplant [Secrets](/platform/application-storage/secret-storage) as `XAI_API_KEY`. The example reads it synchronously with `VoxEngine.getSecretValue('XAI_API_KEY')` and passes it only when present. Omit the secret to use Voximplant's provider credentials and TTS billing.
 
 With your own key, xAI bills provider usage to your account; Voximplant connectivity charges also apply. See [Voximplant pricing](https://voximplant.com/pricing) for current rates.
 
@@ -42,6 +42,7 @@ The example waits for the incoming call to connect, creates a player, and stream
   title="voxeengine-grok-tts.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 Listeners are registered before sending text. The sample logs the shared player lifecycle events, playback errors, and each utterance's `timeToFirstByte` in milliseconds. It stops the player and cancels both timers on disconnect, error, completion, or the 60-second demo deadline.
@@ -70,4 +71,4 @@ The [xAI streaming TTS API](https://docs.x.ai/developers/model-capabilities/audi
 - [Player shared methods](/api-reference/voxengine/player)
 - [PlayerEvents](/api-reference/voxengine/player-events)
 - [Grok Voice Agent API](/voice-ai/x-ai-grok-voice-agent/overview)
-- [Voximplant Secrets](/platform/storage/secret-storage)
+- [Voximplant Secrets](/platform/application-storage/secret-storage)

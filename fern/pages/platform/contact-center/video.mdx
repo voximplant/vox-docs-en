@@ -1,12 +1,12 @@
 # Video contact center
 
-In addition to a traditional [voice contact center](/platform/contact-center/voice), you can use SmartQueue to build a full-featured video contact center for your customers.
+In addition to a traditional [voice contact center](/platform/contact-center-components/voice), you can use SmartQueue to build a full-featured video contact center for your customers.
 
 ## Set up agents and queues
 
-Agents and queues for a video contact center are configured in the same way as for a [voice contact center](/platform/contact-center/voice).
+Agents and queues for a video contact center are configured in the same way as for a [voice contact center](/platform/contact-center-components/voice).
 
-Create one or more agents and configure [agent skills](/platform/contact-center/agent-skills) as needed. Then, create at least one queue and bind your agents to the queue, as described in the [voice contact center](/platform/contact-center/voice) guide.
+Create one or more agents and configure [agent skills](/platform/contact-center-components/agent-skills) as needed. Then, create at least one queue and bind your agents to the queue, as described in the [voice contact center](/platform/contact-center-components/voice) guide.
 
 ## Set up an agent workspace
 
@@ -14,7 +14,7 @@ An agent workspace is the client application where agents manage and participate
 
 When initializing the Web SDK, pass `queueType` set to `SmartQueue`:
 
-```javascript title="Initialize Web SDK with SmartQueue"
+```javascript title="Initialize Web SDK with SmartQueue" wordWrap
 VoxImplant.getInstance().init({
   queueType: VoxImplant.QueueTypes.SmartQueue
 });
@@ -41,7 +41,7 @@ To process incoming video calls, handle the [CallAlerting](/api-reference/voxeng
 For video contact centers, you must specify the call scheme (`CallScheme.Video`) when invoking the [enqueueTask](/api-reference/voxengine/voxengine#enqueuetask) method.
 </Warning>
 
-```javascript title="Video contact center scenario"
+```javascript title="Video contact center scenario" wordWrap
 require(Modules.SmartQueue);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call, scheme }) => {

@@ -22,7 +22,7 @@ It includes three tools:
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `OPENAI_API_KEY`.
+- Store your OpenAI API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `OPENAI_API_KEY`.
 
 ## Session setup
 
@@ -38,7 +38,7 @@ It includes three tools:
 
     The scenario declares tool definitions in `SESSION_CONFIG.session.tools` and sends them right after `SessionCreated`.
 
-```js title="GPT Realtime 2.1 session configuration"
+```js title="GPT Realtime 2.1 session configuration" wordWrap
 const SESSION_CONFIG = {
   session: {
     type: "realtime",
@@ -168,7 +168,7 @@ voiceAIClient.sessionUpdate(SESSION_CONFIG);
 
 After `SessionUpdated`, the example bridges call audio to OpenAI and prompts the agent to greet the caller. See the full scenarios below for the version-specific greeting.
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
 
@@ -192,7 +192,7 @@ Places a PSTN leg, plays a brief intro to the callee, then bridges the original 
 
 The scenario clears buffered model audio whenever OpenAI detects caller speech:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechStarted, () => {
   voiceAIClient.clearMediaBuffer();
 });
@@ -211,6 +211,7 @@ voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechSt
       title="voxeengine-openai-function-calling.js"
       language="javascript"
       maxLines={0}
+      wordWrap
     />
   </Tab>
   <Tab title="GPT Realtime 1.5" language="gpt-realtime-1.5">

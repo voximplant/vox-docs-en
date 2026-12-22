@@ -6,9 +6,9 @@ Build custom, real-time monitoring dashboards that track contact center metrics 
 
 ## How it works
 
-To publish metrics from active call sessions and access them externally, use [Key-value storage](/platform/storage/key-value-storage):
+To publish metrics from active call sessions and access them externally, use [Key-value storage](/platform/application-storage/key-value-storage):
 
-1. **Write metrics in scenarios**: During active calls in your [voice contact center](/platform/contact-center/voice) or [video contact center](/platform/contact-center/video), scenarios collect custom metrics (such as active call status, duration, or agent assignments) and persist them using the VoxEngine [put()](/api-reference/voxengine/application-storage#put) method from the `ApplicationStorage` module.
+1. **Write metrics in scenarios**: During active calls in your [voice contact center](/platform/contact-center-components/voice) or [video contact center](/platform/contact-center-components/video), scenarios collect custom metrics (such as active call status, duration, or agent assignments) and store them with a TTL using the VoxEngine [put()](/api-reference/voxengine/application-storage#put) method from the `ApplicationStorage` module.
 2. **Read metrics externally**: To display these metrics on an external dashboard, your backend queries the Management API [GetKeyValueItems](/api-reference/management-api/reference/key-value-storage/get-key-value-items) method. This returns stored metrics in JSON format, allowing you to refresh dashboard views at your preferred polling frequency.
 
 You can apply this pattern to any Voximplant workflow, including [call list campaigns](/platform/solutions/automated-call-lists) and standard [voice calls](/platform/telephony/calls).
@@ -33,7 +33,7 @@ Use `ApplicationStorage.put()` to store or update data. When writing a value wit
 
 The following example stores a sample call state with a one-day expiration. Use a unique key for each call and update its value as the call progresses.
 
-```javascript title="Store a sample metric"
+```javascript title="Store a sample metric" wordWrap
 // Requires Modules.ApplicationStorage, as shown above.
 VoxEngine.addEventListener(AppEvents.CallAlerting, async (event) => {
   const ttlSeconds = 86400;
@@ -56,13 +56,13 @@ To avoid unnecessary storage costs, delete key-value pairs when the call termina
 
 Your external dashboard service can query stored metrics at any interval using the [GetKeyValueItems](/api-reference/management-api/reference/key-value-storage/get-key-value-items) Management API method:
 
-```bash title="Retrieve key-value items"
+```bash title="Retrieve key-value items" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/GetKeyValueItems" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&key_prefix=call_"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {
@@ -75,11 +75,11 @@ curl -X POST "https://api.voximplant.com/platform_api/GetKeyValueItems" \
 
 The API returns a JSON array of matching keys and values, which your frontend can parse and display in real time.
 
-Refer to Service accounts and API keys to configure authenticated JWT requests for your dashboard service.
+Refer to [Authorization](/api-reference/management-api/authorization) to configure authenticated JWT requests for your dashboard service.
 
 ---
 
 ## See also
 
-- [Key-value storage](/platform/storage/key-value-storage)
+- [Key-value storage](/platform/application-storage/key-value-storage)
 - [Management API](/platform/management-api/overview)

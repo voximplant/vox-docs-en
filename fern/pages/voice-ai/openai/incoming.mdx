@@ -16,7 +16,7 @@ This example answers an incoming Voximplant call and bridges audio to OpenAI Rea
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users) - also see the [Web and mobile](/voice-ai/network-options/web-mobile) client SDK options
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your OpenAI API key in Voximplant [Secrets](/platform/storage/secret-storage) under `OPENAI_API_KEY`.
+- Store your OpenAI API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `OPENAI_API_KEY`.
 
 ## Session setup
 
@@ -75,7 +75,7 @@ voiceAIClient.sessionUpdate({
 
 Once the session is ready, bridge audio both ways between the call and OpenAI:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
 
@@ -83,7 +83,7 @@ VoxEngine.sendMediaBetween(call, voiceAIClient);
 
 The scenario clears buffered model audio whenever OpenAI detects caller speech:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechStarted, () => {
   voiceAIClient.clearMediaBuffer();
 });
@@ -98,6 +98,7 @@ voiceAIClient.addEventListener(OpenAI.RealtimeAPIEvents.InputAudioBufferSpeechSt
       title="voxeengine-openai-answer-incoming-call.js"
       language="javascript"
       maxLines={0}
+      wordWrap
     />
   </Tab>
   <Tab title="GPT Realtime 1.5" language="gpt-realtime-1.5">

@@ -1,10 +1,10 @@
 ---
 title: "Example: Context history with ApplicationStorage"
-description: "This example answers an incoming call and uses ApplicationStorage to persist a small “memory” per caller across calls, then injects it into the next Deepgram Voice Agent session via agent.context.messages."
+description: "This example answers an incoming call and uses ApplicationStorage to keep a small “memory” per caller across calls until the key expires, then injects it into the next Deepgram Voice Agent session via agent.context.messages."
 ---
 
 
-This example answers an incoming call and uses `ApplicationStorage` to persist a small “memory” per caller across calls, then injects it into the next Deepgram Voice Agent session via `agent.context.messages`.
+This example answers an incoming call and uses `ApplicationStorage` to keep a small “memory” per caller across calls until the key expires, then injects it into the next Deepgram Voice Agent session via `agent.context.messages`.
 
 For a full breakdown of session setup, media bridging, barge-in, and event handling, see [Example: Answering an incoming call](/voice-ai/deepgram-agents/incoming-call).
 
@@ -18,7 +18,7 @@ For a full breakdown of session setup, media bridging, barge-in, and event handl
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination (phone number / WhatsApp / SIP username / app user alias) to this scenario.
-- Store your Deepgram API key in Voximplant [Secrets](/platform/storage/secret-storage) under `DEEPGRAM_API_KEY`.
+- Store your Deepgram API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `DEEPGRAM_API_KEY`.
 
 ## How cross-call history works
 
@@ -38,7 +38,7 @@ On call start, the scenario reads the stored JSON array from `ApplicationStorage
 
 ### 3) Append new turns and persist on hangup
 
-During the call, Deepgram emits `Deepgram.VoiceAgentEvents.History` events containing history items suitable for `context.messages`. The example appends those items to a `rollingHistory` array, trims it to a max size, and then saves it back to `ApplicationStorage` when the call ends.
+During the call, Deepgram emits `Deepgram.VoiceAgentEvents.History` events containing history items suitable for `context.messages`. The example appends those items to a `rollingHistory` array, trims it to a max size, and then writes it back to `ApplicationStorage` with a TTL when the call ends.
 
 <Info title="Keep history small">
   `ApplicationStorage` values are size-limited (up to 2000 characters per key), so store only what you need (for example last 10–20 items) and enforce a TTL to avoid unbounded growth. See [`ApplicationStorage.put`](/api-reference/voxengine/application-storage#put).
@@ -55,4 +55,5 @@ During the call, Deepgram emits `Deepgram.VoiceAgentEvents.History` events conta
   title="voxeengine-deepgram-ctx-history.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

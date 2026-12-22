@@ -43,8 +43,8 @@ addEventListener(event: CallEvents | string, callback: (event: object) => any): 
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>CallEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✓ | Function called when the event is emitted. |
+| `event` | <code>CallEvents \| string</code> | ✓ | Event class (i.e., `CallEvents.Connected`) |
+| `callback` | <code>(event: object) => any</code> | ✓ | Handler function. A single parameter is passed - object with event information |
 
 **Returns**
 
@@ -65,8 +65,8 @@ answer(extraHeaders?: { [header: string]: string }, parameters?: CallAnswerParam
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
-| `parameters` | <code>CallAnswer<wbr />Parameters</code> | ✗ |  |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the answer request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the [Connected](/api-reference/websdk4/voximplant/callevents#connected) event). Example: \{'X-header':'value'\} |
+| `parameters` | <code>CallAnswer<wbr />Parameters</code> | ✗ | Answering call parameters |
 
 **Returns**
 
@@ -87,9 +87,9 @@ answerDirect(peerCall: Call, extraHeaders?: { [header: string]: string }, parame
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `peerCall` | `Call` | ✓ |  |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
-| `parameters` | <code>CallAnswer<wbr />Parameters</code> | ✗ |  |
+| `peerCall` | `Call` | ✓ | The other P2P call leg |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the answer request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the Connected (/api-reference/websdk4/voximplant/callevents#connected) event). Example: \{'X-header':'value'\} |
+| `parameters` | <code>CallAnswer<wbr />Parameters</code> | ✗ | Answering call parameters |
 
 **Returns**
 
@@ -151,7 +151,7 @@ customData(customData?: string): string
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `customData` | `string` | ✗ |  |
+| `customData` | `string` | ✗ | Custom call data to set. Maximum size is **200 bytes** |
 
 **Returns**
 
@@ -176,8 +176,8 @@ decline(code: number, extraHeaders?: { [header: string]: string }): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `code` | `number` | ✓ |  |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
+| `code` | `number` | ✓ | SIP status code |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the reject request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g., see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: \{'X-header':'value'\} |
 
 **Returns**
 
@@ -236,7 +236,7 @@ enableBeepDetection(parameters: CallEnableBeepDetectionParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>CallEnable<wbr />Beep<wbr />Detection<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>CallEnable<wbr />Beep<wbr />Detection<wbr />Parameters</code> | ✓ | Beep detection parameters |
 
 **Returns**
 
@@ -257,7 +257,7 @@ handleBlindTransfer(handle: boolean): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `handle` | `boolean` | ✓ |  |
+| `handle` | `boolean` | ✓ | Enable/disable blind transfers |
 
 **Returns**
 
@@ -278,7 +278,7 @@ handleMicStatus(handle: boolean): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `handle` | `boolean` | ✓ |  |
+| `handle` | `boolean` | ✓ | Enable/disable microphone status analysis. The default value is **false** |
 
 **Returns**
 
@@ -299,8 +299,8 @@ handleTones(doHandle: boolean, supportedDtmfTypes?: DTMFType): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `doHandle` | `boolean` | ✓ |  |
-| <code>supported<wbr />DtmfTypes</code> | `DTMFType` | ✗ |  |
+| `doHandle` | `boolean` | ✓ | Whether to enable DTMF analysis. The default values is **true** |
+| <code>supported<wbr />DtmfTypes</code> | `DTMFType` | ✗ | The DTMF type to process. The default value is **ALL** |
 
 **Returns**
 
@@ -324,7 +324,7 @@ hangup(extraHeaders?: { [header: string]: string }): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the hangup request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: \{'X-header':'value'\} |
 
 **Returns**
 
@@ -383,7 +383,7 @@ monitorMediaStatistics(parameters: MonitorMediaStatisticsParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>MonitorMedia<wbr />Statistics<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>MonitorMedia<wbr />Statistics<wbr />Parameters</code> | ✓ | Multimedia statistics parameters |
 
 **Returns**
 
@@ -404,8 +404,8 @@ notifyBlindTransferFailed(code: number, reason: string): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `code` | `number` | ✓ |  |
-| `reason` | `string` | ✓ |  |
+| `code` | `number` | ✓ | Error code |
+| `reason` | `string` | ✓ | Reason why the blind transfer is failed |
 
 **Returns**
 
@@ -464,7 +464,7 @@ playProgressTone(country: string): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `country` | `string` | ✓ |  |
+| `country` | `string` | ✓ | 2-letter country code. Currently supported values are **US**, **RU** |
 
 **Returns**
 
@@ -487,7 +487,7 @@ record(parameters: CallRecordParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `parameters` | <code>CallRecord<wbr />Parameters</code> | ✓ |  |
+| `parameters` | <code>CallRecord<wbr />Parameters</code> | ✓ | Recorder parameters |
 
 **Returns**
 
@@ -508,8 +508,8 @@ reject(code: number, extraHeaders?: { [header: string]: string }): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `code` | `number` | ✓ |  |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
+| `code` | `number` | ✓ | SIP status code with the rejection reason. You can pass any [standard SIP code](https://en.wikipedia.org/wiki/List_of_SIP_response_codes) starting with 3xx, 4xx, 5xx and 6xx as a reject reason |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the reject request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: \{'X-header':'value'\} |
 
 **Returns**
 
@@ -530,8 +530,8 @@ removeEventListener(event: CallEvents | string, callback?: (event: object) => an
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `event` | <code>CallEvents \| string</code> | ✓ | Event constant or event name to subscribe to. |
-| `callback` | <code>(event: object) => any</code> | ✗ | Function called when the event is emitted. |
+| `event` | <code>CallEvents \| string</code> | ✓ | Event class (i.e., `CallEvents.Connected`) |
+| `callback` | <code>(event: object) => any</code> | ✗ | Handler function. If not specified, all handler functions are removed |
 
 **Returns**
 
@@ -552,7 +552,7 @@ ring(extraHeaders?: { [header: string]: string }): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: \{'X-header':'value'\} |
 
 **Returns**
 
@@ -574,8 +574,8 @@ say(text: string, parameters?: CallSayParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `text` | `string` | ✓ |  |
-| `parameters` | <code>CallSay<wbr />Parameters</code> | ✗ |  |
+| `text` | `string` | ✓ | Message that is played to the call. To put an accent to the specified syllable, use the tag |
+| `parameters` | <code>CallSay<wbr />Parameters</code> | ✗ | TTS parameters |
 
 **Returns**
 
@@ -596,7 +596,7 @@ sendDigits(digits: string): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `digits` | `string` | ✓ |  |
+| `digits` | `string` | ✓ | Any combination of 0-9, *, #, p (pause) symbols |
 
 **Returns**
 
@@ -617,9 +617,9 @@ sendInfo(mimeType: string, body: string, headers?: { [header: string]: string })
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mimeType` | `string` | ✓ |  |
-| `body` | `string` | ✓ |  |
-| `headers` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
+| `mimeType` | `string` | ✓ | MIME type of the message |
+| `body` | `string` | ✓ | Message content. Maximum size is 8192 bytes according to the limits |
+| `headers` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Headers to be passed with the message. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: **\{'X-header':'value'\}** |
 
 **Returns**
 
@@ -640,8 +640,8 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
-| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that receives media |
+| `parameters` | <code>SendMedia<wbr />Parameters</code> | ✗ | WebSocket interaction only parameters |
 
 **Returns**
 
@@ -662,7 +662,7 @@ sendMessage(text: string): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `text` | `string` | ✓ |  |
+| `text` | `string` | ✓ | Message text. Maximum size is **8192 bytes** according to the limits |
 
 **Returns**
 
@@ -683,12 +683,12 @@ startEarlyMedia(extraHeaders?: { [header: string]: string }, scheme?: Scheme, ma
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ |  |
-| `scheme` | `Scheme` | ✗ |  |
-| <code>maxVideo<wbr />Bitrate</code> | `number` | ✗ |  |
-| <code>audioLevel<wbr />Extension</code> | `boolean` | ✗ |  |
-| <code>conference<wbr />Call</code> | `boolean` | ✗ |  |
-| <code>disableDtx<wbr />ForAudio</code> | `boolean` | ✗ |  |
+| `extraHeaders` | <code>&#123; [header: string]: string &#125;</code> | ✗ | Custom parameters (SIP headers) that should be passed with the request. Custom header names have to begin with the 'X-' prefix. The "X-" headers could be handled by a SIP phone or WEB SDK (e.g. see the [incomingCall](/api-reference/websdk4/voximplant/events#incomingcall) event). Example: \{'X-header':'value'\} |
+| `scheme` | `Scheme` | ✗ | Internal information about codecs. Pass the value received from a call event as-is. Do not inspect or modify the object. Reconstructing or mutating the payload can break codec negotiation. |
+| <code>maxVideo<wbr />Bitrate</code> | `number` | ✗ | Set the maximum possible video bitrate for the customer device in kbps |
+| <code>audioLevel<wbr />Extension</code> | `boolean` | ✗ | Audio level extension |
+| <code>conference<wbr />Call</code> | `boolean` | ✗ | Whether the call is coming from a conference. The default value is **false** |
+| <code>disableDtx<wbr />ForAudio</code> | `boolean` | ✗ | Whether the call is coming from a conference. The default value is **false** |
 
 **Returns**
 
@@ -709,8 +709,8 @@ startPlayback(url: string, parameters?: StartPlaybackParameters): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `url` | `string` | ✓ |  |
-| `parameters` | <code>Start<wbr />Playback<wbr />Parameters</code> | ✗ |  |
+| `url` | `string` | ✓ | HTTP/HTTPS url to the audio file. The file is cached after the first playing. Supported formats are: mp3, ogg, flac, and wav (mp3, speex, vorbis, flac, and wav codecs respectively). Maximum file size is 10 Mb |
+| `parameters` | <code>Start<wbr />Playback<wbr />Parameters</code> | ✗ | Playback parameters |
 
 **Returns**
 
@@ -750,7 +750,7 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 | Parameter | Type | Req. | Description |
 | --- | --- | --- | --- |
-| `mediaUnit` | `VoxMediaUnit` | ✓ |  |
+| `mediaUnit` | `VoxMediaUnit` | ✓ | Media unit that does not need to receive media from this call anymore |
 
 **Returns**
 

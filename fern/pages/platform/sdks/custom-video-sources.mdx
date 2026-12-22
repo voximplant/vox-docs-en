@@ -19,7 +19,7 @@ Before the SDK is initialized, it is required to create a WebRTC `EglBase` insta
 
 Create an `EglBase` instance via the `EglBase.create()` API, and add it into `ClientConfig` before calling [Voximplant.getClientInstance()](/api-reference/androidsdk/voximplant#getclientinstance).
 
-```kotlin
+```kotlin wordWrap
 val eglBase = EglBase.create()
 val clientConfig = ClientConfig()
 clientConfig.eglBase = eglBase
@@ -34,7 +34,7 @@ val client = Voximplant.getClientInstance(
 
 The `EglBase` instance should be created and set to the [VICalls.eglBase](/api-reference/androidsdk3/android/sdk/calls/vicalls#eglbase) property before the calls module is initialized using the [VICalls.initialize](/api-reference/androidsdk3/android/sdk/calls/vicalls#initialize) API.
 
-```kotlin
+```kotlin wordWrap
 val eglBase = EglBase.create()
 VICalls.eglBase = eglBase
 VICalls.initialize()
@@ -44,7 +44,7 @@ VICalls.initialize()
 
 Custom video source takes the video frames from a [SurfaceTexture](https://developer.android.com/reference/android/graphics/SurfaceTexture) into the application renders them. The WebRTC `SurfaceTextureHelper` class provides API that creates a `SurfaceTexture` and allows the SDK to convert a texture frame into a required format to send the frame to a call or a conference. `SurfaceTextureHelper` should be created via an `EglBase` instance that the SDK has been configured with. It is also required to configure the `SurfaceTexture` size according to the video resolution.
 
-```kotlin
+```kotlin wordWrap
 val surfaceTextureHelper: SurfaceTextureHelper? = SurfaceTextureHelper.create(
     "threadName",
     eglBase.eglBaseContext,
@@ -58,7 +58,7 @@ surfaceTextureHelper!!.setTextureSize(frameWidth, frameHeight)
 
 Subscribe to custom video source events to handle when the SDK is ready to consume the video frames.
 
-```kotlin
+```kotlin wordWrap
 val customVideoSource = Voximplant.getCustomVideoSource()
 customVideoSource.setSurfaceTextureHelper(surfaceTextureHelper)
 customVideoSource.setCustomVideoSourceListener(object : ICustomVideoSourceListener {
@@ -76,7 +76,7 @@ customVideoSource.setCustomVideoSourceListener(object : ICustomVideoSourceListen
 
 The [CustomVideoSource](/api-reference/androidsdk3/android/sdk/calls/video/customvideosource) class represents the custom video source. Create its instance and set it up with the `SurfaceTextureHelper` instance. Use the [CustomVideoSource.addListener](/api-reference/androidsdk3/android/sdk/calls/video/videosource#addlistener) API to subscribe for the custom video source events.
 
-```kotlin
+```kotlin wordWrap
 val customVideoSource = CustomVideoSource()
 customVideoSource.surfaceTextureHelper = surfaceTextureHelper
 customVideoSource.addListener(object : VideoSource.EventsListener {
@@ -97,7 +97,7 @@ customVideoSource.addListener(object : VideoSource.EventsListener {
 
 Use the [Call.useCustomVideoSource](/api-reference/androidsdk/call/icall#usecustomvideosource) API to make the SDK use the provided custom video source instead of camera device.
 
-```kotlin
+```kotlin wordWrap
 val callSettings = CallSettings()
 callSettings.videoFlags = VideoFlags(true, true)
 val call: ICall? = client.call(user, callSettings)
@@ -113,7 +113,7 @@ try {
 
 Create a [LocalVideoStream](/api-reference/androidsdk3/android/sdk/calls/localvideostream) instance with the custom video source and set it to the call or conference settings.
 
-```kotlin
+```kotlin wordWrap
 val localVideoStream = LocalVideoStream(customVideoSource)
 val callSettings = CallSettings()
 callSettings.localVideoStream = localVideoStream

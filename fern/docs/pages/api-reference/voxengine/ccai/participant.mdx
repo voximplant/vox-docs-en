@@ -15,9 +15,13 @@ addEventListener(event: CCAI.Events.Participant | T, callback: (event: CCAI.Even
 
 **Parameters**
 
-<ParamField path="event" type="CCAI.Events.Participant | T" required />
+<ParamField path="event" type="CCAI.Events.Participant | T" required>
+Event class (i.e., `CCAI.Events.Participant.Created`)
+</ParamField>
 
-<ParamField path="callback" type="(event: CCAI.Events._ParticipantEvents[T]) => any" required />
+<ParamField path="callback" type="(event: CCAI.Events._ParticipantEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### addPlaybackMarker
 
@@ -29,9 +33,13 @@ addPlaybackMarker(offset: number, playbackId?: string): void
 
 **Parameters**
 
-<ParamField path="offset" type="number" required />
+<ParamField path="offset" type="number" required>
+Marker
+</ParamField>
 
-<ParamField path="playbackId" type="string" />
+<ParamField path="playbackId" type="string">
+Playback id
+</ParamField>
 
 ### analyzeContent
 
@@ -43,7 +51,9 @@ analyzeContent(query: CCAI.Vendor.EventInput | CCAI.Vendor.TextInput): void
 
 **Parameters**
 
-<ParamField path="query" type="CCAI.Vendor.EventInput | CCAI.Vendor.TextInput" required />
+<ParamField path="query" type="CCAI.Vendor.EventInput | CCAI.Vendor.TextInput" required>
+Message
+</ParamField>
 
 ### call
 
@@ -71,9 +81,13 @@ removeEventListener(event: CCAI.Events.Participant | T, callback?: (event: CCAI.
 
 **Parameters**
 
-<ParamField path="event" type="CCAI.Events.Participant | T" required />
+<ParamField path="event" type="CCAI.Events.Participant | T" required>
+Event class (i.e., `CCAI.Events.Participant.Created`)
+</ParamField>
 
-<ParamField path="callback" type="(event: CCAI.Events._ParticipantEvents[T]) => any" />
+<ParamField path="callback" type="(event: CCAI.Events._ParticipantEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### sendMediaTo
 
@@ -85,9 +99,13 @@ sendMediaTo(mediaUnit: VoxMediaUnit, parameters?: SendMediaParameters): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that receives media
+</ParamField>
 
-<ParamField path="parameters" type="SendMediaParameters" />
+<ParamField path="parameters" type="SendMediaParameters">
+Optional. WebSocket interaction only parameters
+</ParamField>
 
 ### stopMediaTo
 
@@ -99,4 +117,6 @@ stopMediaTo(mediaUnit: VoxMediaUnit): void
 
 **Parameters**
 
-<ParamField path="mediaUnit" type="VoxMediaUnit" required />
+<ParamField path="mediaUnit" type="VoxMediaUnit" required>
+Media unit that stops receiving media
+</ParamField>

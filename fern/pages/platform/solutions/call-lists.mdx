@@ -42,7 +42,7 @@ Before launching a call list campaign:
 
 A call list CSV file contains the target phone numbers along with custom parameters passed as variables into each VoxEngine session. The first line of the file defines the parameter headers:
 
-```csv title="Basic call list CSV"
+```csv title="Basic call list CSV" wordWrap
 first_name;last_name;phone_number;appointment_date
 Jon;Snow;+16501234567;November 15th
 Daenerys;Targaryen;+16501234568;November 16th
@@ -52,7 +52,7 @@ Daenerys;Targaryen;+16501234568;November 16th
 
 You can restrict calling hours for individual contacts by adding start and end times in UTC (24-hour `HH:mm:ss` format):
 
-```csv title="Call list with daily calling windows"
+```csv title="Call list with daily calling windows" wordWrap
 first_name;last_name;phone_number;appointment_date;start_time;end_time
 Jon;Snow;+16501234567;November 15th;17:00:00;22:00:00
 Daenerys;Targaryen;+16501234568;November 16th;10:00:00;15:00:00
@@ -102,7 +102,7 @@ In your VoxEngine scenario, require the `CallList` module. The scenario processe
 
 The following scenario answers the call, uses [voicemail detection](/platform/telephony/voicemail-detection) to filter answering machines, and announces an appointment date using [text-to-speech](/platform/speech-processing/text-to-speech):
 
-```javascript title="Call list scenario example"
+```javascript title="Call list scenario example" wordWrap
 require(Modules.AI);
 
 // The storage for the scenario data
@@ -254,7 +254,7 @@ Call lists require an account balance of at least $1.00 USD. If your balance dro
 
 Retrieve real-time task statuses and execution results using the [GetCallListDetails](/api-reference/management-api/reference/call-lists/get-call-list-details) method:
 
-```csv title="Call list execution details response"
+```csv title="Call list execution details response" wordWrap
 "appointment_date";"last_name";"phone_number";"first_name";"__end_execution_time";"__start_execution_time";"result_data";"last_attempt";"attempts_left";"status_id";status
 November 15th;Jon;16501234567;Snow;;;"{""result"":true,""duration"":27}";"2021-05-24 19:21:39";1;2;Processed
 November 16th;Daenerys;16501234568;Targaryen;;;"{""result"":true,""duration"":18}";"2021-05-24 19:22:10";1;2;Processed
@@ -293,7 +293,7 @@ You can specify a target retry date in three ways:
 2. **In the initial CSV file**: Include a `next_attempt_time` column with ISO 8601 timestamps.
 3. **In the VoxEngine scenario**: Pass `next_attempt_time` to `CallList.requestNextAttempt()`.
 
-```javascript title="Reschedule next attempt date in scenario"
+```javascript title="Reschedule next attempt date in scenario" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, function (e) {
   setTimeout(function () {
     updatedCallListSync();
@@ -326,7 +326,7 @@ You can apply updates using either callback or promise-based syntax:
 
 #### Callback API (`CallList.requestNextAttempt`)
 
-```javascript title="requestNextAttempt callback example"
+```javascript title="requestNextAttempt callback example" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, (e) => {
   const data = JSON.parse(VoxEngine.customData());
 
@@ -384,7 +384,7 @@ VoxEngine.addEventListener(AppEvents.Started, (e) => {
 
 #### Promise API (`CallList.requestNextAttemptAsync`)
 
-```javascript title="requestNextAttemptAsync promise example"
+```javascript title="requestNextAttemptAsync promise example" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, async () => {
   const data = JSON.parse(VoxEngine.customData());
   const numberToCall = 'numberToCall';
@@ -423,7 +423,7 @@ VoxEngine.addEventListener(AppEvents.Started, async () => {
 
 The following scenario demonstrates reading secondary contact numbers from custom data and retrying with updated parameters when an initial attempt fails:
 
-```javascript title="Dynamic retry scenario"
+```javascript title="Dynamic retry scenario" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, (e) => {
   const data = JSON.parse(VoxEngine.customData());
 
@@ -490,7 +490,7 @@ You can collect survey responses, confirmations, and user input through keypad t
 
 Prompt the user to press a key (e.g., rate service quality from 1 to 5) and handle the [ToneReceived](/api-reference/voxengine/call#tonereceived) event:
 
-```javascript title="Handle DTMF feedback"
+```javascript title="Handle DTMF feedback" wordWrap
 // The storage for the scenario data
 const storage = {
   playbackCounter: 0,
@@ -556,7 +556,7 @@ const handlePlaybackFinished = (e) => {
 
 To capture spoken responses, import the `ASR` module, instantiate a recognition session with `createASR()`, and pipe the caller's audio stream:
 
-```javascript title="Handle spoken feedback with speech-to-text"
+```javascript title="Handle spoken feedback with speech-to-text" wordWrap
 require(Modules.AI);
 require(Modules.ASR);
 

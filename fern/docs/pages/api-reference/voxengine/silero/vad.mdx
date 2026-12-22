@@ -14,9 +14,13 @@ addEventListener(event: Silero.VADEvents | T, callback: (event: Silero._VADEvent
 
 **Parameters**
 
-<ParamField path="event" type="Silero.VADEvents | T" required />
+<ParamField path="event" type="Silero.VADEvents | T" required>
+Event class (i.e., `Silero.VADEvents.Result`)
+</ParamField>
 
-<ParamField path="callback" type="(event: Silero._VADEvents[T]) => any" required />
+<ParamField path="callback" type="(event: Silero._VADEvents[T]) => any" required>
+Handler function. A single parameter is passed - object with event information
+</ParamField>
 
 ### close
 
@@ -44,9 +48,13 @@ removeEventListener(event: Silero.VADEvents | T, callback?: (event: Silero._VADE
 
 **Parameters**
 
-<ParamField path="event" type="Silero.VADEvents | T" required />
+<ParamField path="event" type="Silero.VADEvents | T" required>
+Event class (i.e., `Silero.VADEvents.Result`)
+</ParamField>
 
-<ParamField path="callback" type="(event: Silero._VADEvents[T]) => any" />
+<ParamField path="callback" type="(event: Silero._VADEvents[T]) => any">
+Optional. Handler function. If not specified, all handler functions are removed
+</ParamField>
 
 ### reset
 

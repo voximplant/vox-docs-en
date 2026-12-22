@@ -19,7 +19,7 @@ This example uses the turn-based Voice Agent API. For full-duplex speech, see th
   - [SIP user / SIP registration](/voice-ai/network-options/sip)
   - [App user](/platform/getting-started#create-users)
 - Create a [routing rule](/platform/getting-started#create-a-routing-rule) that points the destination to this scenario.
-- Store your Qwen Cloud API key in Voximplant [Secrets](/platform/storage/secret-storage) under `QWEN_API_KEY`.
+- Store your Qwen Cloud API key in Voximplant [Secrets](/platform/application-storage/secret-storage) under `QWEN_API_KEY`.
 
 ## Architecture
 
@@ -41,7 +41,7 @@ graph LR
 
 ### Turn detection and barge-in
 
-```js
+```js wordWrap
 voiceAIClient.addEventListener(
   QwenCloud.VoiceAgentAPIEvents.InputAudioBufferSpeechStarted,
   () => voiceAIClient.clearMediaBuffer()
@@ -50,7 +50,7 @@ voiceAIClient.addEventListener(
 
 ## Configure before you run
 
-- Set `QWEN_API_KEY` in Voximplant [Secrets](/platform/storage/secret-storage).
+- Set `QWEN_API_KEY` in Voximplant [Secrets](/platform/application-storage/secret-storage).
 - Change `voice` if you want another Qwen system voice or a cloned voice id. `beth_v3.1` is an English 3.1 voice. The provider default is `longanqian_v3.1`.
 - Adjust `SYSTEM_PROMPT` for your brand voice and guardrails.
 
@@ -73,4 +73,5 @@ Suggested test prompts:
   title="voxeengine-qwen-answer-incoming-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

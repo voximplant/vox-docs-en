@@ -54,12 +54,7 @@ manageEndpoint(parameters: ReceiveParameters): Promise<void>
 **Parameters**
 
 <ParamField path="parameters" type="ReceiveParameters" required>
-An object that specifies what media streams to receive from each [Endpoint](/api-reference/voxengine/endpoint). Can be passed via the `EndpointParameters.receiveParameters` parameter or an argument to the `Endpoint.manageEndpoint` method.
-The object can accept the following keys:
-
-    A string value with the endpoint ID. Applies the setting only for the specified endpoint.
-    The **all** keyword. Applies the setting for all the endpoints.
-    The **new** keyword. Applies the setting for the new endpoints only.
+Media stream receive parameters
 </ParamField>
 
 <ParamField path="parameters[remoteParticipantId]" type="ParticipantReceiveParameters">
@@ -90,4 +85,6 @@ setDisplayName(displayName: string): void
 
 **Parameters**
 
-<ParamField path="displayName" type="string" required />
+<ParamField path="displayName" type="string" required>
+Display name
+</ParamField>

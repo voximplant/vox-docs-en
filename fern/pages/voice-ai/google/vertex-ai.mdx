@@ -20,7 +20,7 @@ It reads Vertex service account credentials from Voximplant Secrets through a sh
 - Store your Vertex parameters in Voximplant `ApplicationStorage`:
   - `GCP_PROJECT_ID`
   - `GCP_REGION`
-- Create a `GOOGLE_CREDENTIALS` [Secret](/platform/storage/secret-storage) containing the complete service account JSON as a string.
+- Create a `GOOGLE_CREDENTIALS` [Secret](/platform/application-storage/secret-storage) containing the complete service account JSON as a string.
 
 For full Vertex setup details, use the rest of this guide.
 To create a service account key (JSON), see: https://docs.cloud.google.com/iam/docs/keys-create-delete
@@ -31,7 +31,7 @@ Include the credentials scenario **before** the main scenario in your routing ru
 
 Routing rule scenario order:
 
-```
+``` wordWrap
 gemini-vertex-credentials → gemini-using-vertex-ai
 ```
 
@@ -46,6 +46,7 @@ Example credentials scenario:
   title="voxeengine-gemini-vertex-credentials.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 <Info title="JSON string">
@@ -75,13 +76,13 @@ The Vertex-specific parameters are passed directly to `Gemini.createLiveAPIClien
 
 After `Gemini.LiveAPIEvents.SetupComplete`, bridge audio between the call and Gemini:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, geminiLiveAPIClient);
 ```
 
 The same handler sends a starter message to trigger the greeting:
 
-```js title="Trigger the greeting"
+```js title="Trigger the greeting" wordWrap
 geminiLiveAPIClient.sendClientContent({
   turns: [{ role: "user", parts: [{ text: "Say hello and ask how you can help." }] }],
   turnComplete: true,
@@ -112,4 +113,5 @@ The scenario logs Gemini events for debugging:
   title="voxeengine-gemini-using-vertex-ai.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

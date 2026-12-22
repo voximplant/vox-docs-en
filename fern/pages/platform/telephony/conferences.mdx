@@ -6,7 +6,7 @@ Include the Conference module in your scenario. Then use the [createConference](
 
 For a **voice conference**, when an incoming call arrives, first, answer it, then add it to the conference via the [sendMediaBetween](/api-reference/voxengine/voxengine#sendmediabetween) method. See the code example to understand how it works.
 
-```javascript title="Voice conference scenario"
+```javascript title="Voice conference scenario" wordWrap
 require(Modules.Conference);
 
 let conf = null,
@@ -44,7 +44,7 @@ function handleCallDisconnected(e) {
 
 For a **video conference**, answer the incoming call and use the [Conference.add](/api-reference/voxengine/conference#add) method instead. Here is a typical video conference scenario with some extra tools for your convenience. Take a closer look to understand how it works.
 
-```javascript title="Video conference scenario"
+```javascript title="Video conference scenario" wordWrap
 require(Modules.Conference);
 
 let conf;
@@ -99,7 +99,7 @@ This scenario allows Voximplant SDK users to join the conference call. If you wa
 
 The gateway scenario accepts incoming calls from SIP PBX and phone numbers and uses the [callConference](/api-reference/voxengine/voxengine#callconference) method to call the conference scenario.
 
-```javascript title="Gateway scenario"
+```javascript title="Gateway scenario" wordWrap
 // Handle incoming call from PSTN/SIP/SDK
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   // conferenceId is used in the application rule to forward
@@ -127,7 +127,7 @@ After you create routing rules, you can call the application to join the confere
 
 You can join an audio or a video conference only as a viewer. Viewers do not send audio and video to the conference, and can only receive audio and video, depending on the conference.
 
-```javascript title="joinAsViewer() method example"
+```javascript title="joinAsViewer() method example" wordWrap
 const viewerCall = client.joinAsViewer('my_conf');
 ```
 
@@ -142,7 +142,7 @@ To stop a viewer call, use the ViewerCall.hangup() method.
 
 To make a call from a conference, simply call a Voximplant user/a phone number/a sip address as explained in the [voice calls](/platform/telephony/calls) article, then handle the Connected event. When the event is triggered, use the [sendMediaBetween](/api-reference/voxengine/voxengine#sendmediabetween) method for a voice conference and the [Conference.add](/api-reference/voxengine/conference#add) method for a video conference to unite the call with the conference.
 
-```javascript title="Call from a conference"
+```javascript title="Call from a conference" wordWrap
 const call = VoxEngine.callPSTN('first phone number to call', 'rented or verified phone number');
 
 call.addEventListener(CallEvents.Connected, (e) => {

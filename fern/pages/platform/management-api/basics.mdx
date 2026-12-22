@@ -46,8 +46,8 @@ Here are the methods to call via API to create/delete/get users, etc:
 
 Here is an example of an **addUser** request (follow the method links to find the other requests):
 
-```curl title="addUser request — Request"
-curl "https://api.voximplant.com/platform_api/AddUser/?api_key=API_KEY&account_id=1&user_name=iden1&user_display_name=iden1&user_password=1234567&application_id=1"
+```curl title="addUser request — Request" wordWrap
+curl -H "Authorization: Bearer YOUR_GENERATED_JWT" "https://api.voximplant.com/platform_api/AddUser/?account_id=1&user_name=iden1&user_display_name=iden1&user_password=1234567&application_id=1"
 ```
 
 ```json title="addUser request — Response"
@@ -63,7 +63,7 @@ curl "https://api.voximplant.com/platform_api/AddUser/?api_key=API_KEY&account_i
 
 This is how you should log in on the example of the Web SDK:
 
-```javascript title="WebSDK example"
+```javascript title="WebSDK example" wordWrap
 sdk
   .login('username@appname.accname.voximplant.com', 'pass')
   .then(() => {
@@ -85,13 +85,13 @@ Find the rule identifier in the **Routing** section inside each particular [appl
 
 ![Rule identifier](../../../assets/platform/management-api/guides-managementapi-basics-rule.png)
 
-Given the account ID, API key, and rule ID, a request to start a new JavaScript scenario looks like this:
+Given a service account JWT and the rule ID, a request to start a new JavaScript scenario looks like this:
 
-```curl title="Start a scenario — Request"
-curl "https://api.voximplant.com/platform_api/StartScenarios/?api_key=API_KEY&account_id=1&rule_id=1&script_custom_data=mystr"
+```curl title="Start a scenario — Request" wordWrap
+curl -H "Authorization: Bearer YOUR_GENERATED_JWT" "https://api.voximplant.com/platform_api/StartScenarios/?rule_id=1&script_custom_data=mystr"
 ```
 
-```json title="Start a scenario — Response"
+```json title="Start a scenario — Response" wordWrap
 {
   "result": 1,
   "media_session_access_url": "http:\/\/192.0.2.1:12092\/request?id=93e41c6e20811b9b.1380201554.0@192.0.2.1&token=EXAMPLE_TOKEN"
