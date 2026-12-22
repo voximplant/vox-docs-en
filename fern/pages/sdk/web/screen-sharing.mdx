@@ -14,7 +14,7 @@ Mobile web browsers do not support screen sharing.
 
 In a one-on-one call, invoking shareScreen() replaces the camera video stream with the screen share stream. The SDK does not support transmitting camera video and screen share simultaneously in a standard one-on-one call.
 
-```javascript title="Start screen sharing during a call"
+```javascript title="Start screen sharing during a call" wordWrap
 // During an active call
 call
   .shareScreen()
@@ -51,7 +51,7 @@ Call shareScreen() on the active conference call object to replace your existing
 ### Option 2: Transmit video and screen simultaneously
 To share your screen alongside your camera feed, join the conference a second time as a dedicated sharing participant using joinAsSharing():
 
-```javascript title="Join conference as a sharing participant"
+```javascript title="Join conference as a sharing participant" wordWrap
 const sharingCall = client.joinAsSharing("my_conf_room", {
   sendAudio: false, // Optional: specify whether to send system audio
   extraHeaders: { "X-Screen-Share": "true" } // Optional SIP headers
@@ -70,7 +70,7 @@ sharingCall.hangup();
 
 To detect when a participant switches between camera video and screen sharing, subscribe to the MediaRendererUpdated event on the client. The `type` property in the event payload indicates the active source:
 
-```javascript title="Track media renderer updates"
+```javascript title="Track media renderer updates" wordWrap
 client.addEventListener(VoxImplant.Hardware.HardwareEvents.MediaRendererUpdated, (event) => {
   if (event.type === "sharing") {
     console.log("The video source switched to screen sharing");

@@ -38,13 +38,13 @@ After you create the `Deepgram.VoiceAgentClient`, connect audio both ways betwee
 
 In the example, this is done with:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAgentClient);
 ```
 
 This bridges media between a `Call` and a `Deepgram.VoiceAgentClient`. You can also bridge each direction explicitly via `sendMediaTo`:
 
-```js title="Equivalent bridge via sendMediaTo"
+```js title="Equivalent bridge via sendMediaTo" wordWrap
 call.sendMediaTo(voiceAgentClient);
 voiceAgentClient.sendMediaTo(call);
 ```
@@ -57,7 +57,7 @@ These methods are documented in the Voximplant reference:
 
 - [Deepgram VoiceAgentClient API reference](/api-reference/voxengine/deepgram#voiceagentclient)
 
-```js title="Mid-session updates"
+```js title="Mid-session updates" wordWrap
 // Update the agent’s system prompt mid-call (sendUpdatePrompt)
 voiceAgentClient.sendUpdatePrompt({
   type: "UpdatePrompt",
@@ -91,7 +91,7 @@ voiceAgentClient.sendInjectAgentMessage({
 
 To keep the conversation interruption-friendly, the example listens for `Deepgram.VoiceAgentEvents.UserStartedSpeaking` and clears the media buffer so any in-progress TTS audio is canceled when the caller starts talking:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.UserStartedSpeaking, () => {
   voiceAgentClient.clearMediaBuffer();
 });
@@ -101,7 +101,7 @@ voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.UserStartedSpeaking,
 
 In the scenario, a focused handler captures the transcript via `Deepgram.VoiceAgentEvents.ConversationText`, and a second handler logs a set of lifecycle/debug events:
 
-```js title="Events (example from the scenario)"
+```js title="Events (example from the scenario)" wordWrap
 voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.ConversationText, (event) => {
   const { role, text } = event?.data?.payload || {};
   if (role && text) Logger.write(`${role}: ${text}`);
@@ -124,4 +124,5 @@ The client supports both **Deepgram Voice Agent events** and **Deepgram WebSocke
   title="voxeengine-deepgram-answer-incoming-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

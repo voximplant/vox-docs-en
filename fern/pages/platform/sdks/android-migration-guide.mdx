@@ -15,7 +15,7 @@ In SDK v3, the executor used for receiving SDK events is created automatically a
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 val client = Voximplant.getClientInstance(
     /* executor = */ Executors.newSingleThreadExecutor(),
     /* context = */ applicationContext,
@@ -25,7 +25,7 @@ val client = Voximplant.getClientInstance(
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 // Optional: Configure a custom callback executor
 VICore.callbackExecutor = Executors.newSingleThreadExecutor()
 VICore.initialize(applicationContext)
@@ -51,7 +51,7 @@ To establish the connection to the Voximplant cloud it is required to specify th
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.sdk.client.AuthParams
 import com.voximplant.sdk.client.IClient
 import com.voximplant.sdk.client.IClientLoginListener
@@ -86,7 +86,7 @@ class SomeClass : IClientSessionListener, IClientLoginListener {
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.core.AuthParams
 import com.voximplant.android.sdk.core.Client
 import com.voximplant.android.sdk.core.ClientSessionListener
@@ -171,7 +171,7 @@ A video source stops producing frames (stops capturing) if both conditions are m
 
 Create a local video stream based on the camera video source:
 
-```kotlin
+```kotlin wordWrap
 val cameraVideoSource = CameraVideoSource
 val localVideoStream = LocalVideoStream(cameraVideoSource)
 ```
@@ -198,7 +198,7 @@ The `VideoFlags` API that represents the video settings for a call is replaced w
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.sdk.call.CallException
 import com.voximplant.sdk.call.CallSettings
 import com.voximplant.sdk.call.ICall
@@ -221,7 +221,7 @@ try {
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.calls.Call
 import com.voximplant.android.sdk.calls.CallException
 import com.voximplant.android.sdk.calls.CallSettings
@@ -251,7 +251,7 @@ To start an outgoing video call, it is required to create a local video stream f
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.sdk.call.CallException
 import com.voximplant.sdk.call.CallSettings
 import com.voximplant.sdk.call.ICall
@@ -274,7 +274,7 @@ try {
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.calls.Call
 import com.voximplant.android.sdk.calls.CallException
 import com.voximplant.android.sdk.calls.CallSettings
@@ -311,7 +311,7 @@ To receive the incoming calls it is required to subscribe to [IncomingCallListen
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.sdk.call.CallException
 import com.voximplant.sdk.call.CallSettings
 import com.voximplant.sdk.call.ICall
@@ -341,7 +341,7 @@ class SomeClass : IClientIncomingCallListener {
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.calls.Call
 import com.voximplant.android.sdk.calls.CallException
 import com.voximplant.android.sdk.calls.CallSettings
@@ -391,7 +391,7 @@ Remote participant in a call is no more represented via the Endpoint interface. 
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.sdk.call.CallException
 import com.voximplant.sdk.call.CallSettings
 import com.voximplant.sdk.call.ICall
@@ -414,7 +414,7 @@ try {
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.calls.CallException
 import com.voximplant.android.sdk.calls.Conference
 import com.voximplant.android.sdk.calls.ConferenceSettings
@@ -465,7 +465,7 @@ Other changes:
 
 Voximplant Android SDK v3 has a new `com.voximplant:android-sdk-renderer-compose` module that provides a composable function [VideoRenderer](/api-reference/androidsdk3/android/sdk/renderer/compose/videorenderer) to render a local or remote video stream in the application built with Jetpack Compose.
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.calls.RenderScaleType
 import com.voximplant.android.sdk.renderer.compose.VideoRenderer
 
@@ -490,7 +490,7 @@ Mapping Changes:
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 val config = ClientConfig()
 config.packageName = packageName
 config.useHmsForPushNotifications = true
@@ -504,7 +504,7 @@ val client = Voximplant.getClientInstance(
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 Client.connect(
     options = ConnectOptions(node = Node).apply {
         services = MobileServices.Google
@@ -525,7 +525,7 @@ As of version 3.4.0, logging lives in the standalone [com.voximplant.android.sdk
 
 From v2:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.sdk.Voximplant
 import com.voximplant.sdk.client.ILogListener
 import com.voximplant.sdk.client.LogLevel
@@ -544,7 +544,7 @@ class SDKLogger() : ILogListener {
 
 To v3:
 
-```kotlin
+```kotlin wordWrap
 import com.voximplant.android.sdk.logging.LogLevel
 import com.voximplant.android.sdk.logging.Logger
 import com.voximplant.android.sdk.logging.Logging

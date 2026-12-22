@@ -17,7 +17,7 @@ Create a session with [`Hush.createNoiseSuppression`](/api-reference/voxengine/h
 
 Load the Hush module and create a noise suppression instance. Send call media to Hush, then send the processed media back to the call as PCM16 audio at 16 kHz.
 
-```js
+```js wordWrap
 require(Modules.Hush);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -50,7 +50,7 @@ It can be difficult to evaluate noise suppression during a live conversation bec
 
 Use an audio clip with background noise, such as office, street, or cafe noise. A 16 kHz mono clip works directly; MediaServer can also resample an MP3. After the recorder stops, copy its URL from the scenario logs and compare it with the original in an audio editor. If replaying the same clip in one session, call [`reset()`](/api-reference/voxengine/hush/noise-suppression#reset) between replays.
 
-```js
+```js wordWrap
 require(Modules.Hush);
 require(Modules.Recorder);
 

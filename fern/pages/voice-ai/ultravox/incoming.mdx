@@ -30,7 +30,7 @@ This example answers an incoming Voximplant call and bridges audio to Ultravoxâ€
 
 After you create the client, bridge audio both ways between the call and Ultravox:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, voiceAIClient);
 ```
 
@@ -39,7 +39,7 @@ VoxEngine.sendMediaBetween(call, voiceAIClient);
 Ultravox supports barge-in by providing a `PlaybackClearBuffer` event. If you want to interrupt the agent speech, listen for this
 event and clear the media buffer with `clearMediaBuffer()`:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(Ultravox.WebSocketAPIEvents.PlaybackClearBuffer, (event) => {
     Logger.write("===PLAYBACK_CLEAR_BUFFER===");
     voiceAIClient.clearMediaBuffer();
@@ -62,4 +62,6 @@ The client supports both WebSocket API events and media events. Key events used 
       title="voxeengine-ultravox-answer-incoming-call.js"
       language="javascript"
       maxLines={0}
-    />
+   
+  wordWrap
+/>

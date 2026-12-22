@@ -26,7 +26,7 @@ ElevenLabs Agents are configured in the ElevenLabs console. In VoxEngine, you on
 
 In the full example, the client is created with:
 
-```js title="Create Agents client"
+```js title="Create Agents client" wordWrap
 const agentsClientParameters = {
     xiApiKey: VoxEngine.getSecretValue("ELEVENLABS_API_KEY"),
     agentId: VoxEngine.getSecretValue("ELEVENLABS_AGENT_ID"),
@@ -45,7 +45,7 @@ agentsClient = await ElevenLabs.createAgentsClient(agentsClientParameters);
 
 Once you have an `ElevenLabs.AgentsClient`, bridge audio both ways between the call and the agent:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, agentsClient);
 ```
 
@@ -53,7 +53,7 @@ VoxEngine.sendMediaBetween(call, agentsClient);
 
 To keep the conversation interruption-friendly, the example listens for `ElevenLabs.AgentsEvents.Interruption` and clears the media buffer so any in-progress TTS audio is canceled when the caller starts talking:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
   agentsClient.clearMediaBuffer();
 });
@@ -63,7 +63,7 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.Interruption, () => {
 
 The scenario logs transcripts and key lifecycle events. For example:
 
-```js title="Events (example from the scenario)"
+```js title="Events (example from the scenario)" wordWrap
 agentsClient.addEventListener(ElevenLabs.AgentsEvents.UserTranscript, (event) => {
   const payload = event?.data?.payload || event?.data || {};
   const text = payload.text || payload.transcript || payload.user_transcript;
@@ -82,4 +82,5 @@ agentsClient.addEventListener(ElevenLabs.AgentsEvents.UserTranscript, (event) =>
   title="voxeengine-elevenlabs-inbound.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

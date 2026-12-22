@@ -27,7 +27,7 @@ This example answers an incoming call, enables Gemini tool calling, and sends to
 
 The example registers tools in `connectConfig.tools` via `functionDeclarations` and JSON Schema parameters. `gemini-3.8-live` does not accept `thinkingLevel`, so the sample omits `thinkingConfig`.
 
-```js
+```js wordWrap
 const TOOLS = [
   {
     functionDeclarations: [
@@ -51,7 +51,7 @@ const TOOLS = [
 
 Gemini sends tool calls via `Gemini.LiveAPIEvents.ToolCall`. Respond with `sendToolResponse`:
 
-```js
+```js wordWrap
 geminiLiveAPIClient.addEventListener(Gemini.LiveAPIEvents.ToolCall, (event) => {
   const functionCalls = event?.data?.payload?.functionCalls || [];
   const responses = functionCalls.map((fn) => ({
@@ -81,4 +81,5 @@ geminiLiveAPIClient.addEventListener(Gemini.LiveAPIEvents.ToolCall, (event) => {
   title="voxeengine-gemini-function-calling.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

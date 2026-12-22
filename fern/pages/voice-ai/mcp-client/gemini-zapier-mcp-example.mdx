@@ -71,7 +71,7 @@ Gemini's live's tool calling expects a `parametersJsonSchema` field describing t
 The LLM may adapt the schema. To avoid confusion and potential hallucinations, copy the `inputSchema` from Zapier's MCP tools into the `parametersJsonSchema` field when you adapt the tools for Gemini.
 
 Adjust this with a simple `map` after you filter the tools:
-```js
+```js wordWrap
 const mcpFunctionDeclarations = mcpTools.map((tool) => ({
   name: tool.name,
   description: tool.description,
@@ -88,7 +88,7 @@ In testing, the `list_enabled_zapier_actions` description can draw Gemini toward
 You cannot change the metadata Zapier returns, so adapt the tool metadata before you give it to Gemini.
 Also copy each MCP `inputSchema` into Gemini's `parametersJsonSchema` field to reduce potential field mapping hallucinations.
 
-```js
+```js wordWrap
 const mcpFunctionDeclarations = tools.map((tool) => ({
   name: tool.name,
   description: tool.name === "list_enabled_zapier_actions"
@@ -105,7 +105,7 @@ You can use similar filters and maps to remove Personally Identifiable Informati
 
 The agent works only if these 2 tools are available. As a last step, check that both tools are available.
 
-```js
+```js wordWrap
 // Verify Zapier returned the 2 required tools
 if (mcpFunctionDeclarations.length !== requiredMcpTools.length) {
   Logger.write("===MCP_REQUIRED_TOOLS_MISSING===");
@@ -120,7 +120,7 @@ if (mcpFunctionDeclarations.length !== requiredMcpTools.length) {
 When you first implement MCP, a deterministic input helps you verify the server without the variable behavior the LLM introduces.
 To check the table lookup features, call the MCP tool immediately below:
 
-```js
+```js wordWrap
 await mcpClient.callTool({
   name: "execute_zapier_read_action",
   arguments: {
@@ -146,4 +146,5 @@ await mcpClient.callTool({
   title="voxengine-vertex-mcp-demo.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

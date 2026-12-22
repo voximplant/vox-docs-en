@@ -26,7 +26,7 @@ The example exposes two client-side tools:
 - `get_weather`: returns demo weather data to the model.
 - `hang_up`: returns a tool result, lets Inworld speak a brief goodbye, and hangs up after VoxEngine finishes playing the goodbye audio.
 
-```js title="Tool definition"
+```js title="Tool definition" wordWrap
 tools: [
   {
     type: "function",
@@ -72,12 +72,12 @@ functionCallsByItemId[item.id] = {
 };
 ```
 
-```js title="Read the function arguments"
+```js title="Read the function arguments" wordWrap
 const { item_id: itemId, arguments: rawArgs } = payload;
 const functionCall = functionCallsByItemId[itemId];
 ```
 
-```js title="Respond to a tool call"
+```js title="Respond to a tool call" wordWrap
 voiceAIClient.conversationItemCreate({
   item: {
     type: "function_call_output",
@@ -92,7 +92,7 @@ voiceAIClient.responseCreate({
 });
 ```
 
-```js title="Hang up after playback"
+```js title="Hang up after playback" wordWrap
 voiceAIClient.addEventListener(Inworld.Events.WebSocketMediaEnded, () => {
   if (!pendingHangup) return;
   pendingHangup = false;
@@ -110,7 +110,7 @@ The caller's spoken turns go through the bridged audio stream; Inworld STT, sema
 
 The function-calling example keeps the same interruption behavior as the other Inworld examples:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAIClient.addEventListener(Inworld.RealtimeAPIEvents.InputAudioBufferSpeechStarted, () => {
   voiceAIClient.outputAudioBufferClear({});
 });
@@ -133,4 +133,5 @@ voiceAIClient.addEventListener(Inworld.RealtimeAPIEvents.InputAudioBufferSpeechS
   title="voxeengine-inworld-function-calling.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

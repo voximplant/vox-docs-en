@@ -78,7 +78,7 @@ Minimal response payload:
 ### Passing the control URL and metadata to Cartesia
 Pass the control URL and related call metadata to Cartesia when you start the session.
 
-```js title="Session control URL + start metadata"
+```js title="Session control URL + start metadata" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, (appEvent) => {
   sessionControlUrl = appEvent.accessSecureURL;
 });
@@ -93,7 +93,7 @@ voiceAIClient.start({
 ```
 ### Handling control actions in `AppEvents.HttpRequest`
 
-```js title="HTTP control handler"
+```js title="HTTP control handler" wordWrap
 VoxEngine.addEventListener(AppEvents.HttpRequest, (appEvent) => {
   const cmd = JSON.parse(appEvent.content);
   if (cmd.action === "end_call") {
@@ -136,6 +136,7 @@ The full Cartesia Line Python agent example used with this callback pattern:
   title="cartesia-line-tools-agent.py"
   language="python"
   maxLines={0}
+  wordWrap
 />
 
 This Python sample expects `metadata.vox_session_control_url` and uses it to call back into VoxEngine.
@@ -158,4 +159,5 @@ This Python sample expects `metadata.vox_session_control_url` and uses it to cal
   title="voxeengine-cartesia-tools.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

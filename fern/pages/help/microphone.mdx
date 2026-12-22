@@ -10,7 +10,7 @@ Detecting microphone activity is useful for highlighting the active speaker in a
 
 To track microphone status on an active call leg, call the [handleMicStatus()](/api-reference/voxengine/call#handlemicstatus) method on the `Call` instance with `handle` set to `true`, then subscribe to the CallEvents.MicStatusChange event:
 
-```javascript title="Monitor microphone activity"
+```javascript title="Monitor microphone activity" wordWrap
 // Incoming call processing
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   const call = e.call;
@@ -36,7 +36,7 @@ An automated echo testing service allows callers to verify that their microphone
 
 Here is a complete VoxEngine scenario implementing an echo testing service:
 
-```javascript title="Microphone echo test scenario"
+```javascript title="Microphone echo test scenario" wordWrap
 require(Modules.Recorder);
 
 let fileURL;

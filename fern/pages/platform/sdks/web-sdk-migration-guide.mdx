@@ -20,7 +20,7 @@ Voximplant Web SDK v5 introduces a modular architecture that provides greater fl
 
 You can install Voximplant Web SDK via npm or yarn:
 
-```bash
+```bash wordWrap
 npm install @voximplant/websdk --save
 # OR
 yarn add @voximplant/websdk
@@ -41,7 +41,7 @@ SDK initialization parameters in v4 ([Voximplant.Config](/api-reference/websdk4/
 
 From v4:
 
-```javascript
+```javascript wordWrap
 const sdk = VoxImplant.getInstance();
 await sdk.init({
   node: $ACCOUNT_NODE
@@ -50,7 +50,7 @@ await sdk.init({
 
 To v5:
 
-```javascript
+```javascript wordWrap
 import { Core } from '@voximplant/websdk';
 const core = Core.init({}); // NOTE: the account node is now set on the connection stage
 ```
@@ -70,7 +70,7 @@ Modules:
 
 ### Register modules
 
-```javascript
+```javascript wordWrap
 import { Core, StreamLoader, CallLoader } from '@voximplant/websdk';
 const core = Core.init({});
 
@@ -90,7 +90,7 @@ import('@voximplant/websdk/modules/noise-suppression-balanced')
 
 ### Get module
 
-```javascript
+```javascript wordWrap
 // returns undefined if module is not registered
 const streamModule = core.getModule(streamToken);
 
@@ -111,7 +111,7 @@ To subscribe to a value change, use the [Watchable.watch](/api-reference/websdk5
 
 Example:
 
-```javascript
+```javascript wordWrap
 core.client.state.watch((newState) => {
    if (newState === ClientState.Disconnected) {
         // Process user disconnected, i.e. redirect to login screen
@@ -137,7 +137,7 @@ Notable changes:
 
 From v4:
 
-```javascript
+```javascript wordWrap
 const sdk = VoxImplant.getInstance();
 const ACCOUNT_NODE = VoxImplant.ConnectionNode.NODE_n; // Replace NODE_n with your account node.
 await sdk.init({
@@ -149,7 +149,7 @@ await sdk.login("username@app.account.voximplant.com","password");
 
 To v5:
 
-```javascript
+```javascript wordWrap
 import { Core, ConnectionNode } from '@voximplant/websdk';
 
 const core = Core.init({});
@@ -168,7 +168,7 @@ await client.login({
 
 From v4:
 
-```javascript
+```javascript wordWrap
 const username = `username@$app.account.voximplant.com`;
 
 const sdk = VoxImplant.getInstance();
@@ -203,7 +203,7 @@ sdk.addEventListener(VoxImplant.Events.AuthResult, async (e) => {
 
 To v5:
 
-```javascript
+```javascript wordWrap
 import { Core, ConnectionNode } from '@voximplant/websdk';
 
 const core = Core.init({});
@@ -252,7 +252,7 @@ The `Stream` module gives the ability to manage streams in 2 ways:
 
 First, you need to register the `Stream` module:
 
-```javascript
+```javascript wordWrap
 import { streamToken, StreamLoader } from '@voximplant/websdk/modules/stream';
 const core = Core.init({});
 core.registerModules([StreamLoader()]);
@@ -260,7 +260,7 @@ core.registerModules([StreamLoader()]);
 
 Create a `DeviceTrackerHelper` instance and enable it:
 
-```typescript
+```typescript wordWrap
 const streamModule = core.getModule(streamToken)!;
 const deviceTracker = streamModule.createHelper(StreamHelper.DeviceTracker);
 deviceTracker.enableTracker();
@@ -278,7 +278,7 @@ For the remote streams — handle call or conferences events, the local streams 
 
 From v4:
 
-```javascript
+```javascript wordWrap
 await sdk.init({
   node: VoxImplant.ConnectionNode.NODE_n,
   // id of the HTMLElement that is used as a default container for local video elements
@@ -290,7 +290,7 @@ await sdk.showLocalVideo(true);
 
 To v5:
 
-```javascript
+```javascript wordWrap
 const streamModule = core.getModule(streamToken);
 const deviceTracker = streamModule.createHelper(StreamHelper.DeviceTracker);
 deviceTracker.enableTracker();
@@ -330,7 +330,7 @@ Call events changes:
 
 Before you start using the `Call` module API, you should register the `Call` module via the [Core.registerModules](/api-reference/websdk5/core/core#registermodules) API:
 
-```javascript
+```javascript wordWrap
 import { streamToken, StreamLoader } from '@voximplant/websdk/modules/stream';
 import { callToken, CallLoader } from '@voximplant/websdk/modules/call-manager';
 const core = Core.init({});
@@ -355,7 +355,7 @@ const call = sdk.call({
 
 To v5:
 
-```typescript
+```typescript wordWrap
 const callManager = core.getModule(callToken)!;
 const streamModule = core.getModule(streamToken)!;
 
@@ -382,7 +382,7 @@ const call = sdk.call({
 
 To v5:
 
-```typescript
+```typescript wordWrap
 const callManager = core.getModule(callToken)!;
 const streamModule = core.getModule(streamToken)!;
 
@@ -398,7 +398,7 @@ await call.start();
 
 From v4:
 
-```javascript
+```javascript wordWrap
 sdk.on(VoxImplant.Events.IncomingCall, (e) => {
   const { call } = e;
   // add listeners to call
@@ -409,7 +409,7 @@ sdk.on(VoxImplant.Events.IncomingCall, (e) => {
 
 To v5:
 
-```javascript
+```javascript wordWrap
 const callManager = core.getModule(callToken);
 const streamModule = core.getModule(streamToken);
 callManager.addEventListener(
@@ -437,7 +437,7 @@ To handle the audio stream events, subscribe to the [CallEvent.RemoteMediaAdded]
   Do not create audio renderers for local audio streams. Local audio streams are used to send audio to a call and should not be played for the current user.
 </Warning>
 
-```javascript
+```javascript wordWrap
 const remoteAudioContainer = document.getElementById('remote_audio_holder');
 call.remoteStreams.watch( remoteStreamsSet => {
   remoteAudioContainer.replaceChildren();
@@ -456,7 +456,7 @@ call.remoteStreams.watch( remoteStreamsSet => {
 
 From v4:
 
-```javascript
+```javascript wordWrap
 await sdk.init({
   // Other initialization options...
   localVideoContainerId: 'local_video_holder',
@@ -466,7 +466,7 @@ await sdk.init({
 
 To v5:
 
-```javascript
+```javascript wordWrap
 const streamModule = core.getModule(streamToken);
 
 const localVideoContainer = document.getElementById('local_video_holder');
@@ -520,7 +520,7 @@ Conference events changes:
 
 Before you start using the `Conference` module API, you should register the `Conference` module via the [Core.registerModules](/api-reference/websdk5/core/core#registermodules) API:
 
-```javascript
+```javascript wordWrap
 import { streamToken, StreamLoader } from '@voximplant/websdk/modules/stream';
 import { conferenceToken, ConferenceLoader } from '@voximplant/websdk/modules/conference-manager';
 const core = Core.init({});
@@ -531,7 +531,7 @@ core.registerModules([StreamLoader(), ConferenceLoader()]);
 
 From v4:
 
-```javascript
+```javascript wordWrap
 // prepare settings
 const conferenceSettings = {
   number: conferenceName,
@@ -546,7 +546,7 @@ const conference = sdk.callConference(conferenceSettings);
 
 To v5:
 
-```typescript
+```typescript wordWrap
 const conferenceManager = core.getModule(conferenceToken)!;
 const streamModule = core.getModule(streamToken)!;
 const deviceTracker = streamModule.createHelper(StreamHelper.DeviceTracker);
@@ -574,7 +574,7 @@ To handle the audio stream events, subscribe to the [EndpointEvent.RemoteMediaAd
   Do not create audio renderers for local audio streams. Local audio streams are used to send audio to a call and should not be played for the current user.
 </Warning>
 
-```javascript
+```javascript wordWrap
 const streamModule = core.getModule(streamToken);
 const remoteAudioContainer = document.getElementById('remote_audio_holder');
 
@@ -610,7 +610,7 @@ conference.endpoints.watch((endpointsMap) => {
 
 From v4:
 
-```javascript
+```javascript wordWrap
 await sdk.init({
   // Other initialization options...
   localVideoContainerId: 'local_video_holder',
@@ -620,7 +620,7 @@ await sdk.init({
 
 To v5:
 
-```javascript
+```javascript wordWrap
 const streamModule = core.getModule(streamToken);
 const localVideoContainer = document.getElementById('local_video_holder');
 
@@ -671,7 +671,7 @@ Voximplant Web SDK API to manage the agent’s status in contact center workspac
 
 Before you start using the `SmartQueue` module API, you should register the `SmartQueue` module via the [Core.registerModules](/api-reference/websdk5/core/core#registermodules) API:
 
-```javascript
+```javascript wordWrap
 import { smartQueueToken, SmartQueueLoader } from '@voximplant/websdk/modules/smart-queue';
 const core = Core.init({});
 core.registerModules([SmartQueueLoader()]);
@@ -692,7 +692,7 @@ Notable changes:
 
 From v4:
 
-```javascript
+```javascript wordWrap
 const sdk = VoxImplant.getInstance();
 await sdk.setOperatorACDStatus(newStatus);
 await sdk.setOperatorSQMessagingStatus(newStatus);
@@ -700,7 +700,7 @@ await sdk.setOperatorSQMessagingStatus(newStatus);
 
 To v5:
 
-```javascript
+```javascript wordWrap
 const smartQueue = core.getModule(smartQueueToken);
 smartQueue.setCallStatus(newStatus);
 smartQueue.setMessagingStatus(newStatus);
@@ -710,7 +710,7 @@ smartQueue.setMessagingStatus(newStatus);
 
 From v4:
 
-```javascript
+```javascript wordWrap
 sdk.on(VoxImplant.Events.ACDStatusUpdated, (event) => {
   // handle status change
 });
@@ -722,7 +722,7 @@ sdk.on(VoxImplant.Events.SQMessagingStatusUpdated, (event) => {
 
 To v5:
 
-```javascript
+```javascript wordWrap
 smartQueue.addEventListener(SmartQueueEvent.CallStatusUpdated, (event) => {
   // handle status change
 })
@@ -747,7 +747,7 @@ Log collection configuration is done for all modules at once and should be on th
 
 From v4:
 
-```javascript
+```javascript wordWrap
 const sdk = VoxImplant.getInstance();
 await sdk.init({
   showDebugInfo: false,
@@ -760,7 +760,7 @@ sdk.setLoggerCallback((log) => {
 
 To v5:
 
-```javascript
+```javascript wordWrap
 const core = Core.init({
   logger: {
     enableConsoleLogger: false,

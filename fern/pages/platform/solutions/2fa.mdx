@@ -30,7 +30,7 @@ Your backend initiates the call remotely via the Management API [StartScenarios]
 
 Here is the complete scenario for placing the call and dictating the code:
 
-```javascript title="2FA voice call scenario"
+```javascript title="2FA voice call scenario" wordWrap
 VoxEngine.addEventListener(AppEvents.Started, () => {
   const callerID = '12025550100';
   let customData;
@@ -72,7 +72,7 @@ VoxEngine.addEventListener(AppEvents.Started, () => {
 
 Launch the verification call by invoking the [StartScenarios](/api-reference/management-api/reference/scenarios/start-scenarios) method:
 
-```bash title="Trigger 2FA voice call"
+```bash title="Trigger 2FA voice call" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/StartScenarios" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -H "Content-Type: application/json" \
@@ -83,7 +83,7 @@ curl -X POST "https://api.voximplant.com/platform_api/StartScenarios" \
   }'
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": 1
 }
@@ -106,13 +106,13 @@ Use the [A2PSendSms](/api-reference/management-api/reference/sms/a2p-send-sms) M
 * Pass the destination phone number in `dst_numbers`.
 * Pass the verification message in `text`.
 
-```bash title="Send 2FA passcode via SMS"
+```bash title="Send 2FA passcode via SMS" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/A2PSendSms" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&src_number=16501234567&dst_numbers=16509876543&text=Your verification code is 1234"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {

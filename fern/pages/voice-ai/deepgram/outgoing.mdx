@@ -29,7 +29,7 @@ For quick testing, you can start this outgoing scenario from the Voximplant Cont
 3. Click **Run**.
 4. Provide **Custom data** (max 200 bytes) with `destination` and `callerId`:
 
-```json title="Custom data example"
+```json title="Custom data example" wordWrap
 {"destination":"+15551234567","callerId":"+15557654321"}
 ```
 
@@ -41,7 +41,7 @@ Place outgoing calls with `VoxEngine.callPSTN(number, callerid, parameters?)`.
 
 In the full example, see `VoxEngine.customData()`, the `destination` / `callerId` parse, and the `AppEvents.Started` handler:
 
-```js title="Place the call"
+```js title="Place the call" wordWrap
 call = VoxEngine.callPSTN(destination, callerId);
 call.addEventListener(CallEvents.Connected, async () => {
   // ...
@@ -78,7 +78,7 @@ For an outgoing call, create the Voice Agent and bridge audio only after the cal
 
 In the example, the `CallEvents.Connected` handler does:
 
-```js title="Create the client and bridge audio"
+```js title="Create the client and bridge audio" wordWrap
 voiceAgentClient = await Deepgram.createVoiceAgentClient({ apiKey, settingsOptions: SETTINGS_OPTIONS });
 VoxEngine.sendMediaBetween(call, voiceAgentClient);
 ```
@@ -87,7 +87,7 @@ VoxEngine.sendMediaBetween(call, voiceAgentClient);
 
 To keep the conversation interruption-friendly, the example listens for `Deepgram.VoiceAgentEvents.UserStartedSpeaking` and clears the media buffer:
 
-```js title="Barge-in"
+```js title="Barge-in" wordWrap
 voiceAgentClient.addEventListener(Deepgram.VoiceAgentEvents.UserStartedSpeaking, () => {
   voiceAgentClient.clearMediaBuffer();
 });
@@ -113,4 +113,5 @@ Available events are documented in the Voximplant references:
   title="voxeengine-deepgram-place-outbound-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

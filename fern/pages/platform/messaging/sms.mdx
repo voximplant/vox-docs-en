@@ -29,13 +29,13 @@ Before you can send or receive SMS messages, you must have a phone number with S
 
 You can check which regions and number pools support SMS by calling the [GetPhoneNumberRegions](/api-reference/management-api/reference/phone-numbers/get-phone-number-regions) Management API method:
 
-```bash title="Check SMS support by region"
+```bash title="Check SMS support by region" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/GetPhoneNumberRegions" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&country_code=GB&phone_category_name=MOBILE"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {
@@ -74,13 +74,13 @@ SMS capabilities are disabled by default when you purchase a number. You must en
 
 Use the [ControlSms](/api-reference/management-api/reference/sms/control-sms) method to toggle SMS functionality programmatically:
 
-```bash title="Enable SMS"
+```bash title="Enable SMS" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/ControlSms" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&phone_number=447443332211&command=enable"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": 1
 }
@@ -88,7 +88,7 @@ curl -X POST "https://api.voximplant.com/platform_api/ControlSms" \
 
 To disable SMS, pass `command=disable`:
 
-```bash title="Disable SMS"
+```bash title="Disable SMS" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/ControlSms" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&phone_number=447443332211&command=disable"
@@ -114,13 +114,13 @@ Use the [A2PSendSms](/api-reference/management-api/reference/sms/a2p-send-sms) m
 * **`dst_numbers`**: One or more destination phone numbers separated by semicolons (`;`).
 * **`text`**: Message body up to 1,600 characters.
 
-```bash title="Send one-way A2P SMS"
+```bash title="Send one-way A2P SMS" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/A2PSendSms" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&src_number=447443332211&dst_numbers=447443332212;447443332213&text=Your verification code is 123456"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": [
     {
@@ -149,13 +149,13 @@ For two-way conversations where customers can reply directly to your number, use
 * **`destination`**: The recipient's phone number.
 * **`sms_body`**: The text content of the message (up to 765 characters).
 
-```bash title="Send two-way SMS"
+```bash title="Send two-way SMS" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SendSmsMessage" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&source=447443332211&destination=447443332212&sms_body=Hello! How can we assist you today?"
 ```
 
-```json title="Response"
+```json title="Response" wordWrap
 {
   "result": 1,
   "fragments_count": 1

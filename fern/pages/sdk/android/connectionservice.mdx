@@ -8,13 +8,13 @@ A self-managed **ConnectionService** integrates your VoIP application with Andro
 
 To implement a self-managed `ConnectionService`, declare the `MANAGE_OWN_CALLS` permission in your `AndroidManifest.xml` file:
 
-```xml title="AndroidManifest.xml permission"
+```xml title="AndroidManifest.xml permission" wordWrap
 <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
 ```
 
 To bind the Android Telecom framework to your service, declare the service component with the `BIND_TELECOM_CONNECTION_SERVICE` permission:
 
-```xml title="AndroidManifest.xml service declaration"
+```xml title="AndroidManifest.xml service declaration" wordWrap
 <service
     android:name=".services.CallConnectionService"
     android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
@@ -32,7 +32,7 @@ The `TelecomManager` uses a registered `PhoneAccount` to place and manage calls.
 
 A `PhoneAccountHandle` consists of the `ComponentName` of your connection service and a unique string identifier. For more details, see `PhoneAccountHandle` in the Android Developers documentation:
 
-```kotlin title="Register PhoneAccount"
+```kotlin title="Register PhoneAccount" wordWrap
 val componentName = ComponentName(context, CallConnectionService::class.java)
 val phoneAccountHandle = PhoneAccountHandle(componentName, APP_TAG)
 val phoneAccount = telecomManager.getPhoneAccount(phoneAccountHandle)
@@ -57,7 +57,7 @@ This ensures the Voximplant `ICall` interface manages the underlying WebRTC medi
 
 Configure every self-managed `Connection` with the following parameters:
 
-```kotlin title="Self-managed Connection parameters"
+```kotlin title="Self-managed Connection parameters" wordWrap
 connectionProperties = PROPERTY_SELF_MANAGED
 audioModeIsVoip = true
 ```
@@ -111,7 +111,7 @@ The Voximplant Android SDK handles microphone mute and audio device switching di
 
 To place a call on hold, update the `Connection` state using `Connection.setOnHold()`. Ensure that `ICall.hold()` completes successfully before updating the `Connection` state:
 
-```kotlin title="Update hold state"
+```kotlin title="Update hold state" wordWrap
 call?.hold(hold, object : ICallCompletionHandler {
     override fun onComplete() {
         if (hold) {

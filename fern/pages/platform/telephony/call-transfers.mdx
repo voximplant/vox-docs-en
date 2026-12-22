@@ -25,7 +25,7 @@ The event has the following parameters:
 
 Pay attention to the **transferTo** parameter which we use to transfer the call.
 
-```javascript title="Code sample"
+```javascript title="Code sample" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
   setTimeout(() => VoxEngine.terminate(), 100000);
   const outCall = VoxEngine.callUser({
@@ -58,7 +58,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
 
 If you want to use the [callSIP](/api-reference/voxengine/voxengine#callsip) method instead of [callUser](/api-reference/voxengine/voxengine#calluser) when making a blind transfer, you need to get the transfer target from the [headers](https://voximplant.com/docs/references/voxengine/callsipparameters#headers) parameter (line 9):
 
-```javascript title="Modified code sample"
+```javascript title="Modified code sample" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (inc) => {
   setTimeout(() => VoxEngine.terminate(), 100000);
   const outCall = VoxEngine.callUser({

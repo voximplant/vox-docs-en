@@ -34,13 +34,13 @@ The first option is preferable. A service account is a way to grant access to th
 
 When you generate the token, make a simple curl request to obtain your recording:
 
-```bash
+```bash wordWrap
 curl -H "`bash token.sh`" "link_to_your_recording_or_log"
 ```
 
 You can save the recording or log to a file by adding `-o file_name.file_format` to your request:
 
-```bash
+```bash wordWrap
 curl -H "`bash token.sh`" "link_to_your_recording" -o my_recording.mp3
 ```
 
@@ -48,7 +48,7 @@ curl -H "`bash token.sh`" "link_to_your_recording" -o my_recording.mp3
 
 Some API SDKs have special functions for adding auth data to requests to download recordings, like `VoximplantAPI.build_auth_header` in Python. Here is how one can use it to obtain a secure object:
 
-```python title="Get a secure recording/log"
+```python title="Get a secure recording/log" wordWrap
 import requests
 from voximplant.apiclient import VoximplantAPI
 
@@ -61,7 +61,7 @@ print(response)
 
 To save a recording, you can add this code to your Python script:
 
-```python
+```python wordWrap
 with open("my_recording.mp3", "wb") as f:
     f.write(response.content)
 ```

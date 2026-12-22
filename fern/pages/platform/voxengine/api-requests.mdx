@@ -11,7 +11,7 @@ Two methods that allow performing requests: [httpRequest](/api-reference/voxengi
 
 The **httpRequest** method performs synchronous HTTP requests. Its second parameter is a callback function that can accept the [HttpRequestResult](/api-reference/voxengine/net#httprequestresult) object and process the object's properties.
 
-```javascript title="Synchronous request"
+```javascript title="Synchronous request" wordWrap
 Net.httpRequest(
   'https://voximplant.com/',
   function (e) {
@@ -34,7 +34,7 @@ Net.httpRequest(
 
 The **httpRequestAsync** method performs asynchronous HTTP requests, i.e., the method returns a Promise that resolves with the **HttpRequestResult** object. 
 
-```javascript title="Asynchronous request"
+```javascript title="Asynchronous request" wordWrap
 Net.httpRequestAsync('https://voximplant.com/').then(function () {
   Logger.write('request complete');
 });
@@ -58,7 +58,7 @@ To send data via the WebSocket protocol:
 
 Here is an example of sending text data to a WebSocket connection:
 
-```javascript title="Sending text via WebSockets"
+```javascript title="Sending text via WebSockets" wordWrap
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
   call.answer();
@@ -86,7 +86,7 @@ You can find more information about WebSocket media payloads in the [media strea
 
 Sometimes it is convenient or even necessary to send emails to an external service. To do that, you can use either the [sendMail](/api-reference/voxengine/net#sendmail) or [sendMailAsync](/api-reference/voxengine/net#sendmailasync) methods. Create `SMTP_LOGIN` and `SMTP_PASSWORD` [Secrets](/platform/storage/secret-storage) with your SMTP credentials. Both methods process the [SendMailResult](/api-reference/voxengine/net#sendmailresult) object after a successful call.
 
-```javascript title="Synchronous email"
+```javascript title="Synchronous email" wordWrap
 const smtpLogin = VoxEngine.getSecretValue('SMTP_LOGIN');
 const smtpPassword = VoxEngine.getSecretValue('SMTP_PASSWORD');
 if (!smtpLogin || !smtpPassword) throw new Error('Set SMTP_LOGIN and SMTP_PASSWORD in Voximplant Secrets');
@@ -101,7 +101,7 @@ Net.sendMail('smtp.server.com', 'from@server.com', 'to@server.com', 'Title of th
 
 For asynchronous sending, use this:
 
-```javascript title="Asynchronous email"
+```javascript title="Asynchronous email" wordWrap
 const smtpLogin = VoxEngine.getSecretValue('SMTP_LOGIN');
 const smtpPassword = VoxEngine.getSecretValue('SMTP_PASSWORD');
 if (!smtpLogin || !smtpPassword) throw new Error('Set SMTP_LOGIN and SMTP_PASSWORD in Voximplant Secrets');

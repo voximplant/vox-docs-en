@@ -27,7 +27,7 @@ To synthesize speech during an incoming call, first answer a call. You can also 
 
 To synthesize speech, use the [VoxEngine.createTTSPlayer](/api-reference/voxengine/voxengine#createttsplayer) method in your scenario. Pass the text string to synthesize as the first parameter and the options as the second parameter:
 
-```javascript title="Synthesize speech"
+```javascript title="Synthesize speech" wordWrap
 VoxEngine.createTTSPlayer('Hello, you have created a TTSPlayer, have fun!', {
   voice: VoiceList.Google.en_US_Standard_C
 });
@@ -41,7 +41,7 @@ If you use a custom voice with one of the providers from the [VoiceList](/api-re
 
 You can also configure other text-to-speech options such as **pitch**, **rate**, and **volume**. To specify them, use the CallSayParameters.ttsOptions parameter with the [Call.say](/api-reference/voxengine/call#say) method, or the TTSPlayerParameters.ttsOptions parameter with the [VoxEngine.createTTSPlayer](/api-reference/voxengine/voxengine#createttsplayer) method:
 
-```javascript title="Configure the voice options"
+```javascript title="Configure the voice options" wordWrap
 VoxEngine.createTTSPlayer('Hello from the cloud', {
   voice: VoiceList.Amazon.en_US_Joanna,
   ttsOptions: {
@@ -66,7 +66,7 @@ The supported tag list depends on the speech provider. You can find these lists 
 
 For example, when using VoiceList.Amazon, use the `prosody` tag to control the **volume**, **rate**, or **pitch** of a selected text fragment. Here is how to make a fragment sound higher in pitch:
 
-```javascript title="Amazon's prosody tag"
+```javascript title="Amazon's prosody tag" wordWrap
 VoxEngine.createTTSPlayer(
   "<speak>Do you like synthesized speech <prosody pitch='high'>with a pitch that is higher than normal?></prosody></speak>",
   { voice: VoiceList.Amazon.en_US_Joanna }
@@ -75,7 +75,7 @@ VoxEngine.createTTSPlayer(
 
 Here is another example using Amazon's `say-as` tag:
 
-```javascript title="Amazon's say-as tag"
+```javascript title="Amazon's say-as tag" wordWrap
 VoxEngine.createTTSPlayer(
   "<speak>I was born on <say-as interpret-as='date' format='mdy'>12-31-1990</say-as></speak>",
   { voice: VoiceList.Amazon.en_US_Joanna }
@@ -95,7 +95,7 @@ You must specify parameters in the specific format required by your provider. Re
 
 Here is a complete scenario example showing how to use the request parameter with VoiceList.Google:
 
-```javascript title="Request parameter for Google TTS"
+```javascript title="Request parameter for Google TTS" wordWrap
 let call;
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
@@ -129,7 +129,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 Here are examples of the request parameter for common providers:
 
-```javascript title="Request parameter examples"
+```javascript title="Request parameter examples" wordWrap
 // This is not a full scenario
 // This is a list of examples for different providers
 
@@ -206,7 +206,7 @@ Voximplant offers an in-house realtime text-to-speech service called VoxTTS (*cu
 
 To use VoxTTS in your application:
 
-```javascript title="VoxTTS scenario example"
+```javascript title="VoxTTS scenario example" wordWrap
 require(Modules.VoxTTS);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -260,7 +260,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
 
 You can manually specify which vowel to stress by adding an acute accent to the vowel in the text:
 
-```javascript title="Stressed syllables example"
+```javascript title="Stressed syllables example" wordWrap
 const sendParameters = {
   'send_text': {
     'text': 'The meaning of the word recórd differs from the word récord.',
@@ -274,7 +274,7 @@ const sendParameters = {
 
 To use realtime text-to-speech from Google:
 
-```javascript title="Google Realtime TTS"
+```javascript title="Google Realtime TTS" wordWrap
 require(Modules.Google);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -325,7 +325,7 @@ Use the [ElevenLabs.createRealtimeTTSPlayer](/api-reference/voxengine/elevenlabs
 
 Listen to ElevenLabs.RealtimeTTSPlayer events to implement your application logic.
 
-```javascript title="ElevenLabs Realtime TTS"
+```javascript title="ElevenLabs Realtime TTS" wordWrap
 require(Modules.ElevenLabs);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -370,7 +370,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
 
 If you have a personal API key for ElevenLabs, specify it in your scenario to personalize your setup (for example, to use custom voices). For ElevenLabs, pass the custom API key in the `headers` parameter:
 
-```javascript title="Custom API key for ElevenLabs"
+```javascript title="Custom API key for ElevenLabs" wordWrap
 require(Modules.ElevenLabs);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -430,7 +430,7 @@ Use the [Cartesia.createRealtimeTTSPlayer](/api-reference/voxengine/cartesia#cre
 
 Listen to Cartesia.RealtimeTTSPlayer events to implement your application logic.
 
-```javascript title="Cartesia Realtime TTS"
+```javascript title="Cartesia Realtime TTS" wordWrap
 require(Modules.Cartesia);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -506,7 +506,7 @@ When all generated audio chunks finish playing, the `AudioChunksPlaybackFinished
 
 If you have a personal API key for Cartesia, specify it in the `cartesiaRealtimeTTSPlayerParameters` object to use your custom voices and settings:
 
-```javascript title="Custom API key for Cartesia"
+```javascript title="Custom API key for Cartesia" wordWrap
 require(Modules.Cartesia);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -578,7 +578,7 @@ Use the `Inworld.createRealtimeTTSPlayer` method to create a realtime TTS player
 
 Listen to `Inworld.RealtimeTTSPlayer` events to implement your application logic. When all generated audio chunks finish playing, the `AudioChunksPlaybackFinished` event is triggered.
 
-```javascript title="Inworld Realtime TTS"
+```javascript title="Inworld Realtime TTS" wordWrap
 require(Modules.Inworld);
 
 let call, playerUrl;
@@ -635,7 +635,7 @@ You can find more information about this API on the Inworld documentation websit
 
 If you have a personal API key for Inworld, specify it in the `inworldRealtimeTTSPlayerParameters` object using the Basic (Base64) key from the Inworld developer portal. Refer to the Inworld documentation for more details.
 
-```javascript title="Custom API key for Inworld"
+```javascript title="Custom API key for Inworld" wordWrap
 require(Modules.Inworld);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -693,7 +693,7 @@ Connection parameters (such as `voice` and `language`) are passed in `connection
 
 Utterances are sent as native xAI WebSocket messages using `player.send()`.
 
-```javascript title="xAI scenario example"
+```javascript title="xAI scenario example" wordWrap
 require(Modules.XAI);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, ({ call }) => {
@@ -755,7 +755,7 @@ Enable `trace` only when diagnosing a connection: the trace file contains WebSoc
 
 See the complete scenario for reference:
 
-```js
+```js wordWrap
 /*
  * Description:
  * Sarvam createRealtimeTTSPlayer setup, flush, and sendText.

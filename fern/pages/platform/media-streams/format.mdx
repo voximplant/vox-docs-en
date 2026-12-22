@@ -41,7 +41,7 @@ This action sends a `StartEvent` in the following format:
 
 You can optionally specify a `tag`, custom parameters, and audio encoding:
 
-```javascript title="Set tag and custom parameters"
+```javascript title="Set tag and custom parameters" wordWrap
 call.sendMediaTo(webSocket, {
   tag: "stream2",
   encoding: WebSocketAudioEncoding.PCM16_8KHZ,
@@ -51,7 +51,7 @@ call.sendMediaTo(webSocket, {
 
 This generates a `StartEvent` with serialized custom parameters:
 
-```json title="StartEvent with custom parameters JSON"
+```json title="StartEvent with custom parameters JSON" wordWrap
 {
   "event": "start",
   "sequenceNumber": 0,
@@ -72,7 +72,7 @@ This generates a `StartEvent` with serialized custom parameters:
 
 The following example shows a `MediaInfo` object containing 20 ms of audio encoded as `PCM16` at 16,000 Hz:
 
-```json title="MediaInfo event JSON"
+```json title="MediaInfo event JSON" wordWrap
 {
   "event": "media",
   "sequenceNumber": 4,
@@ -150,7 +150,7 @@ webSocket.sendMediaTo(call);
 
 If multiple streams are multiplexed over the same WebSocket connection, assign a unique `tag` to each stream:
 
-```javascript title="Demultiplex multiple streams"
+```javascript title="Demultiplex multiple streams" wordWrap
 webSocket.sendMediaTo(call, {
   tag: "stream1" // Route stream1 into the call
 });

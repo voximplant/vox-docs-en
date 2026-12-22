@@ -28,7 +28,7 @@ The example exposes two client-side tools:
 - `get_weather`: returns demo weather data to the model.
 - `hangup_call`: returns a tool result, lets Qwen speak a brief goodbye, and hangs up after playback ends.
 
-```js title="Tool definition"
+```js title="Tool definition" wordWrap
 tools: [
   {
     type: "function",
@@ -63,7 +63,7 @@ tools: [
 `ResponseFunctionCallArgumentsDone` carries `name`, `call_id`, and `arguments`.
 Execute the tool, send a `function_call_output` item, then call `responseCreate` so Qwen speaks the result.
 
-```js title="Return the tool result"
+```js title="Return the tool result" wordWrap
 voiceAIClient.conversationItemCreate({
   item: {
     type: "function_call_output",
@@ -94,4 +94,5 @@ Suggested test prompts:
   title="voxeengine-qwen-function-calling.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

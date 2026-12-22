@@ -10,7 +10,7 @@ Capturing audio quality data enables dynamic UI and business logic adaptations â
 
 To detect call quality in your [scenario](/platform/getting-started#create-a-scenario), subscribe to the [AudioQualityDetected](/api-reference/voxengine/call#audioqualitydetected) event on the call object. The event payload returns either `HD` or `STANDARD` in its `quality` property:
 
-```javascript title="Detect call quality in a scenario"
+```javascript title="Detect call quality in a scenario" wordWrap
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   const callerId = '18005555555';
   const numberToCall = '18005556677';

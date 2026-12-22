@@ -12,7 +12,7 @@ Each skill has a **name** and an assigned **level** ranging from 1 to 5. Agents 
 
 To create a skill, invoke the [SQ_AddSkill](/api-reference/management-api/reference/smartqueue/sq-add-skill) Management API method with your application ID and skill name. You can optionally include a descriptive comment (up to 200 characters):
 
-```bash title="Create a skill"
+```bash title="Create a skill" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_AddSkill" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&sq_skill_name=mySkill"
@@ -28,7 +28,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_AddSkill" \
 
 To assign a skill to one or more agents, use the [SQ_BindSkill](/api-reference/management-api/reference/smartqueue/sq-bind-skill) method. Pass your application ID, target agent user IDs (separated by semicolons, or use the `all` keyword to bind to all agents), and an array specifying the skill IDs and proficiency levels (1–5):
 
-```bash title="Bind a skill to agents"
+```bash title="Bind a skill to agents" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_BindSkill" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&user_id=all&sq_skills=[{\"sq_skill_id\":1,\"sq_skill_level\":1},{\"sq_skill_id\":2,\"sq_skill_level\":5}]"
@@ -44,7 +44,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_BindSkill" \
 
 To remove a skill from a specific agent, use the [SQ_UnbindSkill](/api-reference/management-api/reference/smartqueue/sq-unbind-skill) method:
 
-```bash title="Unbind a skill from an agent"
+```bash title="Unbind a skill from an agent" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_UnbindSkill" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&user_id=1&sq_skill_id=1"
@@ -64,7 +64,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_UnbindSkill" \
 
 To update a skill's name or description, use the [SQ_SetSkillInfo](/api-reference/management-api/reference/smartqueue/sq-set-skill-info) method:
 
-```bash title="Modify a skill"
+```bash title="Modify a skill" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_SetSkillInfo" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&sq_skill_id=1&new_sq_skill_name=newSkill"
@@ -80,7 +80,7 @@ curl -X POST "https://api.voximplant.com/platform_api/SQ_SetSkillInfo" \
 
 To delete a skill, use the [SQ_DelSkill](/api-reference/management-api/reference/smartqueue/sq-del-skill) method. Deleting a skill automatically unbinds it from all assigned agents:
 
-```bash title="Delete a skill"
+```bash title="Delete a skill" wordWrap
 curl -X POST "https://api.voximplant.com/platform_api/SQ_DelSkill" \
   -H "Authorization: Bearer YOUR_GENERATED_JWT" \
   -d "account_id=1&application_id=1&sq_skill_id=5"

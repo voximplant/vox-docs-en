@@ -44,7 +44,7 @@ require(Modules.ASR);
 
 To use **Phrase hint** mode, specify the `phraseHints` parameter after the speech-to-text profile:
 
-```javascript title="STT with hints"
+```javascript title="STT with hints" wordWrap
 require(Modules.ASR);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
@@ -85,7 +85,7 @@ The **Phrase hint** mode is supported by the Google profile only.
 
 If you use **Freeform** mode, the Result event is triggered every time speech is recognized. Because there is always a delay between capturing audio and recognizing it, plan user interactions accordingly:
 
-```javascript title="STT without hints"
+```javascript title="STT without hints" wordWrap
 require(Modules.ASR);
 
 let full_result = '';
@@ -118,7 +118,7 @@ asr.addEventListener(ASREvents.CaptureStarted, () => {
 
 Use the record method to transcribe a call or conference into a text file. Set the `transcribe` parameter to `true` and the `language` parameter to one of the supported languages:
 
-```javascript title="Transcribe a call"
+```javascript title="Transcribe a call" wordWrap
 require(Modules.ASR);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
@@ -140,10 +140,10 @@ Unlike audio and video recordings, transcription results are not available immed
 
 The response JSON contains a records array with a transcription_url field that points to the transcription as plain text:
 
-```bash title="GetCallHistory request"
+```bash title="GetCallHistory request" wordWrap
 curl "https://api.voximplant.com/platform_api/GetCallHistory/?api_key=API_KEY&account_id=1&from_date=2019-08-01%2000%3A00%3A00&to_date=2019-08-07%2000%3A00%3A00&with_records=true"
 ```
-```text title="GetCallHistory return"
+```text title="GetCallHistory return" wordWrap
 Left 00:00:03 - 00:00:05 : Hello, this is a transcription test.
 Right 00:00:15 - 00:00:23 : Hello.. The test is. Successful. Bye.
 ```
@@ -168,7 +168,7 @@ Currently, Voximplant speech-to-text supports the following beta features:
 
 To use these features, set the `beta` parameter to `true` when creating an STT instance. Refer to the [API reference](/api-reference/overview) to learn about the parameters:
 
-```javascript title="STT instance with v1p1beta1"
+```javascript title="STT instance with v1p1beta1" wordWrap
 const myasr = VoxEngine.createASR({
   profile: ASRProfileList.Google.en_US,
   model: ASRModelList.Google.default_enhanced,
@@ -191,7 +191,7 @@ const myasr = VoxEngine.createASR({
 
 With Google beta features enabled, the [ASREvents.Result](/api-reference/voxengine/asr-events#result) event includes the **resultEndTime**, **channelTag**, and **languageCode** properties, visible in the session logs:
 
-```javascript title="STT result"
+```javascript title="STT result" wordWrap
 2020-08-12 08:16:55 Sent event to JS onPhoneEvent with params[{
   id = fidawBgKTWujC7UbO2RqNB9Jsbx36k8DmPoXGzxu7wM;
   name = ASR.Result;
@@ -252,7 +252,7 @@ Ensure that you specify parameters in the exact format your provider accepts. Fo
 
 To pass parameters directly, select the provider in the profile parameter of [createASR](/api-reference/voxengine/voxengine#createasr) and supply the request parameter in the provider's format:
 
-```javascript title="Request parameter for Google STT"
+```javascript title="Request parameter for Google STT" wordWrap
 require(Modules.ASR);
 
 let call;
@@ -339,7 +339,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 Here are examples of the request parameter for common providers:
 
-```javascript title="Request parameter examples"
+```javascript title="Request parameter examples" wordWrap
 // This is not a full scenario
 // This is a list of examples for different providers
 
@@ -407,7 +407,7 @@ To request this information, send the parameters in the request field as describ
 
 To request emotion recognition from SaluteSpeech, pass `emotions_result` in the request parameter. SaluteSpeech returns the emotion breakdown along with the speech-to-text result:
 
-```javascript title="Request emotion recognition from SaluteSpeech"
+```javascript title="Request emotion recognition from SaluteSpeech" wordWrap
 require(Modules.ASR);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
@@ -432,7 +432,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   });
 });
 ```
-```json
+```json wordWrap
 {
   // other parameters
   "response": {
@@ -448,7 +448,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 Similarly, to request gender recognition from T-bank, pass `enable_gender_identification` in the request parameter. T-bank returns gender identification probabilities alongside the speech-to-text results:
 
-```javascript title="Request gender recognition from T-bank"
+```javascript title="Request gender recognition from T-bank" wordWrap
 require(Modules.ASR);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
@@ -476,7 +476,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   });
 });
 ```
-```json
+```json wordWrap
 {
   // other parameters
   "response": {
@@ -507,7 +507,7 @@ Refer to the [API reference](/api-reference/overview) to learn which providers s
 
 To enable this feature, set the interimResults parameter in `ASRParameters` to `true`, then listen for the [ASREvents.InterimResult](/api-reference/voxengine/asr-events#interimresult) event to receive the intermediate text:
 
-```javascript title="InterimResults parameter example"
+```javascript title="InterimResults parameter example" wordWrap
 require(Modules.ASR);
 
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
@@ -569,7 +569,7 @@ When multichannel recognition is enabled, each [ASREvents.Result](/api-reference
 
 Here is a complete scenario without a request parameter:
 
-```javascript title="xAI realtime STT scenario example"
+```javascript title="xAI realtime STT scenario example" wordWrap
 /*
  * Description:
  * xAI ASR profile recognition on an answered call.
@@ -618,7 +618,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 To pass xAI-specific options in the provider’s native format, use the request parameter on [createASR](/api-reference/voxengine/voxengine#createasr):
 
-```javascript title="Request parameter usage"
+```javascript title="Request parameter usage" wordWrap
 /*
  * Description:
  * xAI STT with provider request object.
@@ -701,7 +701,7 @@ Voximplant sets `encoding` to `linear16`, `sample_rate` to `16000`, and `endpoin
 
 Refer to the complete scenario to learn how to use Sarvam's real-time STT:
 
-```js
+```js wordWrap
 /*
  * Description:
  * Sarvam ASR profile recognition on an answered call.
@@ -740,7 +740,7 @@ VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
 
 In case you want to use the `request` parameter, here is the usage example:
 
-```js
+```js wordWrap
 /*
  * Description:
  * Sarvam ASR with provider request object.

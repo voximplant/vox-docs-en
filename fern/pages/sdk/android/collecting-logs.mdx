@@ -42,7 +42,7 @@ Voximplant Android SDK provides the [ILogListener](/api-reference/androidsdk/cli
 
 A file logger can be configured at an application startup.
 
-```kotlin title="Sample FileLogger"
+```kotlin title="Sample FileLogger" wordWrap
 // (1) should implement ILogListener interface
 class FileLogger(context: Context) : ILogListener {
     private lateinit var fileHandler: FileHandler
@@ -78,7 +78,7 @@ It is important to consider that extended logs will lead to a significant increa
 
 To enable extended logs, use [ClientConfig.enableDebugLogging](/api-reference/androidsdk/client/clientconfig#enabledebuglogging) on the SDK initialization:
 
-```kotlin title="enableDebugLogging"
+```kotlin title="enableDebugLogging" wordWrap
 val clientConfig = ClientConfig().apply {
     enableDebugLogging = true
 }

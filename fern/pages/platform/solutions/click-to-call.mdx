@@ -30,7 +30,7 @@ Key capabilities:
 
 Create a scenario dedicated to testing the visitor's microphone before placing live calls:
 
-```javascript title="Microphone check scenario"
+```javascript title="Microphone check scenario" wordWrap
 require(Modules.ASR);
 require(Modules.Recorder);
 
@@ -83,20 +83,20 @@ Create a separate scenario to handle live incoming calls. Choose the code snippe
 
 #### Route to a Voximplant user
 
-```javascript title="Route call to an application user"
+```javascript title="Route call to an application user" wordWrap
 VoxEngine.forwardCallToUser((call1, call2) => true, true);
 ```
 
 #### Route to a phone number (PSTN)
 
-```javascript title="Route call to a phone number (PSTN)"
+```javascript title="Route call to a phone number (PSTN)" wordWrap
 const callerid = "+15550100"; // Replace with your verified caller ID
 VoxEngine.forwardCallToPSTN(null, null, { callerid });
 ```
 
 #### Route to a SIP address
 
-```javascript title="Route call to a SIP endpoint"
+```javascript title="Route call to a SIP endpoint" wordWrap
 const callerid = '';
 VoxEngine.addEventListener(AppEvents.CallAlerting, (e) => {
   const newCall = VoxEngine.callSIP(e.toURI, {

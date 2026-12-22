@@ -41,13 +41,13 @@ In the full scenario, see `GEMINI_CONNECT_CONFIG`:
 
 Once the Gemini Live API session is ready, bridge audio between the call and Gemini:
 
-```js title="Connect call audio"
+```js title="Connect call audio" wordWrap
 VoxEngine.sendMediaBetween(call, geminiLiveAPIClient);
 ```
 
 In the example, this happens in the `Gemini.LiveAPIEvents.SetupComplete` handler, **after** the Gemini session is ready. The same handler also sends a starter message to trigger the greeting:
 
-```js title="Trigger the greeting"
+```js title="Trigger the greeting" wordWrap
 geminiLiveAPIClient.sendRealtimeInput({
   text: GREETING_TRIGGER,
 });
@@ -57,7 +57,7 @@ geminiLiveAPIClient.sendRealtimeInput({
 
 Gemini includes an `interrupted` flag in `ServerContent` when the caller starts speaking during TTS. The example clears the media buffer so the agent stops speaking immediately:
 
-```js title="Barge-in handling"
+```js title="Barge-in handling" wordWrap
 if (payload.interrupted) {
   geminiLiveAPIClient.clearMediaBuffer();
 }
@@ -67,7 +67,7 @@ if (payload.interrupted) {
 
 The scenario listens for `Gemini.LiveAPIEvents.ServerContent` to capture transcript text:
 
-```js title="Transcripts"
+```js title="Transcripts" wordWrap
 geminiLiveAPIClient.addEventListener(Gemini.LiveAPIEvents.ServerContent, (event) => {
   const payload = event?.data?.payload || {};
   if (payload.inputTranscription?.text) Logger.write(payload.inputTranscription.text);
@@ -98,4 +98,5 @@ For illustration, the example also logs **all Gemini events**:
   title="voxeengine-gemini-answer-incoming-call.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />

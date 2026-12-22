@@ -90,7 +90,7 @@ Create the MCP Client near the start of the application flow before the model ne
 
 Example:
 
-```js
+```js wordWrap
 const mcpClient = await MCP.createClient({
   mcpServerConnectionConfig: {
     transport: "http",
@@ -111,7 +111,7 @@ const mcpClient = await MCP.createClient({
 
 Then, you can use the `ConnectorInformation` event to verify the connection is established:
 
-```js
+```js wordWrap
 mcpClient.addEventListener(MCP.ServerEvents.ConnectorInformation, (event) => {
   Logger.write(`===MCP_CONNECTOR_INFORMATION===> ${JSON.stringify(event.data.payload)}`);
 });
@@ -119,7 +119,7 @@ mcpClient.addEventListener(MCP.ServerEvents.ConnectorInformation, (event) => {
 
 That returns the Voximplant MCP client application version and a unique connection ID.
 
-```json
+```json wordWrap
 {
   "applicationVersion": "0.51.0",
   "id": "bf21a7a8a3ead25a2b9bc95db704108b",
@@ -135,7 +135,7 @@ You should provide the `listTools` method a blank object (`{}`) as a parameter.
 
 Then listen for the `MCP.ServerEvents.ToolsList` event:
 
-```js
+```js wordWrap
 mcpClient.addEventListener(MCP.ServerEvents.ToolsList, (event) => {
   const tools = event?.data?.payload?.tools || [];
   Logger.write(`===MCP_TOOLS_LIST===> ${tools.length} Tools Available:`);
@@ -159,7 +159,7 @@ When using MCP-based tools, the simplest approach is to use the MCP tool definit
 Each MCP tool should be adapted to the tool schema expected by the LLM.
 
 For example, with OpenAI Realtime:
-```js
+```js wordWrap
 const mcpTools = tools.map((tool) => ({
     type: "function",
     name: tool.name,
@@ -170,7 +170,7 @@ const mcpTools = tools.map((tool) => ({
 
 Then you can pass this tool object to the LLM.
 
-```js
+```js wordWrap
 // Add the MCP tools to the session configuration
 const SESSION_CONFIG = {
     session: {
@@ -213,7 +213,7 @@ openaiClient.sessionUpdate(SESSION_CONFIG);
 
 Later, when OpenAI emits function-call events, compare the returned function name with the MCP tool names and use `mcpClient.callTool({name, arguments: args})` to invoke the server.
 
-```js
+```js wordWrap
 openaiClient.addEventListener(OpenAI.RealtimeAPIEvents.ResponseOutputItemAdded, (event) => {
     const item = event?.data?.payload?.item || {};
     // OpenAI Realtime provides the function name and arguments in separate events,
@@ -257,7 +257,7 @@ Return a result for the OpenAI function call.
 In this case, wait for the `MCP.ServerEvents.ToolResult` event before sending the tool response.
 Do that with OpenAI Realtime as follows:
 
-```js
+```js wordWrap
 const sendOpenAIToolOutput = (callId, output) => {
     openaiClient.conversationItemCreate({
         item: {

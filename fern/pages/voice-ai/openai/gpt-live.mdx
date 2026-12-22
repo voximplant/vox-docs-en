@@ -37,7 +37,7 @@ On Voximplant, open GPT Live with `OpenAI.createLiveAPIClient`. It returns an `O
 
 ## Create the client
 
-```js title="Create a GPT Live client"
+```js title="Create a GPT Live client" wordWrap
 const voiceAIClient = await OpenAI.createLiveAPIClient({
   apiKey: VoxEngine.getSecretValue("OPENAI_API_KEY"),
 });
@@ -47,7 +47,7 @@ const voiceAIClient = await OpenAI.createLiveAPIClient({
 
 `session.model` selects the voice model. `delegation.responses` selects the backend model, its instructions, and its tools. This example uses Responses delegation: OpenAI runs the backend and passes conversation context between it and GPT Live. Your scenario still runs the function when the backend calls it.
 
-```js title="Start a GPT Live session"
+```js title="Start a GPT Live session" wordWrap
 voiceAIClient.sessionStart({
   session: {
     model: "gpt-live-1",
@@ -90,7 +90,7 @@ voiceAIClient.sessionStart({
 
 Bridge audio only after the session has started. From the same handler, append a short greeting instruction. `delegation_id: null` applies the instruction to the whole session.
 
-```js title="Bridge audio and greet"
+```js title="Bridge audio and greet" wordWrap
 voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionStarted, () => {
   VoxEngine.sendMediaBetween(call, voiceAIClient);
   voiceAIClient.sessionInstructionsAppend({
@@ -102,7 +102,7 @@ voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionStarted, () => {
 
 When that instruction is in place, tell the model to begin:
 
-```js title="Ask the model to begin"
+```js title="Ask the model to begin" wordWrap
 voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionInstructionsAppended, () => {
   voiceAIClient.sessionCommentaryAppend({
     content: "Begin the conversation now, following the instructions provided.",
@@ -113,7 +113,7 @@ voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionInstructionsAppended,
 
 ## Return a tool result
 
-```js title="Return a tool result"
+```js title="Return a tool result" wordWrap
 const payload = event.data?.payload || {};
 const nestedEvent = payload.event;
 if (nestedEvent?.type === "response.output_item.done") {
@@ -137,7 +137,7 @@ AI Connector emits `OpenAI.LiveAPIEvents.AgentStartedSpeaking` and `OpenAI.LiveA
 
 If you use [VoiceDSP](/api-reference/voxengine/agentic/voice-dsp), call [`signalAssistantTurnStarted()`](/api-reference/voxengine/agentic/voice-dsp#signalassistantturnstarted) and [`signalAssistantTurnEnded()`](/api-reference/voxengine/agentic/voice-dsp#signalassistantturnended) from these events. VoiceDSP does not receive them on its own.
 
-```js title="Assistant speech edges"
+```js title="Assistant speech edges" wordWrap
 voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.AgentStartedSpeaking, () => {
   Logger.write("===AGENT_STARTED_SPEAKING===");
 });
@@ -149,7 +149,7 @@ voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.AgentStoppedSpeaking, () => 
 
 ## Close the session
 
-```js title="Close the session"
+```js title="Close the session" wordWrap
 voiceAIClient.sessionClose();
 voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionClosed, () => {
   voiceAIClient.close();
@@ -163,6 +163,7 @@ voiceAIClient.addEventListener(OpenAI.LiveAPIEvents.SessionClosed, () => {
   title="voxeengine-openai-gpt-live.js"
   language="javascript"
   maxLines={0}
+  wordWrap
 />
 
 ## More information

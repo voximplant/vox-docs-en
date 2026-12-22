@@ -26,7 +26,7 @@ Ensure your development environment meets the following minimum requirements:
 
 Install both packages together and keep them at the same version, since `@voximplant/react-native-calls` depends on `@voximplant/react-native-core`:
 
-```bash title="Install React Native SDK packages"
+```bash title="Install React Native SDK packages" wordWrap
 npm install @voximplant/react-native-core
 npm install @voximplant/react-native-calls
 ```
@@ -51,7 +51,7 @@ Match your React Native SDK version with the native iOS SDK version below:
 
 In your `Podfile`, replace `<version>` with the corresponding version string from the table above:
 
-```ruby title="Podfile"
+```ruby title="Podfile" wordWrap
 target 'YourApp' do
   config = use_native_modules!
 
@@ -73,7 +73,7 @@ cd ios && pod install
 
 If your application uses `@voximplant/react-native-calls`, add the microphone and camera usage keys to your `ios/YourApp/Info.plist` file:
 
-```xml title="ios/YourApp/Info.plist"
+```xml title="ios/YourApp/Info.plist" wordWrap
 <key>NSMicrophoneUsageDescription</key>
 <string>This app requires access to the microphone for voice calls.</string>
 <key>NSCameraUsageDescription</key>
@@ -86,7 +86,7 @@ iOS requires these declarations to display a permission prompt to the user the f
 
 Obtain the Client singleton instance from `@voximplant/react-native-core` when your application starts. This instance provides the methods to connect and log in:
 
-```javascript title="Obtain Client instance"
+```javascript title="Obtain Client instance" wordWrap
 import { Client } from '@voximplant/react-native-core';
 
 const client = Client.getInstance();
@@ -107,7 +107,7 @@ When connecting the SDK to the Voximplant Cloud, you need to specify the node to
 
 You can use standard `try...catch` blocks and `instanceof` checks to handle connection and authentication failures globally:
 
-```javascript title="Connect and log in"
+```javascript title="Connect and log in" wordWrap
 import {
   Client,
   ConnectionNode,
@@ -155,7 +155,7 @@ Key mechanisms:
 
 Subscribe to events with [Client.addEventListener()](/api-reference/voxengine/mcp/client#addeventlistener) and to state changes with the Watchable.watch() API:
 
-```javascript title="Listen to connection events and state"
+```javascript title="Listen to connection events and state" wordWrap
 import {
   Client,
   ClientEvent,
@@ -210,7 +210,7 @@ React Native SDK v1 is distributed as the `react-native-voximplant` npm package 
 
 If you use a package manager, install the legacy `react-native-voximplant` package:
 
-```bash title="Install legacy SDK v1"
+```bash title="Install legacy SDK v1" wordWrap
 npm install react-native-voximplant --save
 ```
 
@@ -220,7 +220,7 @@ SDK v1 relies on native modules, so it does not work in a project created with `
 
 Obtain the client instance with Voximplant.getInstance:
 
-```javascript title="Initialize SDK v1"
+```javascript title="Initialize SDK v1" wordWrap
 import { Voximplant } from 'react-native-voximplant';
 
 const client = Voximplant.getInstance();
@@ -230,7 +230,7 @@ const client = Voximplant.getInstance();
 
 To establish a connection to the Voximplant Cloud, use the Client.connect method. Once connected, authenticate the user with the Client.login method:
 
-```javascript title="Legacy connect and log in"
+```javascript title="Legacy connect and log in" wordWrap
 import { Voximplant } from 'react-native-voximplant';
 
 const client = Voximplant.getInstance();

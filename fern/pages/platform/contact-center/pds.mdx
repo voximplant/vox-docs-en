@@ -62,7 +62,7 @@ Configure your agents and queues as described in the [voice contact center](/pla
 
 Unlike incoming queue scenarios, PDS scenarios handle outgoing dialing and bridge answered calls into SmartQueue:
 
-```javascript title="PDS VoxEngine scenario"
+```javascript title="PDS VoxEngine scenario" wordWrap
 require(Modules.SmartQueue);
 
 let pdsData;
@@ -139,7 +139,7 @@ Deploy and run the PDS client application. You can reference our open-source Go 
 
 The PDS client can ingest contact records from any source (such as a database, CRM, or CSV stream). Stream your records into the client task channel:
 
-```go title="Feed tasks to PDS client"
+```go title="Feed tasks to PDS client" wordWrap
 taskChan := agent.GetTaskChannel()
 go func() {
     defer close(taskChan)
@@ -157,7 +157,7 @@ go func() {
 
 By default, PDS operates in **predictive mode**. Define baseline operational statistics in your `PDSConf` configuration:
 
-```go title="Predictive mode configuration"
+```go title="Predictive mode configuration" wordWrap
 pdsConfig := client.PDSConf{
     RuleID:            1, // Your Voximplant routing rule ID
     QueueID:           1, // Your target SmartQueue ID

@@ -24,7 +24,7 @@ This command adds the dependency to your project's `pubspec.yaml` file and execu
 
 In your Dart code, import the package:
 
-```dart title="Import package"
+```dart title="Import package" wordWrap
 import 'package:flutter_voximplant/flutter_voximplant.dart';
 ```
 
@@ -32,7 +32,7 @@ import 'package:flutter_voximplant/flutter_voximplant.dart';
 
 To use the Flutter SDK for iOS, add the required microphone and camera usage keys to your `Info.plist` file located in `<project root>/ios/Runner/Info.plist`:
 
-```xml title="ios/Runner/Info.plist"
+```xml title="ios/Runner/Info.plist" wordWrap
 <key>NSMicrophoneUsageDescription</key>
 <string>Microphone is required to make voice calls</string>
 <key>NSCameraUsageDescription</key>
@@ -45,7 +45,7 @@ These declarations allow your app to access audio and video hardware on Apple de
 
 To use the Flutter SDK for Android, ensure Java 8 support is enabled. Open `<project root>/android/app/build.gradle` and add the `compileOptions` block inside the `android` section:
 
-```groovy title="android/app/build.gradle"
+```groovy title="android/app/build.gradle" wordWrap
 android {
     // ...
     compileOptions {
@@ -59,7 +59,7 @@ android {
 
 `Client` is the main class of the SDK that provides access to Voximplant functions. To obtain an instance, use the `Voximplant().getClient()` method:
 
-```dart title="Initialize VIClient"
+```dart title="Initialize VIClient" wordWrap
 import 'package:flutter_voximplant/flutter_voximplant.dart';
 
 VIClient client = Voximplant().getClient();
@@ -73,7 +73,7 @@ When connecting the SDK to the Voximplant Cloud, you need to specify the node to
 
 To connect to the Voximplant Cloud and log in, use the `VIClient.getClientState()` method. This method returns the current state of the connection to the platform, allowing you to react accordingly:
 
-```dart title="Connect and log in"
+```dart title="Connect and log in" wordWrap
 Future<String> loginWithPassword(String username, String password) async {
   VIClientState clientState = await _client.getClientState();
   if (clientState == VIClientState.LoggedIn) {
