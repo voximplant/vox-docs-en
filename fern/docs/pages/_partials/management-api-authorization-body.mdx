@@ -1,4 +1,6 @@
-Most Voximplant Management API calls require authentication and authorization, which link API calls to your account. Service accounts and API keys are the primary authentication methods. For method-level HTTP documentation, see the [Management API reference](/api-reference/management-api/reference).
+Most Voximplant Management API calls require authentication and authorization, which link API calls to your account. Authenticate with a service account JWT sent as a Bearer token, or with SID authorization. For method-level HTTP documentation, see the [Management API reference](/api-reference/management-api/reference) and the [Management API v2 reference](/api-reference/management-api-v2/reference).
+
+Management API v1 accepts `Authorization: Bearer <JWT>`. Management API v2 accepts `Authorization: Bearer <JWT>` or `Authorization: SID <account_id>/<session_id>`.
 
 ## Service accounts
 
@@ -45,7 +47,7 @@ To use most [Voximplant Management API](/api-reference/management-api/reference)
 
 First, go to the [Service accounts](https://manage.voximplant.com/settings/service_accounts) section to create a new account and generate a JSON with its credentials (**Add** → **Generate a key**). Do not forget about the role; it allows using certain features and making certain requests. Then save the **result** value as a **credentials.json** file.
 
-Read more about [authentication through service accounts](#json-web-token).
+Read more about [authentication through service accounts](#service-accounts).
 
 You can do the same via the [CreateKey](/api-reference/management-api/reference/role-system/create-key) method of the Management API.
 
@@ -150,3 +152,19 @@ curl -H "`bash token.sh`" https://api.voximplant.com/platform_api/GetUsers/?appl
   "total_count": 2
 }
 ```
+
+## SID authorization
+
+Management API v2 accepts an active session in the `Authorization` header:
+
+```http
+Authorization: SID <account_id>/<session_id>
+```
+
+Replace `<account_id>` with the account ID and `<session_id>` with the session identifier. The request then uses the permissions of the session user.
+
+```curl title="SID authorization — Request"
+curl -H "Authorization: SID ${ACCOUNT_ID}/${SESSION_ID}" https://platform-api-v2.node13.mx.voximplant.net/v2/applications
+```
+
+Use the API host for your account's region. The example uses the Mexico production node.
